@@ -693,12 +693,11 @@ async function renderDrive() {
   const at = /^#d-day-\d+$/.test(location.hash) && document.querySelector(location.hash);
   if (at) for (const ms of [0, 300, 900]) setTimeout(() => at.scrollIntoView({ block: "start" }), ms);
   shareCard(ds, apex, past);
-  // Drivers: the accounts that opened the drive's links (drive_signins).
-  const opened = Number(drive.opened) || 0;
-  $("d-opened").textContent = String(opened);
-  $("d-opened-w").textContent = opened === 1 ? "driver has opened the link" : "drivers have opened the link";
+  // The side's second card: the pre-drive's, only when there is one. No
+  // drivers count (Chris, 11/29: drive_signins has had no writer since 0065).
   const pr = drive.prerun;
   $("d-pr").hidden = !pr;
+  $("d-drivers").hidden = !pr;
   if (pr) {
     $("d-pr-h").textContent = dayText(pr.date);
     $("d-pr-line").textContent = pr.report_ready ? "Your crew's pre-drive is in."

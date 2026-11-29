@@ -237,9 +237,11 @@
       </div>
       <aside class="dv-side">
         <section class="dv-card dv-share" id="d-share" aria-labelledby="d-share-h"></section>
-        <section class="dv-card dv-drivers" id="d-drivers" aria-labelledby="d-drivers-h">
-          <h2 class="dv-k" id="d-drivers-h">Drivers</h2>
-          <p class="dv-opened"><b class="num" id="d-opened">0</b> <span id="d-opened-w">drivers have opened the link</span></p>
+        <!-- The drivers count is off (Chris, 11/29: it counted pass claims,
+             paused since 0065, so it always said 0); the card is the
+             pre-drive's, shown only when there is one. -->
+        <section class="dv-card dv-drivers" id="d-drivers" aria-labelledby="d-drivers-h" hidden>
+          <h2 class="dv-k" id="d-drivers-h">Pre-drive</h2>
           <div id="d-pr" hidden><p class="dv-pr-line" id="d-pr-line"></p><b id="d-pr-h" hidden></b><a class="textlink" id="d-pr-go" href="#">Pre-drive report ›</a></div>
         </section>
       </aside>
@@ -296,6 +298,6 @@
 <script src="/assets/carve-site.js?v=19ac334598" defer></script>
 <script type="module" src="/assets/site-bar.js?v=4da8c708c1"></script>
 <script src="/plan/vendor/qrcode.js?v=144" defer></script>
-<script type="module" src="/assets/club-drive.js?v=5aa676e420"></script>
+<script type="module" src="/assets/club-drive.js?v=ccd340dcf0"></script>
 </body>
 </html>

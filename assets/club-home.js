@@ -9,7 +9,7 @@ import { $, billing, el, inviteSend, myOrgs, publicRpc, rpc, select, sessionEmai
 import { clubTitle, lookSrc, clubDeleteWords, firstSteps, initials, nextCard, welcomeLine, planCards, priceText, renewalTerms, rowLine, shapeSvg, splitHome, statusChip, trialDays, trialMeter, trialStatus } from "/assets/club-words.js?v=b2e82d803a";
 import { coverInto } from "/assets/cover.js?v=2aaf1a8688";
 import { confirmClubDelete, confirmDelete } from "/assets/drive-delete.js?v=637335aabd";
-import { organizersBox } from "/assets/club-organizers.js?v=e1fb415116";
+import { organizersBox } from "/assets/club-organizers.js?v=19f1a91340";
 import { FINISH_SETUP, billsToday, unfinished } from "/assets/who-words.js?v=63b40f62a6";
 import { hideIntro, showIntro } from "/assets/club-intro.js?v=602f4ac048";
 import { forgetWho } from "/assets/who.js?v=7f6eff3a19";
@@ -30,7 +30,7 @@ const box = organizersBox("v-orgz", () => org, { avatars: initials, onData: (mem
   organizers = members.length;
   orgCap = cap?.limit ?? orgCap;
   // Their initials in circles, not their emails (Chris via Product, 11/26).
-  $("v-avs").replaceChildren(...members.slice(0, 6).map((m) => el("i", "", initials(m.email))));
+  $("v-avs").replaceChildren(...members.slice(0, 6).map((m) => el("i", "", initials(m.name || m.email))));
   meta();
   homeSteps();
 } });

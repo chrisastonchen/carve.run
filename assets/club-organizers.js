@@ -23,8 +23,14 @@ export function inviteWords(email, failure = null) {
   return "Added. They join when they accept the invite.";
 }
 
-/// What an organizer's row says under their address (0121).
+/// What an organizer's row says under their name or address (0121).
 const stateOf = (m) => (m.owner ? "Owner" : m.joined ? "Organizer" : m.status === "declined" ? "Declined" : "Invited · waiting");
+
+/// Who a row is, as shown (0153): a joined organizer by their account's
+/// name, an invite by the address typed (as is a joined row from a server
+/// before 0153, which sends no name). Display only: every call still
+/// goes by the address.
+export const organizerLabel = (m) => (m.joined && m.name ? m.name : m.email);
 
 /// avatars: a function giving an organizer's initials (Club home, mock
 /// v11), for a circle beside each; onData: told the members on each load.
@@ -51,10 +57,11 @@ export function organizersBox(p, org, { removable = false, avatars = null, onDat
     $(`${p}-h`).textContent = cap.limit == null ? "Organizers" : `Organizers · ${cap.used} of ${cap.limit}`;
     $(`${p}-list`).replaceChildren(...list.map((m) => {
       const li = el("li");
-      const who = el("span", "cv-who", m.email);
-      who.title = m.email; // in full, when a long one is cut short
+      const label = organizerLabel(m);
+      const who = el("span", "cv-who", label);
+      who.title = label; // in full, when a long one is cut short
       if (avatars) {
-        const circle = el("span", `cd-av${m.owner ? " owner" : m.joined ? "" : " invited"}`, avatars(m.email));
+        const circle = el("span", `cd-av${m.owner ? " owner" : m.joined ? "" : " invited"}`, avatars(label));
         circle.setAttribute("aria-hidden", "true");
         const words = el("span", "cd-person");
         words.append(who, el("small", m.status === "declined" ? "declined" : "", stateOf(m)));
@@ -74,11 +81,11 @@ export function organizersBox(p, org, { removable = false, avatars = null, onDat
       if (removable && !m.owner) {
         const b = el("button", "textlink cv-remove", removing === m.email ? "Remove for good" : "Remove");
         b.type = "button";
-        b.setAttribute("aria-label", `${removing === m.email ? "Confirm: remove" : "Remove"} ${m.email}`);
+        b.setAttribute("aria-label", `${removing === m.email ? "Confirm: remove" : "Remove"} ${label}`);
         b.addEventListener("click", () => {
           if (removing !== m.email) { removing = m.email; return render(); }
           removing = null;
-          change(() => rpc("org_member_remove", { p_org_id: org().id, p_email: m.email }), `${m.email} removed. They can't plan the club's drives now.`);
+          change(() => rpc("org_member_remove", { p_org_id: org().id, p_email: m.email }), `${label} removed. They can't plan the club's drives now.`);
         });
         li.append(b);
       }
