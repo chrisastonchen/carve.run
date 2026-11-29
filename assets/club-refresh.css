@@ -51,6 +51,12 @@ html.club-look .rg-chip[aria-pressed="true"] { color: var(--club-text); }
 html.club-look .cd-num { border-color: var(--club-text); color: var(--club-text); }
 html.club-look .cd-step.done .cd-num, html.club-look .cd-meter i, html.club-look .cv-dash .o1-chip { background: var(--club-text); color: #0E1210; }
 html.club-look .rg-mbody .go { background: var(--club); color: var(--club-ink); }
+/* …but a disabled one looks it, as without a club color (Chris, 11/29: a
+   greyed-out Import lit up in the club's color); and the outlined and red
+   ones keep their own look. */
+html.club-look .rg-mbody .go:disabled { background: #1F2622; color: #A3ACA6; box-shadow: none; cursor: not-allowed; }
+html.club-look .rg-mbody .go.ghost:not(:disabled) { background: transparent; color: #EEF1EE; box-shadow: inset 0 0 0 1.5px #3B443E; }
+html.club-look .rg-mbody .go.danger:not(:disabled) { background: #B3261E; color: #fff; }
 html.club-look .cd-getapp-go { border-color: color-mix(in srgb, var(--club-text) 50%, transparent); }
 html.club-look .cd-getapp-go:focus-visible, html.club-look .rg-pick .rg-file:focus-visible + .go { outline-color: var(--club-text); }
 html.club-look .rg-find-q:focus { outline-color: var(--club-text); }

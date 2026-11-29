@@ -127,16 +127,23 @@ export function openImport({ driveId, update = false, paste = false, onDone }) {
     match.replaceChildren(el("h3", "", "Match your columns"));
     const row = el("div", "rg-cols");
     for (const c of COLUMNS) {
+      // Group is optional on a first import (GGR, 11/29: a sign-up list has
+      // no groups yet; everyone comes in under No group, to drag onto the
+      // board). Updating needs it: it would otherwise take everyone's group away.
+      const needed = c.key === "group" ? update : c.needed;
       const lab = el("label", "rg-col");
-      lab.append(el("small", "", c.label));
+      lab.append(el("small", "", c.key === "group" && !update ? "Group (optional)" : c.label));
       const s = el("select");
       s.dataset.col = c.key;
-      if (!c.needed) s.append(new Option(c.none, "-1"));
+      if (!needed) s.append(new Option(c.key === "group" ? "No group column" : c.none, "-1"));
       head.forEach((h, i) => s.append(new Option(String(h || `Column ${i + 1}`), String(i))));
-      if (c.needed && st.columns[c.key] < 0) s.prepend(new Option("Pick a column", "-1"));
+      if (needed && st.columns[c.key] < 0) s.prepend(new Option("Pick a column", "-1"));
       s.value = String(st.columns[c.key]);
-      s.addEventListener("change", () => { st.columns[c.key] = Number(s.value); preview(); });
-      lab.append(s);
+      // A column still to pick, said by it (not only by Import).
+      const need = el("small", "rg-need", c.key === "group" ? "Pick the column with each person's group. Updating keeps the groups from the list." : "Pick the column with names.");
+      need.hidden = !(needed && st.columns[c.key] < 0);
+      s.addEventListener("change", () => { st.columns[c.key] = Number(s.value); need.hidden = !(needed && st.columns[c.key] < 0); preview(); });
+      lab.append(s, need);
       row.append(lab);
     }
     match.append(row, el("p", "rg-note", "\"Lead\" and \"Sweep\" in the Group column set each group's roles. \"Guest\" or \"Passenger\" in Driver / Passenger marks a passenger."));
@@ -144,7 +151,11 @@ export function openImport({ driveId, update = false, paste = false, onDone }) {
 
   async function preview() {
     go.disabled = true;
-    if (st.columns.name < 0 || st.columns.group < 0) { table.replaceChildren(); note.textContent = "Pick the Name and Group columns."; return; }
+    if (st.columns.name < 0 || (update && st.columns.group < 0)) {
+      table.replaceChildren();
+      note.textContent = st.columns.name < 0 ? (update && st.columns.group < 0 ? "Pick the Name and Group columns." : "Pick the Name column.") : "Pick the Group column.";
+      return;
+    }
     note.textContent = "Reading the list…";
     try {
       st.preview = await rpc("run_group_import", { p_drive_id: driveId, p_rows: importRows(st.rows, st.columns, st.header), p_dry: true });

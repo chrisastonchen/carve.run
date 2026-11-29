@@ -64,7 +64,7 @@
 .rg-mbody .go { height: 42px; padding: 0 20px; font-size: 15px; border-radius: 999px; border: 0; font-weight: 700; cursor: pointer; background: #6FD39A; color: #0C2016; display: inline-flex; align-items: center; justify-content: center; }
 .rg-mbody .go.ghost { background: transparent; color: #EEF1EE; box-shadow: inset 0 0 0 1.5px #3B443E; }
 .rg-mbody .go.danger { background: #B3261E; color: #fff; }
-.rg-mbody .go:disabled { background: #1F2622; color: #A3ACA6; box-shadow: none; cursor: default; }
+.rg-mbody .go:disabled { background: #1F2622; color: #A3ACA6; box-shadow: none; cursor: not-allowed; }
 .rg-mbody input[type="email"], .rg-mbody input[type="search"], .rg-mbody textarea, .rg-mbody select { font: inherit; font-size: 15px; color: #EEF1EE; background: #0E1210; border: 1px solid #2F3832; border-radius: 10px; padding: 9px 12px; min-width: 0; }
 .rg-mbody textarea { resize: vertical; }
 .rg-note { margin: 0; color: #9AA39C; font-size: 13.5px; }
@@ -190,3 +190,5 @@
   .rg-mbody { padding: 12px 18px 20px; }
   .rg-foot { flex-direction: column; align-items: stretch; }
 }
+/* A column still to pick, said under its select (11/29). */
+.rg-col .rg-need { display: block; margin-top: 4px; max-width: 220px; color: #F2C14E; font-size: 12.5px; font-weight: 700; line-height: 1.35; }
