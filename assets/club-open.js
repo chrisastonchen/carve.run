@@ -130,7 +130,7 @@ function drawSheet(words) {
     sheet.remove();
   };
   stay.addEventListener("click", close);
-  sheet.addEventListener("cancel", (event) => { event.preventDefault(); close(); });
+  sheet.addEventListener("cancel", (event) => { if (event.target !== sheet) return; event.preventDefault(); close(); });
   const open = openButton("co-open");
   open.addEventListener("click", () => setTimeout(close, 0));
   sheet.append(top, node("p", "co-why", words.why), open, stay,

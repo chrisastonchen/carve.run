@@ -33,7 +33,10 @@ function modal(title, cls = "") {
   document.body.append(d);
   const close = () => { d.close(); d.remove(); };
   x.addEventListener("click", close);
-  d.addEventListener("cancel", (e) => { e.preventDefault(); close(); });
+  // Escape on the dialog itself. A file input's own "cancel" (its picker
+  // shut with no file: iPad Safari's Photo Library / Choose File menu) bubbles
+  // here too, and closed Import as it opened (GGR, 11/29).
+  d.addEventListener("cancel", (e) => { if (e.target !== d) return; e.preventDefault(); close(); });
   // A click on the backdrop closes it, but not the second click of the
   // double-click that opened it (QA 11/23): only a press that starts more
   // than 400 ms after it opened.

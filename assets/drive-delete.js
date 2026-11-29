@@ -76,7 +76,7 @@ function ask(steps, act, { busy, failed, cls = "" }) {
   return new Promise((resolve) => {
     const done = (gone) => { dlg.close(); dlg.remove(); resolve(gone); };
     keep.addEventListener("click", () => done(false));
-    dlg.addEventListener("cancel", (e) => { e.preventDefault(); done(false); });
+    dlg.addEventListener("cancel", (e) => { if (e.target !== dlg) return; e.preventDefault(); done(false); });
     go.addEventListener("click", async () => {
       if (step < steps.length - 1) {
         step++;
