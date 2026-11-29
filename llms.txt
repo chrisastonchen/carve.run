@@ -102,7 +102,6 @@ Upcoming car events in the US — cars and coffee, cruises, car shows, track day
 - [Car events in Southern California](https://carve.run/events/socal/)
 - [Car events in the Las Vegas area](https://carve.run/events/las-vegas/)
 - [Car events in the Phoenix area](https://carve.run/events/phoenix/)
-- [Car events in the Tucson area](https://carve.run/events/tucson/)
 - [Car events in the Seattle area](https://carve.run/events/seattle/)
 - [Car events in the Denver area](https://carve.run/events/denver/)
 - [Car events in the Salt Lake City area](https://carve.run/events/salt-lake-city/)
