@@ -376,3 +376,24 @@ html.club-look.club-light .sheet .sheet-back, html.club-look.club-light .sheet .
 html.club-look.club-light .sheet .sheet-note { color: rgba(14, 18, 16, .7); }
 html.club-look.club-light .sheet :focus-visible { outline-color: #0E1210; }
 html.club-look.club-light .sheet a.sheet-app { background: #0E1210; color: #fff; box-shadow: 0 8px 22px rgba(14, 18, 16, .2); }
+
+/* A big screen (Chris via DevOps, 11/29, after substack.com): every club
+   page in one centred column, 1240px; the bar's items held to it (its
+   background still full width); the cover a rounded card in the column,
+   not edge to edge, with room above it. Only from 1304px (the column plus
+   32px each side); narrower, as before (phones' cover right under the bar). */
+@media (min-width: 1304px) {
+  body:has(main.cp.cv) .bar { padding-inline: calc((100% - 1240px) / 2); }
+  .cp.cv, .cp.cv:has(.dv:not([hidden])) { max-width: 1240px; padding-inline: 0; }
+  .cp.cv:has(.dv:not([hidden])) { padding-top: 28px; }
+  main.cv-dash:has(> .cv-home:not([hidden]) > .cl-hero:first-child),
+  main.cv-dash:has(> .dv:not([hidden]) > .dv-hero:first-child) { padding-top: 28px; }
+  html:has(main.cv-dash > .cv-home:not([hidden]) > .cl-hero:first-child),
+  html:has(main.cv-dash > .dv:not([hidden]) > .dv-hero:first-child) { overscroll-behavior-y: auto; }
+  .dv-hero, .cl-hero { margin: 0; border-radius: 24px; overflow: hidden; }
+  .dv-hero { padding-inline: 48px; }
+  .cl-hero { padding-inline: 48px; }
+  .cl-cust { right: 48px; }
+  .dv-body { padding: 34px 0 60px; }
+  .dv #d-said { margin-inline: 0; }
+}
