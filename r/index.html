@@ -1087,7 +1087,7 @@ const RouteProfile = (() => {
       // A club drive's day: its weather and road conditions (day-extras.js),
       // only with CLUB_V2 on: the live site, without club-flags.js or with it
       // off, asks route_drive nothing.
-      import("/plan/club-flags.js?v=5").then((f) => { if (f.CLUB_V2) import("/assets/day-extras.js?v=a1d21fbb97"); }).catch(() => {});
+      import("/plan/club-flags.js?v=5").then((f) => { if (f.CLUB_V2) import("/assets/day-extras.js?v=ff94a0418a"); }).catch(() => {});
       if (CLUB) import("/assets/club-share.js?v=1f908d760d");
       // A club drive's day, to a driver: the drive pass (P1).
       else import("/assets/route-pass.js?v=080558f767");
@@ -1099,7 +1099,7 @@ const RouteProfile = (() => {
     }
   })();
 </script>
-<script type="module" src="/assets/route-view.js?v=a27c691920"></script>
+<script type="module" src="/assets/route-view.js?v=2230b65c1c"></script>
 <script type="module" src="/assets/share-plan.js?v=7c67426f23"></script>
 <script src="/plan/vendor/qrcode.js?v=144" defer></script>
 <script src="/plan/vendor/maplibre-gl.js?v=471" defer></script>
@@ -1141,6 +1141,6 @@ const RouteProfile = (() => {
     return true;
   }
 </script>
-<script src="/assets/carve-site.js?v=e6092b7e6a" defer></script>
+<script src="/assets/carve-site.js?v=19ac334598" defer></script>
 </body>
 </html>

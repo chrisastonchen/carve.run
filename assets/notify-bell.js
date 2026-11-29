@@ -15,10 +15,10 @@ export const countText = (n) => (!n ? "" : n > 99 ? "99+" : String(n));
 
 let last = 0;
 
-/// Puts the bell before the account (or the menu button) in `bar`, and a
-/// line in the phone's `sheet` before the account's lines (carve-site.js's
-/// Profile and Sign out). Once.
-export function mountBell(bar = document.querySelector(".bar"), sheet = document.getElementById("sheet")) {
+/// Puts the bell before the account (or the menu button) in `bar`. Once.
+/// The phone's menu has no Notifications line: the bell is beside it
+/// (Chris, 11/29).
+export function mountBell(bar = document.querySelector(".bar")) {
   if (!bar || document.getElementById("notif")) return;
   const here = location.pathname.startsWith("/notifications");
   const bell = document.createElement("button");
@@ -32,20 +32,6 @@ export function mountBell(bar = document.querySelector(".bar"), sheet = document
   bell.innerHTML = `${BELL}<span class="bell-count" id="notif-count" hidden></span>`;
   bell.addEventListener("click", () => toggle(bell));
   bar.insertBefore(bell, document.getElementById("who") || document.getElementById("menu-btn") || null);
-  if (sheet) {
-    // A link, for a menu read without the pane; the pane when it can.
-    const line = document.createElement("a");
-    line.href = "/notifications/";
-    line.id = "sheet-notif";
-    line.textContent = "Notifications";
-    line.addEventListener("click", (event) => {
-      event.preventDefault();
-      sheet.hidden = true;
-      document.getElementById("menu-btn")?.setAttribute("aria-expanded", "false");
-      toggle(bell);
-    });
-    sheet.insertBefore(line, sheet.querySelector('a[href="/profile/"]') || document.getElementById("sheet-sign-out") || null);
-  }
   document.addEventListener("carve:notifications-read", () => showCount(0));
   // On the fallback page the pane opens itself and reads them.
   if (here) return;
@@ -69,8 +55,6 @@ export function showCount(n) {
   badge.textContent = countText(n);
   badge.hidden = !n;
   bell.setAttribute("aria-label", n ? `Notifications, ${n} unread` : "Notifications");
-  const line = document.getElementById("sheet-notif");
-  if (line) line.textContent = n ? `Notifications (${countText(n)})` : "Notifications";
 }
 
 export async function refreshCount() {

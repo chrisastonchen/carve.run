@@ -40,7 +40,8 @@ function wireBar() {
       const open = sheet.hidden;
       sheet.hidden = !open;
       button.setAttribute("aria-expanded", String(open));
-      if (open) sheet.querySelector("a")?.focus();
+      // Its first item, a link or Plan › (Chris, 11/29).
+      if (open) sheet.querySelector("a, button")?.focus();
     });
     document.addEventListener("keydown", (event) => {
       if (event.key !== "Escape" || sheet.hidden) return;
@@ -88,7 +89,7 @@ function wireBar() {
   });
   loadProfile();
   // The bell, loaded only for someone signed in.
-  import("/assets/notify-bell.js?v=a71e6a88b5").then((m) => m.mountBell()).catch(() => {});
+  import("/assets/notify-bell.js?v=b335b3c8d5").then((m) => m.mountBell()).catch(() => {});
 }
 
 /// The planner's account, as the planner shows it: username and picture.

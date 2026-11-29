@@ -36,10 +36,19 @@ const CSS = `
   .bar .links a, .bar .links .nav-b { padding-left: 4px; padding-right: 4px; }
   .bar .who-btn { gap: 6px; padding-right: 8px; }
 }
-.sheet .sheet-sub { padding: 12px 6px 12px 22px; font-size: 18px; font-weight: 600; }
+/* The phone's menu (Chris, 11/29): the top level, and a page of its own for
+   Plan's and My Clubs' links. It scrolls when it's long; nothing in it shrinks. */
+.sheet { overflow-y: auto; overscroll-behavior: contain; }
+.sheet > * { flex: none; }
+.sheet[data-drill] > :not(.sheet-panel) { display: none !important; }
+.sheet .sheet-drill { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; box-sizing: border-box; padding: 16px 6px; border: 0; border-bottom: 1px solid rgba(255,255,255,.14); background: none; color: #fff; font: inherit; font-size: 22px; font-weight: 700; text-align: left; cursor: pointer; }
+.sheet .sheet-drill svg, .sheet .sheet-back svg { width: 20px; height: 20px; flex: none; opacity: .8; }
+.sheet .sheet-panel { display: flex; flex-direction: column; }
+.sheet .sheet-back { align-self: flex-start; display: inline-flex; align-items: center; gap: 4px; min-height: 44px; margin: 4px 0 0 -6px; padding: 0 12px 0 4px; border: 0; border-radius: 999px; background: none; color: rgba(255,255,255,.86); font: inherit; font-size: 17px; font-weight: 700; cursor: pointer; }
+.sheet .sheet-sub { padding: 16px 6px; font-size: 20px; font-weight: 700; }
 .sheet .sheet-sub:has(.sheet-note) { display: flex; flex-direction: column; gap: 2px; }
 .sheet .sheet-note { font-size: 14px; font-weight: 600; color: rgba(255,255,255,.68); }
-.sheet .sheet-h { margin: 0; padding: 16px 6px 4px; border-bottom: 0; color: rgba(255,255,255,.7); font-size: 15px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+.sheet .sheet-h { margin: 0; padding: 12px 6px 6px; border-bottom: 0; color: rgba(255,255,255,.7); font-size: 15px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; outline: none; }
 @media not all and (prefers-color-scheme: dark) {
   .bar .links .nav-pop { background: #fff; box-shadow: 0 14px 36px rgba(0,0,0,.18); }
   .bar .links .nav-pop a { color: #15181C; }
@@ -108,27 +117,83 @@ function barItem(item, cur) {
   return wrap;
 }
 
-/// The phone's menu: the same items, a menu's links under its name.
+const NEXT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const BACK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+/// The phone's menu (Chris, 11/29: "cluttered"): the top level only, a
+/// menu's links on a page of their own behind "Plan ›", "‹ Menu" back.
 function sheetItems(items, cur) {
-  return items.flatMap((item) => {
+  const top = [];
+  const pages = [];
+  for (const item of items) {
     if (!item.menu) {
       const a = el("a", "", item.label);
       a.href = item.href;
       a.dataset.nav = item.key;
       if (item.key === cur) a.setAttribute("aria-current", "page");
-      return [a];
+      top.push(a);
+      continue;
     }
-    const head = el("p", "sheet-h", item.label);
-    head.dataset.nav = item.key;
-    return [head, ...item.menu.map((m) => {
+    const id = `sheet-p-${item.key}`;
+    const open = el("button", "sheet-drill", item.label);
+    open.type = "button";
+    open.dataset.nav = item.key;
+    open.setAttribute("aria-expanded", "false");
+    open.setAttribute("aria-controls", id);
+    if (item.key === cur) open.setAttribute("aria-current", "page");
+    open.insertAdjacentHTML("beforeend", NEXT);
+    open.addEventListener("click", () => drill(item.key, { focus: true }));
+    const page = el("div", "sheet-panel");
+    page.id = id;
+    page.dataset.nav = item.key;
+    page.hidden = true;
+    page.setAttribute("role", "group");
+    page.setAttribute("aria-labelledby", `${id}-h`);
+    const back = el("button", "sheet-back", "Menu");
+    back.type = "button";
+    back.setAttribute("aria-label", "Back to the menu");
+    back.insertAdjacentHTML("afterbegin", BACK);
+    back.addEventListener("click", () => undrill({ focus: true }));
+    const head = el("h2", "sheet-h", item.label);
+    head.id = `${id}-h`;
+    head.tabIndex = -1;
+    page.append(back, head, ...item.menu.map((m) => {
       const a = el("a", "sheet-sub", m.label);
       // A club's plan, as the desktop menu says it (QA, 11/11).
       if (m.note) a.append(el("span", "sheet-note", m.note));
       a.href = m.href;
       a.dataset.nav = item.key;
       return a;
-    })];
-  });
+    }));
+    top.push(open);
+    pages.push(page);
+  }
+  return [...top, ...pages];
+}
+
+/// Opens a menu's page in the phone's menu; its name takes the focus, so a
+/// screen reader says where it is.
+function drill(key, { focus = false } = {}) {
+  const sheet = document.getElementById("sheet");
+  const page = document.getElementById(`sheet-p-${key}`);
+  if (!sheet || !page) return;
+  sheet.dataset.drill = key;
+  page.hidden = false;
+  sheet.querySelector(`.sheet-drill[data-nav="${key}"]`)?.setAttribute("aria-expanded", "true");
+  sheet.scrollTop = 0;
+  if (focus) page.querySelector(".sheet-h")?.focus();
+}
+
+/// Back to the top level, the focus on the menu it came from.
+function undrill({ focus = false } = {}) {
+  const sheet = document.getElementById("sheet");
+  const key = sheet?.dataset.drill;
+  if (!key) return;
+  delete sheet.dataset.drill;
+  for (const page of sheet.querySelectorAll(".sheet-panel")) page.hidden = true;
+  const open = sheet.querySelector(`.sheet-drill[data-nav="${key}"]`);
+  open?.setAttribute("aria-expanded", "false");
+  if (focus) open?.focus();
 }
 
 export function drawNav({ state, clubs, setup = [] }) {
@@ -137,8 +202,16 @@ export function drawNav({ state, clubs, setup = [] }) {
   document.querySelectorAll(".bar nav.links").forEach((nav) => nav.replaceChildren(...items.map((item) => barItem(item, cur))));
   const sheet = document.getElementById("sheet");
   if (sheet) {
+    // Drawn again while a menu's page is open (Carve's answer after the
+    // hint): that page stays open, the focus in it if it was.
+    const drilled = sheet.dataset.drill;
+    const inside = sheet.contains(document.activeElement);
     for (const n of [...sheet.children]) if (n.dataset.nav || STATIC.has(n.getAttribute("href"))) n.remove();
     sheet.prepend(...sheetItems(items, cur));
+    if (drilled) {
+      delete sheet.dataset.drill;
+      if (document.getElementById(`sheet-p-${drilled}`)) drill(drilled, { focus: inside });
+    }
   }
   document.documentElement.dataset.who = state;
 }
@@ -157,6 +230,18 @@ export function startNav() {
       close();
       button.focus();
     });
+    // Escape on a menu's page in the phone's menu: back to the top level
+    // first (before the bar's own Escape shuts the menu).
+    window.addEventListener("keydown", (e) => {
+      const sheet = document.getElementById("sheet");
+      if (e.key !== "Escape" || !sheet || sheet.hidden || !sheet.dataset.drill) return;
+      e.stopImmediatePropagation();
+      e.preventDefault();
+      undrill({ focus: true });
+    }, true);
+    // Shut (☰, Escape, a link, the bell): it opens at the top level next time.
+    const sheet = document.getElementById("sheet");
+    if (sheet) new MutationObserver(() => { if (sheet.hidden) undrill(); }).observe(sheet, { attributes: true, attributeFilter: ["hidden"] });
   }
   // Asked again when it changes on this page (a club paid for, who.js), when
   // the sign-in does (here, or in another tab), and drawn from the last ask

@@ -356,3 +356,23 @@ html.club-look .dv-pill.ok { color: var(--club-text); }
 .v-thumb.photo > svg { display: none; }
 .v-thumb-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 .v-drive-words .v-credit { display: block; font-size: 11px; color: var(--dv-dim); }
+
+/* The cover right under the site bar (Chris, 11/27: a dark band between
+   them): no page padding above a hero that leads the page, Club home's or
+   a drive's; and no overscroll bounce there, which showed the page's dark
+   background above the bar on macOS. */
+main.cv-dash:has(> .cv-home:not([hidden]) > .cl-hero:first-child),
+main.cv-dash:has(> .dv:not([hidden]) > .dv-hero:first-child) { padding-top: 0; }
+html:has(main.cv-dash > .cv-home:not([hidden]) > .cl-hero:first-child),
+html:has(main.cv-dash > .dv:not([hidden]) > .dv-hero:first-child) { overscroll-behavior-y: none; }
+
+/* The phone's menu in the club's color, as the bar is (Chris via DevOps,
+   11/29); on a light club color its words, lines, rings and Continue in
+   app turn dark. */
+html.club-look .sheet { background: var(--club); }
+html.club-look .sheet a.sheet-app { color: #0E1210; }
+html.club-look.club-light .sheet a, html.club-look.club-light .sheet .sheet-drill { color: #0E1210; border-bottom-color: rgba(14, 18, 16, .16); }
+html.club-look.club-light .sheet .sheet-back, html.club-look.club-light .sheet .sheet-h { color: rgba(14, 18, 16, .78); }
+html.club-look.club-light .sheet .sheet-note { color: rgba(14, 18, 16, .7); }
+html.club-look.club-light .sheet :focus-visible { outline-color: #0E1210; }
+html.club-look.club-light .sheet a.sheet-app { background: #0E1210; color: #fff; box-shadow: 0 8px 22px rgba(14, 18, 16, .2); }

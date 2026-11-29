@@ -613,9 +613,14 @@
   // width (the user, 2026-11-04). An Android phone opens the app as its
   // icon does, else its early-access page; an iPhone goes to the App Store,
   // which offers Open when Carve is installed.
-  var SHEET_APP_CSS = ".sheet a.sheet-app { display: flex; align-items: center; justify-content: center; height: 52px; margin: 12px 0 10px; padding: 0 20px;"
-    + " border: 0; border-radius: 999px; background: #fff; color: #1D5B3A; font-size: 17px; font-weight: 800; text-decoration: none; gap: 10px; }"
-    + " .sheet a.sheet-app svg { width: 20px; height: 20px; flex: none; }";
+  // The site's button (Chris, 11/29: it was a flat bar, squeezed by the
+  // menu): never shrunk, room around its words, white on the dark and green
+  // menus; club-refresh.css darkens it on a light club color.
+  var SHEET_APP_CSS = ".sheet a.sheet-app { display: flex; flex: none; align-items: center; justify-content: center; gap: 10px; box-sizing: border-box;"
+    + " min-height: 54px; margin: 22px 0 10px; padding: 14px 24px; border: 0; border-radius: 999px; background: #fff; color: #0E1210;"
+    + " font-size: 17px; font-weight: 800; line-height: 1.2; text-decoration: none; box-shadow: 0 8px 22px rgba(0, 0, 0, .22); }"
+    + " .sheet a.sheet-app svg { width: 20px; height: 20px; flex: none; }"
+    + " @media not all and (prefers-color-scheme: dark) { .sheet a.sheet-app { color: #1D5B3A; } }";
   function sheetApp() {
     var sheet = document.getElementById("sheet");
     if (!sheet || document.getElementById("sheet-app")) return;
@@ -693,7 +698,7 @@
   // The bar and the phone's menu by who's looking, signed out too (boards
   // N3–N5; Plan ▾ for everyone, Chris 11/12): site-nav.js draws them.
   function siteNav() {
-    safe(function () { import("/assets/site-nav.js?v=ac59030de9").catch(function () {}); });
+    safe(function () { import("/assets/site-nav.js?v=23ac545252").catch(function () {}); });
   }
 
   function ready() { tagLinks(); tagBanner(); myDrivesLink(); siteNav(); phoneSignIn(); sheetApp(); whoProfile(); }
