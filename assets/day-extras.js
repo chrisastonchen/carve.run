@@ -137,10 +137,10 @@ async function drawHeadline(drive) {
 async function drawAlbum() {
   const scroll = document.querySelector(".rv .scroll");
   if (!scroll || document.getElementById("dx-album")) return;
-  if (!document.querySelector('link[href^="/assets/club-refresh.css?v=1f678e63b0"]')) {
+  if (!document.querySelector('link[href^="/assets/club-refresh.css?v=707f74c280"]')) {
     const css = document.createElement("link");
     css.rel = "stylesheet";
-    css.href = "/assets/club-refresh.css?v=1f678e63b0";
+    css.href = "/assets/club-refresh.css?v=707f74c280";
     document.head.append(css);
   }
   // Albums off (phase 1): About this drive only, from drive_album's read.

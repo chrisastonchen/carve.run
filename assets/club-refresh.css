@@ -118,6 +118,15 @@ html.club-look .dv-pill.ok { color: var(--club-text); }
 .dv-map .cd-rmenu { position: absolute; right: 14px; top: 12px; z-index: 3; }
 .dv-ovf { width: 40px; height: 40px; border-radius: 50%; background: rgba(14, 18, 16, .7); border: 1px solid rgba(255, 255, 255, .22); color: #fff; font: inherit; font-weight: 900; font-size: 16px; letter-spacing: 1px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
 .dv-ovf.cd-rmenu-btn::after { display: none; }
+/* The route card opens its route (Chris, 11/29): the picture, under the
+   ··· menu, and Open route under the figures. */
+.dv-map-open { position: absolute; inset: 0; z-index: 2; cursor: pointer; }
+/* The photo's credit (a link to its source) stays above it. */
+.dv-map > .cv-credit { z-index: 3; }
+.dv-opens { padding: 16px 24px; border-bottom: 1px solid var(--dv-line); }
+.cp .dv-opens .go.dv-open { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 22px; text-decoration: none; }
+a.dv-link-t { text-decoration: none; }
+a.dv-link-t:hover, a.dv-link-t:focus-visible { text-decoration: underline; }
 .dv-rc-body { padding: 0; display: flex; flex-direction: column; }
 .dv-dets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 18px 24px; border-bottom: 1px solid var(--dv-line); gap: 12px; }
 .dv-det { min-width: 0; }
@@ -214,6 +223,8 @@ html.club-look .dv-pill.ok { color: var(--club-text); }
   .dv .dv-share.past .dv-qr-show { display: none; }
   .dv-map { height: 200px; }
   .dv-dets { padding: 14px 16px; }
+  .dv-opens { padding: 12px 16px; }
+  .cp .dv-opens .go.dv-open { width: 100%; }
   .dv-det b { font-size: 16px; }
   .dv-notes { padding: 12px 16px 14px; }
   .dv-about p { font-size: 17px; }

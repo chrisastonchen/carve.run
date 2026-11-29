@@ -7,7 +7,7 @@
 
 import { $, billing, el, inviteSend, myOrgs, publicRpc, rpc, select, sessionEmail, sessionUserId, signedIn } from "/assets/club-api.js?v=ab5108fda2";
 import { clubTitle, lookSrc, clubDeleteWords, firstSteps, initials, nextCard, welcomeLine, planCards, priceText, renewalTerms, rowLine, shapeSvg, splitHome, statusChip, trialDays, trialMeter, trialStatus } from "/assets/club-words.js?v=b2e82d803a";
-import { coverInto } from "/assets/cover.js?v=644e607c2f";
+import { coverInto } from "/assets/cover.js?v=2aaf1a8688";
 import { confirmClubDelete, confirmDelete } from "/assets/drive-delete.js?v=637335aabd";
 import { organizersBox } from "/assets/club-organizers.js?v=e1fb415116";
 import { FINISH_SETUP, billsToday, unfinished } from "/assets/who-words.js?v=63b40f62a6";

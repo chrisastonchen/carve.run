@@ -169,7 +169,9 @@ export function coverInto(box, payload) {
       await img.decode().catch(() => null);
       if (!img.naturalWidth) return; // a broken photo: the line stays, as with none
       const inset = await satellitePicture(payload, 96, 64, { pad: 8, line: 2, ends: false });
-      const keep = [...box.querySelectorAll(".cd-chip")];
+      // What the card put on the picture stays: its chips, its ··· menu and its
+    // open link (the drive page's route card; the menu was lost, Chris 11/29).
+    const keep = [...box.querySelectorAll(".cd-chip, .cd-rmenu, .dv-map-open")];
       box.replaceChildren(img, ...keep);
       if (inset) {
         const small = el("img", "cv-inset");
@@ -188,7 +190,9 @@ export function coverInto(box, payload) {
     const img = el("img", "cv-sat");
     img.alt = "";
     img.src = sat;
-    const keep = [...box.querySelectorAll(".cd-chip")];
+    // What the card put on the picture stays: its chips, its ··· menu and its
+    // open link (the drive page's route card; the menu was lost, Chris 11/29).
+    const keep = [...box.querySelectorAll(".cd-chip, .cd-rmenu, .dv-map-open")];
     box.replaceChildren(img, ...keep, credits(null, true));
     box.classList.add("cv-cover", "cv-cover-sat");
   };

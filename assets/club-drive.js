@@ -22,7 +22,7 @@ import { renderAlbum } from "/assets/drive-album.js?v=693f7c321a";
 import { ALBUM_UI } from "/plan/club-flags.js?v=5";
 import { uploadPhoto } from "/assets/photo-upload.js?v=c7b700d355";
 import { BY_TIER } from "/assets/plans.js?v=a1e99a533b";
-import { coverInto } from "/assets/cover.js?v=644e607c2f";
+import { coverInto } from "/assets/cover.js?v=2aaf1a8688";
 import { confirmDelete, confirmRemove } from "/assets/drive-delete.js?v=637335aabd";
 import { timeSelects } from "/assets/club-time.js?v=02f4200f94";
 import { openImport, renderBoard } from "/assets/run-groups.js?v=213543fd27";
@@ -500,14 +500,17 @@ async function copyRoutes(driveId) {
 
 // ── The drive page (O4; club flow mock v11, Chris 11/13) ──
 
-/// A day's link, its Copy button beside it (Copied for two seconds).
-function linkRow(route, label = "") {
+/// A day's link, its Copy button beside it (Copied for two seconds). The
+/// link opens the day's route in a new tab (Chris, 11/29: nowhere to open it
+/// but copying), as the organizer: no driver counted.
+function linkRow(route, label = "", n = 1) {
   const link = `carve.run/${route.share_token}`;
   const row = el("div", "dv-link");
   if (label) row.append(el("span", "dv-link-day", label));
-  const text = el("span", "dv-link-t", link);
-  text.tabIndex = 0;
-  text.addEventListener("click", () => { const r = document.createRange(); r.selectNodeContents(text); getSelection().removeAllRanges(); getSelection().addRange(r); });
+  const text = el("a", "dv-link-t", link);
+  text.href = shareUrl(route.share_token, drive.id, n);
+  text.target = "_blank";
+  text.rel = "noopener";
   const copy = el("button", "go dv-copy", "Copy link");
   copy.type = "button";
   copy.addEventListener("click", async () => {
@@ -555,7 +558,7 @@ function shareCard(ds, apex, past) {
     return;
   }
   const parts = [];
-  const links = routed.map(({ d, n }) => linkRow(d.route, several ? `Day ${n}` : ""));
+  const links = routed.map(({ d, n }) => linkRow(d.route, several ? `Day ${n}` : "", n));
   if (past) {
     if (ALBUM_UI) parts.push(el("h2", "dv-k", "Album link"), el("p", "", `Send drivers the drive's link${several ? "s" : ""} to see the album and add theirs.`), ...links);
     else parts.push(el("h2", "dv-k", several ? "Drive links" : "Drive link"), el("p", "", `Drivers open ${several ? "them" : "it"} to see the route again.`), ...links);
@@ -739,8 +742,10 @@ function editAbout() {
 
 /// A day's route card (mock v13): the map with its ··· menu (Edit route,
 /// Replace route, Open in map, Print directions, Remove from this day);
-/// Meet, Leave and the meeting place; the figures; the route's notes in a
-/// box that saves when you leave it. A day with no route: Add a route ▾.
+/// Meet, Leave and the meeting place; the figures; Open route (and the map
+/// itself) opening the day's route in a new tab (Chris, 11/29); the route's
+/// notes in a box that saves when you leave it. A day with no route: Add a
+/// route ▾.
 function routeCard(d, n, several) {
   const seq = el("section", "cd-seq dv-day");
   const label = el("h3", "dv-day-h", several ? `Day ${n}${d.date ? ` · ${dayText(d.date)}` : ""}` : "");
@@ -770,7 +775,16 @@ function routeCard(d, n, several) {
   ways.querySelector(".cd-rmenu-btn").setAttribute("aria-label", d.routed ? `Route menu${several ? ` for Day ${n}` : ""}` : "Add a route");
   const body = el("div", "cd-day-body dv-rc-body");
   if (d.routed) {
-    map.append(ways);
+    const url = shareUrl(d.route.share_token, drive.id, n);
+    // The picture opens the route too; the button below is the one for
+    // keyboards and screen readers.
+    const pic = el("a", "dv-map-open");
+    pic.href = url;
+    pic.target = "_blank";
+    pic.rel = "noopener";
+    pic.tabIndex = -1;
+    pic.setAttribute("aria-hidden", "true");
+    map.append(pic, ways);
     const rowA = el("div", "dv-dets");
     const clock = (hhmm) => { const x = /^(\d{1,2}):(\d{2})/.exec(hhmm || ""); return x ? `${Number(x[1]) % 12 || 12}:${x[2]} ${Number(x[1]) < 12 ? "AM" : "PM"}` : "–"; };
     const place = d.place?.name ? el("b", "", d.place.name) : (() => { const a = el("a", "textlink", "Add a place"); a.href = `/club/drive/?id=${encodeURIComponent(drive.id)}&edit`; return a; })();
@@ -779,7 +793,14 @@ function routeCard(d, n, several) {
     const rowB = el("div", "dv-dets");
     const [dist, time, stops] = [facts[0]?.b || "–", facts[1]?.b || "–", facts[2]?.b || "0"];
     rowB.append(det("Distance", el("b", "num", dist)), det("Drive time", el("b", "num", time)), det("Stops", el("b", "num", stops)));
-    body.append(rowA, rowB, notesBox(d));
+    const open = el("a", "go dv-open", "Open route");
+    open.href = url;
+    open.target = "_blank";
+    open.rel = "noopener";
+    open.setAttribute("aria-label", `Open ${several ? `Day ${n}'s ` : "the "}route in a new tab`);
+    const opens = el("div", "dv-opens");
+    opens.append(open);
+    body.append(rowA, rowB, opens, notesBox(d));
   } else {
     body.append(el("p", "cd-hint", `Add a route to get ${several ? `Day ${n}'s` : "its"} link and QR code.`));
     const acts = el("div", "cd-acts");
