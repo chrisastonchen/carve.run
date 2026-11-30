@@ -32,7 +32,7 @@ async function start() {
   if (!drive || !card) return;
   const link = document.createElement("link");
   link.rel = "stylesheet";
-  link.href = "/assets/club-share.css?v=43ea39e1db";
+  link.href = "/assets/club-share.css?v=7e77214b42";
   document.head.append(link);
   const days = drive.days || [];
   const tokenOf = (d) => (routes || []).filter((r) => r.day_id === d.id).sort((a, b) => a.position - b.position)[0]?.share_token || null;
@@ -95,6 +95,13 @@ async function start() {
   // The owner's Edit: this day in the drive's planner.
   const edit = document.getElementById("rv-edit");
   if (edit) edit.setAttribute("href", `/plan/?drive=${encodeURIComponent(drive.id)}&day=${n}`);
+  // The card's foot: Edit route, this day in the drive's planner (Chris,
+  // 11/29), for every organizer of the drive, the route's maker or not.
+  const foot = document.querySelector(".foot.quiet a");
+  if (foot) {
+    foot.textContent = "Edit route";
+    foot.href = `/plan/?drive=${encodeURIComponent(drive.id)}&day=${n}`;
+  }
   document.documentElement.classList.add("club-share");
 }
 

@@ -3,9 +3,10 @@
    crew's line, in the site's colours and Figtree. The bar is the panel's
    own header (Chris, 11/29: it sat in the card as a dark box with a white
    frame): edge to edge at its top, flush with the route's photo, in the
-   panel's colours, or the club's (light colours, dark words). */
+   panel's colours, or the club's (light colours, dark words). Its top
+   corners the panel's own (24px; Safari didn't clip it to them). */
 .cs-bar { --cs-bg: var(--fill); --cs-ink: var(--ink); --cs-dim: var(--ink-3); --cs-line: var(--line);
-  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: -22px -22px 0; padding: 14px 22px; border-radius: 0;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: -22px -22px 0; padding: 14px 22px; border-radius: 24px 24px 0 0;
   background: var(--cs-bg); color: var(--cs-ink); border-bottom: 1px solid var(--cs-line); }
 .cs-bar + .rv-photo { margin-top: -16px; }
 .cs-bar.club { --cs-bg: var(--cs-club); --cs-ink: var(--cs-club-ink); --cs-dim: color-mix(in srgb, var(--cs-club-ink) 72%, transparent); --cs-line: transparent; }
@@ -24,5 +25,5 @@ a.cs-day:hover { border-color: var(--cs-ink); }
    and the crew's line stay on top, over the title. */
 @media (max-width: 699px), (max-height: 560px) {
   .rv .scroll > .cs-bar, .rv .scroll > .cs-crew { order: -1; }
-  .rv .scroll > .cs-bar { margin: -22px -18px 0; padding: 14px 18px; }
+  .rv .scroll > .cs-bar { margin: -22px -18px 0; padding: 14px 18px; border-radius: 0; }
 }

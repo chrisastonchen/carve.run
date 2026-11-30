@@ -489,6 +489,18 @@ async function wireOwner(token, row) {
     edit.hidden = false;
     edit.closest(".rv-head")?.classList.add("with-edit");
   }
+  // The card's foot: Edit route for the route's owner (Chris, 11/29: was
+  // "+ Plan a new route"); a club day's organizers get the drive's planner
+  // (club-share.js). Everyone else keeps Plan a new route.
+  if (mine && !new URLSearchParams(location.search).has("club")) footEdit(`/plan/?edit=${encodeURIComponent(token)}`);
+}
+
+/// The card's quiet foot as Edit route, to `href`.
+export function footEdit(href) {
+  const link = document.querySelector(".foot.quiet a");
+  if (!link) return;
+  link.textContent = "Edit route";
+  link.href = href;
 }
 
 // ── start ────────────────────────────────────────────────────────────
