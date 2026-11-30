@@ -3175,7 +3175,11 @@ function loadStops(route, source) {
   fitOnRoute = true; // and again when its road comes
 }
 
-const spotFrom = (p) => (p ? { id: newUUID(() => crypto.randomUUID()), lat: p.lat ?? p.latitude, lon: p.lon ?? p.longitude, label: clip(p.name ?? p.label, MOST_LABEL_CHARACTERS) } : null);
+// A point's own id kept when it has one (a saved route's stops and
+// waypoints: the apps' and the server's key for its stop timers, its
+// pre-drive times and its "stops changed" check, QA 11/30); a new point a new one.
+const keptId = (id) => (typeof id === "string" && /^[0-9A-Za-z-]{1,64}$/.test(id) ? id : null);
+const spotFrom = (p) => (p ? { id: keptId(p.id) || newUUID(() => crypto.randomUUID()), lat: p.lat ?? p.latitude, lon: p.lon ?? p.longitude, label: clip(p.name ?? p.label, MOST_LABEL_CHARACTERS) } : null);
 
 /// Someone's Carve link: its current version, as a copy to plan from.
 async function importCarve(token) {
@@ -3208,7 +3212,7 @@ function planFromPayload(payload, source) {
     start: spotFrom(payload.start),
     end: payload.tripType === "roundtrip" ? null : spotFrom(payload.end),
     waypoints: all.map((w) => ({
-      ...spotFrom({ ...w.location, label: typeof w.label === "string" ? w.label : "" }),
+      ...spotFrom({ ...w.location, id: w.id, label: typeof w.label === "string" ? w.label : "" }),
       type: w.type === "stop" ? "stop" : "marker",
       // A stay is a whole number of minutes, whatever the link's route says.
       ...(Number.isInteger(w.stayMinutes) && w.stayMinutes > 0 && w.stayMinutes <= 1440 ? { stayMinutes: w.stayMinutes } : {}),
