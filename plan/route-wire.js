@@ -202,15 +202,18 @@ export function routePayload(plan, now = appleDate()) {
 /// A drive day's route copied for a duplicated drive (Chris, 11/10): the
 /// same route, a new one owned by `ownerId`, with its own id and link, so
 /// the original drive's links never change. → { row, payload }, or null
-/// when the payload hasn't what a saved route needs.
-export function routeCopy(source, { id, token, ownerId, now = Date.now() }) {
+/// when the payload hasn't what a saved route needs. `copiedFrom`: the
+/// source's id, kept on the row (0154) so Saved folds the copy into it.
+export function routeCopy(source, { id, token, ownerId, copiedFrom = null, now = Date.now() }) {
   if (!source?.start || !source?.end || !Array.isArray(source.pathGeometry) || source.pathGeometry.length < 2) return null;
   const payload = JSON.parse(JSON.stringify(source));
   payload.id = id.toUpperCase();
   payload.shareToken = token;
   payload.createdAt = payload.updatedAt = appleDate(now);
   payload.waypoints ||= [];
-  return { row: routeRow({ id }, ownerId, payload), payload };
+  const row = routeRow({ id }, ownerId, payload);
+  if (copiedFrom) row.copied_from = String(copiedFrom).toLowerCase();
+  return { row, payload };
 }
 
 /// The `routes` row the app pushes (SupabaseRoutes.swift RemoteRoutePush):

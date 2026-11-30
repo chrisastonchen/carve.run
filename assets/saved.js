@@ -13,7 +13,7 @@
 
 import "/assets/site-bar.js?v=4da8c708c1";
 import { $, el, myOrgs, rpc, select, signedIn } from "/assets/club-api.js?v=ab5108fda2";
-import { boxOf, matching, pictureOf, routeLine, savedGroups, thinLine } from "/assets/saved-words.js?v=b6e23e2eca";
+import { boxOf, foldCopies, matching, partOf, pictureOf, routeLine, savedGroups, thinLine } from "/assets/saved-words.js?v=c477c623d9";
 import { MAP_STYLE, NO_PHOTO, PHONE, addRoadLayers, railArrows } from "/assets/explore-map.js?v=8e77971e79";
 import { cardHTML as eventCard, finishPictures, pinElement } from "/assets/events.js?v=b133592880";
 
@@ -34,6 +34,7 @@ let routes = [];
 let catalog = {};
 let groups = [];
 let saves = { saved: [], events: new Map() };
+let onDrives = new Map(); // route id → the club drives it's on (foldCopies)
 let map = null;
 let pointed = null;
 let popup = null;
@@ -90,11 +91,20 @@ function row(route, k) {
   t.append(name, el("span", "m", routeLine(route, miles())));
   a.append(picture(route), t);
   li.append(a);
+  // A route on a club drive says so; its drive's page a tap away.
+  const drive = onDrives.get(route.id)?.[0]?.drive;
+  const part = drive && el("a", "sx-part", partOf(drive));
+  if (drive) {
+    part.href = `/club/drive/?id=${encodeURIComponent(drive.id)}`;
+    li.classList.add("on-drive");
+  }
   if (slug) {
     const guide = el("a", "textlink sx-guide", "Guide");
     guide.href = `/drives/${encodeURIComponent(slug)}/`;
     li.append(guide);
   }
+  // Its own link, on a line under the row's words (a link can't hold another).
+  if (drive) li.append(part);
   return li;
 }
 
@@ -302,17 +312,22 @@ async function start() {
     return;
   }
   const query = `select=id,name,distance_meters,duration_seconds,stop_count,updated_at,start_lat,start_lon,min_lat,min_lon,max_lat,max_lon,photo:payload->photo,opened:payload->>shareToken,follows:payload->>followsShareToken&deleted_at=is.null&order=updated_at.desc&limit=${MOST}`;
-  const [found, club, tokens, events] = await Promise.all([
+  const [found, club, tokens, events, drivesOf] = await Promise.all([
     select("routes", query).catch((failure) => failure),
     clubRoutes(),
     fetch("/drives/tokens.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
     savedEvents(),
+    rpc("routes_drives").catch(() => []),
   ]);
   if (found instanceof Error) {
     mapReady();
     return status(found.code === "sign_in" ? "Please sign in again." : "Couldn't load what you saved. Check the connection and reload.");
   }
-  routes = Array.isArray(found) ? found : [];
+  // A drive's copy folds into the route it was copied from, which is the club's then.
+  const fold = foldCopies(Array.isArray(found) ? found : [], Array.isArray(drivesOf) ? drivesOf : []);
+  routes = fold.routes;
+  onDrives = fold.drives;
+  for (const id of onDrives.keys()) club.add(id);
   catalog = tokens;
   saves = events;
   status("");

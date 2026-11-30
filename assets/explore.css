@@ -128,6 +128,12 @@
 .sx-routes .ex-row .m { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
 .sx-tag { display: none; flex: none; margin-top: 1px; padding: 2px 8px; border-radius: 999px; background: var(--fill); color: var(--ink-2); font-size: 12px; font-weight: 700; }
 .sx-guide { flex: none; padding: 8px 10px; }
+/* A route on a club drive: "Part of <Drive> · <date>" under its words, to the drive's page. */
+.sx-routes .ex-list > li.on-drive { flex-wrap: wrap; row-gap: 0; }
+.sx-routes .ex-list > li.on-drive > .ex-row { flex-basis: 100%; }
+.sx-routes .ex-list > li.on-drive:has(.sx-guide) > .ex-row { flex-basis: calc(100% - 70px); }
+.sx-part { flex: 0 1 auto; max-width: calc(100% - 136px); margin: -14px 0 0 136px; padding: 0 0 10px; font-size: 14px; font-weight: 700; color: var(--green-ink); text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sx-part:hover { text-decoration: underline; }
 .sx-state { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 6px 0 10px; }
 .sx-state h2 { font-size: 21px; }
 .sx .ex-events { margin-top: 6px; }
@@ -136,6 +142,8 @@
   .sx-routes .ex-row .n b { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; line-height: 1.25; }
   .sx-tag { display: inline-block; }
   .sx-guide { display: none; }
+  .sx-part { margin-left: 120px; max-width: calc(100% - 120px); }
+  .sx-routes .ex-list > li.on-drive:has(.sx-guide) > .ex-row { flex-basis: 100%; }
 }
 
 /* light theme (scripts/light_theme.py): the device's light setting */

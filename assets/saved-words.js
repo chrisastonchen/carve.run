@@ -29,6 +29,46 @@ export function savedGroups(routes = [], club = new Set(), catalog = {}) {
   return GROUPS.map((g) => ({ ...g, routes: by.get(g.key) })).filter((g) => g.routes.length);
 }
 
+// ── club drives (Chris via DevOps, 11/29: Saved showed a drive's copy of a
+// route beside the route it was copied from, both "PCH Fun Run") ──
+
+/// The day ("YYYY-MM-DD") `at` is, on this device.
+export const dayOf = (at = new Date()) => `${at.getFullYear()}-${String(at.getMonth() + 1).padStart(2, "0")}-${String(at.getDate()).padStart(2, "0")}`;
+
+/// The rows with each club drive's copy folded into the route it was copied
+/// from, when both are this account's. `onDrives`: routes_drives() (0154),
+/// [{ route_id, via, copy_id, drive, club }]. → { routes, drives }, drives:
+/// route id → its drives, the drive it's next on first (the soonest not
+/// over), then the latest gone. A copy whose source isn't listed keeps its row.
+export function foldCopies(routes = [], onDrives = [], today = dayOf()) {
+  const ids = new Set(routes.map((r) => r.id));
+  const folded = new Set(onDrives.filter((x) => x.via === "copy" && ids.has(x.route_id) && x.copy_id !== x.route_id).map((x) => x.copy_id));
+  const drives = new Map();
+  for (const x of onDrives) {
+    if (!x?.drive?.id || !ids.has(x.route_id)) continue;
+    const list = drives.get(x.route_id) || [];
+    if (!list.some((d) => d.drive.id === x.drive.id)) list.push(x);
+    drives.set(x.route_id, list);
+  }
+  const ahead = (x) => (x.drive.last_day || x.drive.first_day || "") >= today;
+  for (const list of drives.values()) {
+    list.sort((a, b) => (ahead(b) - ahead(a)) || (ahead(a)
+      ? String(a.drive.first_day).localeCompare(String(b.drive.first_day))
+      : String(b.drive.first_day).localeCompare(String(a.drive.first_day))));
+  }
+  return { routes: routes.filter((r) => !folded.has(r.id)), drives };
+}
+
+/// "Part of PCH Fun Run · Dec 12" (Chris, 11/30: these words); the year
+/// when it isn't this one.
+export function partOf(drive, today = dayOf()) {
+  const [y, m, d] = String(drive?.first_day || "").split("-").map(Number);
+  if (!drive?.name) return "";
+  if (!y) return `Part of ${drive.name}`;
+  const date = new Date(y, m - 1, d).toLocaleDateString("en-US", { month: "short", day: "numeric", ...(String(y) === today.slice(0, 4) ? {} : { year: "numeric" }) });
+  return `Part of ${drive.name} · ${date}`;
+}
+
 /// A route's line: "98 mi · 2 h 03 min · 2 stops".
 export function routeLine(route, miles = true) {
   const m = Number(route?.distance_meters) || 0;

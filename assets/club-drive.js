@@ -22,7 +22,6 @@ import { renderAlbum } from "/assets/drive-album.js?v=693f7c321a";
 import { ALBUM_UI } from "/plan/club-flags.js?v=5";
 import { uploadPhoto } from "/assets/photo-upload.js?v=c7b700d355";
 import { BY_TIER } from "/assets/plans.js?v=a1e99a533b";
-import { coverInto } from "/assets/cover.js?v=2aaf1a8688";
 import { confirmDelete, confirmRemove } from "/assets/drive-delete.js?v=b621e64321";
 import { timeSelects } from "/assets/club-time.js?v=02f4200f94";
 import { openImport, renderBoard } from "/assets/run-groups.js?v=b3e7402aa8";
@@ -485,6 +484,18 @@ async function submit(e) {
 /// owned by this organizer with its own link (the source's links never
 /// change), set on the new day. A day done already is left; one that
 /// fails is marked (d.copy === false) for Try again.
+/// A copied route's row saved; on a server without copied_from yet (0154),
+/// saved without it rather than not at all.
+async function insertCopy(row) {
+  try {
+    await insert("routes", [row]);
+  } catch (failure) {
+    if (!("copied_from" in row) || !/copied_from/.test(String(failure?.code || failure?.message))) throw failure;
+    const { copied_from, ...rest } = row;
+    await insert("routes", [rest]);
+  }
+}
+
 async function copyRoutes(driveId) {
   const owner = sessionUserId();
   for (const d of days) {
@@ -494,9 +505,9 @@ async function copyRoutes(driveId) {
     try {
       const rid = crypto.randomUUID();
       const token = newShareToken((n) => crypto.getRandomValues(new Uint8Array(n)));
-      const copy = routeCopy(from.payload, { id: rid, token, ownerId: owner });
+      const copy = routeCopy(from.payload, { id: rid, token, ownerId: owner, copiedFrom: from.route_id });
       if (!copy || !owner) throw new Error("no route");
-      await insert("routes", [copy.row]);
+      await insertCopy(copy.row);
       await insert("shares", [{ token, route_id: rid }]);
       await rpc("drive_day_routes_set", { p_day_id: d.id, p_routes: [{ route_id: rid, share_token: token, label: from.label || "" }] });
       d.copy = true;
@@ -761,7 +772,19 @@ function routeCard(d, n, several) {
     map.classList.add("none");
     map.append(el("span", "", "No route yet"));
   }
-  if (svg) coverInto(map, d.route.payload);
+  // The card's picture is the route on a map, the whole of it, start and
+  // end marked (the Worker's /map/<token>.png; Chris, 11/30), not the
+  // route's photo: clearly a route. The drawn shape stays under it until
+  // it loads, and if it can't.
+  if (svg) {
+    const img = el("img", "dv-map-img");
+    img.alt = "";
+    img.decoding = "async";
+    img.addEventListener("error", () => { img.remove(); map.classList.remove("has-map"); }, { once: true });
+    img.src = `/map/${encodeURIComponent(d.route.share_token)}.png`;
+    map.classList.add("has-map");
+    map.append(img);
+  }
   const three = [
     ["Choose from your routes", () => openPick(d, n, several)],
     ["Plan a new route", d.routed ? `${plannerUrl(drive.id, n)}&new` : plannerUrl(drive.id, n)],
@@ -1118,13 +1141,13 @@ async function pickRoute(row) {
         const owner = sessionUserId();
         const got = await select("routes", `select=payload&id=eq.${encodeURIComponent(row.id)}`);
         rid = crypto.randomUUID();
-        const copy = owner && routeCopy(got?.[0]?.payload, { id: rid, token, ownerId: owner });
+        const copy = owner && routeCopy(got?.[0]?.payload, { id: rid, token, ownerId: owner, copiedFrom: row.id });
         if (!copy) throw new Error("That route has no road to drive yet. Open it in the planner first.");
         // A copy is the club's: its maker's leave time and the link it follows stay theirs.
         delete copy.row.payload.leaveAt;
         delete copy.row.payload.followsShareToken;
         delete copy.row.payload.originRouteId;
-        await insert("routes", [copy.row]);
+        await insertCopy(copy.row);
         await insert("shares", [{ token, route_id: rid }]);
       }
       ready = { from: row.id, rid, token };
