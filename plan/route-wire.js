@@ -167,13 +167,13 @@ export function routePayload(plan, now = appleDate()) {
     shareToken: plan.token,
     ...styleKeys(plan.style),
   };
-  // Its maker's note (Route.note): none is no key, as the app writes it.
-  // The planner's leave time is private (the user, 11/8: Free doesn't
-  // schedule drives), so it never goes in the route; a Route.leaveAt the
-  // app set comes through untouched with the rest of `kept`.
-  const note = typeof plan.note === "string" ? plan.note.trim().slice(0, MOST_NOTE_CHARACTERS) : "";
-  if (note) payload.note = note;
-  else delete payload.note;
+  // No route note any more (Chris, 11/30: deleted, and stripped from every
+  // save; the server's routes_strip_note too). The planner's leave time is
+  // private (the user, 11/8: Free doesn't schedule drives), so it never
+  // goes in the route; a Route.leaveAt the app set comes through untouched
+  // with the rest of `kept`.
+  delete payload.note;
+  delete payload.notes;
   // Roads it keeps off, in the app's RouteAvoid order; none is no key (Route.avoids nil).
   const avoids = ["tolls", "unpaved", "ferries"].filter((a) => (plan.avoids || []).includes(a));
   if (avoids.length) payload.avoids = avoids;
@@ -207,6 +207,9 @@ export function routePayload(plan, now = appleDate()) {
 export function routeCopy(source, { id, token, ownerId, copiedFrom = null, now = Date.now() }) {
   if (!source?.start || !source?.end || !Array.isArray(source.pathGeometry) || source.pathGeometry.length < 2) return null;
   const payload = JSON.parse(JSON.stringify(source));
+  // No route note travels (Chris, 11/30).
+  delete payload.note;
+  delete payload.notes;
   payload.id = id.toUpperCase();
   payload.shareToken = token;
   payload.createdAt = payload.updatedAt = appleDate(now);

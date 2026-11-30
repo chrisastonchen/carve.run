@@ -15,8 +15,8 @@
 //                         copies each day's route as a new route and link.
 // Pages never act on a GET: every change is a tap.
 
-import { routeCopy, routeRow, newShareToken } from "/plan/route-wire.js?v=7";
-import { $, el, insert, myOrgs, rpc, select, sessionUserId, signedIn, update } from "/assets/club-api.js?v=ab5108fda2";
+import { routeCopy, newShareToken } from "/plan/route-wire.js?v=7";
+import { $, el, insert, myOrgs, rpc, select, sessionUserId, signedIn } from "/assets/club-api.js?v=ab5108fda2";
 import { applyLook, coverOf, logoInto } from "/assets/club-look.js?v=5a0ad6b0e5";
 import { renderAlbum } from "/assets/drive-album.js?v=693f7c321a";
 import { ALBUM_UI } from "/plan/club-flags.js?v=5";
@@ -838,7 +838,9 @@ function routeCard(d, n, several) {
     open.setAttribute("aria-label", `Open ${several ? `Day ${n}'s ` : "the "}route in a new tab`);
     const opens = el("div", "dv-opens");
     opens.append(open);
-    body.append(rowA, rowB, opens, notesBox(d));
+    // The route's notes were here (Chris, 11/30: gone; payload.note kept,
+    // unshown). The card's text slot stays for what Product puts in it.
+    body.append(rowA, rowB, opens);
   } else {
     body.append(el("p", "cd-hint", `Add a route to get ${several ? `Day ${n}'s` : "its"} link and QR code.`));
     const acts = el("div", "cd-acts");
@@ -853,97 +855,6 @@ function det(k, value) {
   const box = el("div", "dv-det");
   box.append(el("span", "dv-k", k), value);
   return box;
-}
-
-/// The route's notes (Route.note, 280; anyone with the link sees them;
-/// Chris, 11/26): read on the card, with Edit, or Add route notes when
-/// there are none; both open the notes window, as the planner's Save
-/// window asks them. Yours is written to your route; another organizer's
-/// through drive_route_update (0071), as the planner does.
-function notesBox(d) {
-  const wrap = el("div", "dv-notes");
-  const draw = () => {
-    const note = String(d.route.payload?.note || "").trim();
-    if (!note) {
-      const add = el("button", "dv-note-add", "Add route notes");
-      add.type = "button";
-      add.addEventListener("click", () => notesWindow(d, draw));
-      wrap.replaceChildren(add);
-      return;
-    }
-    const head = el("div", "dv-note-head");
-    const edit = el("button", "textlink dv-note-edit", "Edit");
-    edit.type = "button";
-    edit.setAttribute("aria-label", "Edit route notes");
-    edit.addEventListener("click", () => notesWindow(d, draw));
-    head.append(el("span", "dv-k", "Route notes"), edit);
-    wrap.replaceChildren(head, el("p", "dv-note-text", note));
-  };
-  draw();
-  return wrap;
-}
-
-/// The notes window: the planner's Save window's question (name · miles,
-/// the box with its count, who sees it), Save writing the note; an empty
-/// box takes it away.
-function notesWindow(d, then) {
-  const dlg = el("dialog", "cd-dlg dv-note-dlg");
-  dlg.setAttribute("aria-labelledby", "dv-note-h");
-  const h = el("h2", "", "Route notes");
-  h.id = "dv-note-h";
-  const dist = routeFacts(d.route.payload, miles())[0]?.b;
-  const what = el("p", "dv-note-what", [d.route.payload?.name, dist].filter(Boolean).join(" · "));
-  const label = el("label", "dv-note-label", "Notes about this route ");
-  label.htmlFor = "dv-note-in";
-  label.append(el("span", "dim", "(optional)"));
-  const area = el("textarea", "dv-notes-in");
-  area.id = "dv-note-in";
-  area.maxLength = 280;
-  area.rows = 4;
-  area.placeholder = "Road surface, fuel, places to regroup, anything drivers should know about the road…";
-  area.value = String(d.route.payload?.note || "");
-  const count = el("span", "dv-count", `${area.value.length} / 280`);
-  count.setAttribute("aria-live", "polite");
-  area.addEventListener("input", () => { count.textContent = `${area.value.length} / 280`; said.textContent = ""; });
-  const box = el("div", "dv-note-box");
-  box.append(area, count);
-  const hint = el("p", "dv-note-hint", "Anyone with the route's link sees these.");
-  const said = el("p", "cd-del-said");
-  said.setAttribute("role", "status");
-  const save = el("button", "go", "Save");
-  save.type = "button";
-  const cancel = el("button", "textlink", "Cancel");
-  cancel.type = "button";
-  const row = el("div", "cd-del-row");
-  row.append(save, cancel);
-  dlg.append(h, what, label, box, hint, row, said);
-  // Inside the page's main, so the club pages' buttons and colours apply.
-  (document.querySelector("main") || document.body).append(dlg);
-  const done = () => { dlg.close(); dlg.remove(); };
-  cancel.addEventListener("click", done);
-  dlg.addEventListener("cancel", (e) => { if (e.target !== dlg) return; e.preventDefault(); if (!save.disabled) done(); });
-  save.addEventListener("click", async () => {
-    const next = area.value.trim().slice(0, 280);
-    if (next === String(d.route.payload?.note || "").trim()) return done();
-    save.disabled = cancel.disabled = true;
-    said.textContent = "Saving…";
-    try {
-      const payload = JSON.parse(JSON.stringify(d.route.payload || {}));
-      if (next) payload.note = next;
-      else delete payload.note;
-      if (d.route.yours) await update("routes", `id=eq.${encodeURIComponent(String(d.route.route_id).toLowerCase())}`, { payload });
-      else await rpc("drive_route_update", { p_route_id: String(d.route.route_id).toLowerCase(), p_row: routeRow({ id: String(d.route.route_id) }, sessionUserId(), payload) });
-      d.route.payload = payload;
-      done();
-      then();
-    } catch (failure) {
-      save.disabled = cancel.disabled = false;
-      said.textContent = failure?.message || "Couldn't save. Try again.";
-    }
-  });
-  dlg.showModal();
-  if (!matchMedia("(pointer: coarse)").matches) area.focus({ preventScroll: true });
-  area.setSelectionRange(area.value.length, area.value.length);
 }
 
 function stepChip(id, text, cls = "") {

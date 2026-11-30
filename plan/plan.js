@@ -15,7 +15,7 @@
 // from carve.run), and anything kept in browser storage falls back to
 // memory for the tab.
 import {
-  MAX_WAYPOINTS, MAX_STOPS, MOST_NAME_CHARACTERS, MOST_LABEL_CHARACTERS, MOST_NOTE_CHARACTERS,
+  MAX_WAYPOINTS, MAX_STOPS, MOST_NAME_CHARACTERS, MOST_LABEL_CHARACTERS,
   appleDate, newShareToken, newUUID, routePayload, routeRow, markerLabels,
   usesMiles, formatDistance, formatDuration, linkKind, readGPX, turnKind, clip,
 } from "./route-wire.js?v=7";
@@ -1066,18 +1066,12 @@ async function startDriveDay() {
     // Nothing to show yet: the club's area, else this browser's, else US West.
     if (!plan.start && !plan.end && !plan.path) openNear(got.near || (await browserSpot()));
     driveBaseline = got.kept && !empty ? null : driveKey();
-    if (got.kept && !empty) toast("Your changes to this day are back. Save and get the link saves them.");
+    if (got.kept && !empty) toast("Your changes to this day are back. Save route saves them.");
   } catch (failure) {
     toast(failure.message || "Couldn't open this drive.", true);
   }
   render();
   if (startMode === "import") setStartMode("import");
-  // The drive page's Add a note (Chris, 11/15; &note): the day's note, open to type in.
-  // Now the Save window's: it opens with the note in it, Save saving the day.
-  if (new URLSearchParams(location.search).has("note") && driveDay) {
-    noteOpen = true;
-    openSave(() => driveDone(driveDay && `${driveDay.back()}#d-day-${DRIVE.day}`));
-  }
 }
 
 /// Where the browser is, when it has already said it may tell (never a
@@ -1327,47 +1321,19 @@ function wireLeave() {
   addEventListener("resize", () => closeLeave());
 }
 
-// ── the note: anyone with the link sees it (Route.note) ───────────────
+// ── the route's note: gone (Chris, 11/30) ─────────────────────────────
 
-// Asked in Save Route's window (Chris, 11/25: "Add a note" left the panel),
-// filled in with the route's own when it has one.
-let noteOpen = false;
-function syncNote() {
-  if (!$("save-dialog").open) $("note").value = plan.note || "";
-  noteCount();
-}
-const noteCount = () => { $("note-count").textContent = `${$("note").value.length} / ${MOST_NOTE_CHARACTERS}`; };
-
-/// Save Route: the window first; its Save writes the note, then `then`
-/// (the planner's save, or a drive day's Done).
+// No note to ask for, so no Save window (Chris, 11/25-30): Save Route
+// saves. A note a route has is dropped on save (route-wire.js; the server
+// strips it too).
 function openSave(then) {
-  const dlg = $("save-dialog");
-  $("note").value = plan.note || "";
-  noteCount();
-  const name = clip($("route-name").value, MOST_NAME_CHARACTERS) || plan.name || (DRIVE && driveDay ? driveDay.routeName() : "");
-  const d = Number.isFinite(plan.path?.distanceMeters) ? formatDistance(plan.path.distanceMeters, miles) : null;
-  $("save-what").textContent = [name, d ? `${Math.round(Number(d.value))} ${d.unit === "miles" ? "mi" : "km"}` : ""].filter(Boolean).join(" · ");
-  dlg.onclose = () => {
-    if (dlg.returnValue !== "save") return;
-    plan.note = $("note").value.trim().slice(0, MOST_NOTE_CHARACTERS);
-    saveDraft();
-    then();
-  };
-  dlg.returnValue = "";
-  dlg.showModal();
-  if (!document.documentElement.classList.contains("phone")) $("note").focus({ preventScroll: true });
+  saveDraft();
+  then();
 }
 
-function wireNote() {
-  $("note").addEventListener("input", noteCount);
-}
-
-// ── saved: the route's note, and your own calendar ───────────────────
+// ── saved: your own calendar ──────────────────────────────────────────
 
 function renderWhen() {
-  const note = (plan.note || "").trim();
-  $("s-note").hidden = !note;
-  $("s-note").textContent = note ? `“${note}”` : "";
   // Add to calendar: your own drive time, to your own calendar; nothing shared.
   $("ics").hidden = !upcoming(plan.leaveAt);
 }
@@ -1391,7 +1357,7 @@ function downloadICS() {
     `DTEND:${stamp(end)}`,
     `SUMMARY:${text(plan.name || "Drive")}`,
     ...(plan.start?.label ? [`LOCATION:${text(plan.start.label)}`] : []),
-    `DESCRIPTION:${text([(plan.note || "").trim(), `Drive it in Carve: ${link}`].filter(Boolean).join("\n\n"))}`,
+    `DESCRIPTION:${text(`Drive it in Carve: ${link}`)}`,
     `URL:${link}`,
     "END:VEVENT", "END:VCALENDAR",
   ];
@@ -2370,7 +2336,6 @@ function render({ keepTyping = false } = {}) {
   if ($("ctls").hidden) { closeOptions(); closeLeave(); }
   syncOptions();
   syncLeave();
-  syncNote(hasAny);
   // The figures, the name and Save are there from the start, Save greyed
   // until there's a route; "Sign up or log in" stays under them for a guest
   // (the user, 2026-10-29).
@@ -2393,7 +2358,9 @@ function render({ keepTyping = false } = {}) {
   $("save").disabled = DRIVE ? !driveDay : !plan.path;
   if (DRIVE) $("db-done").disabled = $("save").disabled;
   // One label for a club day and your own route (Chris, 11/15: was Done on a day).
-  $("save").textContent = DRIVE ? "Save and get the link" : !plan.id ? "Save Route" : "Save changes";
+  // A club drive's day: Save route, one click back to the drive page at
+  // its day (Chris, 11/30; no Save window any more).
+  $("save").textContent = DRIVE ? "Save route" : !plan.id ? "Save Route" : "Save changes";
   for (const hook of planHooks) hook();
 }
 
@@ -3249,9 +3216,8 @@ function planFromPayload(payload, source) {
     trip: payload.tripType === "roundtrip" ? (payload.returnsSameWay ? "outAndBack" : "roundTrip") : "oneWay",
     style: payload.balancesRoads ? "balanced" : payload.routingPreference || "scenic",
     avoids: AVOIDS.filter((a) => Array.isArray(payload.avoids) && payload.avoids.includes(a)),
-    // Its note, and when its maker's leaving: Apple's seconds since 2001 to
-    // ms; a time already gone by is Leave Now again.
-    note: typeof payload.note === "string" ? payload.note.slice(0, MOST_NOTE_CHARACTERS) : "",
+    // When its maker's leaving: Apple's seconds since 2001 to ms; a time
+    // already gone by is Leave Now again. (Its note isn't read: gone, 11/30.)
     leaveAt: Number.isFinite(payload.leaveAt) && upcoming((payload.leaveAt + APPLE_EPOCH_SECONDS) * 1000) ? (payload.leaveAt + APPLE_EPOCH_SECONDS) * 1000 : null,
     path: payload.pathGeometry?.length ? {
       geometry: payload.pathGeometry.map((c) => [c.longitude, c.latitude]),
@@ -4162,7 +4128,6 @@ function osAwareGetApp() {
 function wire() {
   wireOptions();
   wireLeave();
-  wireNote();
   $("ics").addEventListener("click", downloadICS);
   loadFlagged();
   $("undo").addEventListener("click", undo);
@@ -4261,9 +4226,7 @@ function wire() {
   $("drop").addEventListener("click", dropOff);
   document.addEventListener("keydown", (event) => { if (event.key === "Escape" && !$("drop").hidden) dropOff(); });
   // A day saved: its card on the drive page, with the link and QR code (screen 8).
-  // Save Route's window first (Chris, 11/25), a club drive's day too (Chris,
-  // 11/26: the drive page's notes open the same window), except a catalog
-  // road left as it came, which save() turns away with a word.
+  // A catalog road left as it came: save() turns it away with a word.
   $("save").addEventListener("click", () => {
     if (DRIVE) return driveDay && openSave(() => driveDone(driveDay && `${driveDay.back()}#d-day-${DRIVE.day}`));
     if (!plan.path) return;

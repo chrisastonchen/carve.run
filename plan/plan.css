@@ -1442,7 +1442,9 @@ body.drive-day .app { top: calc(var(--bar) + var(--drive-bar)); }
 .drive-day .db-day[aria-pressed="true"] { background: #6FD39A; color: #0E1210; }
 .db-done { flex: none; height: 38px; padding: 0 20px; border: 0; border-radius: 999px; background: #6FD39A; color: #0E1210; font: inherit; font-size: 15px; font-weight: 800; cursor: pointer; }
 .db-done:disabled { opacity: .5; cursor: default; }
-.drive-bar:not([hidden]) ~ .view #save, .drive-day #save { display: none; }
+/* A club drive's day: Save route is the panel's own primary button, as
+   everywhere (Chris, 11/30); the bar keeps the day switch, no Save of its own. */
+.drive-bar .db-done { display: none; }
 .drive-day .panel { top: 16px; }
 @media (max-width: 760px) { .db-title span { display: none; } }
 
@@ -1666,8 +1668,6 @@ body.sv-open { overflow: hidden; }
   html.phone .panel.drive-mode .db-days { flex: none; flex-basis: auto; gap: 0; padding: 3px; border-radius: 17px; background: #1D2420; }
   html.phone .panel.drive-mode .db-day { height: 28px; padding: 0 10px; border: 0; border-radius: 14px; font-size: 13.5px; font-weight: 800; }
   html.phone .panel.drive-mode .db-day[aria-pressed="true"] { background: #6FD39A; color: #0E1210; }
-  html.phone .panel.drive-mode .db-done { display: none; }
-  html.phone :is(.drive-bar:not([hidden]) ~ .view, .drive-day) #save { display: flex; }
   /* Mint on the night ground, like Done was (the mock's screen 7). */
   html.phone.night #save { background: #6FD39A; color: #0E1210; }
   html.phone .panel.drive-mode > .view { top: auto; }

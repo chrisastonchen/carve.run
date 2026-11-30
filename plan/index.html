@@ -146,7 +146,7 @@
       <a class="db-back" id="db-back" href="/club/">‹ Drive</a>
       <p class="db-title"><b id="db-name">Your drive</b> <span id="db-when"></span><span class="db-when-short" id="db-when-short"></span></p>
       <div class="db-days" id="db-days" role="group" aria-label="Days" hidden></div>
-      <button type="button" class="db-done" id="db-done">Save and get the link</button>
+      <button type="button" class="db-done" id="db-done" hidden>Save route</button>
     </div>
     <!-- Planning -->
     <section class="view" id="plan-view">
@@ -487,7 +487,6 @@
         </div>
         <label for="route-name" class="visually-hidden">Route name</label>
         <input id="route-name" class="field" type="text" maxlength="120" placeholder="Name your drive">
-        <!-- The route's notes are asked in the Save window (Chris, 11/25: out of the panel). -->
         <button type="button" class="pill green big" id="save" disabled>Save Route</button>
         <!-- Someone else changed the same part (QA S2, 11/9): theirs or mine. -->
         <div class="g-conflict" id="g-conflict" role="alert" hidden>
@@ -519,8 +518,6 @@
           <h1 id="s-name"></h1>
           <p class="dim" id="s-sub"></p>
         </div>
-        <!-- The route's note. Free no longer schedules a drive or asks Going (the user, 11/8). -->
-        <p class="s-note" id="s-note" hidden></p>
         <p class="s-forecast" id="s-forecast" hidden></p>
         <div class="facts" id="s-facts"></div>
         <!-- A phone (Chris, 11/16): the planner's totals, big. -->
@@ -627,25 +624,6 @@
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
   <div class="bot-check" id="bot-check" hidden><p>One quick check before you plan.</p><div id="bot-check-widget"></div></div>
 </div>
-
-<!-- Save Route's window (Chris, 11/25): the route's notes (Route.note, 280),
-     optional; Save with nothing typed saves as before. -->
-<dialog class="sheet-dialog save-dialog" id="save-dialog" aria-labelledby="save-title">
-  <form method="dialog">
-    <h2 id="save-title">Save route</h2>
-    <p class="dim" id="save-what"></p>
-    <label for="note" class="save-label">Notes about this route <span class="dim">(optional)</span></label>
-    <div class="save-note">
-      <textarea id="note" class="field note" maxlength="280" rows="4" placeholder="Road surface, fuel, places to regroup, anything drivers should know about the road…"></textarea>
-      <span class="save-count" id="note-count" aria-live="polite">0 / 280</span>
-    </div>
-    <p class="dim small save-hint">Anyone with the route's link sees these. A club drive's own description is written on the drive.</p>
-    <div class="dialog-actions">
-      <button type="submit" class="pill grey" value="cancel">Cancel</button>
-      <button type="submit" class="pill green" value="save" id="save-go">Save</button>
-    </div>
-  </form>
-</dialog>
 
 <dialog class="sheet-dialog" id="start-over-dialog" aria-labelledby="start-over-title">
   <form method="dialog">

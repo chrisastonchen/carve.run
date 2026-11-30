@@ -97,7 +97,7 @@ export function startTour(h) {
   function fill() {
     const step = steps[at];
     card.querySelector("#tour-count").textContent = `${step.n} of ${step.of}`;
-    // Save's step says the button as it reads (Save Route, or a club day's Save and get the link).
+    // Save's step says the button as it reads (Save Route, or a club day's Save route).
     card.querySelector("#tour-title").textContent = step.key === "save" ? (document.getElementById("save")?.textContent.trim() || step.title) : step.title;
     card.querySelector("#tour-body").textContent = step.key === "map" && menuOpen ? step.menuBody : step.body;
     next.textContent = step.last ? "Start planning" : "Next";
