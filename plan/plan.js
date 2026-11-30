@@ -2386,8 +2386,10 @@ function renderFigures() {
   const distance = plan.path ? formatDistance(plan.path.distanceMeters, miles) : null;
   roll($("fig-dist"), distance ? distance.value : "–");
   $("fig-dist-unit").textContent = distance ? distance.unit : miles ? "miles" : "km";
-  const stays = plan.waypoints.reduce((sum, w) => sum + (w.type === "stop" ? w.stayMinutes || 0 : 0), 0);
-  roll($("fig-time"), plan.path ? figureTime(plan.path.durationSeconds + stays * 60) : "–");
+  // Drive time is the driving, as the apps' Drive Time and a club day's
+  // figures: the stops' stays aren't in it (QA S3, 11/30: 12 min with a
+  // 25 min stay said 37). Arrive and the calendar still add them.
+  roll($("fig-time"), plan.path ? figureTime(plan.path.durationSeconds) : "–");
   const stops = stopCount();
   roll($("fig-stops"), String(stops));
   $("fig-stops-unit").textContent = stops === 1 ? "stop" : "stops";
