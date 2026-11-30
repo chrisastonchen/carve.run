@@ -15,7 +15,7 @@
 //                         copies each day's route as a new route and link.
 // Pages never act on a GET: every change is a tap.
 
-import { routeCopy, newShareToken } from "/plan/route-wire.js?v=7";
+import { routeCopy, newShareToken } from "/plan/route-wire.js?v=8";
 import { $, el, insert, myOrgs, rpc, select, sessionUserId, signedIn } from "/assets/club-api.js?v=ab5108fda2";
 import { applyLook, coverOf, logoInto } from "/assets/club-look.js?v=5a0ad6b0e5";
 import { renderAlbum } from "/assets/drive-album.js?v=693f7c321a";

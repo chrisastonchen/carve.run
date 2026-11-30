@@ -18,7 +18,7 @@ import {
   MAX_WAYPOINTS, MAX_STOPS, MOST_NAME_CHARACTERS, MOST_LABEL_CHARACTERS,
   appleDate, newShareToken, newUUID, routePayload, routeRow, markerLabels,
   usesMiles, formatDistance, formatDuration, linkKind, readGPX, turnKind, clip,
-} from "./route-wire.js?v=7";
+} from "./route-wire.js?v=8";
 import { fitRoad, isOnRoute, level, lineOf, roadPoints, routedVerdict, wholeRoad } from "./good-roads.js?v=11";
 import { addPins } from "/assets/events.js?v=b133592880";
 import { closures, closureTitle, closureWords } from "./closures.js?v=6";
@@ -36,7 +36,7 @@ import { initLayers } from "./layers.js?v=1";
 import { initDraftsSync } from "./drafts-sync.js?v=3";
 import { bestSlot as bestSlotIn, meters } from "./slots.js?v=1";
 import { PHONE, actionSheet, initPhoneChoice, initPhoneSheet, initRowDrag } from "./phone.js?v=5";
-import { markSeen, startTour, wantsTour } from "./tour.js?v=2";
+import { markSeen, startTour, wantsTour } from "./tour.js?v=3";
 
 // The route, impossible to miss (Chris, 11/15: thin white and blue melted
 // into the tan roads near Saratoga): a vivid blue core in a dark casing,
