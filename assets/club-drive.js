@@ -25,7 +25,7 @@ import { BY_TIER } from "/assets/plans.js?v=a1e99a533b";
 import { coverInto } from "/assets/cover.js?v=2aaf1a8688";
 import { confirmDelete, confirmRemove } from "/assets/drive-delete.js?v=b621e64321";
 import { timeSelects } from "/assets/club-time.js?v=02f4200f94";
-import { openImport, renderBoard } from "/assets/run-groups.js?v=95fb2546d8";
+import { openImport, renderBoard } from "/assets/run-groups.js?v=b3e7402aa8";
 import { MOST_GROUPS, REFUSAL, boardLine, groupsDown, groupsText, groupsUp } from "/assets/run-groups-words.js?v=97350e9980";
 import { DEFAULT_MEET, TIME_MISSING, addDays, apexWindow, datesText, dayWhenProblem, inDays, zoneNow, leaveAfter, libraryParts, libraryRows, meetLeave, prerunDefault, dayText, blankPattern, formProblemAt, routeFacts, shapeSvg, statusChip, timeText, updatedAgo, clubTitle, lookSrc } from "/assets/club-words.js?v=b2e82d803a";
 
@@ -196,7 +196,15 @@ function openForm(d, copy = null) {
   renderGroupCount();
   renderDays();
   renderPrerun();
-  $("f-name").focus();
+  // From About's Edit (#about): at the description, ready to type.
+  if (d && location.hash === "#about") {
+    const about = $("f-about-in");
+    about.scrollIntoView({ block: "center" });
+    about.focus({ preventScroll: true });
+    about.setSelectionRange(about.value.length, about.value.length);
+  } else {
+    $("f-name").focus();
+  }
 }
 
 function renderDays() {
@@ -712,31 +720,25 @@ async function renderDrive() {
 let albumUp = null;
 
 /// About this drive (Plan a drive's 5): the text, Edit for organizers; with
-/// none, a dashed box and Add a description.
+/// none, a dashed box and Add a description. Both open Edit details at the
+/// description (Chris, 11/29: the whole drive's edit, not a box here).
+const aboutUrl = () => `/club/drive/?id=${encodeURIComponent(drive.id)}&edit#about`;
 function renderAbout() {
   const text = String(drive.description || "").trim();
   const box = $("d-about-text");
   $("d-about-form").hidden = true;
   box.hidden = false;
   $("d-about-edit").hidden = !text;
+  $("d-about-edit").setAttribute("href", aboutUrl());
   if (text) {
     box.className = "dv-about";
     box.replaceChildren(...text.split(/\n\s*\n/).map((para) => el("p", "", para.trim())));
   } else {
     box.className = "dv-about dv-empty";
-    const add = el("button", "textlink", "Add a description");
-    add.type = "button";
-    add.addEventListener("click", editAbout);
+    const add = el("a", "textlink", "Add a description");
+    add.href = aboutUrl();
     box.replaceChildren(el("span", "", "No description yet. Tell drivers the plan for the day, the pace, and where you'll end up. "), add);
   }
-}
-function editAbout() {
-  $("d-about-text").hidden = true;
-  $("d-about-edit").hidden = true;
-  $("d-about-form").hidden = false;
-  $("d-about-in").value = drive.description || "";
-  $("d-about-count").textContent = `${$("d-about-in").value.length} / 1000`;
-  $("d-about-in").focus();
 }
 
 /// A day's route card (mock v13): the map with its ··· menu (Edit route,
@@ -786,7 +788,21 @@ function routeCard(d, n, several) {
     map.append(pic, ways);
     const rowA = el("div", "dv-dets");
     const clock = (hhmm) => { const x = /^(\d{1,2}):(\d{2})/.exec(hhmm || ""); return x ? `${Number(x[1]) % 12 || 12}:${x[2]} ${Number(x[1]) < 12 ? "AM" : "PM"}` : "–"; };
-    const place = d.place?.name ? el("b", "", d.place.name) : (() => { const a = el("a", "textlink", "Add a place"); a.href = `/club/drive/?id=${encodeURIComponent(drive.id)}&edit`; return a; })();
+    // The meet place: the day's own, else where the route starts (its start's
+    // name, as the drivers' day link says "meet at"; Chris, 11/29), with
+    // Change; with neither, Add a place.
+    const editUrl = `/club/drive/?id=${encodeURIComponent(drive.id)}&edit`;
+    const start = String(d.route.payload?.startName || "").trim();
+    const place = d.place?.name ? el("b", "", d.place.name)
+      : start ? (() => {
+        const box = el("span", "dv-place-start");
+        const change = el("a", "textlink dv-place-change", "Change");
+        change.href = editUrl;
+        change.setAttribute("aria-label", `Change the meet place (now the route's start, ${start})`);
+        box.append(el("b", "", start), change);
+        return box;
+      })()
+      : (() => { const a = el("a", "textlink", "Add a place"); a.href = editUrl; return a; })();
     rowA.append(det("Meet", el("b", "num", clock(d.meet))), det("Leave", el("b", "num", clock(d.leave))), det("Meet place", place));
     const facts = routeFacts(d.route.payload, miles());
     const rowB = el("div", "dv-dets");
@@ -1193,7 +1209,7 @@ function wire() {
     }
   });
   // About this drive: written here (or at Plan a drive), up to 1000.
-  $("d-about-edit").addEventListener("click", editAbout);
+  
   $("d-about-in").addEventListener("input", () => { $("d-about-count").textContent = `${$("d-about-in").value.length} / 1000`; });
   $("d-about-cancel").addEventListener("click", renderAbout);
   $("d-about-form").addEventListener("submit", async (e) => {

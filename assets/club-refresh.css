@@ -75,7 +75,8 @@ html.club-look .rg-hit { animation-name: rg-hit-club; }
 .dv-back { display: inline-flex; align-items: center; gap: 10px; color: #fff; font-weight: 800; text-decoration: none; font-size: 16px; }
 .dv-back:hover .dv-club { text-decoration: underline; }
 .dv-logo { width: 30px; height: 30px; border-radius: 7px; background: #fff; display: inline-flex; align-items: center; justify-content: center; overflow: hidden; flex: none; }
-.dv-logo img { width: 100%; height: 100%; object-fit: contain; padding: 2px; box-sizing: border-box; }
+/* The club's logo fills its tile, edge to edge (Chris, 11/29: no white frame). */
+.dv-logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .dv-logo.letter, .cl-logo.letter { background: var(--club, #6FD39A); color: var(--club-ink, #0E1210); font-weight: 900; }
 .glass { background: rgba(14, 18, 16, .5); border: 1px solid rgba(255, 255, 255, .22); color: #fff; border-radius: 18px; padding: 7px 14px; font: inherit; font-weight: 800; font-size: 14px; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
 .glass:hover { background: rgba(14, 18, 16, .7); }
@@ -127,6 +128,9 @@ html.club-look .dv-pill.ok { color: var(--club-text); }
 /* The route card opens its route (Chris, 11/29): the picture, under the
    ··· menu, and Open route under the figures. */
 .dv-map-open { position: absolute; inset: 0; z-index: 2; cursor: pointer; }
+/* The meet place from the route's start, with Change under it (11/29). */
+.dv-place-start { display: flex; flex-direction: column; gap: 2px; align-items: flex-start; }
+.dv-place-start .dv-place-change { font-size: 14px; }
 /* The photo's credit (a link to its source) stays above it. */
 .dv-map > .cv-credit { z-index: 3; }
 .dv-opens { padding: 16px 24px; border-bottom: 1px solid var(--dv-line); }
@@ -246,7 +250,7 @@ a.dv-link-t:hover, a.dv-link-t:focus-visible { text-decoration: underline; }
 .cl-cust { position: absolute; right: 80px; top: 26px; }
 .cl-in { display: flex; align-items: flex-end; gap: 24px; width: 100%; max-width: 1120px; margin: 0 auto; }
 .cl-logo { width: 96px; height: 96px; border-radius: 22px; background: #fff; flex: none; display: inline-flex; align-items: center; justify-content: center; overflow: hidden; box-shadow: 0 8px 30px rgba(0, 0, 0, .35); font-size: 44px; }
-.cl-logo img { width: 100%; height: 100%; object-fit: contain; padding: 8px; box-sizing: border-box; }
+.cl-logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .cl-words { flex: 1; min-width: 0; }
 .cl-kick { font-size: 15px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: #fff; opacity: .9; display: flex; align-items: center; gap: 10px; }
 .cl-kick::before { content: ""; width: 28px; height: 4px; border-radius: 2px; background: var(--club, #6FD39A); }

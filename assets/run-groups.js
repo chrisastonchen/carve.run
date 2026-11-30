@@ -170,7 +170,9 @@ export function openImport({ driveId, update = false, paste = false, onDone }) {
     const p = st.preview;
     const t = el("table", "rg-table");
     const hr = el("tr");
-    for (const h of ["In the sheet", "Imported as", "Group", "Role", "Waiver", "Driver / Passenger"]) hr.append(el("th", "", h));
+    // Email when one is mapped (Chris, 11/29: mapped, imported, but not shown here).
+    const emails = st.columns.email >= 0;
+    for (const h of ["In the sheet", "Imported as", ...(emails ? ["Email"] : []), "Group", "Role", "Waiver", "Driver / Passenger"]) hr.append(el("th", "", h));
     t.append(hr);
     for (const r of p.rows) {
       const tr = el("tr");
@@ -182,6 +184,7 @@ export function openImport({ driveId, update = false, paste = false, onDone }) {
       else if (r.same_name) as.append(el("span", "rg-flag", " · same name, different emails"));
       else if (r.first_name_only) as.append(el("span", "rg-flag", " · first name only"));
       tr.append(as);
+      if (emails) { const em = el("td", "rg-email", r.email || ""); em.title = r.email || ""; tr.append(em); }
       tr.append(el("td", "rg-num", r.problem ? r.group_cell : r.group ?? ""));
       const role = el("td");
       if (r.role) role.append(el("span", `rg-role ${r.role}`, ROLE_WORD[r.role]));

@@ -192,3 +192,5 @@
 }
 /* A column still to pick, said under its select (11/29). */
 .rg-col .rg-need { display: block; margin-top: 4px; max-width: 220px; color: #F2C14E; font-size: 12.5px; font-weight: 700; line-height: 1.35; }
+/* The preview's Email (11/29): long addresses cut, whole on hover. */
+.rg-table td.rg-email { max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #C3CAC5; }

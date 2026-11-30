@@ -1087,8 +1087,8 @@ const RouteProfile = (() => {
       // A club drive's day: its weather and road conditions (day-extras.js),
       // only with CLUB_V2 on: the live site, without club-flags.js or with it
       // off, asks route_drive nothing.
-      import("/plan/club-flags.js?v=5").then((f) => { if (f.CLUB_V2) import("/assets/day-extras.js?v=af1304c985"); }).catch(() => {});
-      if (CLUB) import("/assets/club-share.js?v=1f908d760d");
+      import("/plan/club-flags.js?v=5").then((f) => { if (f.CLUB_V2) import("/assets/day-extras.js?v=ed235b75a7"); }).catch(() => {});
+      if (CLUB) import("/assets/club-share.js?v=b69702012c");
       // A club drive's day, to a driver: the drive pass (P1).
       else import("/assets/route-pass.js?v=080558f767");
       // Open in Carve on a club drive's day, on a phone (club-open.js).

@@ -10,7 +10,7 @@
 // Signed out or not an organizer, the page stays as share_page.js drew it.
 
 import { el, myOrgs, rpc, signedIn } from "/assets/club-api.js?v=ab5108fda2";
-import { crewLine, dayText, shareTitle } from "/assets/club-words.js?v=b2e82d803a";
+import { crewLine, dayText, lookColors, shareTitle } from "/assets/club-words.js?v=b2e82d803a";
 
 const q = new URLSearchParams(location.search);
 const driveId = q.get("club");
@@ -32,7 +32,7 @@ async function start() {
   if (!drive || !card) return;
   const link = document.createElement("link");
   link.rel = "stylesheet";
-  link.href = "/assets/club-share.css?v=2e17a4429c";
+  link.href = "/assets/club-share.css?v=43ea39e1db";
   document.head.append(link);
   const days = drive.days || [];
   const tokenOf = (d) => (routes || []).filter((r) => r.day_id === d.id).sort((a, b) => a.position - b.position)[0]?.share_token || null;
@@ -41,6 +41,13 @@ async function start() {
   // pre-drive, its date; the days.
   const org = (orgs || []).find((o) => o.id === drive.org_id);
   const bar = el("div", "cs-bar");
+  // The club's color, as its pages paint it (a light one with dark words).
+  const look = lookColors(org?.color);
+  if (look.club) {
+    bar.classList.add("club");
+    bar.style.setProperty("--cs-club", look.club);
+    bar.style.setProperty("--cs-club-ink", look.ink);
+  }
   if (org?.name) bar.append(el("span", "cs-club", org.name));
   const back = el("a", "cs-back", `‹ ${drive.name || "Your drive"}`);
   back.href = `/club/drive/?id=${encodeURIComponent(drive.id)}`;
