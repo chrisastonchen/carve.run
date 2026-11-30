@@ -3,5 +3,5 @@ import { CLUB_V2 } from "/plan/club-flags.js?v=5";
 
 if (new URLSearchParams(location.search).has("paid")) document.getElementById("cp-status").textContent = "Finishing your payment…";
 
-if (CLUB_V2) import("/assets/club-home.js?v=1d2323410f");
+if (CLUB_V2) import("/assets/club-home.js?v=1148fcfc7a");
 else import("/assets/club-org.js?v=49dc6016c2");

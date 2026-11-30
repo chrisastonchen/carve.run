@@ -237,8 +237,16 @@ async function start() {
   document.querySelector("main.cp")?.classList.add("cv");
   tidyReturn();
   const invite = takeInvite();
-  if (takeStart()) introSeen = true;
-  if (!(await signedIn())) return invite ? showInvite(invite) : showSignIn();
+  const starting = takeStart();
+  if (starting) introSeen = true;
+  if (!(await signedIn())) {
+    if (invite) return showInvite(invite);
+    showSignIn();
+    // Here to start a club, signed out (pricing's Start your free trial in a
+    // new tab, say): the sign-in over For Clubs at once, then Start a club.
+    if (starting) window.carveSignIn?.({ returnTo: "/club/?start=1" });
+    return;
+  }
   await rpc("account_claim").catch(() => {});
   // An invite to answer (0121): its page first, unless it's this account's already.
   if (invite && (await showAccept(invite))) return;

@@ -398,8 +398,18 @@
   // back through /plan/, which reads RETURN_KEY (plan.js signInReturn).
   var RETURN_KEY = "carve.signin.return";
   var signInThen = null;
+  /// A place to come back to after a sign-in: a path on this site only
+  /// ("/club/?start=1"), never another site's (no open redirect); else null.
+  function sameSitePath(to) {
+    if (typeof to !== "string" || !/^\/(?![\/\\])/.test(to) || /[\s\\]/.test(to)) return null;
+    try {
+      var u = new URL(to, location.origin);
+      return u.origin === location.origin ? u.pathname + u.search : null;
+    } catch (e) { return null; }
+  }
+  window.carveSameSitePath = sameSitePath;
   function openSignIn(options) {
-    signInThen = (options && options.returnTo) || null;
+    signInThen = sameSitePath(options && options.returnTo);
     if (!signInDialog) {
       var style = document.createElement("style");
       style.textContent = SIGN_IN_CSS;
@@ -586,19 +596,30 @@
     });
   }
 
-  // The phone menu's Sign in (every page but the planner's own, which has
-  // its sign-in on the page already).
+  // Every Sign in that would go to the planner (the bar's, the phone
+  // menu's, an ad page's Sign in and Join), on every page but the planner's
+  // own: the sign-in over this page instead (Chris, 11/29: For Clubs' sign-
+  // in left people on the planner). Back to this page after it; from For
+  // Clubs and the club pages, to the club's setup (/club/: Start a club for
+  // someone with no club, their club for an organizer).
+  function signInBack() {
+    return /^\/(car-clubs|club)\//.test(location.pathname) ? "/club/" : location.pathname + location.search;
+  }
+  window.carveSignInBack = signInBack;
   function phoneSignIn() {
-    if (/^\/plan\//.test(location.pathname)) return;
-    var link = document.getElementById("sheet-sign-in");
-    if (!link || typeof HTMLDialogElement === "undefined") return;
-    link.addEventListener("click", function (event) {
+    if (/^\/plan\//.test(location.pathname) || typeof HTMLDialogElement === "undefined") return;
+    document.addEventListener("click", function (event) {
+      var link = event.target.closest && event.target.closest('a[href="/plan/#sign-in"]');
+      // Taken already (the home page's own Sign in and Join).
+      if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey) return;
       event.preventDefault();
       var sheet = document.getElementById("sheet");
       var menu = document.getElementById("menu-btn");
-      if (sheet) sheet.hidden = true;
-      if (menu) menu.setAttribute("aria-expanded", "false");
-      openSignIn();
+      if (sheet && sheet.contains(link)) {
+        sheet.hidden = true;
+        if (menu) menu.setAttribute("aria-expanded", "false");
+      }
+      openSignIn({ returnTo: signInBack(), join: /join/i.test(link.textContent || "") });
     });
   }
 

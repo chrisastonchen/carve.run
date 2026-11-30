@@ -228,7 +228,7 @@
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Smart planning for every organizer</b> — meeting places and stops along the route</span></li>
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>5 organizers</b> — each with Apex all year</span></li>
         </ul>
-        <a class="hb green" href="/club/">Start your free trial</a>
+        <a class="hb green" href="/club/?start=1" data-club-try>Start your free trial</a>
       </section>
     </div>
     <ul class="club-all" aria-label="In every club drive">
@@ -291,7 +291,10 @@
     month.addEventListener("click", function () { pick(true); });
   })();
 </script>
-<script src="/assets/carve-site.js?v=19ac334598" defer></script>
+<script src="/assets/carve-site.js?v=ffdf7a9fc2" defer></script>
 <script type="module" src="/assets/site-bar.js?v=4da8c708c1"></script>
+<!-- Start your free trial: signed in, straight to Start a club; signed out,
+     the sign-in over this page first, then Start a club (club-try.js). -->
+<script type="module" src="/assets/club-try.js?v=ce1eb93cf0"></script>
 </body>
 </html>

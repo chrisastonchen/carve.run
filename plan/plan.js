@@ -3989,17 +3989,24 @@ function oauth(provider) {
 }
 
 /// A page that sent the visitor here to sign in with Apple or Google, to
-/// go back to (carve-site.js carveSignIn: a route's plan). Only a shared
-/// route's address on this site, and only once.
+/// go back to (carve-site.js carveSignIn), only once. Any page on this site
+/// but the planner itself (Chris, 11/29: For Clubs' /club/?start=1 wasn't
+/// on the old list, so a Google sign-in from there stayed here); never
+/// another site's (as carve-site.js sameSitePath).
 function signInReturn({ keep = false } = {}) {
   let to = null;
   try {
     to = sessionStorage.getItem("carve.signin.return");
     if (!keep) sessionStorage.removeItem("carve.signin.return");
   } catch {}
-  // A route plan's page, or the home page (a sign-up from the site's Join; the user, 2026-11-04).
-  // Or a group drive's page (a lead adding pre-run notes from a phone).
-  return to && (to === "/" || /^\/([A-Za-z0-9]{10}|[0-9a-fA-F]{32})(\?a=(yes|no|maybe))?$/.test(to) || /^\/d\/[A-Za-z0-9_-]{6,64}\/?(\?a=[A-Za-z0-9_-]{6,64})?$/.test(to) || /^\/club\/(\?org=[0-9a-f-]{36})?$/.test(to)) ? to : null;
+  if (typeof to !== "string" || !/^\/(?![\/\\])/.test(to) || /[\s\\]/.test(to)) return null;
+  try {
+    const u = new URL(to, location.origin);
+    if (u.origin !== location.origin || u.pathname.startsWith("/plan/")) return null;
+    return u.pathname + u.search;
+  } catch {
+    return null;
+  }
 }
 
 /// Apple or Google sent the visitor back without signing them in (the
