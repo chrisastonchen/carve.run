@@ -17,11 +17,11 @@
    "since": "2026-11-12"
   },
   "blue-ridge-parkway-roanoke-mabry-mill": {
-   "coverage": 0.65,
+   "coverage": 0.58,
    "since": "2026-11-14"
   },
   "cayuse-pass-highway-123": {
-   "coverage": 0.03,
+   "coverage": 0.16,
    "since": "2026-11-19"
   },
   "chinook-pass": {
@@ -68,10 +68,6 @@
    "coverage": 0.19,
    "since": "2026-11-14"
   },
-  "klondike-highway-white-pass": {
-   "coverage": 0.48,
-   "since": "2026-11-24"
-  },
   "lake-hughes-road": {
    "coverage": 0.51,
    "since": "2026-10-24"
@@ -92,12 +88,8 @@
    "coverage": 0.03,
    "since": "2026-11-14"
   },
-  "natchez-trace-tennessee": {
-   "coverage": 0.7,
-   "since": "2026-11-21"
-  },
   "north-cape-coastal-drive": {
-   "coverage": 0.29,
+   "coverage": 0.71,
    "since": "2026-11-06"
   },
   "old-kings-highway-6a": {
@@ -130,5 +122,5 @@
   }
  },
  "format": 1,
- "updated": "2026-11-29T14:09:00Z"
+ "updated": "2026-11-30T14:09:12Z"
 }
