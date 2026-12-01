@@ -1102,6 +1102,9 @@ function openNear(spot) {
 
 /// Done (and the bar's back and day switch): the day's route saved when it
 /// changed, set on the drive, then on to `href` (the drive page).
+/// A club day's Save waiting on the account's name (E3-0, Chris's E2E 11/30):
+/// where it goes once the username is claimed.
+let driveAfterName = null;
 async function driveDone(href = driveDay?.back()) {
   if (!driveDay || driveSaving) return;
   const unchanged = driveBaseline !== null && driveKey() === driveBaseline;
@@ -1112,6 +1115,15 @@ async function driveDone(href = driveDay?.back()) {
     clearTimeout(draftTimer);
     store.remove(DRAFT_KEY);
     location.href = href;
+    return;
+  }
+  // A route needs its owner's profile (routes.owner_id → profiles): an
+  // account that never claimed a username (signed in some way that skipped
+  // it) gets one made, no question asked (Chris's E2E 11/30, E3-0: it failed
+  // with "Couldn't save"); the name form only if that couldn't be done.
+  if (!(await ensureProfile())) {
+    driveAfterName = href;
+    openAccount(nameStep());
     return;
   }
   $("save").disabled = true;
@@ -3349,7 +3361,9 @@ async function save() {
     openAccount();
     return;
   }
-  if (!profile && !(await loadProfile().catch(() => null))) {
+  // No profile yet: one made, no question asked (ensureProfile); the
+  // name form only if that couldn't be done.
+  if (!(await ensureProfile())) {
     openAccount(nameStep());
     return;
   }
@@ -4017,8 +4031,10 @@ async function afterSignIn() {
   renderWho();
   await claimInvites();
   const found = await loadProfile().catch(() => null);
-  // A new account: the one question, then its name (the user, 2026-11-04).
-  if (!found) return setStep(nameStep());
+  // A new account: the one question, then its name (the user, 2026-11-04);
+  // signing in to save, none: its profile made and the route saved (Chris,
+  // E2E 11/30).
+  if (!found && !(saveAfterSignIn && await ensureProfile())) return setStep(nameStep());
   const back = signInReturn();
   if (back) return location.replace(back);
   // A phone's resting place, signed in: the home page, which is theirs now.
@@ -4371,6 +4387,14 @@ function wire() {
       saveIntents();
       // The home page's greeting has the name at once (home.js greet).
       try { localStorage.setItem("carve.first-name", JSON.stringify({ id: session.user.id.toLowerCase(), name: displayName.split(/\s+/)[0] || "" })); } catch {}
+      // A club day's Save that asked for the name: that save, now (E3-0).
+      if (driveAfterName) {
+        const href = driveAfterName;
+        driveAfterName = null;
+        renderWho();
+        $("account").close();
+        return driveDone(href);
+      }
       const back = signInReturn();
       if (back) return location.replace(back);
       if (onPhone) return location.replace("/");
@@ -4399,6 +4423,46 @@ async function freeUsernameLike(name) {
   } catch {
     return null;
   }
+}
+
+/// An account with no profile yet gets one at Save, without asking (Chris,
+/// E2E 11/30: "I just want the route to be saved when I click Save Route"):
+/// a username made from its sign-in name (Google or Apple), a free one like
+/// it when taken; else "driver" and digits. Never from the email: others see
+/// the username (organizers, members, crew), so no part of a private address
+/// (DevOps, 11/30). The name, when the sign-in gave one. Changeable later on
+/// their account. → the profile, or null when it couldn't be made.
+async function ensureProfile() {
+  if (profile) return profile;
+  if (!session?.user?.id) return null;
+  if (await loadProfile().catch(() => null)) return profile;
+  const meta = session.user.user_metadata || {};
+  const name = String(meta.full_name || meta.name || signInName || "").trim().slice(0, 40);
+  const base = usernameFrom(name).slice(0, 16);
+  const digits = (n) => String(Math.floor(10 ** (n - 1) + Math.random() * 9 * 10 ** (n - 1)));
+  const tries = base
+    ? [base, () => freeUsernameLike(base), () => `${base.slice(0, 14)}${digits(4)}`]
+    : [() => `driver${digits(5)}`, () => `driver${digits(5)}`, () => `driver${digits(6)}`];
+  for (const next of tries) {
+    const username = typeof next === "function" ? await next() : next;
+    if (!username) continue;
+    try {
+      const rows = await rest("/rest/v1/profiles", {
+        method: "POST",
+        body: { id: session.user.id.toLowerCase(), username, ...(name ? { display_name: name } : {}) },
+        headers: { Prefer: "return=representation" },
+      });
+      profile = rows?.[0] || { username };
+      saveIntents();
+      renderWho();
+      return profile;
+    } catch (failure) {
+      if (failure.status !== 409) return null;
+      // Made meanwhile (another tab), or the name taken: look, then the next.
+      if (await loadProfile().catch(() => null)) return profile;
+    }
+  }
+  return null;
 }
 
 async function start() {
@@ -4534,8 +4598,9 @@ async function start() {
       store.remove(PENDING_EDIT_KEY);
       if (profile) await editShared(pendingEdit);
     } else if (cameBack && store.get(PENDING_SAVE_KEY)) {
-      if (!profile) openAccount(nameStep());
-      else save();
+      // Back from Google or Apple to save: saved, no question (save makes the
+      // profile; awaited, so the question below sees it).
+      await save();
     }
   }
   // A new account back from Google or Apple that came from anywhere else (the
