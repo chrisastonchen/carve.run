@@ -44,19 +44,61 @@ export function timeText(hhmm) {
   return `${h % 12 || 12}:${m[2]} ${h < 12 ? "AM" : "PM"}`;
 }
 
-/// The auto-renewal terms beside Start a club's button (Legal, 11/11), as
-/// org-billing's renewalText words them on Checkout, from plans.js (the
-/// price, and the trial's days from its "30 days free"): the first paint,
-/// until org-billing's preview gives its own.
-export function renewalTerms(plan, trial) {
-  const year = plan?.year;
-  if (!Number.isFinite(year)) return "";
-  const days = trialDays(plan);
-  const when = trial && days > 0 ? ` after a ${days}-day free trial` : ", billed today";
-  return `${priceText(year)}/year${when}. Renews every year until you cancel. Cancel any time in Club settings.`;
+// ── The free first drive (Chris 11/30; Product's spec, Final; 0156) ──
+
+/// A club with no plan has one free drive: everything in the plan on it,
+/// up to 4 days, the first within 180 days of when it's made. org_json's
+/// free_drive_state: "open" (to make), "planned", "done"; "plan" or "none"
+/// otherwise.
+export const FREE_DRIVE = { days: 4, leadDays: 180 };
+export const FREE_DRIVE_WORDS = {
+  eyebrow: "Free drive",
+  open: "Your first drive is free. No card needed.",
+  planned: (name, dates) => `Free drive: ${name}, ${dates}. No card needed.`,
+  done: (name) => `${name} was your free drive. Start Club to plan your next one.`,
+  next: (price) => `Your first drive is free. To plan another, start Club: ${price} a year.`,
+  limits: "Your free drive can be up to 4 days, starting within 180 days. For more, start Club.",
+  startClub: "Start Club",
+  // Start a club, no card: the line in the trial chip's place, and the button.
+  startLine: "Your club's first drive is free. No card needed.",
+  startGo: "Start your club",
+  // A new club with none to have (its organizers had one, or a plan): above Start Club's terms.
+  none: "No free drive for this club, because you've had one or a Club plan before.",
+  // The notice (0156's free_drive_ended), to the owner and organizers.
+  endedTitle: "Your free drive is done",
+  endedLine: "Start Club on your club's page to plan the next drive.",
+};
+
+/// The club's home is its own while its free drive can be made, is ahead or is done.
+export const onFreeDrive = (org) => !!org && ["open", "planned", "done"].includes(org.free_drive_state);
+
+/// Club home's panel for a club with no plan: { label, text } (no meter), and
+/// the line above First steps once its free drive is done.
+export function freeDrivePanel(org) {
+  const f = org?.free_drive;
+  const state = org?.free_drive_state;
+  const dates = f ? datesText([{ date: f.first_day }, { date: f.last_day }]) : "";
+  return {
+    label: FREE_DRIVE_WORDS.eyebrow,
+    text: state === "planned" && f ? FREE_DRIVE_WORDS.planned(f.name, dates) : state === "open" ? FREE_DRIVE_WORDS.open : "",
+    done: state === "done" && f ? FREE_DRIVE_WORDS.done(f.name) : "",
+  };
 }
 
-/// A plan's trial in days, from plans.js's "30 days free"; 0 for none.
+/// The card step (Legal 2a, with Chris's 14-day refund), as org-billing's
+/// clubTerms says it on Checkout: for the first paint, and again once a
+/// promo code changes the price. today: what's charged today, when it's
+/// known and differs (tax).
+export function clubTerms(priceCents, todayCents = priceCents) {
+  const price = priceText(priceCents / 100), today = priceText(todayCents / 100);
+  return `Club is US ${price} a year. You'll be charged ${today} today, and again each year on this date at the current price, ` +
+    `until the club's owner cancels. Cancel any time in the club's settings; the club keeps Club until the end of the period ` +
+    `it has paid for. If you change your mind within 14 days of paying, write to support@carve.run for a full refund. ` +
+    `We'll email a receipt and a reminder 30 days before each renewal.`;
+}
+export const clubPayButton = (cents) => `Pay ${priceText(cents / 100)} and start Club`;
+
+/// A plan's trial in days, from plans.js's "14 days free" (Individual); 0 for none (Club since 12/01).
 export const trialDays = (plan) => Number(/(\d+) days/.exec(plan?.trial || "")?.[1]) || 0;
 
 /// "$499", "$49.99".
@@ -614,3 +656,22 @@ export function albumWords(album) {
     default: return { empty: album?.organizer ? "No photos yet. Add yours; anyone with the drive's link can sign in and add theirs." : "No photos yet. Add yours.", note: "" };
   }
 }
+
+// ── Keep planning drives: the second drive's upgrade (Chris 12/01, option B) ──
+export const UPGRADE_WORDS = {
+  eyebrow: "Carve Club",
+  heading: "Keep planning drives",
+  perYear: "a year",
+  body: "To continue planning drives, upgrade to Carve Club. Here's what you get:",
+  features: [
+    "A link and QR code for each day",
+    "Multi-day drives",
+    "Pre-drives with your crew",
+    "Carve Apex free for your drivers",
+    // No album until 1.7.9 (Legal, 12/01): phase 2's line says "Run groups and a photo album".
+    "Run groups",
+    "5 organizers, each with Apex",
+  ],
+  go: "Upgrade",
+  later: "Not now",
+};

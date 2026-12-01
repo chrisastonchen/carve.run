@@ -10,8 +10,8 @@
 
 import { initBoard, initGroupsStep } from "./groups-board.js?v=3";
 import { initAttendeesStep, routeLinkRefusal } from "./attendees-step.js";
-import { initSend, invitesSent, keepServer, routeSent, sentForReal } from "./send.js?v=2";
-import { initPage } from "./drive-page.js?v=4";
+import { initSend, invitesSent, keepServer, routeSent, sentForReal } from "./send.js?v=3";
+import { initPage } from "./drive-page.js?v=5";
 import { draftFromServer, initDrives } from "./drives-list.js?v=2";
 import { conflictWords, mergeServer, resolveConflicts } from "./drive-merge.js";
 import { creditNeeded, spotWords } from "./meet-words.js";

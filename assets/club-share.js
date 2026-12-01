@@ -10,7 +10,7 @@
 // Signed out or not an organizer, the page stays as share_page.js drew it.
 
 import { el, myOrgs, rpc, signedIn } from "/assets/club-api.js?v=ab5108fda2";
-import { crewLine, dayText, lookColors, shareTitle } from "/assets/club-words.js?v=b2e82d803a";
+import { crewLine, dayText, lookColors, shareTitle } from "/assets/club-words.js?v=2c43af3238";
 
 const q = new URLSearchParams(location.search);
 const driveId = q.get("club");

@@ -11,8 +11,8 @@
 // (answer_set with the item's own answer token).
 
 import { SUPABASE_KEY, SUPABASE_URL, SESSION_KEY, accessToken } from "/assets/carve-session.js?v=9c9566882f";
-import { itemWords, whenText } from "/assets/notification-words.js?v=da8884ae22";
-import { PLANS } from "/assets/plans.js?v=a1e99a533b";
+import { itemWords, whenText } from "/assets/notification-words.js?v=bb326ba826";
+import { PLANS } from "/assets/plans.js?v=eef8e362d6";
 
 const PAGE = 30;
 const CLOSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';

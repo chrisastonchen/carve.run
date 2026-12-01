@@ -32,7 +32,7 @@ Carve at carve.run is separate from other apps called Carve: it is for cars and 
 
 - Free: finding drives, planning without limits in the app and on the web (carve.run/plan), importing, sharing, and driving with a signal, with guidance back to your route after a wrong turn; with a free account, also the group on your map, Apple CarPlay and Android Auto, and recording a drive to turn it into a route
 - Individual, Apex for one driver: $49.99 a year with a 14-day free trial for new subscribers, or $5.99 a month. Apex adds offline maps and turns, 3D route previews (one free), unlimited AI route planning, road conditions and popular times. Details: https://carve.run/pricing/
-- Club, for car clubs and chapters: $499 a year after a 30-day free trial, for up to 5 organizers. Organizers plan the club's routes, days and meet times on the web, on a computer; drivers open the day's link in the free iPhone or Android app, and every driver gets Carve Apex free on the club's routes, from 30 days before the drive through the day after it ends. Details: https://carve.run/car-clubs/
+- Club, for car clubs and chapters: $499 a year, for up to 5 organizers; a club's first drive is free, with no card. Organizers plan the club's routes, days and meet times on the web, on a computer; drivers open the day's link in the free iPhone or Android app, and every driver gets Carve Apex free on the club's routes, from 30 days before the drive through the day after it ends. Details: https://carve.run/car-clubs/
 
 ## Famous drives
 Guides to famous drives, each with a route that opens in Carve: https://carve.run/drives/
@@ -102,6 +102,7 @@ Upcoming car events in the US — cars and coffee, cruises, car shows, track day
 - [Car events in Southern California](https://carve.run/events/socal/)
 - [Car events in the Las Vegas area](https://carve.run/events/las-vegas/)
 - [Car events in the Phoenix area](https://carve.run/events/phoenix/)
+- [Car events in the Tucson area](https://carve.run/events/tucson/)
 - [Car events in the Seattle area](https://carve.run/events/seattle/)
 - [Car events in the Denver area](https://carve.run/events/denver/)
 - [Car events in the Salt Lake City area](https://carve.run/events/salt-lake-city/)

@@ -793,6 +793,8 @@ html.cx-open header.bar { position: fixed; top: 0; left: 0; right: 0; }
 .cx.cx-busy [inert], .cx.cx-busy .cx-back:disabled { opacity: .5; }
 .cx .cx-go[aria-busy="true"]:disabled { background: #6FD39A; color: #0E1210; opacity: .75; cursor: progress; }
 .cx-terms { margin: 12px 0 0; font-size: 13px; color: #A3ACA6; }
+.cx-agree { margin: 8px 0 14px; font-size: 13px; color: #A3ACA6; }
+.cx-agree a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 @media (max-width: 899px) {
   .cx-body { grid-template-columns: minmax(0, 1fr); }
   .cx-sum { position: static; }

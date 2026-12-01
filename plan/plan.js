@@ -22,7 +22,7 @@ import {
 import { fitRoad, isOnRoute, level, lineOf, roadPoints, routedVerdict, wholeRoad } from "./good-roads.js?v=11";
 import { addPins } from "/assets/events.js?v=b133592880";
 import { closures, closureTitle, closureWords } from "./closures.js?v=6";
-import { initGroup } from "./group.js?v=14";
+import { initGroup } from "./group.js?v=15";
 import { initDraftsEntry } from "./drives-list.js?v=2";
 import { initDriveDay } from "./drive-day.js?v=8";
 import { breakLine, clock, legLine, scheduleOf, stayChoices } from "./schedule.js?v=4";
@@ -4058,7 +4058,7 @@ function renderWho() {
   // "No account until you save" is for guests.
   if (signedIn) $("join").hidden = true;
   if (!signedIn) return;
-  import("/assets/notify-bell.js?v=b335b3c8d5").then((m) => m.mountBell()).catch(() => {});
+  import("/assets/notify-bell.js?v=fefd36fa77").then((m) => m.mountBell()).catch(() => {});
   $("who-name").textContent = profile?.username || session.user.email?.split("@")[0] || "Account";
   const avatar = $("avatar");
   const url = profile?.avatar_url;
@@ -4572,7 +4572,7 @@ async function start() {
   else if (!CLUB_V2) startDrafts();
   if (CLUB_V2) $("pd-group-link").setAttribute("href", "/club/");
   // A Club organizer has Club: no "Upgrade to Carve Club" (a new organizer, 11/18).
-  import("/assets/who.js?v=7f6eff3a19").then(({ who }) => who()).then(({ state }) => {
+  import("/assets/who.js?v=5486dd454d").then(({ who }) => who()).then(({ state }) => {
     if (state === "club") $("pd-group-link").closest(".pd-group").hidden = true;
   }).catch(() => {});
   render();

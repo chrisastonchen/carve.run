@@ -11,8 +11,8 @@
 import { SUPABASE_KEY, SUPABASE_URL, SESSION_KEY, accessToken } from "/assets/carve-session.js?v=9c9566882f";
 // The plans' names, limits and prices come from one place, plans.json
 // (scripts/pricing/build_plans.py writes plans.js from it).
-import { CONTACT, PLANS } from "/assets/plans.js?v=a1e99a533b";
-import { openCheckout, tidyReturn } from "/assets/club-checkout.js?v=acdc7fe3ae";
+import { CONTACT, PLANS } from "/assets/plans.js?v=eef8e362d6";
+import { openCheckout, tidyReturn } from "/assets/club-checkout.js?v=f1cd51efd5";
 
 const $ = (id) => document.getElementById(id);
 
@@ -204,8 +204,7 @@ function renderPlan() {
   const groupPlan = on && BY_TIER[org.tier]?.for === "organizers";
   // One trial per organizer and per club, kept by the server (trial_used).
   $("o-free").textContent = groupPlan ? ""
-    : org.trial_used ? "Group drives need Group or Club."
-    : "Group drives need Group or Club. Try either free for 30 days.";
+    : "Group drives need Club. Your club's first drive is free.";
   $("o-bigger-link").href = `mailto:${CONTACT}`;
   $("o-bigger-link").textContent = CONTACT;
   $("o-portal").hidden = !on;

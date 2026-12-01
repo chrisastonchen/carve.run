@@ -13,7 +13,7 @@ import {
   COLUMNS, MOST_GROUPS, REFUSAL, ROLE_WORD, STATUS, applyPatch, boardLine, findPeople, guessColumns, importRows, initials, linkWords,
   lastWordKey, looksLikeHeader, nameKey, notSavedLine, peopleLine, printGroups, removingLine, repeatLine, summaryParts, whereText,
 } from "/assets/run-groups-words.js?v=97350e9980";
-import { dayText, meetLeave } from "/assets/club-words.js?v=b2e82d803a";
+import { dayText, meetLeave } from "/assets/club-words.js?v=2c43af3238";
 
 const said = (failure) => REFUSAL[failure?.code] || failure?.message || "Something went wrong. Try again.";
 

@@ -1,36 +1,32 @@
 // For Clubs (Sales and Marketing's layout, Chris's yes 11/12): /club/'s page
-// for someone with no club yet, signed out or signed in. The price, the
-// trial and the maths come from plans.js, so a price change follows the
-// runbook in one place. The clips play only while on screen, muted and
+// for someone with no club yet, signed out or signed in. The price and the
+// maths come from plans.js, so a price change follows the runbook in one
+// place; a club's first drive is free, no card (0156; Product's lines). The clips play only while on screen, muted and
 // inline; the posters alone for reduced motion or Save-Data.
 
-import { BY_TIER } from "/assets/plans.js?v=a1e99a533b";
-import { priceText, renewalTerms, trialDays } from "/assets/club-words.js?v=b2e82d803a";
+import { BY_TIER } from "/assets/plans.js?v=eef8e362d6";
+import { FREE_DRIVE_WORDS, priceText } from "/assets/club-words.js?v=2c43af3238";
 
 const $ = (id) => document.getElementById(id);
 
-/// The page's numbers: "$499 a year.", "First 30 days free.", the button,
-/// "Then $499 a year. Cancel any time.", and 100 drivers each on
-/// Individual against Club (Chris, 11/11). Pure, for the tests.
+/// The page's numbers: "$499 a year after your first drive, which is free.",
+/// the button, "Your club's first drive is free. No card needed.", and 100
+/// drivers each on Individual against Club (Chris, 11/11). Pure, for the tests.
 export const DRIVERS = 100;
 export function introNumbers(plans = BY_TIER) {
   const club = plans.club || {};
   const solo = plans.solo || {};
-  const days = trialDays(club);
   const price = Number.isFinite(club.year) ? priceText(club.year) : "";
   const cents = Number.isFinite(solo.year) ? Math.round(solo.year * 100) * DRIVERS : null;
   return {
-    price: price ? `${price} a year.` : "",
-    trial: days ? `First ${days} days free.` : "",
-    // With no trial, the price is the line under it (Chris, 11/16).
-    go: days ? `Try Club free for ${days} days` : price ? "Start Club" : "",
-    then: price ? `${days ? "Then " : ""}${price} a year. Cancel any time.` : "",
-    terms: renewalTerms(club, days > 0),
+    price: price ? `${price} a year after your first drive, which is free.` : "",
+    trial: "",
+    go: FREE_DRIVE_WORDS.startGo,
+    then: FREE_DRIVE_WORDS.startLine,
     many: cents == null ? "" : `$${(cents / 100).toLocaleString("en-US", { minimumFractionDigits: cents % 100 ? 2 : 0, maximumFractionDigits: 2 })}`,
     club: price,
   };
 }
-
 const still = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches || navigator.connection?.saveData;
 let watching = null;
 

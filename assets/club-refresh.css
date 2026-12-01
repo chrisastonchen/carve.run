@@ -421,3 +421,31 @@ html.club-look.club-light .sheet a.sheet-app { background: #0E1210; color: #fff;
   .dv-body { padding: 34px 0 60px; }
   .dv #d-said { margin-inline: 0; }
 }
+
+/* ── Keep planning drives (Chris 12/01, option B; upgrade-dialog.js): the
+   second drive's upgrade, 640px on a computer, a bottom sheet on a phone;
+   the club's colour band (Carve green without one), .club-all's checks in
+   two columns, Upgrade with Start a club's arrow. ── */
+.cd-dlg.up-dlg { width: min(640px, calc(100% - 32px)); padding: 0 24px 22px; gap: 14px; overflow: auto; max-height: calc(100dvh - 32px); }
+.up-band { position: relative; margin: 0 -24px; padding: 22px 24px 18px; border-radius: 21px 21px 0 0; background: var(--club, #6FD39A); color: var(--club-ink, #0E1210); display: flex; flex-direction: column; gap: 6px; }
+.up-band h2 { margin: 0; font-size: 26px; font-weight: 900; line-height: 1.15; color: inherit; padding-right: 40px; }
+.up-eyebrow { font-size: 13px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; opacity: .85; }
+.up-band .up-x { position: absolute; right: 12px; top: 10px; z-index: 1; color: inherit; opacity: .8; }
+.up-price { margin: 4px 0 0; display: flex; align-items: baseline; gap: 6px; }
+.up-fig { font-family: Oxanium, Figtree, sans-serif; font-weight: 700; font-size: 40px; line-height: 1; color: #EEF1EE; }
+.up-price span:last-child { color: #A3ACA6; font-weight: 700; }
+.up-body { margin: 0; color: #D3D9D5; }
+.club-all.up-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 18px; font-size: 15.5px; line-height: 1.4; color: #D3D9D5; }
+.up-list li { display: flex; gap: 10px; }
+.up-list svg { width: 18px; height: 18px; flex: none; margin-top: 2px; color: var(--club-text, #6FD39A); }
+.up-list b { color: #EEF1EE; font-weight: 800; }
+.up-dlg .up-go { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 56px; margin-top: 4px; border: 0; border-radius: 999px; background: var(--club, #6FD39A); color: var(--club-ink, #0E1210); font-size: 18px; font-weight: 900; cursor: pointer;
+  --o1-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E"); }
+.up-dlg .up-go::after { content: ""; width: 18px; height: 18px; background: currentColor; -webkit-mask: var(--o1-arrow) center / contain no-repeat; mask: var(--o1-arrow) center / contain no-repeat; }
+.up-dlg .up-later { align-self: center; background: none; border: 0; font: inherit; font-weight: 700; color: #A3ACA6; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+@media (max-width: 640px) {
+  .cd-dlg.up-dlg { width: 100%; max-width: 100%; margin: auto 0 0; border-radius: 22px 22px 0 0; border-bottom: 0; padding: 0 20px 28px; max-height: 94dvh; }
+  .up-band { margin: 0 -20px; padding: 20px 20px 16px; border-radius: 21px 21px 0 0; }
+  .club-all.up-list { grid-template-columns: 1fr; }
+}
+.cd-trial .cd-free-go { align-self: flex-start; margin-top: 4px; }

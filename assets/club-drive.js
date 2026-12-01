@@ -17,16 +17,16 @@
 
 import { routeCopy, newShareToken } from "/plan/route-wire.js?v=8";
 import { $, el, insert, myOrgs, rpc, select, sessionUserId, signedIn } from "/assets/club-api.js?v=ab5108fda2";
-import { applyLook, coverOf, logoInto } from "/assets/club-look.js?v=5a0ad6b0e5";
-import { renderAlbum } from "/assets/drive-album.js?v=693f7c321a";
+import { applyLook, coverOf, logoInto } from "/assets/club-look.js?v=9d65adf566";
+import { renderAlbum } from "/assets/drive-album.js?v=35a4aba801";
 import { ALBUM_UI } from "/plan/club-flags.js?v=5";
 import { uploadPhoto } from "/assets/photo-upload.js?v=c7b700d355";
-import { BY_TIER } from "/assets/plans.js?v=a1e99a533b";
+import { BY_TIER } from "/assets/plans.js?v=eef8e362d6";
 import { confirmDelete, confirmRemove } from "/assets/drive-delete.js?v=b621e64321";
 import { timeSelects } from "/assets/club-time.js?v=02f4200f94";
-import { openImport, renderBoard } from "/assets/run-groups.js?v=b3e7402aa8";
+import { openImport, renderBoard } from "/assets/run-groups.js?v=93285e1390";
 import { MOST_GROUPS, REFUSAL, boardLine, groupsDown, groupsText, groupsUp } from "/assets/run-groups-words.js?v=97350e9980";
-import { DEFAULT_MEET, TIME_MISSING, addDays, apexWindow, datesText, dayWhenProblem, inDays, zoneNow, leaveAfter, libraryParts, libraryRows, meetLeave, prerunDefault, dayText, blankPattern, formProblemAt, routeFacts, shapeSvg, statusChip, timeText, updatedAgo, clubTitle, lookSrc } from "/assets/club-words.js?v=b2e82d803a";
+import { FREE_DRIVE, FREE_DRIVE_WORDS, priceText, DEFAULT_MEET, TIME_MISSING, addDays, apexWindow, datesText, dayWhenProblem, inDays, zoneNow, leaveAfter, libraryParts, libraryRows, meetLeave, prerunDefault, dayText, blankPattern, formProblemAt, routeFacts, shapeSvg, statusChip, timeText, updatedAgo, clubTitle, lookSrc } from "/assets/club-words.js?v=2c43af3238";
 
 const q = new URLSearchParams(location.search);
 const status = (text) => { $("cp-status").textContent = text || ""; $("cp-status").hidden = !text; };
@@ -94,6 +94,12 @@ async function start() {
 
 /// A club with an active plan (Club or its trial): every feature (one plan, Chris 11/10 afternoon).
 const onPlan = () => BY_TIER[org?.tier]?.for === "organizers";
+/// No plan, and this is (or will be) the club's free drive (0156): up to 4
+/// days, the first within 180 days of when it's made.
+const freeDrive = () => !onPlan() && (drive ? org?.free_drive?.id === drive.id : org?.free_drive_state === "open");
+/// No plan and its free drive made: a new drive asks for Club.
+const needsClub = () => !onPlan() && org?.free_drive_state !== "open";
+const nextDriveLine = () => FREE_DRIVE_WORDS.next(Number.isFinite(BY_TIER.club?.year) ? priceText(BY_TIER.club.year) : "");
 let days = []; // [{ id, date, meet, leave, leaveSet, routed }]; leaveSet: Leave chosen, not following Meet
 let gone = []; // day ids taken off while editing
 let prerun = { on: false, date: "" };
@@ -158,6 +164,9 @@ function unfold() {
 /// drive filled from it: "(copy)", its days' times, no dates; each day
 /// remembers the day it came from, for its route).
 function openForm(d, copy = null) {
+  // A new drive (or a copy) with the free drive made and no plan: Club home
+  // with Keep planning drives over it (Chris 12/01, option B), not the form.
+  if (!d && needsClub()) return location.replace(`/club/?org=${encodeURIComponent(org.id)}&startclub`);
   $("f-page").hidden = false;
   document.title = d ? "Edit details | Carve" : copy ? "Duplicate drive | Carve" : "Plan a drive | Carve";
   $("f-title").textContent = d ? "Edit details" : copy ? "Duplicate drive" : "Plan a drive";
@@ -178,7 +187,7 @@ function openForm(d, copy = null) {
   $("f-copy-note").hidden = !copy;
   if (copy) $("f-copy-note").textContent = `From ${copy.name || "your drive"}: the times${copy.prerun ? " and the pre-drive" : ""} and each day's route, with new links. Pick the dates.`;
   // The pre-drive on every club with a plan, with no plan label (O3, v41).
-  $("f-prerun").hidden = !onPlan() && !pr;
+  $("f-prerun").hidden = !onPlan() && !freeDrive() && !pr;
   // How many driving groups (run groups §1.1): the next question's number.
   groupCount = d ? board?.group_count ?? 0 : 0;
   $("f-gr-num").textContent = $("f-prerun").hidden ? "3" : "4";
@@ -232,6 +241,8 @@ function renderDays() {
     });
     // No date before today in the picker (Chris, 11/10); a saved past day still shows its date.
     date.min = zoneNow(Date.now(), driveZone()).date;
+    // The free drive's first day: within 180 days of when it's made (0156).
+    if (i === 0 && freeDrive()) date.max = addDays(drive?.created_at ? zoneNow(Date.parse(drive.created_at), driveZone()).date : date.min, FREE_DRIVE.leadDays);
     // Meet and Leave as three selects each (Chris, 11/14: no time popup in
     // Safari); each change is a whole time or none.
     const meet = time(d.meet, `${several ? `Day ${i + 1} meet` : "Meet"} time`, (v) => {
@@ -268,6 +279,11 @@ function renderDays() {
     return row;
   }));
   $("f-add-day").hidden = false;
+  // The free drive: 4 days at most, said once it's there (0156).
+  const full = freeDrive() && days.length >= FREE_DRIVE.days;
+  $("f-add-day").hidden = full;
+  $("f-free-note").textContent = full ? FREE_DRIVE_WORDS.limits : "";
+  $("f-free-note").hidden = !full;
 }
 
 /// A date typed or picked whole: four year digits, this year or later.
@@ -466,6 +482,9 @@ async function submit(e) {
   } catch (failure) {
     $("f-go").disabled = false;
     say("");
+    // The free drive's limits, or no free drive left (0156).
+    if (failure.code === "free_drive_limit") return wrong(FREE_DRIVE_WORDS.limits);
+    if (failure.code === "needs_plan") return wrong(nextDriveLine());
     return wrong(REFUSAL[failure.code] || failure.message);
   }
   // A duplicate: a day's route that didn't copy is said, and Create tries again.

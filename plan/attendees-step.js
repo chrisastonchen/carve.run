@@ -16,7 +16,7 @@ import { rowsOfFile } from "./xlsx.js";
 import { emailRows } from "./email-rows.js";
 import { linkCard } from "./link-card.js";
 import { makeDraggable } from "./drag.js";
-import { keepServer } from "./send.js?v=2";
+import { keepServer } from "./send.js?v=3";
 import { fromWaitlists, moved, openSpots, openText, placeText, waitingText, waitlistFields, waitlistFor } from "./waitlist.js";
 
 const STYLE_WORD = { spirited: "Spirited", touring: "Touring", relaxed: "Relaxed" };

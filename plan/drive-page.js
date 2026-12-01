@@ -7,7 +7,7 @@
 // Read on open (drive_get); every change is a tap (App Dev's contract §7).
 
 import { STATUS_WORDS } from "./attendees.js?v=1";
-import { historyRows } from "./send.js?v=2";
+import { historyRows } from "./send.js?v=3";
 
 const COUNT_ORDER = ["registered", "going", "maybe", "invited", "no"];
 

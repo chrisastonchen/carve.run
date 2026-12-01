@@ -1,23 +1,24 @@
 // carve.run/club/, club v2 (the wires' O1, O2 and O2b; Chris, 11/9 night).
 // Signed in with no club, or a club with no plan: Start a club (Club's
-// card, one name, Start free trial: org-billing's Checkout with the
-// 30-day trial; one plan since Chris's 11/10 afternoon). With a plan: Club home, its drives (Upcoming and Past,
+// card, one name: its first drive free with no card (0156), else Start
+// Club's Checkout; one plan since Chris's 11/10 afternoon). With a plan: Club home, its drives (Upcoming and Past,
 // each Draft, Ready or Completed), its organizers and a link to Club
 // settings. No price here, and no member or driver lists.
 
 import { $, billing, el, inviteSend, myOrgs, publicRpc, rpc, select, sessionEmail, sessionUserId, signedIn } from "/assets/club-api.js?v=ab5108fda2";
-import { clubTitle, lookSrc, clubDeleteWords, firstSteps, initials, nextCard, welcomeLine, planCards, priceText, renewalTerms, rowLine, shapeSvg, splitHome, statusChip, trialDays, trialMeter, trialStatus } from "/assets/club-words.js?v=b2e82d803a";
+import { FREE_DRIVE_WORDS, clubPayButton, clubTerms, clubTitle, lookSrc, clubDeleteWords, freeDrivePanel, initials, nextCard, onFreeDrive, planCards, priceText, rowLine, shapeSvg, splitHome, statusChip, trialMeter, trialStatus } from "/assets/club-words.js?v=2c43af3238";
+import { askUpgrade } from "/assets/upgrade-dialog.js?v=b2b23a6455";
 import { coverInto } from "/assets/cover.js?v=2aaf1a8688";
 import { confirmClubDelete, confirmDelete } from "/assets/drive-delete.js?v=b621e64321";
-import { organizersBox } from "/assets/club-organizers.js?v=19f1a91340";
-import { FINISH_SETUP, billsToday, unfinished } from "/assets/who-words.js?v=63b40f62a6";
-import { hideIntro, showIntro } from "/assets/club-intro.js?v=602f4ac048";
-import { forgetWho } from "/assets/who.js?v=7f6eff3a19";
-import { BY_TIER, PLANS } from "/assets/plans.js?v=a1e99a533b";
+import { organizersBox } from "/assets/club-organizers.js?v=02d9e595e6";
+import { FINISH_SETUP, unfinished } from "/assets/who-words.js?v=412ae3607a";
+import { hideIntro, showIntro } from "/assets/club-intro.js?v=5ad8443176";
+import { forgetWho } from "/assets/who.js?v=5486dd454d";
+import { BY_TIER, PLANS } from "/assets/plans.js?v=eef8e362d6";
 import { listMatch, loadDirectory, wireNames } from "/assets/club-names.js?v=72347666d4";
-import { applyLook, coverOf, logoInto } from "/assets/club-look.js?v=5a0ad6b0e5";
-import { drawColor, drawCover, drawLogo, drawPreview, picker } from "/assets/club-look-edit.js?v=80e09154d9";
-import { openCheckout, payingEntry, tidyReturn } from "/assets/club-checkout.js?v=acdc7fe3ae";
+import { applyLook, coverOf, logoInto } from "/assets/club-look.js?v=9d65adf566";
+import { drawColor, drawCover, drawLogo, drawPreview, picker } from "/assets/club-look-edit.js?v=a73c73ce51";
+import { openCheckout, payingEntry, tidyReturn } from "/assets/club-checkout.js?v=f1cd51efd5";
 
 const status = (text) => { $("cp-status").textContent = text || ""; $("cp-status").hidden = !text; };
 const isOwner = (o) => (typeof o?.owner === "boolean" ? o.owner : o?.role === "admin");
@@ -32,7 +33,6 @@ const box = organizersBox("v-orgz", () => org, { avatars: initials, onData: (mem
   // Their initials in circles, not their emails (Chris via Product, 11/26).
   $("v-avs").replaceChildren(...members.slice(0, 6).map((m) => el("i", "", initials(m.name || m.email))));
   meta();
-  homeSteps();
 } });
 let orgCap = 5; // the plan's organizers, once org_members says
 let organizers = null; // the club's organizers, once org_members answers
@@ -270,7 +270,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 /// on, said; none (nothing was paid), the page as it is, ?paid off.
 async function settlePaid() {
   const want = new URLSearchParams(location.search).get("org");
-  for (const v of ["v-start", "v-home", "v-welcome"]) $(v).hidden = true;
+  for (const v of ["v-start", "v-home"]) $(v).hidden = true;
   dash(true);
   status("Finishing your payment…");
   const ready = async () => {
@@ -300,8 +300,9 @@ async function load(prefer) {
   // + Add a club (My Clubs ▾, board N5): Start a club, for a new one.
   const adding = !prefer && new URLSearchParams(location.search).has("add") && !want;
   org = adding ? null : orgs.find((o) => o.id === want) || orgs.find(onPlan) || orgs[0] || null;
-  // A club on a plan has its home; otherwise, start one (or start its plan).
-  const home = !!org && onPlan(org);
+  // A club on a plan has its home, and so does one on its free drive (to
+  // make, ahead or done; 0156); otherwise, start one (or start its plan).
+  const home = !!org && (onPlan(org) || onFreeDrive(org));
   const login = new URLSearchParams(location.search).has("login");
   // No club at all, and not here to add one or after Log in: For Clubs first.
   if (!org && !adding && !login && !introSeen) {
@@ -313,9 +314,9 @@ async function load(prefer) {
   }
   // Logged in from For Clubs with no club: O1, saying so (F1).
   $("v-login-note").hidden = !(login && !org);
-  $("v-welcome").hidden = true;
-  // Back from Checkout, the plan on: Welcome (mock v11), once.
-  if (home && new URLSearchParams(location.search).has("paid")) return showWelcome();
+  // Back from Checkout, the plan on: the club's home, no Welcome page or
+  // first steps (Chris, E1, as phase 2). The address loses ?paid.
+  if (home && new URLSearchParams(location.search).has("paid")) try { history.replaceState(null, "", `/club/?org=${encodeURIComponent(org.id)}`); } catch {}
   // The club's color on its pages, the header too (Chris, 11/26); none while starting one.
   applyLook(home ? org : null);
   const custom = home && new URLSearchParams(location.search).has("customize");
@@ -326,107 +327,12 @@ async function load(prefer) {
   if (!home) return renderStart();
   if (custom) return renderCustom();
   renderHome();
-}
-
-// ── First steps: Welcome after checkout, then Club home until done (mock v11) ──
-
-/// Get the app has no server data (DevOps, 11/13): opening Get ticks it, per account.
-const APP_KEY = () => `carve.club.app.${sessionUserId() || "me"}`;
-const gotApp = () => { try { return localStorage.getItem(APP_KEY()) === "1"; } catch { return false; } };
-/// Whether this account has used the app (0122, DevOps 11/16: a website
-/// can't see installed apps, the account's own events can): asked once a
-/// visit; unknown (an older server, no answer) is no.
-let hasApp = false;
-let appAsked = null;
-function askAppUse() {
-  appAsked ??= rpc("my_app_use").then((a) => { hasApp = !!(a?.ios || a?.android); homeSteps(); }).catch(() => {});
-  return appAsked;
-}
-const planHref = () => `/club/drive/?org=${encodeURIComponent(org.id)}`;
-
-/// The steps into `list`: a number (a tick once done), the words, the action.
-function drawSteps(list, data) {
-  list.replaceChildren(...firstSteps({ ...data, gotApp: gotApp(), hasApp }).map((step, i) => {
-    const li = el("li", `cd-step step-${step.key}${step.done ? " done" : ""}`);
-    const num = el("span", "cd-num", step.done ? "✓" : String(i + 1));
-    num.setAttribute("aria-hidden", "true");
-    const words = el("span", "cd-step-words");
-    words.append(el("b", "", step.title), el("span", "", step.line));
-    if (step.done) words.append(el("span", "visually-hidden", "Done."));
-    let act = null;
-    if (!step.action) {
-      // Nothing to press (the app's used already).
-    } else if (step.key === "plan") {
-      act = el("a", "go", step.action);
-      act.href = planHref();
-    } else {
-      act = el("button", "go ghost", step.action);
-      act.type = "button";
-      act.addEventListener("click", step.key === "app" ? openGet : inviteNow);
-    }
-    li.append(num, words, ...(act ? [act] : []));
-    return li;
-  }));
-}
-
-/// The steps on Club home, until all three are done.
-function homeSteps() {
-  if (!org || $("v-home").hidden || driveCount === null || organizers === null) return;
-  const data = { drives: driveCount, organizers, cap: orgCap };
-  askAppUse();
-  const all = firstSteps({ ...data, gotApp: gotApp(), hasApp }).every((s) => s.done);
-  $("v-steps-box").hidden = all;
-  // Once the steps go, Get the app stays as a quiet line (Chris, 11/13),
-  // unless they have it (DevOps, 11/16).
-  $("v-getapp").hidden = !all || hasApp;
-  if (!all) drawSteps($("v-steps"), data);
-}
-
-/// Get: the app's code and stores; opening it ticks the step.
-function openGet() {
-  try { localStorage.setItem(APP_KEY(), "1"); } catch {}
-  const box = $("v-get-qr");
-  if (!box.firstChild && window.qrcode) {
-    const code = window.qrcode(0, "M");
-    code.addData("https://carve.run/get/?ct=club-welcome");
-    code.make();
-    box.innerHTML = code.createSvgTag({ cellSize: 1, margin: 0, scalable: true });
+  // Start Club asked for from Plan a drive (a second drive, the free drive's limits).
+  if (new URLSearchParams(location.search).has("startclub")) {
+    try { history.replaceState(null, "", `/club/?org=${encodeURIComponent(org.id)}`); } catch {}
+    // Settings' Start Club asks at any point before a plan; Plan a drive only once the free drive is made.
+    if (!onPlan(org)) upgradeNow();
   }
-  $("v-get").showModal?.();
-  if (!$("v-welcome").hidden) welcomeSteps(); else homeSteps();
-}
-
-/// Invite: Club home's organizers, the email box open.
-function inviteNow() {
-  if (!$("v-welcome").hidden) {
-    $("v-welcome").hidden = true;
-    $("v-home").hidden = false;
-    dash(true);
-    renderHome();
-  }
-  $("v-orgz-add").click();
-  $("v-orgz-email").scrollIntoView?.({ block: "center" });
-}
-
-let welcome = { drives: 0, organizers: 1, cap: 5 };
-function welcomeSteps() { drawSteps($("v-welcome-steps"), welcome); }
-
-/// Welcome to Carve Club (mock v11): the club is ready, the trial's end,
-/// three steps. The address loses ?paid, so a reload is Club home.
-async function showWelcome() {
-  status("");
-  dash(true, true);
-  $("v-start").hidden = true;
-  $("v-home").hidden = true;
-  $("v-welcome").hidden = false;
-  try { history.replaceState(null, "", `/club/?org=${encodeURIComponent(org.id)}`); } catch {}
-  $("v-welcome-h").textContent = `${org.name} is ready.`;
-  $("v-welcome-line").textContent = welcomeLine(trialStatus(org));
-  if (isOwner(org)) billing({ action: "status", org_id: org.id }).then((s) => { if (s?.trial_ends_at) $("v-welcome-line").textContent = welcomeLine(s); }).catch(() => {});
-  welcomeSteps();
-  const [drives, members] = await Promise.all([rpc("org_drives", { p_org_id: org.id }).catch(() => []), rpc("org_members", { p_org_id: org.id }).catch(() => null)]);
-  welcome = { drives: Array.isArray(drives) ? drives.filter((d) => d.status !== "cancelled").length : 0, organizers: members?.members?.length || 1, cap: members?.organizer_cap?.limit ?? 5 };
-  welcomeSteps();
 }
 
 // ── Start a club (O1) ──
@@ -439,7 +345,6 @@ function renderStart() {
     $("v-price").textContent = `Carve ${club.name} · ${club.price}`;
     $("v-perks").textContent = ["Offline navigation", ...club.lines].join(" · ");
   }
-  $("v-trial-chip").textContent = `First ${trialDays(BY_TIER.club)} days free`;
   // A club made already, with no plan yet (Checkout left): its name stays.
   if (org && !$("v-name").value) $("v-name").value = org.name;
   // Finishing setup: the look it has; the list match asked again at Next.
@@ -453,42 +358,31 @@ function renderStart() {
   nameTyped();
   $("v-start-changed").hidden = true;
   setTimeout(() => $("v-name").focus({ preventScroll: true }), 0);
-  // No second trial: a club sharing an organizer with one that had a plan
-  // is billed today (board N5; 0058's org_trial_used, 0090's had_plan). A
-  // guess for the first paint: a club made already asks org-billing, whose
-  // answer is Checkout's own (Legal, 11/11).
-  // The had-a-plan reason only for a new club, where orgs_mine's plans are
-  // this account's own clubs; a club made already may have had its trial
-  // used by another organizer, so it gets the plain line (Product, 11/11).
-  const others = billsToday(orgs.filter((o) => o.id !== org?.id), CLUB_TIERS);
-  hadPlan = !org && others;
-  const guess = !(others || !!org?.trial_used);
-  showTerms({ trial: guess, terms: renewalTerms(BY_TIER.club, guess) });
-  if (org) preview().then((answer) => answer && showTerms(answer)).catch(() => {});
+  // The free first drive (0156): a new club is made with no card, unless
+  // this account's other clubs had a plan or a free drive (then Start Club,
+  // charged today); a club made already that has none starts its plan.
+  const others = orgs.filter((o) => o.id !== org?.id && o.role !== "member");
+  free = org ? onFreeDrive(org) : !others.some((o) => o.had_plan || onPlan(o) || ["planned", "done"].includes(o.free_drive_state));
+  showTerms({ free });
+  if (org && !free) preview().then((answer) => answer && showTerms({ free, ...answer })).catch(() => {});
   // Individual bought in a store (apex_mine's store, 0064; never a club's
   // grant): Club covers it, and it's cancelled in the store (board O1, v45).
   rpc("apex_mine").then((a) => { $("v-individual").hidden = a?.store !== true; }).catch(() => {});
 }
 
-/// What the page says beside the button: a trial or billed today, and the
-/// renewal terms. `shown` is what the organizer last saw.
-let shown = null;
-/// A new club, and this account's other club had a plan: the note says so.
-/// Any other reason for no trial (another organizer, the region's club)
-/// gets the plain line.
-let hadPlan = false;
-function showTerms({ trial, terms, amount }) {
-  shown = !!trial;
+/// What the page says beside the button: a new club's free first drive (no
+/// card), or Start Club with the card step's terms (Legal 2a), from
+/// org-billing's preview once it answers.
+let free = true;
+function showTerms({ free: isFree, terms, amount }) {
   // The price from plans.js, so a price change follows the runbook in one place; org-billing's when it says.
-  const price = Number.isFinite(amount) ? priceText(amount / 100) : Number.isFinite(BY_TIER.club?.year) ? priceText(BY_TIER.club.year) : "";
-  // A trial: the chip. None: the note, in the chip's place.
-  $("v-trial-chip").hidden = !trial;
-  $("v-trial-note").hidden = !!trial;
-  $("v-trial-note").textContent = trial ? ""
-    : `No free trial${hadPlan ? ", because you've had a Club plan before" : " for this club"}. You'll be billed ${price} today, and you can cancel any time.`;
-  // The price is on the line under it (Chris, 11/16: was "Start Club for $499").
-  $("v-start-go").textContent = trial ? "Start free trial" : "Start Club";
-  $("v-terms").textContent = terms || renewalTerms(BY_TIER.club, trial);
+  const cents = Number.isFinite(amount) ? amount : Number.isFinite(BY_TIER.club?.year) ? Math.round(BY_TIER.club.year * 100) : null;
+  $("v-trial-chip").hidden = true;
+  $("v-trial-note").hidden = false;
+  $("v-trial-note").textContent = isFree ? FREE_DRIVE_WORDS.startLine : FREE_DRIVE_WORDS.none;
+  $("v-start-go").textContent = isFree ? FREE_DRIVE_WORDS.startGo : FREE_DRIVE_WORDS.startClub;
+  $("v-terms").hidden = isFree;
+  $("v-terms").textContent = isFree ? "" : terms || (cents !== null ? clubTerms(cents) : "");
 }
 
 /// Delete this club (0140, through org-billing): asked twice, the second
@@ -612,21 +506,16 @@ async function renderCustom() {
 /// org-billing's word on this club's Checkout: {trial, terms, amount, …}.
 const preview = () => billing({ action: "preview", org_id: org.id, plan: "club", interval: "year" });
 
-/// Words when Checkout would differ from what the page said (Product, 11/11).
-export const TERMS_CHANGED = {
-  today: "No free trial for this club. Check the price below and press again.",
-  trial: (days) => `This club gets a ${days}-day free trial. Check the terms below and press again.`,
-};
-
-async function startTrial() {
+/// Start a club (the last step): made, with its look, then its home and
+/// Welcome when its first drive is free (no card, 0156); otherwise Start
+/// Club's Checkout.
+async function startClub() {
   const say = (t, err = false) => { $("v-start-said").textContent = t; $("v-start-said").classList.toggle("err", err); };
-  // Checkout would differ from what the page said: above the question.
-  const changed = (t) => { $("v-start-changed").textContent = t; $("v-start-changed").hidden = !t; };
-  changed("");
+  $("v-start-changed").hidden = true;
   const name = $("v-name").value.trim();
   if (!name) return say("Add your club's name.");
   $("v-start-go").disabled = true;
-  say("Opening checkout…");
+  say(free ? "Making your club…" : "Opening checkout…");
   try {
     // One club per name typed; Checkout cancelled and tried again keeps it.
     if (!org) {
@@ -637,25 +526,45 @@ async function startTrial() {
       org = { ...org, ...(await rpc("org_update", { p_org_id: org.id, p_patch: { name } })) };
     }
     await saveLook();
-    // Checkout only on the terms the organizer saw: when org-billing says
-    // otherwise, the page says what it will be, and waits for another press.
-    const answer = await preview().catch(() => null);
-    if (answer && !!answer.trial !== shown) {
-      showTerms(answer);
+    if (onFreeDrive(org)) {
+      // Its first drive is free: its home, from the top (no Welcome page or
+      // first steps: Chris, E1, as phase 2).
+      forgetWho();
       say("");
-      changed(answer.trial ? TERMS_CHANGED.trial(trialDays(BY_TIER.club)) : TERMS_CHANGED.today);
-      $("v-start-go").disabled = false;
-      return;
+      await load(org.id);
+      return window.scrollTo(0, 0);
     }
-    // Checkout on this page (Chris, 11/15); Back leaves the club made.
-    const ask = (ui) => billing({ action: "checkout", org_id: org.id, plan: "club", interval: "year", ...(ui ? { ui } : {}) });
-    forgetWho({ paying: true }); // a new club for the bar's menus, once it's paid
-    await openCheckout({ ask, title: `Carve Club for ${org.name}`, terms: $("v-terms").textContent, from: $("v-start-go"), onBack: () => nameTyped() });
+    // None for this club after all (the server's word): Start Club, as said.
+    if (free) { free = false; showTerms({ free }); }
+    await payClub({ from: $("v-start-go"), onBack: () => nameTyped() });
     say("");
   } catch (failure) {
     say(failure.message, true);
     $("v-start-go").disabled = false;
   }
+}
+
+/// Start Club's Checkout on this page (Chris, 11/15): the card step's terms
+/// and button (Legal 2a), from org-billing's preview, following a promo
+/// code. Back leaves the club as it was.
+async function payClub({ from, onBack = () => {} }) {
+  const answer = await preview().catch(() => null);
+  const terms = answer?.terms || (Number.isFinite(BY_TIER.club?.year) ? clubTerms(Math.round(BY_TIER.club.year * 100)) : "");
+  const ask = (ui) => billing({ action: "checkout", org_id: org.id, plan: "club", interval: "year", ...(ui ? { ui } : {}) });
+  forgetWho({ paying: true }); // a new club for the bar's menus, once it's paid
+  await openCheckout({
+    ask, title: `Carve Club for ${org.name}`, terms, from, onBack,
+    payButton: (v) => (Number.isFinite(v.dueCents) ? clubPayButton(v.dueCents) : Number.isFinite(v.priceCents) ? clubPayButton(v.priceCents) : null),
+    termsFor: (v) => (Number.isFinite(v.priceCents) ? clubTerms(v.priceCents, Number.isFinite(v.dueCents) ? v.dueCents : v.priceCents) : null),
+  });
+}
+
+/// Keep planning drives (Chris 12/01, option B): a club with no plan whose
+/// free drive is made asks for Club in a dialog (upgrade-dialog.js), in
+/// place of the inline Start Club box; Upgrade opens Start Club's checkout.
+const needsClub = () => !!org && !onPlan(org) && org.free_drive_state !== "open";
+function upgradeNow() {
+  return askUpgrade({ upgrade: () => payClub({ from: $("v-new"), onBack: () => {} }).catch((failure) => status(failure.message)) });
 }
 
 // ── Club home (O2, O2b) ──
@@ -675,8 +584,21 @@ function renderHome() {
   driveCount = null;
   upcomingCount = null;
   meta();
-  // The trial's quiet meter from orgs_mine at once; billing's word when it has one.
-  trialPanel(plan, trialStatus(org));
+  // The trial's quiet meter from orgs_mine at once; billing's word when it
+  // has one. No plan: its free drive's line, and Start Club once it's done.
+  const paid = onPlan(org);
+  if (paid) trialPanel(plan, trialStatus(org));
+  else {
+    const f = freeDrivePanel(org);
+    $("v-eyebrow").textContent = f.label;
+    $("v-meter").hidden = true;
+    // After the free drive, its line in the panel (spec §7, back with the
+    // dialog, DevOps 12/01): "<drive> was your free drive. Start Club to plan
+    // your next one." and Start Club, opening Keep planning drives.
+    $("v-trial-line").textContent = f.text || f.done;
+    $("v-trial-line").hidden = !(f.text || f.done);
+    $("v-free-start").hidden = !f.done;
+  }
   $("v-pick-row").hidden = orgs.length < 2;
   $("v-pick").replaceChildren(...orgs.map((o) => {
     // One to finish setting up says so (setupOf, who-words.js).
@@ -691,7 +613,7 @@ function renderHome() {
   $("v-empty-new").setAttribute("href", planHref);
   $("v-settings").href = `/club/settings/?org=${encodeURIComponent(org.id)}`;
   // The trial's days left: org-billing's, the owner's to read.
-  if (isOwner(org)) billing({ action: "status", org_id: org.id }).then((s) => { if (s?.trial_ends_at || s?.renews_at) trialPanel(plan, s); }).catch(() => {});
+  if (paid && isOwner(org)) billing({ action: "status", org_id: org.id }).then((s) => { if (s?.trial_ends_at || s?.renews_at) trialPanel(plan, s); }).catch(() => {});
   loadDrives();
   box.load();
 }
@@ -708,6 +630,7 @@ function meta() {
 
 function trialPanel(plan, s) {
   const m = trialMeter(plan, s);
+  $("v-free-start").hidden = true;
   $("v-eyebrow").textContent = m.label;
   $("v-meter").hidden = m.used === null;
   if (m.used !== null) $("v-meter-bar").style.width = `${m.used}%`;
@@ -745,7 +668,6 @@ async function loadDrives() {
   driveCount = upcoming.length + past.length;
   upcomingCount = upcoming.length;
   meta();
-  homeSteps();
   const none = !driveCount;
   $("v-empty").hidden = !none;
   // One Plan a drive: the empty state's, not the band's too (QA, 11/11).
@@ -914,6 +836,8 @@ function more(d) {
   const copy = el("a", "", "Duplicate");
   copy.setAttribute("role", "menuitem");
   copy.href = `/club/drive/?copy=${encodeURIComponent(d.id)}`;
+  // Duplicate is another drive: with the free drive made and no plan, Keep planning drives (Chris 12/01).
+  copy.addEventListener("click", (e) => { if (!needsClub()) return; e.preventDefault(); closeMenus(); upgradeNow(); });
   const gone = el("button", "", "Delete drive");
   gone.type = "button";
   gone.setAttribute("role", "menuitem");
@@ -944,12 +868,20 @@ function closeMenus() {
 }
 
 function wire() {
+  // No plan, its free drive made: another drive asks for Club (0156).
+  $("v-free-start").addEventListener("click", () => upgradeNow());
+  for (const id of ["v-new", "v-empty-new"]) {
+    $(id).addEventListener("click", (e) => {
+      if (!needsClub()) return;
+      e.preventDefault();
+      upgradeNow();
+    });
+  }
   $("v-start-form").addEventListener("submit", (e) => {
     e.preventDefault();
     if (step < 4) { if (!$(`v-next-${step}`).disabled) goStep(step + 1); return; }
-    if (!$("v-start-go").disabled) startTrial();
+    if (!$("v-start-go").disabled) startClub();
   });
-  $("v-getapp-go").addEventListener("click", openGet);
   $("v-delete").addEventListener("click", deleteClub);
   $("v-name").addEventListener("input", nameTyped);
   // Names from the club directory as it's typed (Chris via Product, 11/13).

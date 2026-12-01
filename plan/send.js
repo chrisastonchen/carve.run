@@ -30,10 +30,9 @@ export const CODE_WORDS = {
   not_configured: "Email isn't switched on yet. Nothing was sent.",
 };
 
-/// A code's words for this org: needs_plan offers the trial until the org
-/// or its organizer has had one (the server keeps one each).
-export const whyWords = (why, org) =>
-  why === "needs_plan" && !org?.trial_used ? `${CODE_WORDS.needs_plan} Try either free for 30 days.` : CODE_WORDS[why] || "";
+/// A code's words for this org (no trial to offer since the free first
+/// drive, 0156: a club's first drive is its free one).
+export const whyWords = (why) => CODE_WORDS[why] || "";
 
 /// A Club drive with a pre-run still to come, its route not yet sent to
 /// everyone: the pre-run date, else null.

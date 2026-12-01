@@ -101,7 +101,8 @@ export function dayOf(t) {
 
 /// What the summary and the button say, from Stripe's session:
 /// { trial, trialDays, price, discount: {code, amount} | null, tax, due,
-///   then, button }. tax: null until the address is in.
+///   then, button, priceCents, dueCents }. tax: null until the address is
+/// in; priceCents: the year's price after a promo code, before tax.
 export function summaryOf(s) {
   const trial = s?.recurring?.trial || null;
   const item = s?.lineItems?.[0] || null;
@@ -121,6 +122,12 @@ export function summaryOf(s) {
     due,
     then: trial && next ? `Then ${next} a year${end ? ` from ${end}` : ""}.` : "",
     button: trial ? "Start free trial" : due ? `Subscribe · ${due}` : "Subscribe",
+    // The year's price as it renews: Stripe's next period before tax when it
+    // says (a code that lasts lowers it, a once-only one doesn't; Legal 11/30),
+    // else the price less today's code.
+    priceCents: Number.isFinite(s?.recurring?.dueNext?.subtotal?.minorUnitsAmount) ? s.recurring.dueNext.subtotal.minorUnitsAmount
+      : Number.isFinite(item?.unitAmount?.minorUnitsAmount) ? item.unitAmount.minorUnitsAmount - (disc?.minorUnitsAmount || 0) : null,
+    dueCents: Number.isFinite(s?.total?.total?.minorUnitsAmount) ? s.total.total.minorUnitsAmount : null,
   };
 }
 
@@ -130,8 +137,10 @@ let open = null; // the panel showing: { panel, close }
 /// for this page's own, ask(null) for Stripe's page. title heads the panel;
 /// terms sit under its button; from is the button pressed (focus goes back
 /// to it); onBack runs when the organizer leaves without paying. Throws
-/// org-billing's failure for the page to say.
-export async function openCheckout({ ask, title, terms = "", from = null, onBack = () => {} }) {
+/// org-billing's failure for the page to say. Club's card step (Legal 2a):
+/// payButton(v) and termsFor(v) word the button and the terms from the
+/// session's summary, so a promo code's price is the one said.
+export async function openCheckout({ ask, title, terms = "", from = null, onBack = () => {}, payButton = null, termsFor = null }) {
   const hosted = async () => { const { url } = await ask(null); location.href = url; };
   let answer = null;
   try {
@@ -269,7 +278,9 @@ export async function openCheckout({ ask, title, terms = "", from = null, onBack
     $(".cx-due").textContent = v.due;
     $(".cx-then").textContent = v.then;
     $(".cx-then").hidden = !v.then;
-    $(".cx-go").textContent = busy ? "Processing…" : v.button;
+    $(".cx-go").textContent = busy ? "Processing…" : (!v.trial && payButton?.(v)) || v.button;
+    const said = !v.trial && termsFor?.(v);
+    if (said) { $(".cx-terms").textContent = said; $(".cx-terms").hidden = false; }
     $(".cx-go").disabled = busy || !session?.canConfirm;
     // Applied: the code and Remove in place of the field.
     $(".cx-promo-form").hidden = !!v.discount;
@@ -396,9 +407,11 @@ function build(title, terms) {
           <p class="cx-biz-note">Your business name, and its tax ID where your country has one.</p>
           <div class="cx-tax-el"></div>
         </div>
-        <button type="submit" class="go cx-go" disabled>Start free trial</button>
-        <p class="cx-said" role="alert"></p>
+        <!-- The renewal and refund terms above Pay, and the Terms linked (Legal 12/01, launch 1 item 5). -->
         <p class="cx-terms"></p>
+        <p class="cx-agree">By paying, you agree to the <a href="/terms/" target="_blank" rel="noopener">Terms</a>.</p>
+        <button type="submit" class="go cx-go" disabled>Subscribe</button>
+        <p class="cx-said" role="alert"></p>
       </form>
     </div>`;
   panel.querySelector("#cx-h").textContent = title;

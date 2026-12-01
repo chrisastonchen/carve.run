@@ -120,6 +120,9 @@ export function itemWords(item, { plans = [] } = {}) {
         title: `Your free trial ends ${new Date(data.ends_at).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })}`,
         detail: `${item.org?.name ? `${item.org.name}'s` : "Your"} plan is then billed by the year. Cancel on your club's page before then and nothing is charged.`,
       };
+    // 0156: a club's free drive over, no plan (Product's spec 2, Final).
+    case "free_drive_ended":
+      return { title: "Your free drive is done", detail: "Start Club on your club's page to plan the next drive." };
     default:
       return null;
   }

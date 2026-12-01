@@ -4,9 +4,9 @@
 // Support); this draws it from who-words.js navFor for whoever's looking,
 // signed out too (Plan ▾, Chris 11/12): Plan ▾ and My Clubs ▾ menus,
 // Saved, Upgrade.
-import { SESSION_CHANGED, who, whoHint, whoNow } from "/assets/who.js?v=7f6eff3a19";
+import { SESSION_CHANGED, who, whoHint, whoNow } from "/assets/who.js?v=5486dd454d";
 import { SESSION_KEY } from "/assets/carve-session.js?v=9c9566882f";
-import { currentKey, navFor } from "/assets/who-words.js?v=63b40f62a6";
+import { currentKey, navFor } from "/assets/who-words.js?v=412ae3607a";
 
 const CSS = `
 .bar .links .nav-m { position: relative; display: inline-flex; }

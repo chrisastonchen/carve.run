@@ -1,10 +1,10 @@
 // carve.run/car-clubs/: /club/'s For Clubs intro as a page for search
 // (scripts/club/car_clubs.py). The numbers and the clips as on /club/
-// (club-intro.js). Try Club signs in first, then Start a club; signed in, it
+// (club-intro.js). Start your club signs in first, then Start a club; signed in, it
 // goes straight there. Log in signs in, then the club's home; signed in, it
 // opens /club/.
 
-import { showIntro } from "/assets/club-intro.js?v=602f4ac048";
+import { showIntro } from "/assets/club-intro.js?v=5ad8443176";
 import { signedIn } from "/assets/club-api.js?v=ab5108fda2";
 
 const START = "/club/?start=1";

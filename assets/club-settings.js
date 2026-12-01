@@ -5,10 +5,10 @@
 // Cancel plan is the only change. Billing is the owner's alone.
 
 import { $, billing, myOrgs, rpc, signedIn } from "/assets/club-api.js?v=ab5108fda2";
-import { organizersBox } from "/assets/club-organizers.js?v=19f1a91340";
-import { applyLook } from "/assets/club-look.js?v=5a0ad6b0e5";
-import { billingLine, trialStatus } from "/assets/club-words.js?v=b2e82d803a";
-import { BY_TIER } from "/assets/plans.js?v=a1e99a533b";
+import { organizersBox } from "/assets/club-organizers.js?v=02d9e595e6";
+import { applyLook } from "/assets/club-look.js?v=9d65adf566";
+import { FREE_DRIVE_WORDS, billingLine, freeDrivePanel, onFreeDrive, trialStatus } from "/assets/club-words.js?v=2c43af3238";
+import { BY_TIER } from "/assets/plans.js?v=eef8e362d6";
 
 const status = (text) => { $("cp-status").textContent = text || ""; $("cp-status").hidden = !text; };
 const isOwner = (o) => (typeof o?.owner === "boolean" ? o.owner : o?.role === "admin");
@@ -51,11 +51,13 @@ function renderPlan() {
   const p = BY_TIER[org.tier];
   const on = p?.for === "organizers";
   const owner = isOwner(org);
-  $("s-plan-name").textContent = on ? `${p.name} · ${p.price}` : "No plan yet";
+  // No plan: its free drive (0156), and Start Club any time.
+  const free = !on && onFreeDrive(org) ? freeDrivePanel(org) : null;
+  $("s-plan-name").textContent = on ? `${p.name} · ${p.price}` : free ? FREE_DRIVE_WORDS.eyebrow : "No plan yet";
   // Billing's word, else the trial orgs_mine knows (a trial without Stripe).
-  $("s-plan-line").textContent = on ? billingLine(plan?.trial_ends_at || plan?.renews_at ? plan : trialStatus(org)) : "Try Club free for 30 days.";
+  $("s-plan-line").textContent = on ? billingLine(plan?.trial_ends_at || plan?.renews_at ? plan : trialStatus(org)) : free ? free.text || free.done : "";
   $("s-start").hidden = on || !owner;
-  $("s-start").setAttribute("href", `/club/?org=${encodeURIComponent(org.id)}`);
+  $("s-start").setAttribute("href", `/club/?org=${encodeURIComponent(org.id)}&startclub`);
   $("s-billing").hidden = !on || !owner;
   $("s-cancel").hidden = !on || !owner || !!plan?.cancel_at_period_end;
   $("s-not-owner").hidden = owner;

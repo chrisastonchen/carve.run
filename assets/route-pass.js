@@ -10,7 +10,7 @@
 // Off for now (DRIVE_PASS_UI, Chris 11/10): the page is a plain route page.
 
 import { SUPABASE_KEY, SUPABASE_URL, accessToken } from "/assets/carve-session.js?v=9c9566882f";
-import { dayText } from "/assets/club-words.js?v=b2e82d803a";
+import { dayText } from "/assets/club-words.js?v=2c43af3238";
 import { DRIVE_PASS_UI } from "/plan/club-flags.js?v=5";
 
 const segments = location.pathname.split("/").filter(Boolean);

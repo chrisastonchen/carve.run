@@ -6,7 +6,7 @@
 // else the plan's. A new address gets the invite email (org-invite-send).
 
 import { $, el, inviteSend, rpc } from "/assets/club-api.js?v=ab5108fda2";
-import { BY_TIER } from "/assets/plans.js?v=a1e99a533b";
+import { BY_TIER } from "/assets/plans.js?v=eef8e362d6";
 
 
 /// `p` is the box's id prefix: <p>-list, <p>-h, <p>-add, <p>-full,

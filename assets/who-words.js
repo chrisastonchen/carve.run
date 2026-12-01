@@ -12,13 +12,16 @@
 /// plan is for organizers, or was (`had_plan`, 0090: a lapsed plan still
 /// counts; until 0090, a missing had_plan reads as false). `clubTiers`:
 /// plans.js's tiers with for "organizers".
-export const plansFor = (org, clubTiers) => !!org && org.role !== "member" && (clubTiers.includes(org.tier) || org.had_plan === true);
+export const plansFor = (org, clubTiers) => !!org && org.role !== "member" &&
+  (clubTiers.includes(org.tier) || org.had_plan === true || FREE_STATES.includes(org.free_drive_state));
+/// A club on its free drive, to make, ahead or done (0156): its organizers' as a plan's.
+const FREE_STATES = ["open", "planned", "done"];
 
 const DAY = 86_400_000;
 /// A club's plan in My Clubs ▾ (board N5): "Club · trial, 24 days left",
 /// "Club", or "Club · plan ended".
 export function clubNote(org, clubTiers = ["club", "group"], now = Date.now()) {
-  if (!clubTiers.includes(org?.tier)) return org?.had_plan === true ? "Club · plan ended" : "";
+  if (!clubTiers.includes(org?.tier)) return org?.had_plan === true ? "Club · plan ended" : FREE_STATES.includes(org?.free_drive_state) ? "Free drive" : "";
   const ends = org.trial_ends_at ? Date.parse(org.trial_ends_at) : NaN;
   if (Number.isFinite(ends) && ends > now) {
     const left = Math.max(1, Math.ceil((ends - now) / DAY));
@@ -43,10 +46,12 @@ export function stateOf({ signedIn, orgs = [], apex = null, clubTiers = ["club",
 
 /// A club made with no plan yet (Checkout left before paying; Chris, 11/24:
 /// a club's organizer had no way back to it): no plan, no trial, never had
-/// one. My Clubs ▾ lists it with Finish setup, to its Start.
+/// one, and no free drive to have (0156: one with its free drive, to make,
+/// ahead or done, is set up). My Clubs ▾ lists it with Finish setup, to its Start.
 export const FINISH_SETUP = "Finish setup";
 export const unfinished = (org, clubTiers = ["club", "group"]) =>
-  !!org && org.role !== "member" && !plansFor(org, clubTiers) && (org.tier ?? "none") === "none" && !org.trial_ends_at;
+  !!org && org.role !== "member" && !plansFor(org, clubTiers) && (org.tier ?? "none") === "none" && !org.trial_ends_at &&
+  !["open", "planned", "done"].includes(org.free_drive_state);
 export const setupOf = (orgs = [], clubTiers = ["club", "group"]) =>
   (orgs || []).filter((o) => unfinished(o, clubTiers)).map((o) => ({ id: o.id, name: o.name || "", note: FINISH_SETUP }))
     .sort((a, b) => a.name.localeCompare(b.name));
