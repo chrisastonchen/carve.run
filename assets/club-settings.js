@@ -9,6 +9,9 @@ import { organizersBox } from "/assets/club-organizers.js?v=02d9e595e6";
 import { applyLook } from "/assets/club-look.js?v=9d65adf566";
 import { FREE_DRIVE_WORDS, billingLine, freeDrivePanel, onFreeDrive, trialStatus } from "/assets/club-words.js?v=2c43af3238";
 import { BY_TIER } from "/assets/plans.js?v=eef8e362d6";
+import { clubDeleteWords } from "/assets/club-words.js?v=2c43af3238";
+import { confirmClubDelete } from "/assets/drive-delete.js?v=b621e64321";
+import { forgetWho } from "/assets/who.js?v=5486dd454d";
 
 const status = (text) => { $("cp-status").textContent = text || ""; $("cp-status").hidden = !text; };
 const isOwner = (o) => (typeof o?.owner === "boolean" ? o.owner : o?.role === "admin");
@@ -61,6 +64,10 @@ function renderPlan() {
   $("s-billing").hidden = !on || !owner;
   $("s-cancel").hidden = !on || !owner || !!plan?.cancel_at_period_end;
   $("s-not-owner").hidden = owner;
+  // Delete this club: the owner's, never on a plan (org-billing refuses one that had a plan or a trial), and no drives.
+  const plain = !on && !org.trial_ends_at && !org.had_plan;
+  $("s-delete").hidden = true;
+  if (owner && plain) rpc("org_drives", { p_org_id: org.id }).then((d) => { $("s-delete").hidden = !(Array.isArray(d) && d.length === 0); }).catch(() => {});
   $("s-not-owner").textContent = "Only the club's owner can change the plan and billing.";
 }
 
@@ -89,6 +96,18 @@ function wire() {
     }
   });
   for (const id of ["s-card", "s-invoices", "s-cancel"]) $(id).addEventListener("click", () => portal($(id)));
+  $("s-delete").addEventListener("click", deleteClub);
 }
 
 if (typeof document !== "undefined" && $("s-page")) start();
+
+/// Delete this club (0140; Club home's Start a club had it, 11/25): asked twice, the second saying
+/// how many other organizers go with it; then Club home, without the club.
+async function deleteClub() {
+  const members = await rpc("org_members", { p_org_id: org.id }).catch(() => null);
+  const others = (members?.members || []).filter((m) => !m.owner).length;
+  const gone = await confirmClubDelete(clubDeleteWords(org.name, 0, others), () => billing({ action: "delete", org_id: org.id }));
+  if (!gone) return;
+  forgetWho();
+  location.href = "/club/";
+}

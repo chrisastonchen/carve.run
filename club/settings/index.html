@@ -143,6 +143,9 @@
         <div class="o-row"><button type="button" class="go ghost" id="s-card">Update card</button><button type="button" class="go ghost" id="s-invoices">Invoices</button></div>
       </section>
       <button type="button" class="textlink cv-cancel" id="s-cancel">Cancel plan</button>
+      <!-- Delete this club (0140, 0156): the owner's, a club never on a plan with no drives, asked twice (drive-delete.js).
+           Start a club had it (aab1e84e50); since the free first drive a new club never shows Start, so it lives here (DevOps 12/01). -->
+      <button type="button" class="textlink cv-cancel" id="s-delete" hidden>Delete this club</button>
       <p class="cp-note" id="s-plan-said" role="status" aria-live="polite"></p>
     </div>
   </div>
@@ -167,6 +170,6 @@
 
 <script src="/assets/carve-site.js?v=f28c7459b6" defer></script>
 <script type="module" src="/assets/site-bar.js?v=58f310423c"></script>
-<script type="module" src="/assets/club-settings.js?v=e2fb84e6e6"></script>
+<script type="module" src="/assets/club-settings.js?v=18df9a71d7"></script>
 </body>
 </html>
