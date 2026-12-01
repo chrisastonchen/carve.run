@@ -8,7 +8,7 @@
 
 import { el } from "/assets/club-api.js?v=ab5108fda2";
 import { BY_TIER } from "/assets/plans.js?v=eef8e362d6";
-import { UPGRADE_WORDS, priceText } from "/assets/club-words.js?v=2c43af3238";
+import { UPGRADE_WORDS, priceText } from "/assets/club-words.js?v=f96b9714cd";
 
 const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 
@@ -28,7 +28,9 @@ export function askUpgrade({ upgrade }) {
   band.append(x, el("span", "up-eyebrow", UPGRADE_WORDS.eyebrow), h);
   const price = el("p", "up-price");
   const year = BY_TIER.club?.year;
-  price.append(el("span", "up-fig num", Number.isFinite(year) ? priceText(year) : ""), el("span", "", UPGRADE_WORDS.perYear));
+  // "US $499" "a year" (Legal 2H.2, as checkout says it), and the renewal line under it.
+  price.append(el("span", "up-fig num", Number.isFinite(year) ? `US ${priceText(year)}` : ""), el("span", "", UPGRADE_WORDS.perYear));
+  const renews = el("p", "up-renews", UPGRADE_WORDS.renews);
   const list = el("ul", "club-all up-list");
   list.innerHTML = UPGRADE_WORDS.features.map((f) => `<li>${CHECK}<b></b></li>`).join("");
   [...list.querySelectorAll("b")].forEach((b, i) => { b.textContent = UPGRADE_WORDS.features[i]; });
@@ -36,7 +38,7 @@ export function askUpgrade({ upgrade }) {
   go.type = "button";
   const later = el("button", "textlink up-later", UPGRADE_WORDS.later);
   later.type = "button";
-  dlg.append(band, price, el("p", "up-body", UPGRADE_WORDS.body), list, go, later);
+  dlg.append(band, price, renews, el("p", "up-body", UPGRADE_WORDS.body), list, go, later);
   document.body.append(dlg);
   return new Promise((resolve) => {
     const close = () => { if (dlg.open) dlg.close(); };

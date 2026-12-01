@@ -449,3 +449,4 @@ html.club-look.club-light .sheet a.sheet-app { background: #0E1210; color: #fff;
   .club-all.up-list { grid-template-columns: 1fr; }
 }
 .cd-trial .cd-free-go { align-self: flex-start; margin-top: 4px; }
+.up-dlg .up-renews { margin: -8px 0 0; font-size: 13px; color: #A3ACA6; }

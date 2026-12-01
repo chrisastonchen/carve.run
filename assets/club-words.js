@@ -662,6 +662,8 @@ export const UPGRADE_WORDS = {
   eyebrow: "Carve Club",
   heading: "Keep planning drives",
   perYear: "a year",
+  /// Under the price (Legal 2H.2: the checkout's Legal 2a sentence).
+  renews: "Renews each year until the club's owner cancels.",
   body: "To continue planning drives, upgrade to Carve Club. Here's what you get:",
   features: [
     "A link and QR code for each day",

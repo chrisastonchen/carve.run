@@ -6,18 +6,18 @@
 // settings. No price here, and no member or driver lists.
 
 import { $, billing, el, inviteSend, myOrgs, publicRpc, rpc, select, sessionEmail, sessionUserId, signedIn } from "/assets/club-api.js?v=ab5108fda2";
-import { FREE_DRIVE_WORDS, clubPayButton, clubTerms, clubTitle, lookSrc, clubDeleteWords, freeDrivePanel, initials, nextCard, onFreeDrive, planCards, priceText, rowLine, shapeSvg, splitHome, statusChip, trialMeter, trialStatus } from "/assets/club-words.js?v=2c43af3238";
-import { askUpgrade } from "/assets/upgrade-dialog.js?v=b2b23a6455";
+import { FREE_DRIVE_WORDS, clubPayButton, clubTerms, clubTitle, lookSrc, clubDeleteWords, freeDrivePanel, initials, nextCard, onFreeDrive, planCards, priceText, rowLine, shapeSvg, splitHome, statusChip, trialMeter, trialStatus } from "/assets/club-words.js?v=f96b9714cd";
+import { askUpgrade } from "/assets/upgrade-dialog.js?v=615596c08e";
 import { coverInto } from "/assets/cover.js?v=2aaf1a8688";
 import { confirmClubDelete, confirmDelete } from "/assets/drive-delete.js?v=b621e64321";
 import { organizersBox } from "/assets/club-organizers.js?v=02d9e595e6";
 import { FINISH_SETUP, unfinished } from "/assets/who-words.js?v=412ae3607a";
-import { hideIntro, showIntro } from "/assets/club-intro.js?v=5ad8443176";
+import { hideIntro, showIntro } from "/assets/club-intro.js?v=dc8a5fe272";
 import { forgetWho } from "/assets/who.js?v=5486dd454d";
 import { BY_TIER, PLANS } from "/assets/plans.js?v=eef8e362d6";
 import { listMatch, loadDirectory, wireNames } from "/assets/club-names.js?v=72347666d4";
-import { applyLook, coverOf, logoInto } from "/assets/club-look.js?v=9d65adf566";
-import { drawColor, drawCover, drawLogo, drawPreview, picker } from "/assets/club-look-edit.js?v=a73c73ce51";
+import { applyLook, coverOf, logoInto } from "/assets/club-look.js?v=54ab9f9b02";
+import { drawColor, drawCover, drawLogo, drawPreview, picker } from "/assets/club-look-edit.js?v=240ef9392f";
 import { openCheckout, payingEntry, tidyReturn } from "/assets/club-checkout.js?v=f1cd51efd5";
 
 const status = (text) => { $("cp-status").textContent = text || ""; $("cp-status").hidden = !text; };

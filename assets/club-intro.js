@@ -5,7 +5,7 @@
 // inline; the posters alone for reduced motion or Save-Data.
 
 import { BY_TIER } from "/assets/plans.js?v=eef8e362d6";
-import { FREE_DRIVE_WORDS, priceText } from "/assets/club-words.js?v=2c43af3238";
+import { FREE_DRIVE_WORDS, priceText } from "/assets/club-words.js?v=f96b9714cd";
 
 const $ = (id) => document.getElementById(id);
 

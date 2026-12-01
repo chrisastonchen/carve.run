@@ -6,10 +6,10 @@
 
 import { $, billing, myOrgs, rpc, signedIn } from "/assets/club-api.js?v=ab5108fda2";
 import { organizersBox } from "/assets/club-organizers.js?v=02d9e595e6";
-import { applyLook } from "/assets/club-look.js?v=9d65adf566";
-import { FREE_DRIVE_WORDS, billingLine, freeDrivePanel, onFreeDrive, trialStatus } from "/assets/club-words.js?v=2c43af3238";
+import { applyLook } from "/assets/club-look.js?v=54ab9f9b02";
+import { FREE_DRIVE_WORDS, billingLine, freeDrivePanel, onFreeDrive, trialStatus } from "/assets/club-words.js?v=f96b9714cd";
 import { BY_TIER } from "/assets/plans.js?v=eef8e362d6";
-import { clubDeleteWords } from "/assets/club-words.js?v=2c43af3238";
+import { clubDeleteWords } from "/assets/club-words.js?v=f96b9714cd";
 import { confirmClubDelete } from "/assets/drive-delete.js?v=b621e64321";
 import { forgetWho } from "/assets/who.js?v=5486dd454d";
 

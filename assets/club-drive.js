@@ -17,16 +17,16 @@
 
 import { routeCopy, newShareToken } from "/plan/route-wire.js?v=8";
 import { $, el, insert, myOrgs, rpc, select, sessionUserId, signedIn } from "/assets/club-api.js?v=ab5108fda2";
-import { applyLook, coverOf, logoInto } from "/assets/club-look.js?v=9d65adf566";
-import { renderAlbum } from "/assets/drive-album.js?v=35a4aba801";
+import { applyLook, coverOf, logoInto } from "/assets/club-look.js?v=54ab9f9b02";
+import { renderAlbum } from "/assets/drive-album.js?v=d993a1db34";
 import { ALBUM_UI } from "/plan/club-flags.js?v=5";
 import { uploadPhoto } from "/assets/photo-upload.js?v=c7b700d355";
 import { BY_TIER } from "/assets/plans.js?v=eef8e362d6";
 import { confirmDelete, confirmRemove } from "/assets/drive-delete.js?v=b621e64321";
 import { timeSelects } from "/assets/club-time.js?v=02f4200f94";
-import { openImport, renderBoard } from "/assets/run-groups.js?v=93285e1390";
+import { openImport, renderBoard } from "/assets/run-groups.js?v=2b781f0b28";
 import { MOST_GROUPS, REFUSAL, boardLine, groupsDown, groupsText, groupsUp } from "/assets/run-groups-words.js?v=97350e9980";
-import { FREE_DRIVE, FREE_DRIVE_WORDS, priceText, DEFAULT_MEET, TIME_MISSING, addDays, apexWindow, datesText, dayWhenProblem, inDays, zoneNow, leaveAfter, libraryParts, libraryRows, meetLeave, prerunDefault, dayText, blankPattern, formProblemAt, routeFacts, shapeSvg, statusChip, timeText, updatedAgo, clubTitle, lookSrc } from "/assets/club-words.js?v=2c43af3238";
+import { FREE_DRIVE, FREE_DRIVE_WORDS, priceText, DEFAULT_MEET, TIME_MISSING, addDays, apexWindow, datesText, dayWhenProblem, inDays, zoneNow, leaveAfter, libraryParts, libraryRows, meetLeave, prerunDefault, dayText, blankPattern, formProblemAt, routeFacts, shapeSvg, statusChip, timeText, updatedAgo, clubTitle, lookSrc } from "/assets/club-words.js?v=f96b9714cd";
 
 const q = new URLSearchParams(location.search);
 const status = (text) => { $("cp-status").textContent = text || ""; $("cp-status").hidden = !text; };
