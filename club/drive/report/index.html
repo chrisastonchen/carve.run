@@ -99,7 +99,7 @@
     <button type="button" class="go" id="o-signin-go">Sign in</button>
   </section>
 
-  <!-- The pre-drive report (O6b; 0101): the crew's reviews and planned against actual times, a day at a time; Update stop timers. Organizers only. club-report.js. -->
+  <!-- The pre-drive report (O6b; 0101): the crew's reviews, a day at a time (no stop times since 0193). Organizers only. club-report.js. -->
   <div class="cv-report" id="r-page" hidden>
     <a class="cv-back" id="r-back" href="/club/">‹ The drive</a>
     <div class="cv-head-words">
@@ -116,29 +116,6 @@
       <ul class="r-reviews" id="r-reviews"></ul>
     </section>
 
-    <section class="cv-box r-sect" aria-labelledby="r-times-h">
-      <h2 class="cv-day-h" id="r-times-h">Times</h2>
-      <p class="cp-note r-err" id="r-times-err" role="alert" hidden>Couldn't load the times. <button type="button" class="textlink" id="r-times-retry">Try again</button></p>
-      <p class="cp-note" id="r-times-none" hidden>No times yet. They come in as your crew drives the route with Carve.</p>
-      <div class="r-table-box" id="r-table-box" hidden>
-        <table class="r-table">
-          <thead><tr><th scope="col">Leg or stop</th><th scope="col">Planned</th><th scope="col">Pre-drive</th><th scope="col">Difference</th></tr></thead>
-          <tbody id="r-rows"></tbody>
-          <tfoot id="r-total"></tfoot>
-        </table>
-      </div>
-      <div class="r-earlier-list" id="r-earlier"></div>
-      <p class="cp-note r-small" id="r-times-note" hidden>Each time is the middle of your crew's times. Nobody's own times are shown.</p>
-      <div class="r-timers" id="r-timers" hidden>
-        <button type="button" class="go ghost" id="r-timers-go">Update stop timers</button>
-        <div class="cv-confirm" id="r-timers-box" hidden>
-          <p class="o-strong" id="r-timers-ask"></p>
-          <ul class="r-changes" id="r-changes"></ul>
-          <div class="o-row"><button type="button" class="go" id="r-timers-yes">Update timers</button><button type="button" class="textlink" id="r-timers-no">Keep them</button></div>
-        </div>
-        <p class="cp-note" id="r-timers-said" role="status" aria-live="polite"></p>
-      </div>
-    </section>
   </div>
 </main>
 
@@ -161,6 +138,6 @@
 
 <script src="/assets/carve-site.js?v=b2a5f843c1" defer></script>
 <script type="module" src="/assets/site-bar.js?v=aa5bb39b01"></script>
-<script type="module" src="/assets/club-report.js?v=6cee48f84c"></script>
+<script type="module" src="/assets/club-report.js?v=d41115981b"></script>
 </body>
 </html>
