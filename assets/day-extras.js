@@ -11,7 +11,7 @@ import {
   alertRows, catalogRoads, catalogRows, clock, daysAhead, degrees, forecastChanges, fractionOf, hazardRows, hourlyRows,
   label, nearest, ordered, shows, stretches, units, zonedInstant,
 } from "/assets/day-words.js?v=fa3c08a5f0";
-import { dayHeadline } from "/assets/club-words.js?v=f96b9714cd";
+import { dayHeadline } from "/assets/club-words.js?v=d35910ea83";
 import { ALBUM_UI, ROUTE_APEX_UI } from "/plan/club-flags.js?v=5";
 
 // The token as /r/ reads it (carve.run/<token>, /r/<token>, /r/?t=), or ?k=.
@@ -162,7 +162,7 @@ async function drawAlbum() {
   sec.append(head, body, file);
   const links = scroll.querySelector(".rv-links");
   if (links) links.before(sec); else scroll.append(sec);
-  const { renderAlbum } = await import("/assets/drive-album.js?v=d993a1db34");
+  const { renderAlbum } = await import("/assets/drive-album.js?v=5e3c7d554b");
   await renderAlbum({ box: body, add, file, where: { token }, onState: drawAbout });
   if (!body.childElementCount) sec.remove();
 }
@@ -186,7 +186,7 @@ async function start() {
   drawHeadline(drive);
   drawAlbum().catch(() => {});
   // Apex on this route, free from the club (board A1), when it's switched on.
-  if (ROUTE_APEX_UI) import("/assets/apex-card.js?v=1d9333c2c9").then((m) => m.drawApexCard(token, drive.time_zone)).catch(() => {});
+  if (ROUTE_APEX_UI) import("/assets/apex-card.js?v=912db248ea").then((m) => m.drawApexCard(token, drive.time_zone)).catch(() => {});
   const zone = drive.time_zone || "UTC";
   const ahead = daysAhead(drive.day_date, zone);
   const what = shows(ahead);

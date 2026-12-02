@@ -63,7 +63,7 @@ export const FREE_DRIVE_WORDS = {
   startLine: "Your club's first drive is free. No card needed.",
   startGo: "Start your club",
   // A new club with none to have (its organizers had one, or a plan): above Start Club's terms.
-  none: "No free drive for this club, because you've had one or a Club plan before.",
+  none: "You've used your free drive on another club already.",
   // The notice (0156's free_drive_ended), to the owner and organizers.
   endedTitle: "Your free drive is done",
   endedLine: "Start Club on your club's page to plan the next drive.",

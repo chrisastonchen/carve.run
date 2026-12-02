@@ -7,7 +7,7 @@
 // signed in can report one, as route photos.
 import { el, publicRpc, rpc, sessionUserId, signedIn, WORDS } from "/assets/club-api.js?v=ab5108fda2";
 import { removePhoto, uploadPhoto } from "/assets/photo-upload.js?v=c7b700d355";
-import { albumWords } from "/assets/club-words.js?v=f96b9714cd";
+import { albumWords } from "/assets/club-words.js?v=d35910ea83";
 
 /// Draws the album into `box`, with `add` (a button) and `file` (a file
 /// input) wired. `where`: { driveId } for organizers, { token } for a link.
