@@ -46,8 +46,21 @@
 
   // The page, as the site counts it: a share link's token is a route's
   // identity, so every share page counts as /r/.
-  var path = location.pathname || "/";
-  if (/^\/r\//.test(path) || /^\/[0-9A-Za-z]{10}$/.test(path) || /^\/[0-9a-f]{32}$/.test(path)) path = "/r/";
+  // fold:start (site-path-fold.test.mjs). Every page whose address is a token
+  // counts by its kind, never by the token (DevOps 12/01): a drive's or club's
+  // link (the Worker's LINK_PAGE), Going? / Your drive / Stop emails (its
+  // CLUB_PAGE) and an event's page (/e/<id>).
+  function foldPath(p) {
+    p = String(p || "/");
+    if (/^\/r\//.test(p) || /^\/[0-9A-Za-z]{10}$/.test(p) || /^\/[0-9a-f]{32}$/.test(p)) return "/r/";
+    if (/^\/drive\/[2-9a-km-np-zA-HJ-NP-Z]{12}\/?$/.test(p)) return "/drive/";
+    if (/^\/club\/[2-9a-km-np-zA-HJ-NP-Z]{12}\/?$/.test(p)) return "/club/view/";
+    if (/^\/[adu]\/(test|[A-Za-z0-9_-]{6,64})\/?$/.test(p)) return p.slice(0, 3);
+    if (/^\/e\/[A-Za-z0-9]{4,16}\/?$/.test(p)) return "/e/";
+    return p;
+  }
+  // fold:end
+  var path = foldPath(location.pathname || "/");
 
   var kind = path === "/" ? "home" : path === "/r/" ? "share" : /^\/drives\//.test(path) ? "drive" : /^\/plan\//.test(path) ? "plan" : "";
   var pageTag = kind ? "site-" + kind : "site";
@@ -92,6 +105,8 @@
   // The page the visit began on (the counted path, so a share page is /r/),
   // kept with the campaign for the goals below.
   if (!visit.landing) visit.landing = path;
+  // A landing kept in this tab before the fold above (12/01) is folded too.
+  visit.landing = foldPath(visit.landing);
   safe(function () { sessionStorage.setItem(STORE_KEY, JSON.stringify(visit)); });
 
   var ct = visit.ct
