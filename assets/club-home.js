@@ -322,8 +322,9 @@ async function load(prefer) {
   // make, ahead or done; 0156); otherwise, start one (or start its plan).
   const home = !!org && (onPlan(org) || onFreeDrive(org));
   const login = new URLSearchParams(location.search).has("login");
-  // No club at all, and not here to add one or after Log in: For Clubs first.
-  if (!org && !adding && !login && !introSeen) {
+  // No club at all, and not here to add one or after Log in: For Clubs first. Opened from the app's
+  // Start a club (?app=1): straight to Start a club, signed in by the hand-off (Chris 12/02, via App Dev).
+  if (!org && !adding && !login && !fromApp() && !introSeen) {
     introSeen = true;
     $("v-start").hidden = true;
     $("v-home").hidden = true;
