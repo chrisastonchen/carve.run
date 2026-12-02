@@ -6,18 +6,18 @@
 // settings. No price here, and no member or driver lists.
 
 import { $, billing, el, inviteSend, myOrgs, publicRpc, rpc, select, sessionEmail, sessionUserId, signedIn } from "/assets/club-api.js?v=ab5108fda2";
-import { FREE_DRIVE_WORDS, clubPayButton, clubTerms, clubTitle, lookSrc, clubDeleteWords, freeDrivePanel, initials, nextCard, onFreeDrive, planCards, priceText, rowLine, shapeSvg, splitHome, statusChip, trialMeter, trialStatus } from "/assets/club-words.js?v=d35910ea83";
-import { askUpgrade } from "/assets/upgrade-dialog.js?v=2a6abe696d";
+import { FREE_DRIVE_WORDS, clubPayButton, clubTerms, clubTitle, lookSrc, clubDeleteWords, freeDrivePanel, initials, nextCard, onFreeDrive, planCards, priceText, rowLine, shapeSvg, splitHome, statusChip, trialMeter, trialStatus } from "/assets/club-words.js?v=f1fe19520d";
+import { askUpgrade } from "/assets/upgrade-dialog.js?v=bf4843fc53";
 import { coverInto } from "/assets/cover.js?v=2aaf1a8688";
 import { confirmClubDelete, confirmDelete } from "/assets/drive-delete.js?v=b621e64321";
 import { organizersBox } from "/assets/club-organizers.js?v=02d9e595e6";
 import { FINISH_SETUP, unfinished } from "/assets/who-words.js?v=412ae3607a";
-import { hideIntro, showIntro } from "/assets/club-intro.js?v=3138fe7daa";
+import { hideIntro, showIntro } from "/assets/club-intro.js?v=04dfbd8c18";
 import { forgetWho } from "/assets/who.js?v=5486dd454d";
 import { BY_TIER, PLANS } from "/assets/plans.js?v=eef8e362d6";
 import { listMatch, loadDirectory, wireNames } from "/assets/club-names.js?v=72347666d4";
-import { applyLook, coverOf, logoInto } from "/assets/club-look.js?v=2c3e1d7b69";
-import { drawColor, drawCover, drawLogo, drawPreview, picker } from "/assets/club-look-edit.js?v=7fd759e738";
+import { applyLook, coverOf, logoInto } from "/assets/club-look.js?v=858994b899";
+import { drawColor, drawCover, drawLogo, drawPreview, picker } from "/assets/club-look-edit.js?v=8eb67b1f12";
 import { openCheckout, payingEntry, tidyReturn } from "/assets/club-checkout.js?v=f1cd51efd5";
 
 const status = (text) => { $("cp-status").textContent = text || ""; $("cp-status").hidden = !text; };
@@ -258,12 +258,30 @@ async function start() {
   if (fromStripe || payingEntry()) {
     await settlePaid();
     if (!fromStripe) try { history.replaceState(null, "", location.href); } catch {}
+    // Opened from the app: the club on its plan, back to the app's Club home.
+    const paid = new URLSearchParams(location.search).get("org");
+    if (paid && onPlan(orgs.find((o) => o.id === paid)) && backToApp(paid)) return;
   }
   await load();
   showMyInvites();
 }
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+/// Opened from the app's Club tab (?app=1; App Dev and Product, 12/01): the
+/// club start's end goes back to the app, carve://club/started?org=<id>,
+/// which the app's overlay (ASWebAuthenticationSession, Chrome's Auth Tab)
+/// takes quietly and closes on. club/index.html's first script keeps the
+/// flag for this tab (sessionStorage), through sign-in and Stripe's return.
+/// A normal browser: no flag, the club's home as before.
+const APP_FLAG = "carve.club.from-app";
+const fromApp = () => { try { return sessionStorage.getItem(APP_FLAG) === "1"; } catch { return false; } };
+function backToApp(id) {
+  if (!id || !fromApp()) return false;
+  try { sessionStorage.removeItem(APP_FLAG); } catch {}
+  location.href = `carve://club/started?org=${encodeURIComponent(id)}`;
+  return true;
+}
+
 /// "Finishing your payment…" and nothing to press while Stripe's word
 /// reaches the club (the webhook, usually seconds); done once it's on its
 /// plan. After a minute org-billing asks Stripe: a plan there, the wait goes
@@ -340,11 +358,6 @@ async function load(prefer) {
 function renderStart() {
   // The plan on top (O1 redesign, Chris 11/12): its name and price, and
   // what it has in one plain row, from plans.js.
-  const club = planCards(PLANS)[0];
-  if (club) {
-    $("v-price").textContent = `Carve ${club.name} · ${club.price}`;
-    $("v-perks").textContent = ["Offline navigation", ...club.lines].join(" · ");
-  }
   // A club made already, with no plan yet (Checkout left): its name stays.
   if (org && !$("v-name").value) $("v-name").value = org.name;
   // Finishing setup: the look it has; the list match asked again at Next.
@@ -377,9 +390,10 @@ let free = true;
 function showTerms({ free: isFree, terms, amount }) {
   // The price from plans.js, so a price change follows the runbook in one place; org-billing's when it says.
   const cents = Number.isFinite(amount) ? amount : Number.isFinite(BY_TIER.club?.year) ? Math.round(BY_TIER.club.year * 100) : null;
-  $("v-trial-chip").hidden = true;
   $("v-trial-note").hidden = false;
-  $("v-trial-note").textContent = isFree ? FREE_DRIVE_WORDS.startLine : FREE_DRIVE_WORDS.none;
+  // One line (Chris 12/01): the free first drive, then the price; a club that can't have one, the price and why.
+  const price = cents !== null ? priceText(cents / 100) : "";
+  $("v-trial-note").textContent = isFree ? FREE_DRIVE_WORDS.startHeadLine(price) : `${price ? `Carve Club is ${price} a year. ` : ""}${FREE_DRIVE_WORDS.none}`;
   $("v-start-go").textContent = isFree ? FREE_DRIVE_WORDS.startGo : FREE_DRIVE_WORDS.startClub;
   $("v-terms").hidden = isFree;
   $("v-terms").textContent = isFree ? "" : terms || (cents !== null ? clubTerms(cents) : "");
@@ -441,6 +455,9 @@ async function goStep(n) {
   else $("v-name").focus({ preventScroll: true });
 }
 function drawStep() {
+  // The color chosen paints the steps as it will the club's pages (Chris 12/01, as phase 2): the preview's
+  // first-letter tile and Start your club, ink by the color (dark on light fills, white on dark).
+  applyLook({ color: look.color });
   const name = $("v-name").value.trim();
   const preview = { name, club_name: link?.region_id ? link.club_name : null, region_name: link?.region_id ? link.region_name : null };
   if (step === 2) drawLogo($("v-logo-opts"), look, { name, listLogo: link?.logo_url, uploaded: look.uploadedLogo, pick: pickLook, change: drawStep });
@@ -531,6 +548,8 @@ async function startClub() {
       // first steps: Chris, E1, as phase 2).
       forgetWho();
       say("");
+      // Opened from the app: the club made, back to the app's Club home.
+      if (backToApp(org.id)) return;
       await load(org.id);
       return window.scrollTo(0, 0);
     }

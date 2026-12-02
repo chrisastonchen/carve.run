@@ -112,6 +112,8 @@
 .cv-rows .cv-who { flex: 1; min-width: 0; }
 .cv-remove { font-size: 14.5px; }
 .cv-cancel { color: var(--ink-3) !important; }
+/* Club settings' Cancel plan and Delete this club line up with the cards' contents, not flush at the edge (Chris 12/01). */
+.cv-settings .cv-cancel { margin-left: 16px; margin-right: 16px; }
 @media (max-width: 860px) {
   .cv-settings { grid-template-columns: 1fr; }
   .cv-nav { position: static; flex-direction: row; flex-wrap: wrap; gap: 6px 16px; }

@@ -4058,7 +4058,7 @@ function renderWho() {
   // "No account until you save" is for guests.
   if (signedIn) $("join").hidden = true;
   if (!signedIn) return;
-  import("/assets/notify-bell.js?v=fefd36fa77").then((m) => m.mountBell()).catch(() => {});
+  import("/assets/notify-bell.js?v=0781867a35").then((m) => m.mountBell()).catch(() => {});
   $("who-name").textContent = profile?.username || session.user.email?.split("@")[0] || "Account";
   const avatar = $("avatar");
   const url = profile?.avatar_url;

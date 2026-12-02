@@ -8,7 +8,7 @@
 
 import { el } from "/assets/club-api.js?v=ab5108fda2";
 import { BY_TIER } from "/assets/plans.js?v=eef8e362d6";
-import { UPGRADE_WORDS, priceText } from "/assets/club-words.js?v=d35910ea83";
+import { UPGRADE_WORDS, priceText } from "/assets/club-words.js?v=f1fe19520d";
 
 const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 

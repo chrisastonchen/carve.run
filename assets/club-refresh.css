@@ -450,3 +450,9 @@ html.club-look.club-light .sheet a.sheet-app { background: #0E1210; color: #fff;
 }
 .cd-trial .cd-free-go { align-self: flex-start; margin-top: 4px; }
 .up-dlg .up-renews { margin: -8px 0 0; font-size: 13px; color: #A3ACA6; }
+/* Twelve swatches wrap. */
+.lk-sws { flex-wrap: wrap; }
+/* The chosen color on every control of Start a club's steps (Chris 12/01; as phase 2), as on the club's pages. */
+html.club-look .cv-o1 .o1-go:not(:disabled) { background: var(--club); color: var(--club-ink); }
+html.club-look .cv-o1 .o1-back, html.club-look .cv-o1 .textlink { color: var(--club-text); }
+html.club-look .cv-o1 .o1-n { color: var(--club-text); }

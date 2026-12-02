@@ -55,18 +55,20 @@ export const FREE_DRIVE_WORDS = {
   eyebrow: "Free drive",
   open: "Your first drive is free. No card needed.",
   planned: (name, dates) => `Free drive: ${name}, ${dates}. No card needed.`,
-  done: (name) => `${name} was your free drive. Start Club to plan your next one.`,
-  next: (price) => `Your first drive is free. To plan another, start Club: ${price} a year.`,
-  limits: "Your free drive can be up to 4 days, starting within 180 days. For more, start Club.",
+  done: (name) => `${name} was your free drive. Upgrade to plan your next one.`,
+  next: (price) => `Your first drive is free. To plan another, upgrade to Club: ${price} a year.`,
+  limits: "Your free drive can be up to 4 days, starting within 180 days. For more, upgrade to Club.",
   startClub: "Start Club",
   // Start a club, no card: the line in the trial chip's place, and the button.
   startLine: "Your club's first drive is free. No card needed.",
+  /// Start a club's one line (Chris 12/01): the price from plans.js or org-billing.
+  startHeadLine: (price) => (price ? `Your first club drive is free. Then, ${price} a year. No card needed today.` : "Your first club drive is free. No card needed today."),
   startGo: "Start your club",
   // A new club with none to have (its organizers had one, or a plan): above Start Club's terms.
   none: "You've used your free drive on another club already.",
   // The notice (0156's free_drive_ended), to the owner and organizers.
   endedTitle: "Your free drive is done",
-  endedLine: "Start Club on your club's page to plan the next drive.",
+  endedLine: "Upgrade on your club's page to plan the next drive.",
 };
 
 /// The club's home is its own while its free drive can be made, is ahead or is done.
@@ -594,7 +596,7 @@ export function clubDeleteWords(name, drives = 0, others = 0) {
 /// Carve green, the swatch that keeps today's header; then four more and a
 /// pale grey (the mock's v13 swatches). The list's own color goes first.
 export const CARVE_GREEN = "#6FD39A";
-export const SWATCHES = [CARVE_GREEN, "#2F6FD6", "#E0A12E", "#8C6BD8", "#D8DDE0"];
+export const SWATCHES = [CARVE_GREEN, "#2F6FD6", "#1E3A8A", "#B3162B", "#8F0E1E", "#E2561B", "#E0A12E", "#9C7A1C", "#0B5D1E", "#8C6BD8", "#5C5C62", "#D8DDE0"];
 /// Carve's stock covers (coast is today's band, the default).
 // The stored address of a stock cover, never stamped (stamp-site.py
 // versions the paths it finds; a club keeps the plain one).

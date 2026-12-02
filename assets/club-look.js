@@ -2,7 +2,7 @@
 // the buttons, links and calendar month in the club's color; a club on
 // Carve green, or with none, keeps today's header. Plan, Explore and Saved
 // never load this.
-import { DEFAULT_COVER, lookColors, lookSrc } from "/assets/club-words.js?v=d35910ea83";
+import { DEFAULT_COVER, lookColors, lookSrc } from "/assets/club-words.js?v=f1fe19520d";
 
 /// Paints the page in `org`'s color (or takes it off, with none).
 export function applyLook(org) {

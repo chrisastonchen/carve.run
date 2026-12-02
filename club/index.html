@@ -2,6 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- The app's Start a club (0186): its one-time code out of the address before anything else runs, in memory only (handoff.js trades it). -->
+<!-- ?app=1 (opened from the app's Club tab): kept for this tab only (sessionStorage) and taken off the address; club-home.js sends the start's end back to the app. -->
+<script>(function(){var q=new URLSearchParams(location.search),a=q.get("app")==="1",h=/(^#|&)h=/.test(location.hash);if(a){try{sessionStorage.setItem("carve.club.from-app","1");var f=(q.get("sf")||"").toUpperCase();if(/^[a-z]{2}$/i.test(f))sessionStorage.setItem("carve.club.sf",f)}catch(e){}q.delete("app");q.delete("sf")}if(!a&&!h)return;var m=h&&/(?:^#|&)h=([A-Za-z0-9_-]{43})(?:&|$)/.exec(location.hash);var s=q.toString();try{history.replaceState(null,"",location.pathname+(s?"?"+s:"")+(h?"":location.hash))}catch(e){if(h)location.hash=""}if(m)window.__carveHandoff=m[1];})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Your club | Carve</title>
 <!-- A club's own page on Carve, signed in: never in search results (the club sprint, item 5). -->
@@ -13,10 +16,10 @@
 <link rel="stylesheet" href="/styles.css?v=d7edf0bbe4">
 <link rel="stylesheet" href="/assets/site-bar.css?v=3963f7d70b">
 <link rel="stylesheet" href="/assets/club-pages.css?v=61b181d6bc">
-<link rel="stylesheet" href="/assets/club-v2.css?v=507c79bc4e">
+<link rel="stylesheet" href="/assets/club-v2.css?v=54da85282d">
 <link rel="stylesheet" href="/assets/home.css?v=6d763bf222">
 <link rel="stylesheet" href="/assets/club-intro.css?v=7644d409bf">
-<link rel="stylesheet" href="/assets/club-refresh.css?v=912e862a13">
+<link rel="stylesheet" href="/assets/club-refresh.css?v=379cc2f9fe">
 <meta name="apple-itunes-app" content="app-id=6808087716">
 
 </head>
@@ -293,11 +296,9 @@
        on top, then one question, Typeform-style. club-home.js fills the
        price, the chip or the no-trial note, and the button's words. -->
   <section class="cv-start cv-o1" id="v-start" hidden>
+    <!-- One line of small text above the question (Chris 12/01, via DevOps): the free first drive, then the price. -->
     <div class="o1-head" aria-label="Club plan">
-      <p class="o1-price"><b id="v-price">Carve Club · $499 a year</b><span class="o1-chip" id="v-trial-chip" hidden></span></p>
-      <p class="cp-note o1-today" id="v-trial-note">Your club's first drive is free. No card needed.</p>
-      <p class="o1-apex">Every driver on your drives gets Carve Apex at no extra cost (usually $49.99 a year).</p>
-      <p class="o1-perks" id="v-perks"></p>
+      <p class="cp-note o1-today" id="v-trial-note">Your first club drive is free. Then, $499 a year. No card needed today.</p>
     </div>
     <p class="cp-note v-login-note" id="v-login-note" hidden>This account isn't an organizer of a club yet. Start one below, or ask your club's organizer to add you.</p>
     <p class="cp-note" id="v-individual" hidden>Organizers get everything in Individual with Club. You can cancel Individual in your App Store or Google Play settings.</p>
@@ -406,7 +407,7 @@
           <div class="cd-meter" id="v-meter" hidden><i id="v-meter-bar"></i></div>
           <p id="v-trial-line" hidden></p>
           <!-- After the free drive (spec §7): Start Club, opening Keep planning drives. -->
-          <button type="button" class="go cd-free-go" id="v-free-start" hidden>Start Club</button>
+          <button type="button" class="go cd-free-go" id="v-free-start" hidden>Upgrade</button>
           <a class="cd-settings" id="v-settings" href="/club/settings/">Club settings ›</a>
         </section>
       </aside>
@@ -532,7 +533,7 @@
 </footer>
 
 <script src="/assets/carve-site.js?v=b2a5f843c1" defer></script>
-<script type="module" src="/assets/site-bar.js?v=58f310423c"></script>
-<script type="module" src="/assets/club-load.js?v=bbc0a523be"></script>
+<script type="module" src="/assets/site-bar.js?v=aa5bb39b01"></script>
+<script type="module" src="/assets/club-load.js?v=c4bf5bb875"></script>
 </body>
 </html>

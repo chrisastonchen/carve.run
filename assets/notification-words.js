@@ -120,9 +120,16 @@ export function itemWords(item, { plans = [] } = {}) {
         title: `Your free trial ends ${new Date(data.ends_at).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })}`,
         detail: `${item.org?.name ? `${item.org.name}'s` : "Your"} plan is then billed by the year. Cancel on your club's page before then and nothing is charged.`,
       };
+    // 0189: notes left on a drive's routes, for its organizers, one row a drive an hour (Chris's A, 12/01; Product's
+    // final words). The author by display name or username, never an address; the row opens the notes report.
+    case "note_added": {
+      const n = data.count || 1;
+      const who = data.who || "Someone";
+      return { title: n === 1 ? `${who} left a note on ${drive}` : `${n} new notes on ${drive}`, detail: "Read, hide or delete notes in the notes report." };
+    }
     // 0156: a club's free drive over, no plan (Product's spec 2, Final).
     case "free_drive_ended":
-      return { title: "Your free drive is done", detail: "Start Club on your club's page to plan the next drive." };
+      return { title: "Your free drive is done", detail: "Upgrade on your club's page to plan the next drive." };
     default:
       return null;
   }

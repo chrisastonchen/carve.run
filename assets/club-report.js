@@ -7,8 +7,8 @@
 // the timers change only on a tap and a yes.
 
 import { $, el, myOrgs, rpc, signedIn } from "/assets/club-api.js?v=ab5108fda2";
-import { dayText } from "/assets/club-words.js?v=d35910ea83";
-import { applyLook } from "/assets/club-look.js?v=2c3e1d7b69";
+import { dayText } from "/assets/club-words.js?v=f1fe19520d";
+import { applyLook } from "/assets/club-look.js?v=858994b899";
 import { dayReviews, dayTabs, dayTimes, earlierTimes, timerChanges, timersSaid, minutesText } from "/assets/club-report-words.js?v=805c8325f0";
 
 const q = new URLSearchParams(location.search);

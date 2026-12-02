@@ -5,8 +5,8 @@
 // list's suggestions ({ logo_url, color }) and, in Customize, the club's
 // own route photos. Uploads go through screen-photo (photo-upload.js).
 import { el, sessionUserId } from "/assets/club-api.js?v=ab5108fda2";
-import { CARVE_GREEN, DEFAULT_COVER, STOCK_COVERS, SWATCHES, clubTitle, lookColors, lookSrc } from "/assets/club-words.js?v=d35910ea83";
-import { logoInto } from "/assets/club-look.js?v=2c3e1d7b69";
+import { CARVE_GREEN, DEFAULT_COVER, STOCK_COVERS, SWATCHES, clubTitle, lookColors, lookSrc } from "/assets/club-words.js?v=f1fe19520d";
+import { logoInto } from "/assets/club-look.js?v=858994b899";
 import { uploadPhoto } from "/assets/photo-upload.js?v=c7b700d355";
 
 /// A file asked for, uploaded and checked: → its URL, or null when they
@@ -97,34 +97,30 @@ export function drawCover(box, look, { routePhotos = [], uploaded, pick, change 
   box.replaceChildren(up, ...items);
 }
 
-/// Color: the list's first, then Carve green and four more, or any hex.
+const SWATCH_NAMES = {
+  "#6FD39A": "Carve green", "#2F6FD6": "Blue", "#E0A12E": "Gold", "#8C6BD8": "Purple", "#D8DDE0": "Silver",
+  "#1E3A8A": "Navy", "#B3162B": "Red", "#8F0E1E": "Maroon", "#E2561B": "Orange", "#9C7A1C": "Bronze", "#0B5D1E": "Racing green", "#5C5C62": "Slate",
+};
+
+/// Color: the list's first, then Carve's twelve. No hex (Chris, 12/01: "too
+/// prone to error and bad UIs"); a club whose color isn't one of these keeps
+/// it, first and picked, as its current color, till a swatch is chosen.
 export function drawColor(box, look, { listColor, change }) {
-  const colors = [...new Set([listColor, ...SWATCHES].filter(Boolean).map((c) => c.toUpperCase()))];
   const current = (look.color || CARVE_GREEN).toUpperCase();
+  const offered = [...new Set([listColor, ...SWATCHES].filter(Boolean).map((c) => c.toUpperCase()))];
+  const kept = /^#[0-9A-F]{6}$/.test(current) && !offered.includes(current) ? current : null;
   const row = el("div", "lk-sws");
-  for (const c of colors) {
-    const t = tile("lk-sw", current === c, c === CARVE_GREEN ? "Carve green" : c === listColor?.toUpperCase() ? `Your club's color (${c})` : c, () => { look.color = c; change(); });
+  for (const c of kept ? [kept, ...offered] : offered) {
+    // Read aloud as names, never hex (Product, 12/01; QA S3; as the apps).
+    const name = c === kept ? "Your club's current color" : c === listColor?.toUpperCase() ? "Your club's color" : SWATCH_NAMES[c] || "A color";
+    const t = tile("lk-sw", current === c, name, () => { look.color = c; change(); });
     t.style.background = c;
     row.append(t);
   }
-  const hex = el("label", `lk-hex${colors.includes(current) ? "" : " on"}`);
-  const input = el("input");
-  input.type = "text";
-  input.maxLength = 7;
-  input.placeholder = "#RRGGBB";
-  input.setAttribute("aria-label", "Any color, as #RRGGBB");
-  input.value = colors.includes(current) ? "" : current;
-  input.addEventListener("change", () => {
-    const v = input.value.trim().replace(/^([0-9a-f]{6})$/i, "#$1");
-    if (/^#[0-9a-f]{6}$/i.test(v)) { look.color = v.toUpperCase(); change(); } else input.setCustomValidity("Six hex digits, like #B3162B");
-  });
-  input.addEventListener("input", () => input.setCustomValidity(""));
-  hex.append(el("span", "", "Hex"), input);
-  row.append(hex);
-  box.replaceChildren(row, el("p", "lk-swl", listColor ? "First: your club's color from Carve's list. Then Carve green and four more." : "Carve green, four more, or any color as hex."));
+  box.replaceChildren(row, el("p", "lk-swl", listColor ? "First: your club's color from Carve's list." : "Pick one."));
 }
 
-/// The preview (step 4): the cover, the logo and the name, the button in the color.
+/// The preview (step 4): the cover, the logo (its first letter on the color) and the name.
 export function drawPreview(box, look, org) {
   const t = clubTitle(org);
   const colors = lookColors(look.color);
@@ -134,10 +130,8 @@ export function drawPreview(box, look, org) {
   const words = el("div", "lk-pv-words");
   if (t.kicker) words.append(el("span", "cl-kick", t.kicker));
   words.append(el("b", "lk-pv-name", t.name));
-  const btn = el("span", "lk-pv-btn", "+ Plan a drive");
-  btn.style.background = colors.club || CARVE_GREEN;
-  btn.style.color = colors.club ? colors.ink : "#0E1210";
+  // No "+ Plan a drive" in the preview: it wasn't a real button (Chris 12/01, via DevOps).
   const inner = el("div", "lk-pv-in");
   inner.append(logo, words);
-  box.replaceChildren(inner, btn);
+  box.replaceChildren(inner);
 }

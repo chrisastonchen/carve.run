@@ -11,7 +11,7 @@
 // (answer_set with the item's own answer token).
 
 import { SUPABASE_KEY, SUPABASE_URL, SESSION_KEY, accessToken } from "/assets/carve-session.js?v=9c9566882f";
-import { itemWords, whenText } from "/assets/notification-words.js?v=bb326ba826";
+import { itemWords, whenText } from "/assets/notification-words.js?v=6ad0936edd";
 import { PLANS } from "/assets/plans.js?v=eef8e362d6";
 
 const PAGE = 30;
