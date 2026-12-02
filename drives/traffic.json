@@ -8,6 +8,10 @@
    "coverage": 0.49,
    "since": "2026-11-14"
   },
+  "battle-highway": {
+   "coverage": 0.11,
+   "since": "2026-12-01"
+  },
   "beartooth-highway": {
    "coverage": 0.2,
    "since": "2026-10-24"
@@ -19,6 +23,10 @@
   "blue-ridge-parkway-roanoke-mabry-mill": {
    "coverage": 0.58,
    "since": "2026-11-14"
+  },
+  "brandon-gap": {
+   "coverage": 0.45,
+   "since": "2026-12-01"
   },
   "cambewarra-range-kangaroo-valley": {
    "coverage": 0.29,
@@ -33,7 +41,7 @@
    "since": "2026-11-30"
   },
   "cayuse-pass-highway-123": {
-   "coverage": 0.16,
+   "coverage": 0.03,
    "since": "2026-11-19"
   },
   "chinook-pass": {
@@ -47,6 +55,10 @@
   "ebbetts-pass": {
    "coverage": 0.58,
    "since": "2026-11-01"
+  },
+  "elbow-valley-highway-66": {
+   "coverage": 0.61,
+   "since": "2026-12-01"
   },
   "emigration-canyon-sr-65": {
    "coverage": 0.03,
@@ -76,6 +88,10 @@
    "coverage": 0.17,
    "since": "2026-11-14"
   },
+  "highwood-pass": {
+   "coverage": 0.0,
+   "since": "2026-12-01"
+  },
   "horseshoe-meadow-road": {
    "coverage": 0.35,
    "since": "2026-11-01"
@@ -87,6 +103,10 @@
   "kings-canyon-scenic-byway": {
    "coverage": 0.19,
    "since": "2026-11-14"
+  },
+  "klondike-highway-white-pass": {
+   "coverage": 0.48,
+   "since": "2026-12-01"
   },
   "lake-hughes-road": {
    "coverage": 0.51,
@@ -108,6 +128,10 @@
    "coverage": 0.15,
    "since": "2026-11-30"
   },
+  "malibu-canyon-road": {
+   "coverage": 0.04,
+   "since": "2026-12-01"
+  },
   "mckenzie-pass": {
    "coverage": 0.01,
    "since": "2026-11-01"
@@ -120,9 +144,25 @@
    "coverage": 0.58,
    "since": "2026-11-30"
   },
+  "mount-baldy-road": {
+   "coverage": 0.39,
+   "since": "2026-12-01"
+  },
+  "needles-highway": {
+   "coverage": 0.47,
+   "since": "2026-12-01"
+  },
   "north-cape-coastal-drive": {
    "coverage": 0.71,
    "since": "2026-11-06"
+  },
+  "north-cascades-highway": {
+   "coverage": 0.32,
+   "since": "2026-12-01"
+  },
+  "ogden-canyon-monte-cristo": {
+   "coverage": 0.47,
+   "since": "2026-12-01"
   },
   "onion-valley-road": {
    "coverage": 0.57,
@@ -144,6 +184,10 @@
    "coverage": 0.47,
    "since": "2026-11-01"
   },
+  "snowy-range-road": {
+   "coverage": 0.65,
+   "since": "2026-12-01"
+  },
   "sonora-pass": {
    "coverage": 0.69,
    "since": "2026-11-13"
@@ -156,11 +200,15 @@
    "coverage": 0.57,
    "since": "2026-10-24"
   },
+  "topanga-canyon-boulevard": {
+   "coverage": 0.7,
+   "since": "2026-12-01"
+  },
   "trail-ridge-road": {
    "coverage": 0.01,
    "since": "2026-10-24"
   }
  },
  "format": 1,
- "updated": "2026-12-01T14:09:12Z"
+ "updated": "2026-12-02T14:09:23Z"
 }
