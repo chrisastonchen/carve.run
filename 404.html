@@ -45,9 +45,38 @@
     if (parts.length === 1 && /^([2-9a-kmnp-zA-HJ-NP-Z]{10}|[0-9a-fA-F]{32})$/.test(parts[0])) {
       params.set("t", parts[0]);
       location.replace("/r/?" + params.toString());
+      return;
     }
+    // A drive's or club's link (carve.run/drive/<code>, /club/<code>), until the
+    // phase-2 site and its Worker serve them (Chris's A, DevOps 12/02): a drive
+    // goes to its first day's route link, which the live site and the store
+    // apps open; a club to /club/. The 404's words stay hidden meanwhile.
+    var link = location.pathname.match(/^\/(drive|club)\/([2-9a-km-np-zA-HJ-NP-Z]{12})\/?$/);
+    if (!link) return;
+    if (link[1] === "club") { location.replace("/club/"); return; }
+    document.documentElement.classList.add("link-wait");
+    var shown = function (ready) {
+      var put = function () {
+        document.documentElement.classList.remove("link-wait");
+        if (!ready) return;
+        var h = document.querySelector("main.doc h1"), p = document.querySelector("main.doc .stamp");
+        if (h) h.textContent = "This drive\u2019s route isn\u2019t ready yet.";
+        if (p) p.textContent = "Check back closer to the day.";
+      };
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", put); else put();
+    };
+    fetch("https://uvaabajzkzupecemzsug.supabase.co/rest/v1/rpc/drive_view", {
+      method: "POST",
+      headers: { apikey: "sb_publishable_06nXswMcxyIj4PwTOb_0pg_3_IB5r0U", "content-type": "application/json" },
+      body: JSON.stringify({ p_token: link[2] })
+    }).then(function (r) { return r.ok ? r.json() : null; }).then(function (v) {
+      var day = v && v.days && v.days[0], route = day && day.routes && day.routes[0];
+      if (route && /^[2-9a-kmnp-zA-HJ-NP-Z]{10}$/.test(route.share_token || "")) location.replace("/" + route.share_token);
+      else shown(!!v);
+    }).catch(function () { shown(false); });
   })();
 </script>
+<style>html.link-wait main.doc { visibility: hidden; }</style>
 </head>
 <body>
 <div class="terrain" aria-hidden="true"></div>
