@@ -18,15 +18,15 @@ export const WORDS = {
   bad_input: "Something in that didn't work. Check it and try again.",
   not_found: "That wasn't found. It may have been deleted.",
   subscribed: "Your club already has a plan.",
-  full: "You've added the most photos one person can.",
+  full: "You've added 20 photos, the most for one driver.",
   has_plan: "This club has a plan now, so it can't be deleted here. Cancel it in Club settings.",
   not_configured: "Plans can't be bought yet. Try again soon.",
   needs_plan: "This needs a plan. Start one in Club settings.",
   date_taken: "That day has a drive already.",
 };
 
-async function call(url, body, method = "POST") {
-  const token = await accessToken().catch(() => null);
+async function call(url, body, method = "POST", { orKey = false } = {}) {
+  const token = (await accessToken().catch(() => null)) || (orKey ? SUPABASE_KEY : null);
   if (!token) throw Object.assign(new Failure(WORDS.sign_in), { code: "sign_in" });
   let response;
   try {
@@ -66,6 +66,9 @@ async function call(url, body, method = "POST") {
 }
 
 export const rpc = (name, body = {}) => call(`${SUPABASE_URL}/rest/v1/rpc/${name}`, body);
+/// For a page opened by its link (the drive and club pages): signed in or
+/// not, with the refusal's code (not_found) as rpc gives it.
+export const linkRpc = (name, body = {}) => call(`${SUPABASE_URL}/rest/v1/rpc/${name}`, body, "POST", { orKey: true });
 export const billing = (body) => call(`${SUPABASE_URL}/functions/v1/org-billing`, body);
 /// The organizer invite email (App Dev's org-invite-send, 0094): {org_id, email}.
 export const inviteSend = (body) => call(`${SUPABASE_URL}/functions/v1/org-invite-send`, body);
@@ -106,6 +109,35 @@ export function sessionUserId() {
   try { return JSON.parse(localStorage.getItem(SESSION_KEY) || "{}")?.user?.id || ""; } catch { return ""; }
 }
 
+/// A profile for a signed-in account that has none (Product, 11/30, after
+/// Chris's E2E: Start a club, accepting an invite, Join; as the planner's
+/// Save does), so others never see a blank: a username from the sign-in's
+/// name (Google or Apple), one like it when taken; else "driver" and
+/// digits. Never from the email: others see the username (DevOps, 11/30).
+/// Nothing asked; → false when it couldn't (the action goes on anyway).
+export async function ensureProfile() {
+  const id = sessionUserId().toLowerCase();
+  if (!id) return false;
+  const has = async () => ((await select("profiles", `id=eq.${id}&select=id`)) || []).length > 0;
+  try { if (await has()) return true; } catch { return false; }
+  let meta = {};
+  try { meta = JSON.parse(localStorage.getItem(SESSION_KEY) || "{}")?.user?.user_metadata || {}; } catch {}
+  const name = String(meta.full_name || meta.name || "").trim().slice(0, 40);
+  const base = name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 16);
+  const digits = (n) => String(Math.floor(10 ** (n - 1) + Math.random() * 9 * 10 ** (n - 1)));
+  const tries = base.length >= 3 ? [base, `${base.slice(0, 15)}2`, `${base.slice(0, 14)}${digits(4)}`] : [`driver${digits(5)}`, `driver${digits(5)}`, `driver${digits(6)}`];
+  for (const username of tries) {
+    try {
+      await insert("profiles", { id, username, ...(name ? { display_name: name } : {}) });
+      return true;
+    } catch {
+      // Taken, or made meanwhile (another tab): look, then the next.
+      try { if (await has()) return true; } catch { return false; }
+    }
+  }
+  return false;
+}
+
 export const $ = (id) => document.getElementById(id);
 
 export function el(tag, className, text) {
@@ -118,4 +150,15 @@ export function el(tag, className, text) {
 /// The club pages' orgs: yours, organizers and admins only (members plan nothing).
 export async function myOrgs() {
   return ((await rpc("orgs_mine")) || []).filter((o) => o.role !== "member");
+}
+
+/// An armed "Remove for good" goes back to "Remove" after a few seconds,
+/// or when focus leaves it (QA, 11/27).
+export function armReset(button, isArmed, disarm) {
+  if (!isArmed) return;
+  const back = () => { if (isArmed) { isArmed = false; disarm(); } };
+  const timer = setTimeout(back, 4000);
+  button.addEventListener("blur", () => { clearTimeout(timer); back(); }, { once: true });
+  button.addEventListener("click", () => clearTimeout(timer), { once: true });
+  queueMicrotask(() => button.focus({ preventScroll: true }));
 }

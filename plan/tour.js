@@ -8,9 +8,14 @@
 // a planner hasn't got is left out and the rest count to four.
 
 export const TOUR_KEY = "carve.plan.tour";
+/// Every other tour and tip, by name (Organizer-Coaching-2026-11-30.md):
+/// carve.tour.clubroute, .order, .share, .groups, .report.
+export const tipKey = (name) => `carve.tour.${name}`;
+export const GOT_IT = "Got it";
 
 export const STEPS = [
-  { key: "rows", title: "Choose a start and a destination", body: "Search for a place in these fields." },
+  // The "Or use the map" tip merged in (Product's E3-1).
+  { key: "rows", title: "Choose a start and a destination", body: "Search for a place in these fields, or click the map." },
   { key: "map", title: "Or use the map", body: "Click anywhere on the map.", menuBody: "Start, add a stop or end here." },
   { key: "pills", title: "Find places to stop", body: "Gas, coffee, food, viewpoints and more. Each one has + Stop to add it to your drive." },
   { key: "roads", title: "Take the great roads", body: "Dashed violet lines are great driving roads. Click one to add it to your route." },
@@ -18,21 +23,33 @@ export const STEPS = [
   { key: "save", title: "Save Route", body: "No account until you save. Open the link on your phone to drive it in Carve.", signedInBody: "Open the link on your phone to drive it in Carve." },
 ];
 
+/// A club day's planner, the first time it opens empty in this browser
+/// (Chris, 11/30: the club route tour, instead of the one above; Final
+/// words). Step 4 once marker notes are on (phase 2).
+export const CLUB_STEPS = [
+  { key: "rows", title: "Start and destination", body: "Search for the meet place, then where the day ends." },
+  { key: "map", title: "Add the roads you want", body: "Click a road you want to take.", menuBody: "Add a waypoint steers the route through here. Add a stop is a stop with a time." },
+  { key: "roads", title: "Take the great roads", body: "Dashed violet lines are great driving roads. Click one to add it to your route." },
+  // Its ring on the first marker's Add note once there is one; till then, the map's middle.
+  { key: "note", always: true, title: "Tell drivers about a place", body: "Choose Add note under the start, a stop or the destination, or click its pin: where to park, where to regroup." },
+  { key: "save", title: "Save route", body: "Drivers get the latest route whenever they open the link." },
+];
+
 /// The steps this planner has the controls for (the map and the roads are
 /// always there), each with its place in the count, in the words for a
-/// guest or someone signed in.
-export function tourSteps(has, { signedIn = false } = {}) {
-  const kept = STEPS.filter((s) => s.key === "map" || s.key === "roads" || has(s.key));
+/// guest or someone signed in. `list`: STEPS, or a club day's CLUB_STEPS.
+export function tourSteps(has, { signedIn = false, list = STEPS } = {}) {
+  const kept = list.filter((s) => s.key === "map" || s.key === "roads" || s.always || has(s.key));
   return kept.map((s, i) => ({ ...s, body: signedIn && s.signedInBody ? s.signedInBody : s.body, n: i + 1, of: kept.length, last: i === kept.length - 1 }));
 }
 
 /// Whether this open of the planner gets the tour: the first empty one in
 /// this browser, on a computer, not arriving with a route, nor in group
 /// mode, and only where storage keeps the flag.
-export function wantsTour({ storage, phone, group, arrived, empty, dialogOpen }) {
+export function wantsTour({ storage, phone, group, arrived, empty, dialogOpen, key = TOUR_KEY }) {
   if (phone || group || arrived || !empty || dialogOpen) return false;
   try {
-    return storage.getItem(TOUR_KEY) === null;
+    return storage.getItem(key) === null;
   } catch {
     return false;
   }
@@ -40,13 +57,36 @@ export function wantsTour({ storage, phone, group, arrived, empty, dialogOpen })
 
 /// Seen, from the moment it shows: Skip tour, Start planning and leaving
 /// mid-tour all count. False when storage won't keep it (then no tour).
-export function markSeen(storage) {
+/// `key`: the planner's tour unless another's.
+export function markSeen(storage, key = TOUR_KEY) {
   try {
-    storage.setItem(TOUR_KEY, "seen");
-    return storage.getItem(TOUR_KEY) === "seen";
+    storage.setItem(key, "seen");
+    return storage.getItem(key) === "seen";
   } catch {
     return false;
   }
+}
+
+/// Whether a named tour or tip hasn't shown in this browser (false where
+/// storage won't keep it: then it never shows).
+export function unseen(name, storage = globalThis.localStorage) {
+  try {
+    return storage.getItem(tipKey(name)) === null;
+  } catch {
+    return false;
+  }
+}
+
+/// Help's "Show tips again" (/support/): every tour and tip in this
+/// browser, the planner's first-visit tour too. → how many were cleared.
+export function clearTips(storage = globalThis.localStorage) {
+  let n = 0;
+  try {
+    for (const key of Object.keys(storage)) {
+      if (key === TOUR_KEY || key.startsWith("carve.tour.")) { storage.removeItem(key); n++; }
+    }
+  } catch {}
+  return n;
 }
 
 const GAP = 22; // the card's edge to what it points at
@@ -63,9 +103,10 @@ export function startTour(h) {
     rows: () => h.$("rows"),
     pills: () => h.$("place-pills"),
     save: () => h.saveButton(),
+    ...(h.targets || {}),
   };
   const visible = (n) => !!n && !n.hidden && n.getClientRects().length > 0 && n.getBoundingClientRect().width > 0;
-  const steps = tourSteps((key) => visible(targets[key]?.()), { signedIn: !!h.signedIn });
+  const steps = tourSteps((key) => visible(targets[key]?.()), { signedIn: !!h.signedIn, list: h.steps || STEPS });
   let at = 0;
   let menuOpen = false; // step 2, after the visitor's click
   let frame = 0;
@@ -209,4 +250,113 @@ export function startTour(h) {
   // Keys start in the card (Tab: Skip tour, Next) with no outline on Next.
   card.focus({ preventScroll: true });
   return { end, get step() { return steps[at]?.key ?? null; } };
+}
+
+/// A tip, or a few, anywhere on the site (Organizer-Coaching-2026-11-30.md):
+/// the tour's card and ring, beside each step's control (or the window's
+/// middle when it has none in view). One step is a single tip: no count,
+/// one button, Got it. More: "N of M", Skip tour, Next, and Got it on the
+/// last. Marked seen as it shows (as the planner's tour). `steps`: [{ title,
+/// body, target() → Element | null }]. → { end() }, or null when it's been
+/// seen (unless `force`), or a dialog is open, or storage won't keep it.
+export function showTips(name, steps, { storage = globalThis.localStorage, onEnd = null, force = false } = {}) {
+  // `force`: Show me how, again whether seen or not.
+  if (!steps?.length || (!force && !unseen(name, storage)) || document.querySelector("dialog[open], .tour-card")) return null;
+  if (!markSeen(storage, tipKey(name))) return null;
+  const visible = (n) => !!n && !n.hidden && n.getClientRects().length > 0 && n.getBoundingClientRect().width > 0;
+  const single = steps.length === 1;
+  const make = (tag, cls) => { const n = document.createElement(tag); n.className = cls; return n; };
+  const ring = make("div", "tour-ring");
+  ring.setAttribute("aria-hidden", "true");
+  const card = make("div", "tour-card tip-card");
+  card.setAttribute("role", "dialog");
+  card.setAttribute("aria-labelledby", "tip-title");
+  card.setAttribute("aria-describedby", "tip-body");
+  card.tabIndex = -1;
+  const count = make("p", "tour-count num");
+  const title = make("h2", "tour-title"); title.id = "tip-title";
+  const body = make("p", "tour-body"); body.id = "tip-body"; body.setAttribute("aria-live", "polite");
+  const row = make("div", "tour-row");
+  const skip = make("button", "tour-skip"); skip.type = "button"; skip.textContent = "Skip tour";
+  const next = make("button", "tour-next"); next.type = "button";
+  if (single) row.classList.add("single");
+  row.append(...(single ? [next] : [skip, next]));
+  card.append(...(single ? [] : [count]), title, body, row);
+  document.body.append(ring, card);
+  let at = 0, frame = 0, lastKey = "";
+
+  function fill() {
+    const step = steps[at];
+    count.textContent = `${at + 1} of ${steps.length}`;
+    title.textContent = step.title;
+    body.textContent = step.body;
+    next.textContent = at === steps.length - 1 ? GOT_IT : "Next";
+    lastKey = "";
+  }
+
+  function place() {
+    frame = requestAnimationFrame(place);
+    // A step's words can change while it shows (bodyNow: the map tip once its menu opens).
+    const now = steps[at].bodyNow?.();
+    if (now && body.textContent !== now) body.textContent = now;
+    const target = steps[at].target?.();
+    const vw = innerWidth, vh = innerHeight, cw = card.offsetWidth, ch = card.offsetHeight;
+    let x, y, side = "", arrow = 40, r = null;
+    if (visible(target)) {
+      r = target.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > vh) r = null;
+    }
+    if (r) {
+      const right = r.right + GAP, left = r.left - GAP - cw;
+      if (right + cw <= vw - EDGE) { side = "left"; x = right; }
+      else if (left >= EDGE) { side = "right"; x = left; }
+      else {
+        // No room either side (a phone, a wide control): under it.
+        side = "up";
+        x = Math.max(EDGE, Math.min(r.left, vw - cw - EDGE));
+        y = Math.min(r.bottom + GAP, vh - ch - EDGE);
+        arrow = Math.max(18, Math.min(r.left + Math.min(r.width, 120) / 2 - x - 9, cw - 36));
+      }
+      if (side !== "up") {
+        const mid = r.top + Math.min(r.height, 120) / 2;
+        y = Math.max(EDGE, Math.min(mid - 48, vh - ch - EDGE));
+        arrow = Math.max(18, Math.min(mid - y - 9, ch - 36));
+      }
+    } else {
+      x = Math.max(EDGE, (vw - cw) / 2);
+      y = Math.max(EDGE, (vh - ch) / 2);
+    }
+    const key = `${at}|${Math.round(x)}|${Math.round(y)}|${side}|${Math.round(arrow)}|${r ? [r.left, r.top, r.width, r.height].map(Math.round).join(",") : ""}`;
+    if (key === lastKey) return;
+    lastKey = key;
+    card.style.left = `${Math.round(x)}px`;
+    card.style.top = `${Math.round(y)}px`;
+    card.dataset.side = side;
+    card.style.setProperty("--arrow", `${Math.round(arrow)}px`);
+    ring.hidden = !r;
+    if (r) {
+      const pad = 6;
+      ring.style.left = `${Math.round(r.left - pad)}px`;
+      ring.style.top = `${Math.round(r.top - pad)}px`;
+      ring.style.width = `${Math.round(r.width + pad * 2)}px`;
+      ring.style.height = `${Math.round(r.height + pad * 2)}px`;
+      ring.style.borderRadius = r.height + pad * 2 < 64 ? "999px" : "18px";
+    }
+  }
+
+  function end() {
+    cancelAnimationFrame(frame);
+    removeEventListener("keydown", onKey);
+    ring.remove();
+    card.remove();
+    onEnd?.();
+  }
+  function onKey(event) { if (event.key === "Escape" && !event.defaultPrevented) end(); }
+  next.addEventListener("click", () => { if (at >= steps.length - 1) end(); else { at++; fill(); } });
+  skip.addEventListener("click", end);
+  addEventListener("keydown", onKey);
+  fill();
+  place();
+  card.focus({ preventScroll: true });
+  return { end, get step() { return at; } };
 }

@@ -5,8 +5,9 @@
 // (twice, never the owner). The limit is the server's (organizer_cap),
 // else the plan's. A new address gets the invite email (org-invite-send).
 
-import { $, el, inviteSend, rpc } from "/assets/club-api.js?v=ab5108fda2";
+import { $, el, inviteSend, rpc } from "/assets/club-api.js?v=155cf57240";
 import { BY_TIER } from "/assets/plans.js?v=eef8e362d6";
+import { NO_NAME } from "/assets/club-words.js?v=cb0b9e8cf0";
 
 
 /// `p` is the box's id prefix: <p>-list, <p>-h, <p>-add, <p>-full,
@@ -26,14 +27,17 @@ export function inviteWords(email, failure = null) {
 /// What an organizer's row says under their name or address (0121).
 const stateOf = (m) => (m.owner ? "Owner" : m.joined ? "Organizer" : m.status === "declined" ? "Declined" : "Invited · waiting");
 
-/// Who a row is, as shown (0153): a joined organizer by their account's
-/// name, an invite by the address typed (as is a joined row from a server
-/// before 0153, which sends no name). Display only: every call still
-/// goes by the address.
-export const organizerLabel = (m) => (m.joined && m.name ? m.name : m.email);
+/// Who a row is (0153): a joined organizer by their account's name, the
+/// account that accepted (whatever address the invite went to); an invite
+/// by the address typed (as is a joined row from a server before 0153,
+/// which sends no name, and one whose account has no name: the server's
+/// "A Carve driver", E2E 11/30 E1-10).
+export const organizerLabel = (m) => (m.joined && m.name && m.name !== NO_NAME ? m.name : m.email);
+/// A row's key: its account once joined, else its address.
+const keyOf = (m) => (m.joined && m.account ? m.account : m.email);
 
-/// avatars: a function giving an organizer's initials (Club home, mock
-/// v11), for a circle beside each; onData: told the members on each load.
+/// avatars: a function giving an organizer's initials from their row
+/// (Club home, mock v11; never from an address), for a circle beside each; onData: told the members on each load.
 export function organizersBox(p, org, { removable = false, avatars = null, onData = null } = {}) {
   let data = null;
   let removing = null;
@@ -61,7 +65,7 @@ export function organizersBox(p, org, { removable = false, avatars = null, onDat
       const who = el("span", "cv-who", label);
       who.title = label; // in full, when a long one is cut short
       if (avatars) {
-        const circle = el("span", `cd-av${m.owner ? " owner" : m.joined ? "" : " invited"}`, avatars(label));
+        const circle = el("span", `cd-av${m.owner ? " owner" : m.joined ? "" : " invited"}`, avatars(m));
         circle.setAttribute("aria-hidden", "true");
         const words = el("span", "cd-person");
         words.append(who, el("small", m.status === "declined" ? "declined" : "", stateOf(m)));
@@ -79,13 +83,16 @@ export function organizersBox(p, org, { removable = false, avatars = null, onDat
         li.append(again);
       }
       if (removable && !m.owner) {
-        const b = el("button", "textlink cv-remove", removing === m.email ? "Remove for good" : "Remove");
+        const key = keyOf(m);
+        const b = el("button", "textlink cv-remove", removing === key ? "Remove for good" : "Remove");
         b.type = "button";
-        b.setAttribute("aria-label", `${removing === m.email ? "Confirm: remove" : "Remove"} ${label}`);
+        b.setAttribute("aria-label", `${removing === key ? "Confirm: remove" : "Remove"} ${label}`);
         b.addEventListener("click", () => {
-          if (removing !== m.email) { removing = m.email; return render(); }
+          if (removing !== key) { removing = key; return render(); }
           removing = null;
-          change(() => rpc("org_member_remove", { p_org_id: org().id, p_email: m.email }), `${label} removed. They can't plan the club's drives now.`);
+          // A joined organizer goes by account (every row it has), an invite by its address.
+          const who = m.joined && m.account ? { p_account: m.account } : { p_email: m.email };
+          change(() => rpc("org_member_remove", { p_org_id: org().id, ...who }), `${label} removed. They can't plan the club's drives now.`);
         });
         li.append(b);
       }
@@ -123,7 +130,7 @@ export function organizersBox(p, org, { removable = false, avatars = null, onDat
       $(`${p}-email`).value = "";
       $(`${p}-form`).hidden = true;
       return next;
-    }, () => `${email} invited. They join when they accept.`);
+    }, () => (added ? `${email} invited. They join when they accept.` : `${email} is already an organizer or invited.`));
     // Once per new address: the email, then what happened to it.
     if (added) {
       let failure = null;

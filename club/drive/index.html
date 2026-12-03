@@ -13,10 +13,12 @@
 <link rel="stylesheet" href="/styles.css?v=d7edf0bbe4">
 <link rel="stylesheet" href="/assets/site-bar.css?v=3963f7d70b">
 <link rel="stylesheet" href="/assets/club-pages.css?v=61b181d6bc">
-<link rel="stylesheet" href="/assets/club-v2.css?v=54da85282d">
+<link rel="stylesheet" href="/assets/club-v2.css?v=5aa416ad2a">
 <link rel="stylesheet" href="/assets/home.css?v=6d763bf222">
 <link rel="stylesheet" href="/assets/run-groups.css?v=af96d3f260">
-<link rel="stylesheet" href="/assets/club-refresh.css?v=379cc2f9fe">
+<link rel="stylesheet" href="/assets/club-refresh.css?v=94d0f546eb">
+<link rel="stylesheet" href="/assets/drive-page.css?v=0792d33530">
+<link rel="stylesheet" href="/plan/tour.css?v=2">
 <meta name="apple-itunes-app" content="app-id=6808087716">
 
 </head>
@@ -149,7 +151,7 @@
       <div class="cd-q">
         <span class="cd-n" aria-hidden="true" id="f-gr-num">4</span>
         <div><h2 id="f-gr-h">How many driving groups?</h2>
-        <p class="cp-note">Drivers don't see their group in Carve yet. Tell them at the meet. You can change this later.</p></div>
+        <p class="cp-note">Drivers signed in to Carve see their group on the map. You can change this later.</p></div>
       </div>
       <div class="rg-step">
         <button type="button" class="rg-sb" id="f-gr-down" aria-label="Fewer groups">−</button>
@@ -164,7 +166,7 @@
         <h2 id="f-ab-h"><label for="f-about-in">Tell drivers about it</label> <span class="cd-opt-l">Optional</span></h2>
       </div>
       <div class="cd-area"><textarea id="f-about-in" maxlength="1000" rows="5" placeholder="The plan for the day, the pace, where you'll end up…"></textarea><span class="dv-count" id="f-about-count">0 / 1000</span></div>
-      <p class="cp-note cd-q-hint">Shown at the top of the drive's page and its link. Notes about the road itself go with the route.</p>
+      <p class="cp-note cd-q-hint">Shown at the top of the drive's page and its link.</p>
     </section>
     <section class="cd-qs" id="f-photo" role="group" aria-labelledby="f-ph-h">
       <div class="cd-q">
@@ -192,7 +194,7 @@
       <div class="dv-top">
         <a class="dv-back" id="d-back" href="/club/"><span aria-hidden="true">‹</span><span class="dv-logo" id="d-logo" aria-hidden="true"></span><span class="dv-club" id="d-club">Your club</span></a>
         <span class="grow"></span>
-        <button type="button" class="glass dv-photo-btn" id="d-photo">✎ Photo</button>
+        <button type="button" class="glass dv-photo-btn" id="d-photo" aria-label="Change the drive's photo" title="Change the drive's photo">✎</button>
         <div class="cv-more dv-more">
           <button type="button" class="glass cd-more-label" id="d-more" aria-haspopup="menu" aria-expanded="false" aria-label="More for this drive">More</button>
           <div class="cv-menu" id="d-menu" role="menu" hidden>
@@ -205,7 +207,6 @@
       <div class="dv-in">
         <p class="dv-kick" id="d-line"></p>
         <h1 id="d-name"></h1>
-        <span class="dv-pill" id="d-stage"></span>
       </div>
       <input type="file" id="d-photo-file" accept="image/*" hidden>
     </header>
@@ -223,6 +224,8 @@
         </section>
         <section class="dv-sec dv-routes-sec" id="d-routes" aria-labelledby="d-routes-h">
           <h2 class="dv-lbl" id="d-routes-h">The route</h2>
+          <!-- One day at a time behind its pills (Product's E3-16): the drive page's. -->
+          <div class="cv-chips dp-days" id="d-pills" role="group" aria-label="Days" hidden></div>
           <div class="cd-days" id="d-days"></div>
           <p class="dv-latest" id="d-latest">Drivers get the latest route when they open the link.</p>
         </section>
@@ -296,9 +299,9 @@
   </div>
 </footer>
 
-<script src="/assets/carve-site.js?v=b2a5f843c1" defer></script>
-<script type="module" src="/assets/site-bar.js?v=aa5bb39b01"></script>
+<script src="/assets/carve-site.js?v=472c9024ea" defer></script>
+<script type="module" src="/assets/site-bar.js?v=25efd00268"></script>
 <script src="/plan/vendor/qrcode.js?v=144" defer></script>
-<script type="module" src="/assets/club-drive.js?v=3995d4ca7a"></script>
+<script type="module" src="/assets/club-drive.js?v=ea9c4d9632"></script>
 </body>
 </html>

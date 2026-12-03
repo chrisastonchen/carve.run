@@ -33,6 +33,8 @@ export function mountBell(bar = document.querySelector(".bar")) {
   bell.addEventListener("click", () => toggle(bell));
   bar.insertBefore(bell, document.getElementById("who") || document.getElementById("menu-btn") || null);
   document.addEventListener("carve:notifications-read", () => showCount(0));
+  // An invitation answered in the pane (0155): count again.
+  document.addEventListener("carve:notifications-changed", () => refreshCount());
   // On the fallback page the pane opens itself and reads them.
   if (here) return;
   refreshCount();
@@ -42,7 +44,7 @@ export function mountBell(bar = document.querySelector(".bar")) {
 }
 
 async function toggle(bell) {
-  const pane = await import("/assets/notify-pane.js?v=c834f7f6df");
+  const pane = await import("/assets/notify-pane.js?v=cf668feac5");
   if (pane.isOpen()) pane.closePane();
   else pane.openPane(bell);
 }

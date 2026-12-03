@@ -1,0 +1,14 @@
+/* An album photo in the viewer (Chris's app change, 12/01): ✕ top left, ···
+   top right with the photo's actions, translucent round buttons; who and
+   when stay in the bottom scrim. */
+.sv.sv-album .sv-close { left: 24px; right: auto; top: 20px; width: 44px; height: 44px; font-size: 22px; background: rgba(14, 18, 16, .55); border: 1px solid rgba(255, 255, 255, .22); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.sv.sv-album .sv-head { left: 84px; }
+.sv-more-box { position: absolute; right: 24px; top: 20px; }
+.sv-more { width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .22); background: rgba(14, 18, 16, .55); color: #fff; font: inherit; font-size: 18px; font-weight: 900; cursor: pointer; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.sv-more:hover, .sv.sv-album .sv-close:hover { background: rgba(14, 18, 16, .75); }
+.sv-menu { position: absolute; right: 0; top: 52px; min-width: 180px; padding: 6px; border-radius: 14px; background: #161B18; border: 1px solid rgba(255, 255, 255, .14); box-shadow: 0 12px 30px rgba(0, 0, 0, .4); display: flex; flex-direction: column; }
+.sv-menu[hidden] { display: none; }
+.sv-menu-item { text-align: left; padding: 10px 12px; border: 0; border-radius: 8px; background: none; color: #EEF2EF; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+.sv-menu-item:hover, .sv-menu-item:focus-visible { background: #1F2622; }
+.sv-menu-item.danger { color: #FF8A80; }
+@media (max-width: 699px) { .sv.sv-album .sv-close { left: 14px; top: 12px; } .sv-more-box { right: 14px; top: 12px; } .sv.sv-album .sv-head { left: 68px; } }

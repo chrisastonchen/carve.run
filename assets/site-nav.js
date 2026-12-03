@@ -4,9 +4,9 @@
 // Support); this draws it from who-words.js navFor for whoever's looking,
 // signed out too (Plan ▾, Chris 11/12): Plan ▾ and My Clubs ▾ menus,
 // Saved, Upgrade.
-import { SESSION_CHANGED, who, whoHint, whoNow } from "/assets/who.js?v=5486dd454d";
+import { SESSION_CHANGED, who, whoHint, whoNow } from "/assets/who.js?v=9353132a2b";
 import { SESSION_KEY } from "/assets/carve-session.js?v=9c9566882f";
-import { currentKey, navFor } from "/assets/who-words.js?v=412ae3607a";
+import { currentKey, navFor } from "/assets/who-words.js?v=898f216c89";
 
 const CSS = `
 .bar .links .nav-m { position: relative; display: inline-flex; }
@@ -196,8 +196,8 @@ function undrill({ focus = false } = {}) {
   if (focus) open?.focus();
 }
 
-export function drawNav({ state, clubs, setup = [] }) {
-  const items = navFor(state, clubs, setup);
+export function drawNav({ state, clubs, setup = [], members = [] }) {
+  const items = navFor(state, clubs, setup, members);
   const cur = currentKey(location.pathname);
   document.querySelectorAll(".bar nav.links").forEach((nav) => nav.replaceChildren(...items.map((item) => barItem(item, cur))));
   const sheet = document.getElementById("sheet");

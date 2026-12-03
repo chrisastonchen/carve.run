@@ -392,8 +392,14 @@ a { color: var(--green-ink); }
 .k-wp { width: 18px; height: 18px; border-radius: 50%; background: var(--wp); }
 .k-end { width: 18px; height: 18px; border-radius: 50%; background: #15181C; }
 @media (min-width: 1400px) { .legend { left: 562px; } }
-.toast { left: 50%; bottom: 70px; transform: translateX(-50%); padding: 12px 20px; font-size: 16px; font-weight: 700; max-width: 520px; text-align: center; border-radius: 18px; }
+/* A toast (Chris's app note, 12/01, as the apps): generous padding, the words
+   left-aligned after an icon (a check; on a failure an alert), a rounded
+   rectangle, not a capsule. The icon is drawn, so the words stay the message. */
+.toast { left: 50%; bottom: 70px; transform: translateX(-50%); display: flex; align-items: flex-start; gap: 12px; padding: 16px 20px 16px 18px; font-size: 16px; font-weight: 700; line-height: 1.35; width: max-content; max-width: min(520px, calc(100vw - 32px)); box-sizing: border-box; text-align: left; border-radius: 16px; }
+.toast[hidden] { display: none; }
+.toast::before { content: ""; flex: none; width: 20px; height: 20px; margin-top: 1px; background: #6FD39A; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat; }
 .toast.bad { background: #371715; color: #EC796F; }
+.toast.bad::before { background: currentColor; -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3Cpath d='M12 7v6'/%3E%3Cpath d='M12 16.8v.2'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3Cpath d='M12 7v6'/%3E%3Cpath d='M12 16.8v.2'/%3E%3C/svg%3E"); }
 .click-menu {
   position: absolute; z-index: 8; width: 220px; padding: 8px; border-radius: 18px; background: #161B18;
   box-shadow: 0 14px 36px rgba(0,0,0,.2); display: flex; flex-direction: column; gap: 2px;
@@ -415,6 +421,11 @@ a { color: var(--green-ink); }
    2026-10-29). The mark grows inside its wrapper: the map positions the
    wrapper with a transform, which a scale on it would multiply. */
 .pin-wrap { display: flex; }
+/* The route's own pins over the Gas/Food/… and suggested places' pins, and
+   easier to pick out (Chris's E2E 11/30, E3-8): the map stacks markers in
+   the order they're added, and those come after. */
+.maplibregl-marker.pin-wrap { z-index: 3; }
+.pin-wrap .pin { box-shadow: 0 0 0 1px rgba(0,0,0,.25), 0 2px 8px rgba(0,0,0,.45); }
 .pin { transition: transform .15s ease; }
 .pin-wrap:hover .pin { transform: scale(1.3); }
 .pin-tip {
@@ -424,7 +435,7 @@ a { color: var(--green-ink); }
 }
 .pin-tip b { font-size: 12.5px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
 .pin-tip .pt-start { color: var(--start); } .pin-tip .pt-dest { color: var(--ink); }
-.pin-tip .pt-stop { color: var(--stop); } .pin-tip .pt-wp { color: var(--wp); }
+.pin-tip .pt-stop { color: var(--stop); } .pin-tip .pt-wp { color: var(--wp); } .pin-tip .pt-place { color: #6FD39A; }
 .pin-tip span { font-weight: 600; overflow-wrap: anywhere; }
 .pin-tip .dim { font-weight: 500; }
 .pin-tip .small { font-size: 12.5px; margin-top: 2px; }
@@ -672,6 +683,7 @@ a { color: var(--green-ink); }
   :where(html:not(.night)) .k-wp { background: var(--wp); }
   :where(html:not(.night)) .k-end { background: var(--ink); }
   :where(html:not(.night)) .toast.bad { background: #FFF1F0; color: #8A1C12; }
+  :where(html:not(.night)) .toast:not(.bad)::before { background: #1E7A4A; }
   :where(html:not(.night)) .click-menu { background: #fff; box-shadow: 0 14px 36px rgba(0,0,0,.2); }
   :where(html:not(.night)) .click-menu button { border: none; background: none; }
   :where(html:not(.night)) .click-menu button:hover, :where(html:not(.night)) .click-menu button:focus-visible, :where(html:not(.night)) .click-menu button.on { background: var(--green-tint); }
@@ -769,6 +781,7 @@ a { color: var(--green-ink); }
 .save-note { position: relative; }
 .save-note .field.note { width: 100%; min-height: 130px; padding-bottom: 26px; }
 .save-count { position: absolute; right: 14px; bottom: 10px; font-size: 13px; color: var(--ink-3); font-family: "Oxanium", "Figtree", sans-serif; }
+.save-count.over { color: #F2A65A; font-weight: 700; }
 .save-hint { margin: -4px 0 0; font-size: 14px; }
 .when { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 14px; background: var(--green-tint); }
 .when svg { width: 18px; height: 18px; color: var(--green-ink); flex: none; }
@@ -1440,6 +1453,12 @@ body.drive-day .app { top: calc(var(--bar) + var(--drive-bar)); }
 .drive-day .db-days { flex: none; flex-basis: auto; gap: 0; padding: 3px; border-radius: 999px; background: rgba(238, 241, 238, .08); overflow: visible; }
 .drive-day .db-day { height: 30px; padding: 0 14px; border: 0; border-radius: 999px; background: none; color: #D3D9D5; font-size: 13.5px; font-weight: 800; }
 .drive-day .db-day[aria-pressed="true"] { background: #6FD39A; color: #0E1210; }
+/* The day switch above Plan / Import (E3-11): pills, the day picked filled. */
+#db-days.in-panel { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; padding: 0; border-radius: 0; background: none; overflow: visible; }
+#db-days.in-panel[hidden] { display: none; }
+#db-days.in-panel .db-day { height: 36px; padding: 0 18px; border: 1.5px solid #3A443E; border-radius: 999px; background: none; color: #C3CAC5; font-size: 14.5px; font-weight: 800; cursor: pointer; }
+#db-days.in-panel .db-day:hover { border-color: #6FD39A; color: #EEF1EE; }
+#db-days.in-panel .db-day[aria-pressed="true"] { background: #6FD39A; border-color: #6FD39A; color: #0E1210; cursor: default; }
 .db-done { flex: none; height: 38px; padding: 0 20px; border: 0; border-radius: 999px; background: #6FD39A; color: #0E1210; font: inherit; font-size: 15px; font-weight: 800; cursor: pointer; }
 .db-done:disabled { opacity: .5; cursor: default; }
 /* A club drive's day: Save route is the panel's own primary button, as
@@ -1814,3 +1833,33 @@ body.sv-open { overflow: hidden; }
   html.phone:not(.night) .panel .phone-add-pin { background: #fff; }
   html.phone.keyboard:not(.night) .panel { box-shadow: 0 160px 0 0 #fff; }
 }
+
+/* Library mode refused (not one of the club's organizers): the words, nothing to import. */
+html.library-refused #bring, html.library-refused .seg { display: none !important; }
+
+/* A marker's note (Chris, 11/30): its line under the row, and the map
+   note's badge on its pin, in the notes' teal (route-view.css, the apps). */
+/* Chris's E2E 11/30: the note in full, wrapping (E3-4); a short line, not a
+   44px button, so a row with Add note stays compact (E3-5); its words under
+   the name's (12px in). */
+.row-note { display: block; align-self: flex-start; justify-self: start; width: auto; min-height: 0; margin: -2px 0 0 12px; padding: 2px 0; font-size: 13.5px; line-height: 1.35; text-align: left; max-width: calc(100% - 12px); white-space: normal; overflow-wrap: anywhere; }
+/* A row with a note line: the badge, ✕ and handle on the name's line, not
+   centred on the name and its note together (E3-3). */
+.row:has(> .cell > .row-note) { align-items: flex-start; }
+.row:has(> .cell > .row-note) > .badge { margin-top: 12px; }
+.row:has(> .cell > .row-note) > .clear { margin-top: 8px; }
+.row:has(> .cell > .row-note) > .grip { margin-top: 1px; }
+@media (max-width: 699px), (max-height: 560px) {
+  html.phone .rows .row:has(> .cell > .row-note) { align-items: start; }
+  html.phone .rows .row:has(> .cell > .row-note) > .badge { margin-top: 11px; }
+  html.phone .rows .row:has(> .cell > .row-note) > .row-more { margin-top: 7px; }
+  html.phone .row-note { min-height: 30px; }
+}
+.row-note.has { color: var(--ink-2, #B9C4BD); }
+.pin-note { position: absolute; top: -3px; right: -3px; width: 10px; height: 10px; border-radius: 999px; background: #14A39A; border: 1.5px solid #fff; box-sizing: content-box; pointer-events: none; } /* a plain teal dot, as the route page's (Chris, 12/01) */
+.note-dialog .save-note { margin: 10px 0 14px; }
+
+/* A point just added, lit up where it landed (E3-6). */
+.row.just-added { background: rgba(111, 211, 154, .18); border-radius: 12px; transition: background .4s; }
+/* A repeated name told apart (E3-14b). */
+.row-where { flex: none; margin-left: 6px; color: var(--ink-3); font-size: 12.5px; font-weight: 600; white-space: nowrap; }

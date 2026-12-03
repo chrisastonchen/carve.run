@@ -61,6 +61,12 @@ export const clubsOf = (orgs = [], clubTiers = ["club", "group"], now = Date.now
   (orgs || []).filter((o) => plansFor(o, clubTiers)).map((o) => ({ id: o.id, name: o.name || "", note: clubNote(o, clubTiers, now) }))
     .sort((a, b) => a.name.localeCompare(b.name));
 
+/// The clubs they've joined as a driver (clubs_mine, 0160: role member,
+/// with the club's link), each to its page carve.run/club/<token>.
+export const memberClubsOf = (clubs = []) =>
+  (Array.isArray(clubs) ? clubs : []).filter((c) => c?.role === "member" && c.share_token)
+    .map((c) => ({ name: c.name || "", href: `/club/${encodeURIComponent(c.share_token)}` }));
+
 /// A club's New drive (O3).
 export const newDriveHref = (club) => `/club/drive/?org=${encodeURIComponent(club.id)}`;
 export const FOR_MYSELF = { label: "Plan a drive for myself", href: "/plan/" };
@@ -89,10 +95,13 @@ export function homeMenu(clubs) {
 /// href, note? }] }.
 /// `setup`: clubs to finish setting up (setupOf), in My Clubs ▾ too, which
 /// they bring even without a club on a plan.
-export function navFor(state, clubs = [], setup = []) {
+/// `members`: the clubs they've joined as a driver (memberClubsOf), in My
+/// Clubs ▾ too, to each club's page (QA, 11/30).
+export function navFor(state, clubs = [], setup = [], members = []) {
   const link = (key, label, href) => ({ key, label, href });
   const plan = { key: "plan", label: "Plan", menu: planMenu(state, clubs) };
-  const clubsItem = state === "club" || setup.length ? { key: "clubs", label: "My Clubs", menu: myClubsMenu(state === "club" ? clubs : [], setup) } : link("clubs", "For Clubs", "/car-clubs/");
+  const clubsItem = state === "club" || setup.length || members.length
+    ? { key: "clubs", label: "My Clubs", menu: myClubsMenu(state === "club" ? clubs : [], setup, members) } : link("clubs", "For Clubs", "/car-clubs/");
   return [
     plan,
     clubsItem,
@@ -120,10 +129,15 @@ export function planMenu(state, clubs = []) {
 }
 
 /// My Clubs ▾ (board N5): each club to its Club home (one to finish setting
-/// up, to its Start), by name, then + Add a club (the Club page, to start another).
-export function myClubsMenu(clubs = [], setup = []) {
+/// up, to its Start; one they've joined as a driver, to its page), by name,
+/// then + Add a club (the Club page, to start another).
+export function myClubsMenu(clubs = [], setup = [], members = []) {
+  const items = [
+    ...[...clubs, ...setup].map((c) => ({ label: c.name || NO_CLUB_NAME, href: `/club/?org=${encodeURIComponent(c.id)}`, ...(c.note ? { note: c.note } : {}) })),
+    ...members.map((c) => ({ label: c.name || NO_CLUB_NAME, href: c.href })),
+  ];
   return [
-    ...[...clubs, ...setup].sort((a, b) => (a.name || "").localeCompare(b.name || "")).map((c) => ({ label: c.name || NO_CLUB_NAME, href: `/club/?org=${encodeURIComponent(c.id)}`, ...(c.note ? { note: c.note } : {}) })),
+    ...items.sort((a, b) => a.label.localeCompare(b.label)),
     { label: "+ Add a club", href: "/club/?add=1" },
   ];
 }

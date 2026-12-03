@@ -8,6 +8,8 @@ Disallow: /profile/
 # A group drive's pages from its emails: personal links, never for search.
 Disallow: /a/
 Disallow: /d/
+# A club drive's own link (carve.run/drive/<token>): found by its link, never by search.
+Disallow: /drive/
 Disallow: /u/
 # /club/ is the club app (signed in, invites, checkout): never for search.
 # For Clubs for search is /car-clubs/ (2026-11-17).

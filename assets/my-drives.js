@@ -4,6 +4,9 @@
 // to change; on a phone, its page, which opens it in the app.
 
 import { SUPABASE_KEY, SUPABASE_URL, accessToken } from "/assets/carve-session.js?v=9c9566882f";
+/// A route's time (Product's E6-4; as time-words.js driveTime): "42 min",
+/// from an hour "9h 24m" / "1h".
+const driveTime = (minutes) => { const m = Math.max(0, Math.round(Number(minutes) || 0)); return m < 60 ? `${m} min` : m % 60 ? `${Math.floor(m / 60)}h ${m % 60}m` : `${Math.floor(m / 60)}h`; };
 
 const MOST = 500;
 
@@ -42,11 +45,7 @@ const miles = (meters) => {
 };
 
 function duration(seconds) {
-  const minutes = Math.round(seconds / 60);
-  if (minutes < 60) return `${minutes} min`;
-  const hours = Math.floor(minutes / 60);
-  const rest = minutes % 60;
-  return rest ? `${hours} h ${rest} min` : `${hours} h`;
+  return driveTime(seconds / 60); // E6-4
 }
 
 function when(iso) {

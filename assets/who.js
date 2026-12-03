@@ -7,7 +7,7 @@
 // corrects them. Only a whole answer with a club sets it; one without, a
 // sign-out or another account clears it.
 import { SESSION_KEY, SUPABASE_KEY, SUPABASE_URL, accessToken, store } from "/assets/carve-session.js?v=9c9566882f";
-import { clubsOf, setupOf, stateOf } from "/assets/who-words.js?v=412ae3607a";
+import { clubsOf, memberClubsOf, setupOf, stateOf } from "/assets/who-words.js?v=898f216c89";
 import { PLANS } from "/assets/plans.js?v=eef8e362d6";
 
 const KEPT = "carve.who";
@@ -33,7 +33,7 @@ export function whoNow() {
   if (!id) return { state: "out", clubs: [] };
   try {
     const kept = JSON.parse(sessionStorage.getItem(KEPT) || "null");
-    if (kept?.id === id && Date.now() - kept.at < KEEP_MS) return { state: kept.state, clubs: kept.clubs, setup: kept.setup || [] };
+    if (kept?.id === id && Date.now() - kept.at < KEEP_MS) return { state: kept.state, clubs: kept.clubs, setup: kept.setup || [], members: kept.members || [] };
   } catch {}
   return null;
 }
@@ -81,8 +81,11 @@ export function who() {
   const promise = (async () => {
     const token = await accessToken().catch(() => null);
     if (!token) return { state: "out", clubs: [] };
-    const [orgs, apex] = await Promise.all([rpc("orgs_mine", token).catch(() => null), rpc("apex_mine", token).catch(() => null)]);
-    const answer = { state: stateOf({ signedIn: true, orgs: orgs || [], apex, clubTiers: CLUB_TIERS }), clubs: clubsOf(orgs || [], CLUB_TIERS), setup: setupOf(orgs || [], CLUB_TIERS) };
+    // clubs_mine (0160): the clubs joined as a driver too, with their links.
+    const [orgs, apex, joined] = await Promise.all([rpc("orgs_mine", token).catch(() => null), rpc("apex_mine", token).catch(() => null),
+      rpc("clubs_mine", token).catch(() => null)]);
+    const answer = { state: stateOf({ signedIn: true, orgs: orgs || [], apex, clubTiers: CLUB_TIERS }), clubs: clubsOf(orgs || [], CLUB_TIERS),
+      setup: setupOf(orgs || [], CLUB_TIERS), members: memberClubsOf(joined) };
     // Only a whole answer is kept: one that failed is asked again next page;
     // while paying, one without the club on its plan too.
     if (answer.state === "club") try { sessionStorage.removeItem(PAYING); } catch {}

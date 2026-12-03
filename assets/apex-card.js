@@ -7,7 +7,7 @@
 import { SUPABASE_KEY, SUPABASE_URL } from "/assets/carve-session.js?v=9c9566882f";
 import { apexCard } from "/assets/apex-words.js?v=dc3ff3eb05";
 import { BY_TIER } from "/assets/plans.js?v=eef8e362d6";
-import { priceText } from "/assets/club-words.js?v=f1fe19520d";
+import { priceText } from "/assets/club-words.js?v=cb0b9e8cf0";
 
 const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
 

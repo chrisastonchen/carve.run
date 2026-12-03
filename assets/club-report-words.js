@@ -1,8 +1,12 @@
+/// A route's time (Product's E6-4; as time-words.js driveTime): "42 min",
+/// from an hour "9h 24m" / "1h".
+const driveTime = (minutes) => { const m = Math.max(0, Math.round(Number(minutes) || 0)); return m < 60 ? `${m} min` : m % 60 ? `${Math.floor(m / 60)}h ${m % 60}m` : `${Math.floor(m / 60)}h`; };
 // The pre-drive report's words (O6b; 0101, App Dev's shapes 11/12): the
 // crew's reviews by day, and planned against actual times for each leg
 // and stop. Durations only, never clock times. Each review leads with its
 // reviewer's name and the day it was driven (0105, DevOps 11/13): the
-// server's display name or first name, never an email. Pure, for the
+// server's display name or first name, never an email. Spots (0152): the
+// notes the crew pinned to the route, for the map and its list. Pure, for the
 // tests (scripts/plan-tests/club-report-words.test.mjs).
 
 /// The review vocabulary, worded as the apps word it (RouteReview.swift).
@@ -56,6 +60,63 @@ export function byLine(name, drivenOn) {
   return `${who} · ${day.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", timeZone: "UTC" })}`;
 }
 
+/// "Mile 12.4": a spot's place along the route (Product's spot notes, 11/27).
+export function mileText(meters) {
+  const m = typeof meters === "number" ? meters : NaN;
+  return Number.isFinite(m) && m >= 0 ? `Mile ${(m / 1609.344).toFixed(1)}` : "";
+}
+
+/// How a note was left, as the report says it (Product's Final, 11/30).
+export const HOW = { voice: "Voice", review: "Review", marker: "Planner" };
+
+/// drive_notes_report's notes (route_notes, 0162: voice, review and
+/// planner notes) in the spots' shape daySpots reads, each with how.
+export function notesAsSpots(notes = []) {
+  return (Array.isArray(notes) ? notes : []).map((n) => ({
+    id: n.id, day: n.day, note: n.text, reviewer_name: n.name, driven_on: String(n.created_at || "").slice(0, 10),
+    meters: n.meters_along, lat: n.lat, lng: n.lon, on_route: !n.earlier_route, route_name: n.route_name, how: HOW[n.source] || "",
+  }));
+}
+
+/// One day's spots (0152), as shown: the day's route line for the map, the
+/// spots on it numbered in route order (the server's order), and those
+/// more than 50 m from it under their route's earlier-route tag, with no
+/// pin. Each with its note, "Name · date" and its mile.
+export function daySpots(spots = [], lines = [], day) {
+  const of = (s) => ({ note: String(s.note || "").trim(), by: byLine(s.reviewer_name, s.driven_on), mile: mileText(s.meters), ...(s.how ? { how: s.how } : {}), ...(s.id ? { id: s.id } : {}) });
+  const mine = (Array.isArray(spots) ? spots : []).filter((s) => s && s.day === day && String(s.note || "").trim());
+  const pins = mine.filter((s) => s.on_route && Number.isFinite(s.lat) && Number.isFinite(s.lng))
+    .map((s, i) => ({ n: i + 1, lat: s.lat, lng: s.lng, ...of(s) }));
+  const earlier = [];
+  for (const s of mine.filter((s) => !(s.on_route && Number.isFinite(s.lat) && Number.isFinite(s.lng)))) {
+    const tag = earlierTag(s.route_name);
+    let group = earlier.find((g) => g.tag === tag);
+    if (!group) earlier.push((group = { tag, rows: [] }));
+    group.rows.push(of(s));
+  }
+  const line = (Array.isArray(lines) ? lines : []).find((l) => l && l.day === day)?.path_polyline || null;
+  return { line: pins.length ? line : null, pins, earlier, any: pins.length + earlier.length > 0 };
+}
+
+/// Pins that would overlap on the map, together (App Dev, 11/27: two spots
+/// 0.1 mi apart hid one under the other): each of `points` ({n, x, y} in
+/// screen pixels, route order) joins the first group with a pin within `px`
+/// of it, else starts one. → groups of n, each in route order.
+export function groupPins(points = [], px = 30) {
+  const groups = [];
+  for (const p of points) {
+    const near = groups.find((g) => g.some((q) => Math.hypot(q.x - p.x, q.y - p.y) < px));
+    if (near) near.push(p);
+    else groups.push([p]);
+  }
+  return groups.map((g) => g.map((p) => p.n).sort((a, b) => a - b));
+}
+
+/// A group's label: "4", "4·5", "4·5·6"; from four on, "4–7" (it stays a pin).
+export function groupLabel(ns = []) {
+  return ns.length > 3 ? `${ns[0]}–${ns.at(-1)}` : ns.join("·");
+}
+
 /// "On the earlier route: Skyline Loop", or without a name.
 export function earlierTag(name) {
   return name ? `On the earlier route: ${name}` : "On the earlier route";
@@ -64,8 +125,7 @@ export function earlierTag(name) {
 /// Minutes as "48 min" or "1 h 05 min"; "–" without a number.
 export function minutesText(m) {
   if (!Number.isFinite(m)) return "–";
-  const r = Math.round(Math.abs(m));
-  return r < 60 ? `${r} min` : `${Math.floor(r / 60)} h ${String(r % 60).padStart(2, "0")} min`;
+  return driveTime(Math.abs(m)); // E6-4
 }
 
 /// Actual against planned: "6 min faster" (early), "12 min slower" (late),
@@ -144,10 +204,11 @@ export function timersSaid(updated = []) {
   return `Updated ${updated.length === 1 ? "1 stop" : `${updated.length} stops`}: ${updated.map(one).join(", ")}.`;
 }
 
-/// The day switch's buttons: "Day 1 · Sat, Nov 21", and whether there's
-/// anything to read on it.
+/// The day switch's buttons: "Day 1" only, as the drive's pills (Chris's app
+/// note, 12/01; E7-9), its date apart (`date`, the button's title), and
+/// whether there's anything to read on it.
 export function dayTabs(days = [], withReport = []) {
-  return days.map((d, i) => ({ n: i + 1, id: d.id, label: `Day ${i + 1}${d.date ? ` · ${shortDate(d.date)}` : ""}`, ready: withReport.includes(i + 1) }));
+  return days.map((d, i) => ({ n: i + 1, id: d.id, label: `Day ${i + 1}`, date: d.date ? shortDate(d.date) : "", ready: withReport.includes(i + 1) }));
 }
 function shortDate(iso) {
   const [y, m, d] = String(iso).split("-").map(Number);

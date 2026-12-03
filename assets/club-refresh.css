@@ -23,6 +23,11 @@ html.club-look.club-light .bar .bell:hover, html.club-look.club-light .bar .bell
 html.club-look .cv .go:not(.ghost):not(.danger):not(.off):not([disabled]), html.club-look .dv .go:not(.ghost):not(.danger):not(.off) { background: var(--club); color: var(--club-ink); }
 html.club-look .cv .textlink, html.club-look .cv-dash .textlink, html.club-look .dv .textlink, html.club-look .dv .linkish { color: var(--club-text); }
 html.club-look .cv .cv-back { color: var(--club-text); }
+/* The plan panel and First steps in the club's color too (QA S3, 11/27). */
+html.club-look .cv .cd-trial { background: color-mix(in srgb, var(--club-text) 12%, #161C19); }
+html.club-look .cv .cd-trial .cd-lbl { color: var(--club-text); }
+html.club-look .cd-num { border-color: var(--club-text); color: var(--club-text); }
+html.club-look .cd-step.done .cd-num { background: var(--club-text); color: #0E1210; }
 /* The rest of the club page in its color (QA, 11/26): Customize, Club settings, the plan meter and bars, the Ready chip. */
 html.club-look .cv .cl-cust, html.club-look .cv .cd-settings { color: var(--club-text); }
 html.club-look .cd-meter i, html.club-look .cd-bar i { background: var(--club-text); }
@@ -36,7 +41,7 @@ html.club-look .cd-chip.ok, html.club-look .cv-dash .v-pill.ready, html.club-loo
 html.club-look body:has(main.cv-dash) { --act: var(--club-text); --green-ink: var(--club-text); --green: var(--club-text); }
 html.club-look .cv-dash .cd-back, html.club-look .cd-ask .cd-back, html.club-look .cd-band .cd-back, html.club-look .cd-n,
 html.club-look .cd-band .cd-eyebrow, html.club-look .cd-welcome .cd-eyebrow, html.club-look .cd-trial .cd-lbl, html.club-look .cv .cd-seqn,
-html.club-look .cd-qr-show, html.club-look .cv-dash .o1-n, html.club-look .cd-fold-n, html.club-look .dv-pill, html.club-look .cd-getapp-go,
+html.club-look .cd-qr-show, html.club-look .cv-dash .o1-n, html.club-look .cd-fold-n, html.club-look .dv-pill,
 html.club-look .rg-ok, html.club-look .rg-saved, html.club-look .rg-new, html.club-look .rg-st.ok { color: var(--club-text); }
 html.club-look .cp .cd-ask .cd-big { color: var(--club-text); border-bottom-color: var(--club-text); caret-color: var(--club-text); }
 html.club-look .cp.cv-dash .cv-o1 .o1-name { border-bottom-color: var(--club-text); caret-color: var(--club-text); }
@@ -49,7 +54,7 @@ html.club-look .cv-dash .cd-tsel select:focus-visible { box-shadow: 0 0 0 2px va
 html.club-look .cd-area textarea:focus, html.club-look .cd-drop.over, html.club-look .rg-chip[aria-pressed="true"], html.club-look .rg-cand:hover, html.club-look .rg-group.over { border-color: var(--club-text); }
 html.club-look .rg-chip[aria-pressed="true"] { color: var(--club-text); }
 html.club-look .cd-num { border-color: var(--club-text); color: var(--club-text); }
-html.club-look .cd-step.done .cd-num, html.club-look .cd-meter i, html.club-look .cv-dash .o1-chip { background: var(--club-text); color: #0E1210; }
+html.club-look .cd-step.done .cd-num, html.club-look .cd-meter i { background: var(--club-text); color: #0E1210; }
 html.club-look .rg-mbody .go { background: var(--club); color: var(--club-ink); }
 /* …but a disabled one looks it, as without a club color (Chris, 11/29: a
    greyed-out Import lit up in the club's color); and the outlined and red
@@ -57,8 +62,7 @@ html.club-look .rg-mbody .go { background: var(--club); color: var(--club-ink); 
 html.club-look .rg-mbody .go:disabled { background: #1F2622; color: #A3ACA6; box-shadow: none; cursor: not-allowed; }
 html.club-look .rg-mbody .go.ghost:not(:disabled) { background: transparent; color: #EEF1EE; box-shadow: inset 0 0 0 1.5px #3B443E; }
 html.club-look .rg-mbody .go.danger:not(:disabled) { background: #B3261E; color: #fff; }
-html.club-look .cd-getapp-go { border-color: color-mix(in srgb, var(--club-text) 50%, transparent); }
-html.club-look .cd-getapp-go:focus-visible, html.club-look .rg-pick .rg-file:focus-visible + .go { outline-color: var(--club-text); }
+html.club-look .rg-pick .rg-file:focus-visible + .go { outline-color: var(--club-text); }
 html.club-look .rg-find-q:focus { outline-color: var(--club-text); }
 html.club-look .lk-opt.on, html.club-look .ck-unit:hover, html.club-look .rg-group.over { box-shadow: 0 0 0 3px color-mix(in srgb, var(--club-text) 18%, transparent); }
 html.club-look .rg-hit { animation-name: rg-hit-club; }
@@ -67,12 +71,13 @@ html.club-look .rg-hit { animation-name: rg-hit-club; }
 /* ── the drive page (mock v13) ── */
 .dv { width: 100%; }
 .cp.cv:has(.dv:not([hidden])) { max-width: none; padding: 0; }
-.dv-hero { position: relative; min-height: 400px; display: flex; flex-direction: column; justify-content: space-between; padding: 26px 80px 30px; background: var(--hero, none) center / cover no-repeat, #1E2622; color: #fff; isolation: isolate; }
+.dv-hero { position: relative; min-height: 400px; display: flex; flex-direction: column; justify-content: space-between; padding: 26px 80px 30px; background: var(--hero, none) 50% var(--hero-y, 50%) / cover no-repeat, #1E2622; color: #fff; isolation: isolate; }
 .dv-hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(14,18,16,.35) 0%, rgba(14,18,16,0) 30%, rgba(14,18,16,.45) 62%, #0E1210 100%); }
 .dv-top { display: flex; align-items: center; gap: 10px; }
 .dv-top .grow { flex: 1; }
 .dv-hero .dv-back, .cv .dv-hero a.dv-back { color: #fff; }
 .dv-back { display: inline-flex; align-items: center; gap: 10px; color: #fff; font-weight: 800; text-decoration: none; font-size: 16px; }
+.dv-back[hidden] { display: none; }
 .dv-back:hover .dv-club { text-decoration: underline; }
 .dv-logo { width: 30px; height: 30px; border-radius: 7px; background: #fff; display: inline-flex; align-items: center; justify-content: center; overflow: hidden; flex: none; }
 /* The club's logo fills its tile, edge to edge (Chris, 11/29: no white frame). */
@@ -148,6 +153,13 @@ a.dv-link-t:hover, a.dv-link-t:focus-visible { text-decoration: underline; }
 .dv-det .textlink { font-size: 17px; }
 .dv-notes { padding: 14px 24px 18px; }
 /* Route notes (Chris, 11/26): read on the card, Edit or Add route notes opening the window. */
+/* The tools page's day pills (E3-16), the drive page's: a day with no route has a dot. */
+#d-pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+#d-pills[hidden] { display: none; }
+#d-pills .dp-day.unrouted::after, #dp-days .dp-day.unrouted::after { content: ""; display: inline-block; width: 7px; height: 7px; margin-left: 8px; border-radius: 50%; background: var(--club-text, #6FD39A); vertical-align: middle; }
+#d-pills .dp-day.unrouted[aria-pressed="true"]::after, #dp-days .dp-day.unrouted[aria-pressed="true"]::after { background: currentColor; }
+/* The album's one line under its header (E2-6). */
+.dv-album-line { margin: 0 0 12px; color: var(--dv-ink2, #C9D1CC); }
 .dv-note-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .dv-note-edit { font-size: 15px; font-weight: 800; min-height: 44px; }
 .dv-note-text { margin: 2px 0 0; color: #EEF2EF; font-size: 16px; line-height: 1.45; white-space: pre-line; overflow-wrap: anywhere; }
@@ -195,6 +207,22 @@ a.dv-link-t:hover, a.dv-link-t:focus-visible { text-decoration: underline; }
 .dv-album { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
 .dv-ph { position: relative; margin: 0; aspect-ratio: 1; border-radius: 14px; overflow: hidden; background: #1E2622; }
 .dv-ph.wide { grid-column: span 2; grid-row: span 2; }
+.dv-album { grid-auto-flow: dense; }
+/* + Add Photos, the album's first tile, a photo's size (Chris, 11/30). */
+/* A neutral tile, the page's secondary surface, + and words in the primary ink (Chris 12/01, via DevOps; was the club's colour, E7-6/E7-19). */
+.dv-ph-add { aspect-ratio: 1; border: 1px solid var(--dv-line); border-radius: 14px; background: var(--dv-card2); color: #EEF2EF; font: inherit;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; cursor: pointer; padding: 6px; }
+.dv-ph-add:hover:not(:disabled) { background: #222B27; }
+.dv-ph-add:disabled { opacity: .6; cursor: default; }
+.dv-ph-add-plus { font-size: 28px; line-height: 1; font-weight: 600; }
+.dv-ph-add-t { font-size: 14px; font-weight: 800; }
+/* Grid | List (Chris, 11/30): the form's chips (cv-chips), above the photos, at the right. */
+.dv-album-view { justify-content: flex-end; margin: 0 0 8px; }
+/* List: one photo a row, full width, as it was taken; + Add Photos a low first row. */
+.dv-album.list { grid-template-columns: minmax(0, 1fr); }
+.dv-album.list .dv-ph { aspect-ratio: auto; }
+.dv-album.list .dv-ph img { height: auto; max-height: 720px; }
+.dv-album.list .dv-ph-add { aspect-ratio: auto; flex-direction: row; height: 64px; gap: 10px; }
 .dv-ph a, .dv-ph img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .dv-ph.hidden img { opacity: .35; }
 .dv-ph-tag { position: absolute; left: 8px; top: 8px; font-size: 12px; font-weight: 800; background: rgba(14, 18, 16, .75); color: #F2C14E; border-radius: 8px; padding: 2px 8px; }
@@ -242,15 +270,22 @@ a.dv-link-t:hover, a.dv-link-t:focus-visible { text-decoration: underline; }
   .dv-notes { padding: 12px 16px 14px; }
   .dv-about p { font-size: 17px; }
   .dv-album { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
-  .dv-ph { border-radius: 10px; }
+  .dv-ph, .dv-ph-add { border-radius: 10px; }
+  .dv-ph-add-plus { font-size: 22px; }
+  .dv-ph-add-t { font-size: 12.5px; }
   .dv-ph-acts { opacity: 1; }
   .dv-head .go.dv-add { height: 34px; }
 }
 
 /* ── the club page (mock v13) ── */
-.cl-hero { position: relative; min-height: 470px; display: flex; align-items: flex-end; padding: 26px 80px 34px; margin: 0 calc(50% - 50vw); background: var(--cover, none) center / cover no-repeat, #1E2622; color: #fff; isolation: isolate; box-sizing: border-box; }
+/* Lower than before (Chris, E2E 11/30: E1-5): more of the club shows above the fold. */
+.cl-hero { position: relative; min-height: 340px; display: flex; align-items: flex-end; padding: 26px 80px 34px; margin: 0 calc(50% - 50vw); background: var(--cover, none) 50% var(--cover-y, 50%) / cover no-repeat, #1E2622; color: #fff; isolation: isolate; box-sizing: border-box; }
 .cl-hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(14,18,16,.25) 0%, rgba(14,18,16,0) 30%, rgba(14,18,16,.35) 62%, #0E1210 100%); }
 .cl-cust { position: absolute; right: 80px; top: 26px; }
+.cl-tools { display: flex; align-items: center; gap: 8px; }
+/* The club page (club-view.js): a member's has no side column. */
+.cw .cd-home > .cv-side[hidden] { display: none; }
+.cw .cd-home:has(> .cv-side[hidden]) { grid-template-columns: minmax(0, 1fr); }
 .cl-in { display: flex; align-items: flex-end; gap: 24px; width: 100%; max-width: 1120px; margin: 0 auto; }
 .cl-logo { width: 96px; height: 96px; border-radius: 22px; background: #fff; flex: none; display: inline-flex; align-items: center; justify-content: center; overflow: hidden; box-shadow: 0 8px 30px rgba(0, 0, 0, .35); font-size: 44px; }
 .cl-logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -271,6 +306,9 @@ a.dv-link-t:hover, a.dv-link-t:focus-visible { text-decoration: underline; }
 .cl-cal.sm .m { font-size: 11px; }
 .cd-next-body > .cl-cal { float: left; margin: 0 22px 8px 0; }
 .cl-orgz .cl-avs { display: flex; margin: 4px 0 12px; }
+/* Only you so far (E1-9): how to add organizers, the invite, Show me how. */
+.cl-orgz-one { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin: 6px 0 12px; }
+.cl-orgz-one p { margin: 0; color: var(--dv-ink2); }
 .cl-avs i { width: 38px; height: 38px; border-radius: 50%; background: #2B3530; border: 2px solid var(--dv-card); margin-left: -8px; display: inline-flex; align-items: center; justify-content: center; font-style: normal; font-size: 13px; font-weight: 800; color: var(--dv-ink2); }
 .cl-avs i:first-child { margin-left: 0; }
 .cd-club-pick[data-moved] { display: none !important; }
@@ -292,7 +330,9 @@ a.dv-link-t:hover, a.dv-link-t:focus-visible { text-decoration: underline; }
 .lk-opt.on { border-color: var(--green, #6FD39A); box-shadow: 0 0 0 3px rgba(111, 211, 154, .18); }
 .lk-opt small { color: var(--dv-dim); font-weight: 600; }
 .lk-lg { width: 110px; height: 110px; border-radius: 24px; background: #fff; object-fit: contain; padding: 10px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; }
-.lk-letter { font-size: 48px; font-weight: 900; padding: 0; }
+/* A logo fills its tile, edge to edge in the rounded corners, as on the
+   club's pages (Chris, E2E 11/30: E1-3, no white frame). */
+img.lk-lg { object-fit: cover; padding: 0; }
 .lk-up { border: 2px dashed #3a453f; background: none; font-size: 40px; color: var(--dv-dim); }
 .lk-covers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-left: 42px; }
 .lk-cov { position: relative; aspect-ratio: 16 / 9; border-radius: 14px; background: #1E2622 center / cover no-repeat; border: 0; cursor: pointer; font: inherit; padding: 0; }
@@ -328,7 +368,7 @@ a.dv-link-t:hover, a.dv-link-t:focus-visible { text-decoration: underline; }
 
 @media (max-width: 699px) {
   .o1-step { gap: 26px; }
-  .cl-hero { min-height: 340px; padding: 16px 16px 20px; }
+  .cl-hero { min-height: 250px; padding: 16px 16px 20px; }
   .cl-hero::after { background: linear-gradient(180deg, rgba(14,18,16,.3) 0%, rgba(14,18,16,.1) 25%, rgba(14,18,16,.55) 55%, #0E1210 100%); }
   .cl-cust { right: 16px; top: 14px; }
   .cl-in { flex-wrap: wrap; gap: 14px; }
@@ -364,8 +404,17 @@ a.dv-link-t:hover, a.dv-link-t:focus-visible { text-decoration: underline; }
 .cd-drop.over { border-color: var(--green-ink, #6FD39A); }
 .cd-drop small { color: var(--dv-dim); font-weight: 600; font-size: 15px; }
 .cd-drop-plus { font-size: 34px; color: var(--dv-dim); }
-.cd-photo-pick { display: flex; align-items: center; gap: 16px; }
-.cd-photo-pick img { width: 220px; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 14px; background: #1E2622; }
+/* The photo picked, as big as the drop box it replaces, Remove under it on
+   the left (Chris's E2E 11/30, E2-2). */
+.cd-photo-pick { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.cd-photo-pick[hidden] { display: none; }
+.cd-photo-pick img { width: 100%; max-height: 360px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 18px; background: #1E2622; }
+.cd-photo-pick .textlink { font-size: 15px; font-weight: 700; min-height: 44px; }
+/* More room between the questions (E2-3). */
+#f-page > section + section { margin-top: 26px; }
+/* Create drive first, Cancel beside it, under the questions (E2-2). */
+#f-page .cd-foot { justify-content: flex-start; gap: 24px; }
+#f-page .cd-foot .go { order: -1; }
 #f-photo-said:empty { display: none; }
 
 /* ── a drive's day link (day-extras.js): About and the Album ── */
@@ -373,7 +422,52 @@ a.dv-link-t:hover, a.dv-link-t:focus-visible { text-decoration: underline; }
 .dx-about p { margin: 0 0 10px; font-size: 16px; line-height: 1.55; white-space: pre-wrap; }
 .dx-album { margin-top: 10px; padding-top: 16px; border-top: 1px solid var(--line, #26302A); }
 .dx-album .dv-album { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.dx-album .dv-album.list { grid-template-columns: minmax(0, 1fr); }
 .dx-album .dv-head { justify-content: space-between; }
+
+/* Members (0143): names, a quiet sub-heading for invites, the form. */
+.cl-mem-list li { display: flex; align-items: center; gap: 10px; }
+.cl-mem-list .cv-who { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cl-mem-sub { margin-top: 12px; }
+.cl-mem-form textarea { width: 100%; box-sizing: border-box; border: 1.5px solid #34403A; border-radius: 12px; background: var(--dv-card2); color: #EEF2EF; font: inherit; padding: 10px 12px; resize: vertical; }
+.cl-mem-who { font-size: 13px; color: var(--dv-dim); }
+
+/* The join step (0143): over a club drive's day link, on a computer. */
+.jn-dlg { width: min(480px, calc(100vw - 32px)); box-sizing: border-box; border: 0; border-radius: 22px; padding: 26px; background: #161C19; color: #EEF2EF; box-shadow: 0 30px 80px rgba(0, 0, 0, .45); font-family: "Figtree", -apple-system, system-ui, sans-serif; }
+.jn-dlg::backdrop { background: rgba(10, 14, 12, .55); }
+.jn-dlg:focus { outline: none; }
+.jn-top { display: flex; align-items: center; gap: 14px; }
+.jn-logo { flex: none; width: 52px; height: 52px; border-radius: 14px; background: var(--jn, #6FD39A); color: var(--jn-ink, #0E1210); display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 24px; overflow: hidden; }
+.jn-logo img { width: 100%; height: 100%; object-fit: cover; background: #fff; }
+.jn-drive { display: flex; flex-direction: column; min-width: 0; }
+.jn-drive b { font-size: 17px; font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.jn-drive span { color: #A3ACA6; font-size: 14px; font-family: "Oxanium", "Figtree", sans-serif; }
+.jn-h { margin: 22px 0 8px; font-size: 26px; font-weight: 900; line-height: 1.15; }
+.jn-line { margin: 0 0 22px; color: #C9D1CC; font-size: 16px; line-height: 1.45; }
+/* The drive cover's line (E6-1): body size, the cover's main text colour. */
+.jn-line.jn-cover-line { color: #EEF2EF; font-size: 17px; }
+/* The cover screen's joining line, under the buttons (Chris, 11/30). */
+.jn-dlg .jn-fine { margin: 14px 0 0; font-size: 14px; }
+.jn-row { display: flex; gap: 12px; flex-wrap: wrap; }
+.jn-row button { flex: 1 1 160px; min-height: 48px; border-radius: 999px; font: inherit; font-size: 16px; font-weight: 800; cursor: pointer; }
+.jn-join { border: 0; background: var(--jn, #6FD39A); color: var(--jn-ink, #0E1210); }
+.jn-join:disabled { opacity: .6; cursor: default; }
+.jn-skip { border: 1.5px solid #3A4640; background: none; color: #EEF2EF; }
+.jn-join:focus-visible, .jn-skip:focus-visible { outline: 3px solid #EEF2EF; outline-offset: 2px; }
+.jn-said { margin: 14px 0 0; color: #F2C94C; font-size: 14px; }
+.jn-said:empty { display: none; }
+
+/* The club's routes (0146): a picture, the name (its link), miles and when. */
+.cl-lib-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.cl-lib-list { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.cl-lib-row { display: flex; align-items: center; gap: 14px; padding: 10px; border: 1px solid var(--dv-line); border-radius: 16px; background: var(--dv-card); }
+.cl-lib-pic { flex: none; width: 88px; height: 60px; border-radius: 10px; background: #1E2622 center / cover no-repeat; }
+.cl-lib-pic.none { background: linear-gradient(135deg, #1E2622, #26302A); }
+.cl-lib-words { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.cl-lib-name { font-weight: 800; font-size: 16px; color: #EEF2EF; text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+a.cl-lib-name:hover { text-decoration: underline; }
+.cl-lib-words small { color: var(--dv-dim); font-size: 13px; }
+.cl-lib-credit { font-size: 11.5px !important; }
 
 /* The rows under the Next card: its photo order (Chris, 11/27). */
 .v-thumb.photo { position: relative; overflow: hidden; background: #0B0F0D; }
@@ -381,6 +475,61 @@ a.dv-link-t:hover, a.dv-link-t:focus-visible { text-decoration: underline; }
 .v-thumb-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 .v-drive-words .v-credit { display: block; font-size: 11px; color: var(--dv-dim); }
 
+/* QA 11/27: invited addresses whole (wrapped), and the route just added marked. */
+#v-mem-invited li { flex-wrap: wrap; row-gap: 2px; }
+#v-mem-invited .cv-who { white-space: normal; overflow: visible; overflow-wrap: anywhere; flex: 1 1 100%; }
+.cl-lib-row.cl-lib-new { border-color: var(--club-text, #6FD39A); box-shadow: 0 0 0 2px color-mix(in srgb, var(--club-text, #6FD39A) 35%, transparent); }
+/* A hidden photo (organizers', or its uploader's own): dimmed under its tag. */
+.dv-ph-hidden img { opacity: .55; }
+.dv-ph-tag { max-width: calc(100% - 16px); white-space: normal; }
+
+/* Start a club, 11/27 (Chris). A photo uploading: its tile spins, the
+   step's buttons wait (holdStep). */
+.lk-busy { position: relative; pointer-events: none; }
+.lk-busy > * { opacity: .35; }
+.lk-busy::after { content: ""; position: absolute; left: 50%; top: 50%; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; border: 3px solid rgba(255, 255, 255, .25); border-top-color: var(--club-text, #6FD39A); animation: lk-spin .8s linear infinite; }
+@keyframes lk-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .lk-busy::after { animation-duration: 2.4s; } }
+/* Where the cover sits: the chosen cover in the club page's shape, dragged up or down. */
+.lk-pos { margin: 18px 0 0 42px; max-width: 520px; }
+.lk-pos-lbl { margin: 0 0 8px; font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--dv-dim, #A3ACA6); }
+.lk-pos-frame { position: relative; aspect-ratio: 4 / 1; border-radius: 14px; background: #1E2622 50% 50% / cover no-repeat; cursor: grab; touch-action: none; outline-offset: 3px; user-select: none; }
+.lk-pos-frame.lk-pos-drag { cursor: grabbing; }
+.lk-pos-frame.lk-pos-still { cursor: default; }
+.lk-pos-frame:focus-visible { outline: 2px solid var(--club-text, #6FD39A); }
+.lk-pos-hint { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); padding: 6px 12px; border-radius: 999px; background: rgba(14, 18, 16, .7); color: #fff; font-size: 13px; font-weight: 700; white-space: nowrap; pointer-events: none; }
+.lk-pos-still .lk-pos-hint { display: none; }
+.lk-pos-note { margin: 8px 0 0; font-size: 14px; color: var(--dv-dim, #A3ACA6); }
+.lk-pos-note:empty { display: none; }
+.lk-grid .lk-pos { margin-left: 0; }
+@media (max-width: 720px) { .lk-pos { margin-left: 0; } .lk-pos-hint { font-size: 12px; } }
+/* Twelve swatches wrap. */
+.lk-sws { flex-wrap: wrap; }
+/* The chosen color on every control of the steps (Chris, 11/27), as on the club's pages. */
+html.club-look .cv-o1 .o1-go:not(:disabled) { background: var(--club); color: var(--club-ink); }
+html.club-look .cv-o1 .o1-back, html.club-look .cv-o1 .textlink { color: var(--club-text); }
+html.club-look .cv-o1 .o1-n { color: var(--club-text); }
+html.club-look .cv-o1 .o1-prog i.on { background: var(--club-text); }
+html.club-look .cv-o1 .lk-opt.on { border-color: var(--club-text); box-shadow: 0 0 0 3px color-mix(in srgb, var(--club-text) 22%, transparent); }
+html.club-look .cv-o1 .lk-cov.on, html.club-look .lk-grid .lk-cov.on { box-shadow: 0 0 0 3px #0E1210, 0 0 0 6px var(--club-text); }
+html.club-look .lk-grid .lk-opt.on { border-color: var(--club-text); box-shadow: 0 0 0 3px color-mix(in srgb, var(--club-text) 22%, transparent); }
+html.club-look .cv-o1 .o1-name:focus, html.club-look .cv-o1 .lk-hex input:focus { border-color: var(--club-text); outline-color: var(--club-text); }
+html.club-look .cv-o1 .o1-names [aria-selected="true"] { background: color-mix(in srgb, var(--club-text) 16%, transparent); }
+/* …and on Checkout's panel. */
+html.club-look .cx .go:not(:disabled) { background: var(--club); color: var(--club-ink); }
+html.club-look .cx .cx-back, html.club-look .cx .textlink { color: var(--club-text); }
+html.club-look .cx .cx-chip { color: var(--club-text); background: color-mix(in srgb, var(--club-text) 14%, transparent); }
+html.club-look .cx .cx-promo-go:not(:disabled) { background: none; border-color: var(--club-text); color: var(--club-text); }
+/* QA 11/27: the rest of the steps, Customize and Checkout in the club's color. */
+html.club-look .cd-back { color: var(--club-text); }
+html.club-look body:has(main.cv-dash.cd-glow) { background: radial-gradient(ellipse 70% 90% at 85% 10%, color-mix(in srgb, var(--club-text) 20%, #0E1210) 0%, rgba(14, 18, 16, 0) 60%) no-repeat, #0E1210; }
+html.club-look .cd-band.glow { background: radial-gradient(ellipse 70% 120% at 85% 0%, color-mix(in srgb, var(--club-text) 20%, #0E1210) 0%, rgba(14, 18, 16, 0) 60%), #0E1210; }
+html.club-look .cx .cx-promo-in:focus { border-color: var(--club-text); outline-color: var(--club-text); }
+html.club-look .cx .cx-go[aria-busy="true"]:disabled { background: var(--club); color: var(--club-ink); }
+.lk-hex-err { margin: 6px 0 0 42px; color: #FF8A80; font-size: 14px; font-weight: 600; }
+.lk-hex-err:empty { display: none; }
+.lk-grid .lk-hex-err { margin-left: 0; }
+@media (max-width: 720px) { .lk-hex-err { margin-left: 0; } }
 /* The cover right under the site bar (Chris, 11/27: a dark band between
    them): no page padding above a hero that leads the page, Club home's or
    a drive's; and no overscroll bounce there, which showed the page's dark
@@ -389,6 +538,7 @@ main.cv-dash:has(> .cv-home:not([hidden]) > .cl-hero:first-child),
 main.cv-dash:has(> .dv:not([hidden]) > .dv-hero:first-child) { padding-top: 0; }
 html:has(main.cv-dash > .cv-home:not([hidden]) > .cl-hero:first-child),
 html:has(main.cv-dash > .dv:not([hidden]) > .dv-hero:first-child) { overscroll-behavior-y: none; }
+
 
 /* The phone's menu in the club's color, as the bar is (Chris via DevOps,
    11/29); on a light club color its words, lines, rings and Continue in
@@ -422,6 +572,123 @@ html.club-look.club-light .sheet a.sheet-app { background: #0E1210; color: #fff;
   .dv #d-said { margin-inline: 0; }
 }
 
+/* Plan a drive / Edit details: each day's meet place (the form's cp-field),
+   full width under its date and times, Legal's line under it (11/30). */
+/* The tips' ring and Got it in the club's color, as its buttons (QA S3, 11/30: Carve green on a club's page). */
+html.club-look .tour-ring { box-shadow: 0 0 0 3px var(--club), 0 0 0 9px color-mix(in srgb, var(--club) 22%, transparent); }
+html.club-look .tour-next { background: var(--club); color: var(--club-ink); }
+html.club-look .tour-next:hover { background: color-mix(in srgb, var(--club) 86%, #000); }
+html.club-look .tour-skip:focus-visible, html.club-look .tour-next:focus-visible { outline-color: var(--club); }
+/* The share card's Copy link in the club's color, as its other buttons (QA S3, 11/30). */
+html.club-look .su .pill.green, html.club-look .dv-share .pill.green { background: var(--club); color: var(--club-ink); border-color: var(--club); }
+
+/* Add Photos in the club's colour, not mint (Chris's E6-12): the album's tile
+   and its empty-state button, on the drive page, the tools page and a day's
+   route page; Carve green clubs keep Carve's. */
+/* + Add Photos, the tile and the button, neutral grey with the primary ink since 12/01 (Chris, via DevOps):
+   the drive page's secondary surface, whatever the club's colour (outranks the club rule at the top). */
+.go.dv-add, html.club-look .cv .go.dv-add:not(.ghost):not(.danger):not(.off), html.club-look .dv .go.dv-add:not(.ghost):not(.danger):not(.off) {
+  background: var(--dv-card2); color: #EEF2EF; border: 0; box-shadow: inset 0 0 0 1px var(--dv-line); }
+.go.dv-add:hover:not(:disabled) { background: #222B27; }
+/* Figures in Oxanium, words and units in Figtree (E6-12): the day pills'
+   numbers, and a route's facts on the drive and tools pages. */
+.dv-det .num, .cl-lib-words .num { font-family: "Oxanium", "Figtree", system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+
+/* Club home, Chris 12/01: From the Library's cards without the list's own box
+   (it was a card of cards); Part of <drive> · <date> at the credit's size, in
+   its place; the tour book to start; + New Club Drive above Organizers, its width. */
+.cl-lib .cl-lib-list, .cv-dash .cl-lib .cl-lib-list { padding: 0; background: none; border: 0; border-radius: 0; }
+.cl-lib .cl-lib-list li + li { border-top: 0; }
+.cl-lib-words .cl-lib-part { font-size: 11.5px; font-weight: 600; min-height: 0; padding: 0; }
+.cl-lib-none { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 4px 0; }
+.cl-lib-none[hidden] { display: none; }
+.cl-lib-none .cp-note { margin: 0; }
+.cv-side .cl-new-drive { display: flex; justify-content: center; width: 100%; box-sizing: border-box; margin: 0 0 14px; }
+.cv-side .cl-new-drive[hidden] { display: none; }
+
+/* Organizers card (Chris 12/01): Show me how a plain link at the caption's size, after it. */
+.cl-orgz-one .cl-orgz-cap { margin: 0; color: var(--dv-ink2); }
+.cl-orgz-cap .cl-orgz-how { color: inherit; font: inherit; font-weight: 500; text-decoration: underline; text-underline-offset: 2px; }
+.cl-orgz-cap .cl-orgz-how:hover { color: #EEF2EF; }
+/* The Next up card's one plain line when a day still needs a route (Chris 12/01: no pill, no bar). */
+.cd-next .cd-left { margin: 4px 0 0; color: var(--dv-ink2, #C9D1CC); font-size: 14px; font-weight: 600; }
+.v-drive-words .v-left { color: var(--dv-ink2, #C9D1CC); font-size: 13px; font-weight: 600; }
+
+/* ── Compact (Chris, 12/01: "the images take too much space, the fonts are too
+   big… reclaim some vertical space… more like the app's"): the drive, tools
+   and club pages' covers shorter, their titles and type smaller, the gaps
+   tighter; the share card's code smaller. ── */
+.dv-hero { min-height: 260px; padding: 20px 64px 22px; }
+.cp .dv-in h1 { font-size: clamp(30px, 3.6vw, 44px); margin: 6px 0 8px; }
+.dv-kick { font-size: 12px; letter-spacing: .14em; }
+.cl-hero { min-height: 230px; padding: 20px 64px 24px; }
+.cp .cl-hero h1 { font-size: clamp(30px, 4vw, 50px); margin: 6px 0 8px; }
+.cl-kick { font-size: 12.5px; }
+.cl-logo { width: 72px; height: 72px; border-radius: 18px; }
+.cl-meta { font-size: 15px; }
+.dv-body { padding-top: 22px; gap: 32px; }
+.dv-main { gap: 24px; }
+.cp .dv-lbl, .dv-lbl { font-size: 12px; margin-bottom: 10px; }
+.dv-about p { font-size: 16px; line-height: 1.55; }
+.dv-qr { width: 132px; height: 132px; padding: 12px; }
+.dv-card { padding: 20px; }
+@media (min-width: 1100px) { .dv-hero, .cl-hero { padding-inline: 48px; } }
+@media (max-width: 699px) {
+  .dv-hero { min-height: 190px; padding: 12px 16px 14px; }
+  .cp .dv-in h1 { font-size: 26px; margin: 4px 0 6px; }
+  .dv-kick { font-size: 11px; }
+  .cl-hero { min-height: 180px; padding: 14px 16px 16px; }
+  .cp .cl-hero h1 { font-size: 26px; }
+  .cl-logo { width: 52px; height: 52px; border-radius: 13px; font-size: 24px; }
+  .cl-meta { font-size: 14px; }
+  .dv-body { gap: 18px; padding-top: 12px; }
+  .dv-about p { font-size: 15px; }
+}
+/* The tools page's day heading: the card's date says it (Chris 12/01, compact);
+   kept for screen readers (the section's label). */
+.dv-day-h { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.dv-empty { font-size: 15px; padding: 14px 18px; }
+.dv-card p, .dv-share .su-line { font-size: 14px; }
+@media (max-width: 699px) { .dv .dv-share .dv-share-btn { height: 44px; } }
+/* Compact, round three (Chris 12/01): Club home's Next up photo a third of the
+   card, not half; on a phone a short band. The day card's map square at most
+   96 px on a phone, its words not breaking a time. */
+.cd-next { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+.cd-next > .cd-shape { min-height: 200px; }
+.cl-cal { width: 76px; padding: 8px 0 10px; }
+@media (max-width: 899px) { .cd-next { grid-template-columns: 1fr; } .cd-next > .cd-shape { min-height: 140px; max-height: 160px; } }
+@media (max-width: 699px) {
+  .dp-dc-route .dp-dc-pic { max-width: 96px; max-height: 96px; }
+  .dp-dc-way { font-size: 16px; }
+  .dp-dc-figs { font-size: 14px; }
+  .dp-daycard .dv-dets.dp-dc-times { gap: 18px; flex-wrap: wrap; }
+  .dp-dc-times .dv-det b, .dp-dc-times .fig { white-space: nowrap; }
+}
+
+/* ── Past Drives (Chris via DevOps, 12/01; past-drives.js): the app's Explore
+   card's shape from the web's parts, compact: two across, one on a phone. ── */
+.cv-list ul.pd-list, .cv-dash .cv-list ul.pd-list { background: none; border: 0; border-radius: 0; }
+.pd-list { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.pd-card { position: relative; border: 1px solid var(--dv-line); border-radius: 16px; background: var(--dv-card); overflow: hidden; }
+.pd-card.cl-lib-new { border-color: var(--club-text, #6FD39A); box-shadow: 0 0 0 2px color-mix(in srgb, var(--club-text, #6FD39A) 35%, transparent); }
+.pd-link { display: flex; flex-direction: column; color: inherit; text-decoration: none; }
+.pd-link:focus-visible { outline: 2px solid var(--club-text, #6FD39A); outline-offset: -2px; border-radius: 16px; }
+.pd-pic { position: relative; display: block; aspect-ratio: 16 / 9; background: var(--dv-line); }
+.pd-pic.none { background: linear-gradient(135deg, var(--dv-line), var(--dv-card)); }
+.pd-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pd-inset { position: absolute; right: 10px; bottom: 10px; width: 72px; height: 48px; border-radius: 8px; border: 2px solid rgba(255, 255, 255, .85); box-shadow: 0 4px 12px rgba(0, 0, 0, .4); object-fit: cover; background: #1F2622; }
+.pd-words { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px 12px; min-width: 0; }
+.pd-name { font-size: 15px; font-weight: 700; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pd-line { font-size: 13px; color: var(--ink-3, #A3ACA6); min-height: 1em; }
+.pd-line:empty { display: none; }
+.pd-stats { font-size: 13px; color: var(--ink-2, #D3D9D5); }
+.pd-stats:empty { display: none; }
+.pd-acts { position: absolute; top: 8px; right: 8px; display: flex; gap: 6px; }
+.pd-acts .heart { width: 32px; height: 32px; }
+.pd-acts .heart svg { width: 16px; height: 16px; }
+@media (max-width: 640px) { .pd-list { grid-template-columns: minmax(0, 1fr); } }
+.pd-remove { position: absolute; right: 12px; bottom: 12px; font-size: 13px; }
+
 /* ── Keep planning drives (Chris 12/01, option B; upgrade-dialog.js): the
    second drive's upgrade, 640px on a computer, a bottom sheet on a phone;
    the club's colour band (Carve green without one), .club-all's checks in
@@ -449,10 +716,5 @@ html.club-look.club-light .sheet a.sheet-app { background: #0E1210; color: #fff;
   .club-all.up-list { grid-template-columns: 1fr; }
 }
 .cd-trial .cd-free-go { align-self: flex-start; margin-top: 4px; }
+.up-dlg .up-ask { margin: 4px 0 0; padding: 14px 16px; border-radius: 14px; background: rgba(238, 241, 238, .06); color: #EEF1EE; font-weight: 700; text-align: center; }
 .up-dlg .up-renews { margin: -8px 0 0; font-size: 13px; color: #A3ACA6; }
-/* Twelve swatches wrap. */
-.lk-sws { flex-wrap: wrap; }
-/* The chosen color on every control of Start a club's steps (Chris 12/01; as phase 2), as on the club's pages. */
-html.club-look .cv-o1 .o1-go:not(:disabled) { background: var(--club); color: var(--club-ink); }
-html.club-look .cv-o1 .o1-back, html.club-look .cv-o1 .textlink { color: var(--club-text); }
-html.club-look .cv-o1 .o1-n { color: var(--club-text); }

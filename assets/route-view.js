@@ -9,7 +9,11 @@
 // and the apps redeem it; a page without one (no token, no network, no
 // WebGL) keeps its picture of the road and still reads.
 import { markerLabels, turnKind, formatDistance, formatDuration, usesMiles } from "/plan/route-wire.js";
-import { session, signedIn } from "/assets/site-bar.js?v=aa5bb39b01";
+import { nameSuffixes } from "/assets/route-names.js?v=8e0cea2231";
+import { climbText, driveTime } from "/assets/time-words.js?v=051422b3e1";
+import { session, signedIn } from "/assets/site-bar.js?v=25efd00268";
+import { drawRoadNames, stretches } from "/assets/road-names.js?v=45fdbd4cb0";
+import { initLayers } from "/plan/layers.js?v=2";
 
 // The route, impossible to miss (Chris, 11/15: thin white and blue melted
 // into the tan roads near Saratoga): a vivid blue core in a dark casing,
@@ -80,7 +84,10 @@ function placesOf(payload) {
     .sort((a, b) => (a.order || 0) - (b.order || 0))
     .map((w) => ({
       lat: w.location.latitude, lon: w.location.longitude, type: w.type === "stop" ? "stop" : "marker",
+      // Its key for its note (route_notes, 0162).
+      id: String(w.id || "").toLowerCase(),
       label: String(w.label || "").trim(),
+      ...(typeof w.town === "string" && w.town.trim() ? { town: w.town.trim() } : {}),
       // Whatever the stored route says, a stay is a whole number of minutes
       // (a string here was markup on carve.run: the QA pass, 2026-10-29).
       stayMinutes: Number.isInteger(w.stayMinutes) && w.stayMinutes > 0 && w.stayMinutes <= 1440 ? w.stayMinutes : undefined,
@@ -150,6 +157,20 @@ function mapLibre() {
   });
 }
 
+/// The planner's Layers tile (layers.js, its markup and plan.css's look),
+/// in the map's corner; shown once the Worker says satellite is on.
+function layersTile(host, map) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "layers rv-layers";
+  button.hidden = true;
+  button.setAttribute("aria-pressed", "false");
+  button.setAttribute("aria-label", "Satellite view");
+  button.innerHTML = `<img alt="" width="88" height="88" decoding="async"><span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg>Layers</span>`;
+  host.append(button);
+  initLayers({ map: () => map, below: () => "route-casing", toast: () => {}, visible: () => true, button, img: button.querySelector("img") });
+}
+
 async function drawMap(host, payload) {
   if (!(await mapLibre()) || !webglWorks()) return;
   const line = (payload.pathGeometry || [])
@@ -178,24 +199,36 @@ async function drawMap(host, payload) {
     map.addSource("route", { type: "geojson", data: { type: "Feature", geometry: { type: "LineString", coordinates: line }, properties: {} } });
     map.addLayer({ id: "route-casing", type: "line", source: "route", layout: { "line-join": "round", "line-cap": "round" }, paint: { "line-color": ROUTE_CASING, "line-width": ROUTE_CASING_WIDTH } }, firstLabel);
     map.addLayer({ id: "route-line", type: "line", source: "route", layout: { "line-join": "round", "line-cap": "round" }, paint: { "line-color": ROUTE_BLUE, "line-width": ROUTE_WIDTH } }, firstLabel);
+    // Map | Satellite (Chris, 11/29: "previews need a satellite view";
+    // always hybrid, the map's labels over the imagery): the planner's
+    // Layers tile, the imagery under the route.
+    layersTile(host, map);
+    // Its main roads named, zoomed in, as the apps do (Chris, 11/29).
+    drawRoadNames(map, stretches(line.map(([lon, lat]) => ({ lat, lon })), payload.turnInstructions || [])).catch(() => {});
     const places = placesOf(payload);
     const labels = markerLabels(places);
+    const markers = new Map();
     const add = (lon, lat, el) => {
       const marker = new maplibregl.Marker({ element: el }).setLngLat([lon, lat]).addTo(map);
       // MapLibre calls every marker "Map marker"; this one says what it is.
       el.setAttribute("aria-label", el.title);
+      markers.set(el, marker);
       return marker;
     };
     // Stops lettered in order; waypoints small plain dots, not numbered
     // (Chris, 11/10: the previews only; the planner keeps its numbers).
     places.forEach((p, i) => {
       const stop = p.type === "stop";
-      add(p.lon, p.lat, stop ? pin("stop", labels[i], `Stop ${labels[i]}${p.label ? `: ${p.label}` : ""}`) : pin("wp", "", `Waypoint${p.label ? `: ${p.label}` : ""}`));
+      const el = stop ? pin("stop", labels[i], `Stop ${labels[i]}${p.label ? `: ${p.label}` : ""}`) : pin("wp", "", `Waypoint${p.label ? `: ${p.label}` : ""}`);
+      if (p.id) pinsByKey.set(p.id, el);
+      add(p.lon, p.lat, el);
     });
     const start = payload.start;
-    if (start) add(start.longitude, start.latitude, pin("start", "", "Start"));
+    if (start) { const el = pin("start", "", "Start"); pinsByKey.set("start", el); add(start.longitude, start.latitude, el); }
     const end = payload.end;
-    if (end && !loops(payload)) add(end.longitude, end.latitude, pin("dest", "", "Destination"));
+    if (end && !loops(payload)) { const el = pin("dest", "", "Destination"); pinsByKey.set("end", el); add(end.longitude, end.latitude, el); }
+    noteMap = { map, add, markers };
+    if (notesHere) drawNotes();
     host.classList.add("live");
     const legend = $("rv-legend");
     if (legend && !phone()) legend.hidden = false;
@@ -217,12 +250,15 @@ function shareLink(token) {
   return `https://carve.run/${token}`;
 }
 
-/// The code's model, from the vendored library once it has loaded.
+/// The code's model for `link`, from the vendored library once it has
+/// loaded (made again for another link: the scan card's and the printout's
+/// can differ on a club day, E7-5).
 function codeFor(link) {
-  if (!qrModel && window.qrcode) {
+  if ((!qrModel || qrModel.carveLink !== link) && window.qrcode) {
     qrModel = qrcode(0, "M");
     qrModel.addData(link);
     qrModel.make();
+    qrModel.carveLink = link;
   }
   return qrModel;
 }
@@ -230,14 +266,27 @@ function codeFor(link) {
 /// The link, its code and Download need only the token: they work before,
 /// and without, the route (a slow phone, the backend down).
 function wireLink(token, name) {
-  const link = shareLink(token);
+  let link = shareLink(token);
   const box = $("rv-qr");
-  if (box && !box.querySelector("svg") && codeFor(link)) {
-    box.innerHTML = qrModel.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
-    box.setAttribute("aria-label", `QR code for ${link}`);
-  }
   const out = $("rv-link");
-  if (out) out.value = link.replace("https://", "");
+  const show = (redraw = false) => {
+    if (box && (redraw || !box.querySelector("svg")) && codeFor(link)) {
+      box.innerHTML = qrModel.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+      box.setAttribute("aria-label", `QR code for ${link}`);
+    }
+    if (out) out.value = link.replace("https://", "");
+  };
+  show();
+  // A club drive's day opened from its page (&route=1): one link per drive
+  // (Chris, 11/30; Drive-Links): the code and the link are the drive's, on
+  // this day (E7-5). The printout keeps the route's own.
+  if (new URLSearchParams(location.search).has("route")) {
+    (window.carveDayLink || Promise.resolve(null)).then((l) => {
+      if (!l?.token) return;
+      link = `https://carve.run/drive/${l.token}${l.day ? `?day=${l.day}` : ""}`;
+      show(true);
+    }).catch(() => {});
+  }
   $("rv-copy")?.addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText(link);
@@ -436,12 +485,134 @@ function listAlong(payload) {
     li.append(badge, what);
     return li;
   };
-  const rows = [row(mark("start"), "Start")];
-  places.forEach((p, i) => rows.push(p.type === "stop"
-    ? row(mark("stop", labels[i]), p.label || `Stop ${labels[i]}`)
-    : row(mark("wp", ""), p.label || "Waypoint")));
-  rows.push(loops(payload) ? row(mark("start"), "Back to the start") : row(mark("dest"), "Destination"));
+  // A waypoint is listed only with a note (Product, from Chris's E2E 11/30:
+  // "Waypoint" ×4 was noise for drivers); listNotes shows the ones that
+  // have one. The map and the turns keep them all.
+  const waypointRow = (li) => { li.classList.add("wp-row"); li.hidden = true; return li; };
+  const at = metersAlong(payload);
+  const keyed = (li, key, meters) => { li.dataset.marker = key; li.dataset.meters = String(meters); return li; };
+  const rows = [keyed(row(mark("start"), "Start"), "start", 0)];
+  // A name the route has more than once, told apart (E3-14b).
+  const named = places.map((p, i) => (p.type === "stop" ? p.label || `Stop ${labels[i]}` : p.label || "Waypoint"));
+  const wheres = nameSuffixes(places.map((p, i) => ({ name: named[i], town: p.town, meters: at(p.lat, p.lon) })), { metric: !miles });
+  const said = (i) => (wheres[i] ? `${named[i]} ${wheres[i]}` : named[i]);
+  places.forEach((p, i) => rows.push(keyed(p.type === "stop"
+    ? row(mark("stop", labels[i]), said(i))
+    : waypointRow(row(mark("wp", ""), said(i))), p.id, at(p.lat, p.lon))));
+  rows.push(loops(payload) ? keyed(row(mark("start"), "Back to the start"), "", at.total) : keyed(row(mark("dest"), "Destination"), "end", at.total));
   list.replaceChildren(...rows);
+}
+
+// ── notes on the route (route_notes, 0162; Chris, 11/30) ─────────────
+// In Along the way in route order with their mile, a marker's under its
+// row; on the map, teal note markers (a marker with a note, a teal dot on
+// its pin). Anyone with the link sees them, never who left them.
+
+const pinsByKey = new Map();
+let noteMap = null; // { map, add } once the map is up
+let notesHere = null; // route_notes_list's notes, once asked
+
+/// meters along the route's line to the point nearest (lat, lon); .total.
+function metersAlong(payload) {
+  const line = (payload.pathGeometry || []).filter((c) => Number.isFinite(c?.latitude) && Number.isFinite(c?.longitude));
+  const R = 6371008.8, rad = Math.PI / 180;
+  const dist = (a, b) => {
+    const h = Math.sin((b.latitude - a.latitude) * rad / 2) ** 2 + Math.cos(a.latitude * rad) * Math.cos(b.latitude * rad) * Math.sin((b.longitude - a.longitude) * rad / 2) ** 2;
+    return 2 * R * Math.asin(Math.sqrt(h));
+  };
+  const cum = [0];
+  for (let i = 1; i < line.length; i++) cum.push(cum[i - 1] + dist(line[i - 1], line[i]));
+  const at = (lat, lon) => {
+    let best = Infinity, m = 0;
+    line.forEach((c, i) => { const d = dist(c, { latitude: lat, longitude: lon }); if (d < best) { best = d; m = cum[i]; } });
+    return m;
+  };
+  at.total = cum.at(-1) || 0;
+  return at;
+}
+
+const mileText = (m) => (miles ? `Mile ${(m / 1609.344).toFixed(1)}` : `Km ${(m / 1000).toFixed(1)}`);
+
+async function routeNotes(token) {
+  try {
+    const response = await fetch(`${SUPABASE_URL}/rest/v1/rpc/route_notes_list`, {
+      method: "POST",
+      headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}`, "content-type": "application/json" },
+      body: JSON.stringify({ p_share_token: token }),
+    });
+    return response.ok ? ((await response.json())?.notes || []) : [];
+  } catch {
+    return [];
+  }
+}
+
+/// Along the way with the notes in it.
+function listNotes(notes) {
+  const list = document.querySelector(".along[data-from-route]");
+  if (!list) return;
+  for (const n of notes) {
+    const under = n.marker_id || n.joined_marker_id;
+    const host = under && list.querySelector(`li[data-marker="${CSS.escape(under)}"] .what`);
+    if (host) {
+      host.append(Object.assign(document.createElement("p"), { className: "along-note", textContent: n.text }));
+      host.closest("li").hidden = false;
+      continue;
+    }
+    const li = document.createElement("li");
+    li.className = "note-row";
+    const badge = document.createElement("span");
+    badge.className = "badge note";
+    const what = document.createElement("div");
+    what.className = "what";
+    what.append(Object.assign(document.createElement("span"), { className: "along-note", textContent: n.text }),
+      Object.assign(document.createElement("small"), { className: "dim", textContent: mileText(n.meters_along || 0) }));
+    li.append(badge, what);
+    li.dataset.meters = String(n.meters_along || 0);
+    const next = [...list.children].find((x) => x.dataset.meters != null && Number(x.dataset.meters) > (n.meters_along || 0));
+    list.insertBefore(li, next || null);
+  }
+}
+
+/// A marker with a note shows it on hover, or a tap on a touch screen (E4-2,
+/// Product: the planner's popup, its name in bold then the note); a tap
+/// elsewhere closes it. Without a note, the marker's small name as before.
+function notePopup(el, text) {
+  if (!noteMap || !window.maplibregl) return;
+  const name = el.title || "";
+  el.removeAttribute("title");
+  const body = document.createElement("div");
+  body.append(Object.assign(document.createElement("b"), { textContent: name }), Object.assign(document.createElement("p"), { textContent: text }));
+  const popup = new window.maplibregl.Popup({ closeButton: false, closeOnClick: true, offset: 16, maxWidth: "280px", className: "rv-note-pop" }).setDOMContent(body);
+  const at = () => noteMap.markers.get(el)?.getLngLat();
+  const open = () => { const ll = at(); if (ll && !popup.isOpen()) popup.setLngLat(ll).addTo(noteMap.map); };
+  el.addEventListener("mouseenter", open);
+  el.addEventListener("mouseleave", () => { if (!el.dataset.tapped) popup.remove(); });
+  el.addEventListener("click", (e) => { e.stopPropagation(); el.dataset.tapped = "1"; open(); });
+  popup.on("close", () => { delete el.dataset.tapped; });
+  el.style.cursor = "pointer";
+}
+
+/// The map's teal note markers; a teal dot on a marker with a note.
+function drawNotes() {
+  for (const n of notesHere) {
+    const under = n.marker_id || n.joined_marker_id;
+    if (under && pinsByKey.has(under)) {
+      const el = pinsByKey.get(under);
+      el.classList.add("has-note");
+      notePopup(el, n.text);
+      continue;
+    }
+    const el = pin("note", "", `Note: ${n.text}`);
+    noteMap.add(n.lon, n.lat, el);
+  }
+}
+
+async function showNotes(token) {
+  const notes = (await routeNotes(token)).filter((n) => !n.hidden_for_me && Number.isFinite(n.lat) && Number.isFinite(n.lon));
+  if (!notes.length) return;
+  notesHere = notes;
+  listNotes(notes);
+  if (noteMap) drawNotes();
 }
 
 /// Along the way, marked as the map marks it: a place the route has by name
@@ -498,7 +669,8 @@ async function wireOwner(token, row) {
 /// The card's quiet foot as Edit route, to `href`.
 export function footEdit(href) {
   const link = document.querySelector(".foot.quiet a");
-  if (!link) return;
+  // A club day's foot already set to the drive's planner (day-extras.js).
+  if (!link || link.dataset.clubDay) return;
   link.textContent = "Edit route";
   link.href = href;
 }
@@ -545,10 +717,15 @@ function wirePlanRoad() {
 export function bigNumbers(texts) {
   const out = { time: null, distance: null, climb: null, rest: [] };
   for (const t of texts.map((x) => x.replace(/\s+/g, " ").trim()).filter(Boolean)) {
-    if (/climb$/.test(t) && !out.climb) out.climb = t.replace(/ climb$/, "");
-    else if (/^[\d,.]+ (mi|km)$/.test(t) && !out.distance) out.distance = t;
-    else if (/^(\d+ (hr|h)( \d+ min)?|\d+ min)$/.test(t) && !out.time) out.time = t.replace(/ hr\b/, " h");
-    else out.rest.push(t);
+    // E6-4: a climb from 1,000 as "15.4K ft", a time from an hour as "9h 24m".
+    if (/climb$/.test(t) && !out.climb) {
+      const c = /^([\d,]+) (ft|m) climb$/.exec(t);
+      out.climb = c ? climbText(Number(c[1].replace(/,/g, "")), c[2]) : t.replace(/ climb$/, "");
+    } else if (/^[\d,.]+ (mi|km)$/.test(t) && !out.distance) out.distance = t;
+    else if (/^(\d+ ?(hr|h)( \d+ ?(min|m))?|\d+ min)$/.test(t) && !out.time) {
+      const h = /(\d+) ?(hr|h)\b/.exec(t), m = /(\d+) ?(min|m)$/.exec(t);
+      out.time = driveTime((h ? Number(h[1]) * 60 : 0) + (m ? Number(m[1]) : 0));
+    } else out.rest.push(t);
   }
   return out;
 }
@@ -620,6 +797,7 @@ async function start() {
   drawMap(host, payload);
   markAlong(payload);
   listAlong(payload);
+  showNotes(token);
   wirePrint(token, payload, row);
   wireOwner(token, row);
 }

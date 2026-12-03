@@ -9,8 +9,8 @@
 // day's own route link, the same for the crew and for drivers later.
 // Signed out or not an organizer, the page stays as share_page.js drew it.
 
-import { el, myOrgs, rpc, signedIn } from "/assets/club-api.js?v=ab5108fda2";
-import { crewLine, dayText, lookColors, shareTitle } from "/assets/club-words.js?v=f1fe19520d";
+import { el, myOrgs, rpc, signedIn } from "/assets/club-api.js?v=155cf57240";
+import { crewLine, dayText, lookColors, shareTitle } from "/assets/club-words.js?v=cb0b9e8cf0";
 
 const q = new URLSearchParams(location.search);
 const driveId = q.get("club");
@@ -92,9 +92,8 @@ async function start() {
     bar.after(line);
   }
 
-  // The owner's Edit: this day in the drive's planner.
-  const edit = document.getElementById("rv-edit");
-  if (edit) edit.setAttribute("href", `/plan/?drive=${encodeURIComponent(drive.id)}&day=${n}`);
+  // One edit, Edit route at the foot (Chris's E2E 11/30, E7-4): no ✎ Edit
+  // by the name (route-view.css hides it on html.club-share).
   // The card's foot: Edit route, this day in the drive's planner (Chris,
   // 11/29), for every organizer of the drive, the route's maker or not.
   const foot = document.querySelector(".foot.quiet a");

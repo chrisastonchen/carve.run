@@ -11,9 +11,10 @@
 // all of a short list, the ones in view of a long one; a dot at each start
 // stands in until then.
 
-import "/assets/site-bar.js?v=aa5bb39b01";
-import { $, el, myOrgs, rpc, select, signedIn } from "/assets/club-api.js?v=ab5108fda2";
-import { boxOf, foldCopies, matching, partOf, pictureOf, routeLine, savedGroups, thinLine } from "/assets/saved-words.js?v=c477c623d9";
+import "/assets/site-bar.js?v=25efd00268";
+import { $, el, myOrgs, rpc, select, signedIn } from "/assets/club-api.js?v=155cf57240";
+import { boxOf, foldCopies, matching, partOf, pictureOf, routeLine, savedGroups, thinLine } from "/assets/saved-words.js?v=5184469614";
+import { drivePath } from "/assets/drive-words.js?v=b36c6a5fca";
 import { MAP_STYLE, NO_PHOTO, PHONE, addRoadLayers, railArrows } from "/assets/explore-map.js?v=8e77971e79";
 import { cardHTML as eventCard, finishPictures, pinElement } from "/assets/events.js?v=b133592880";
 
@@ -95,7 +96,8 @@ function row(route, k) {
   const drive = onDrives.get(route.id)?.[0]?.drive;
   const part = drive && el("a", "sx-part", partOf(drive));
   if (drive) {
-    part.href = `/club/drive/?id=${encodeURIComponent(drive.id)}`;
+    // The drive's page by its link (0160), else the organizers' page by id.
+    part.href = drive.token ? drivePath(drive.token) : `/club/drive/?id=${encodeURIComponent(drive.id)}`;
     li.classList.add("on-drive");
   }
   if (slug) {

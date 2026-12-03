@@ -6,7 +6,7 @@
 // (DevOps, 11/14). A street view opens full screen; a Commons photo in the
 // same shell (street-view.js). Used by suggest.js and place-pills.js.
 
-import { openPhotoView, openStreetView } from "./street-view.js?v=2";
+import { openPhotoView, openStreetView } from "./street-view.js?v=6";
 
 export const PHOTO_AGAIN_MS = 3000;
 

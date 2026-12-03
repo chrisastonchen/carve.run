@@ -1,0 +1,25 @@
+/* The route page's share unit (share-unit.js) on pages that don't load the
+   planner's stylesheet: plan.css's .scan, .scan-top, .qr, .paste and .pill
+   rules and values, inside .su so nothing else on the page changes. Keep in
+   step with plan.css. */
+.su { --su-green: #1D5B3A; --su-ink: #EEF1EE; --su-field: #232A26; --su-field-line: inset 0 0 0 1px rgba(255, 255, 255, .06);
+  display: flex; flex-direction: column; gap: 12px; }
+.su .pill {
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+  height: 52px; padding: 0 22px; border: none; border-radius: 999px;
+  font: inherit; font-weight: 700; font-size: 17px; text-decoration: none; white-space: nowrap; cursor: pointer;
+  transition: background .15s, transform .15s;
+}
+.su .pill:active:not(:disabled) { transform: translateY(1px); }
+.su .pill.green { background: var(--su-green); color: #fff; }
+.su .pill.green:hover:not(:disabled) { background: #174a2f; }
+.su .scan { padding: 16px; border-radius: 20px; background: #1D2420; display: flex; flex-direction: column; gap: 14px; }
+.su .scan-top { display: flex; align-items: center; gap: 16px; }
+.su .scan-top b { display: block; font-size: 19px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.2; color: var(--su-ink); }
+.su .scan-top .dim { display: block; font-size: 14px; margin-top: 4px; color: #8E9792; }
+.su .qr { width: 124px; height: 124px; flex: none; border-radius: 12px; background: #fff; padding: 8px; box-sizing: border-box; }
+.su .qr svg { width: 100%; height: 100%; display: block; }
+.su .paste { display: flex; gap: 8px; }
+.su .paste input { flex: 1 1 auto; min-width: 0; height: 52px; border: none; border-radius: 14px; background: var(--su-field); box-shadow: var(--su-field-line);
+  padding: 0 14px; font: inherit; font-size: 17px; font-weight: 600; color: var(--su-ink); }
+.su .paste .pill { height: 52px; }

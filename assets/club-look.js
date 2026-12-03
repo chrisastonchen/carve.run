@@ -2,7 +2,7 @@
 // the buttons, links and calendar month in the club's color; a club on
 // Carve green, or with none, keeps today's header. Plan, Explore and Saved
 // never load this.
-import { DEFAULT_COVER, lookColors, lookSrc } from "/assets/club-words.js?v=f1fe19520d";
+import { DEFAULT_COVER, lookColors, lookSrc } from "/assets/club-words.js?v=cb0b9e8cf0";
 
 /// Paints the page in `org`'s color (or takes it off, with none).
 export function applyLook(org) {
@@ -36,3 +36,6 @@ export function logoInto(box, org) {
 
 /// The club's cover (Carve's coast when it has none).
 export const coverOf = (org) => lookSrc(org?.cover_url || DEFAULT_COVER);
+/// Where the cover sits in its frame (0149's cover_y, dragged at Start a
+/// club and in Customize): a CSS background-position-y. Centered with none.
+export const coverYOf = (org) => (org?.cover_url && Number.isFinite(org?.cover_y) ? `${Math.round(org.cover_y * 1000) / 10}%` : "50%");

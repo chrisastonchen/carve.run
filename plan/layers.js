@@ -1,4 +1,4 @@
-// The map's Layers tile (Chris, 11/11): a square in the map's lower-left
+// The map's Layers tile (Chris, 11/11; on the route page too, 11/29): a square in the map's lower-left
 // corner showing the other view (a small picture bundled with the page, so
 // a planner load spends no satellite tiles); a click toggles Map and
 // Satellite. Satellite is Mapbox's imagery through carve.run's Worker
@@ -21,13 +21,14 @@ const PREVIEW = { map: "/plan/layers-map.avif?v=1", satellite: "/plan/layers-sat
 const remembered = () => { try { return localStorage.getItem(LAYER_KEY) === "satellite"; } catch { return false; } };
 const remember = (on) => { try { localStorage.setItem(LAYER_KEY, on ? "satellite" : "map"); } catch {} };
 
-/// `h`: { map, below, toast, visible }: `below()` is the lowest layer Carve
-/// draws (the imagery goes under it); `visible()` whether the plan's map is
-/// showing (not the saved view). Call once the map's style has loaded.
-/// → { shown(visible) }
+/// `h`: { map, below, toast, visible, button?, img? }: `below()` is the
+/// lowest layer Carve draws (the imagery goes under it); `visible()` whether
+/// the plan's map is showing (not the saved view); the tile's button and
+/// picture, the planner's (#layers) unless given (the route page's).
+/// Call once the map's style has loaded. → { shown(visible) }
 export function initLayers(h) {
-  const button = document.getElementById("layers");
-  const img = document.getElementById("layers-img");
+  const button = h.button || document.getElementById("layers");
+  const img = h.img || document.getElementById("layers-img");
   let on = false;
   let works = false;
   // A picture that can't be had leaves the tile's own colour, never a broken image.

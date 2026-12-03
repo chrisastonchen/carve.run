@@ -12,7 +12,7 @@ import { SUPABASE_KEY, SUPABASE_URL, SESSION_KEY, accessToken } from "/assets/ca
 // The plans' names, limits and prices come from one place, plans.json
 // (scripts/pricing/build_plans.py writes plans.js from it).
 import { CONTACT, PLANS } from "/assets/plans.js?v=eef8e362d6";
-import { openCheckout, tidyReturn } from "/assets/club-checkout.js?v=f1cd51efd5";
+import { openCheckout, tidyReturn } from "/assets/club-checkout.js?v=13a12b323e";
 
 const $ = (id) => document.getElementById(id);
 

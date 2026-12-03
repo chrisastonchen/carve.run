@@ -9,9 +9,9 @@
 // pill-words.js.
 
 import { PILLS, WORDS, labelOf, noneText, pathKey, pillItems, viewBox, waitFor } from "./pill-words.js?v=3";
-import { icon } from "./suggest.js?v=15";
-import { mapsUrl } from "./suggest-words.js?v=9";
-import { askPhotos, cardPhoto, openPhoto } from "./pin-photo.js?v=1";
+import { icon } from "./suggest.js?v=20";
+import { mapsUrl } from "./suggest-words.js?v=10";
+import { askPhotos, cardPhoto, openPhoto } from "./pin-photo.js?v=5";
 
 /// `h` from plan.js: { el, planner, plan, map, mapReady, addStop, miles,
 /// closeSuggest }. → { changed(), hide(), shown(on) }
@@ -62,6 +62,7 @@ export function initPills(h) {
   }
 
   function clear() {
+    untip();
     popup?.remove();
     popup = null;
     for (const m of pins) m.remove();
@@ -174,6 +175,9 @@ export function initPills(h) {
       pin.innerHTML = icon(item.icon);
       pin.setAttribute("aria-label", `${item.kind}: ${item.title}`);
       pin.addEventListener("click", (e) => { e.stopPropagation(); card(items, i); });
+      // Pointed at: what it is, as the route's pins say theirs (E3-9).
+      pin.addEventListener("mouseenter", () => tipFor(item, pin));
+      pin.addEventListener("mouseleave", untip);
       pins.push(new window.maplibregl.Marker({ element: pin, anchor: "center" }).setLngLat([item.place.lon, item.place.lat]).addTo(map));
     });
     // Their photos, for the cards: one that's open when its photo comes
@@ -189,11 +193,29 @@ export function initPills(h) {
     });
   }
 
+  /// A pointed-at place's name, kind and where, in the planner's pin tip
+  /// (Chris's E2E 11/30, E3-9: a gas station said nothing); its card is a click.
+  function tipFor(item, pin) {
+    const tip = document.getElementById("pin-tip");
+    const map = h.map();
+    if (!tip || !map || pin.classList.contains("on")) return;
+    tip.replaceChildren(h.el("b", "pt-place", item.kind), h.el("span", "", item.title));
+    if (item.where) tip.append(h.el("span", "dim", item.where));
+    tip.hidden = false;
+    const at = map.project([item.place.lon, item.place.lat]);
+    tip.style.transform = `translate(${Math.round(at.x - tip.offsetWidth / 2)}px, ${Math.round(at.y - tip.offsetHeight - 24)}px)`;
+  }
+  function untip() {
+    const tip = document.getElementById("pin-tip");
+    if (tip) tip.hidden = true;
+  }
+
   /// A place's card over its pin: its photo, what and where, + Stop,
   /// Google Maps.
   function card(items, i, { focus = true } = {}) {
     const item = items[i];
     active = i;
+    untip();
     pins.forEach((m, n) => m.getElement().classList.toggle("on", n === i));
     const box = h.el("div", "suggest-card");
     const photo = photos[i] || null;

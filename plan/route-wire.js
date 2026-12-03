@@ -278,12 +278,19 @@ export function formatDistance(meters, miles) {
   return { value: value >= 100 ? value.toFixed(0) : value.toFixed(1), unit: miles ? "miles" : "km" };
 }
 
+/// A route's time (Product's E6-4): "42 min" under an hour, "9h 24m" / "1h" from one.
 export function formatDuration(seconds) {
   const minutes = Math.max(1, Math.round(seconds / 60));
   const h = Math.floor(minutes / 60);
   const m = minutes % 60;
   if (!h) return `${m} min`;
-  return m ? `${h} h ${m}` : `${h} h`;
+  return m ? `${h}h ${m}m` : `${h}h`;
+}
+
+/// A stop's stay, as the stop's timer lists it (unchanged by E6-4): "2 hr", "1 hr 30".
+export function stayDuration(minutes) {
+  const h = Math.floor(minutes / 60), m = minutes % 60;
+  return minutes < 60 ? `${minutes} min` : m ? `${h} hr ${m}` : `${h} hr`;
 }
 
 /// Where a link points, read the way the apps' importer reads it.

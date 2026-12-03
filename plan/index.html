@@ -25,8 +25,8 @@
   // A club drive's day is dark in either device setting, its map too (club flow mock v11, Chris 11/13).
   try { if (/[?&]drive=/.test(location.search) && !/[?&]group\b/.test(location.search)) document.documentElement.classList.add("night"); } catch (e) {}
 </script>
-<link rel="stylesheet" href="/plan/plan.css?v=83">
-<link rel="stylesheet" href="/plan/tour.css?v=1">
+<link rel="stylesheet" href="/plan/plan.css?v=93">
+<link rel="stylesheet" href="/plan/tour.css?v=2">
 <link rel="stylesheet" href="/plan/club-steps.css">
 </head>
 <body>
@@ -517,6 +517,8 @@
           <span class="ok"><svg aria-hidden="true"><use href="#i-check"/></svg>Saved to your Carve account</span>
           <h1 id="s-name"></h1>
           <p class="dim" id="s-sub"></p>
+          <!-- A route on a club drive: "Part of <Drive> · <date>", to its page (plan.js driveOfPlan). -->
+          <a class="textlink small" id="s-part" hidden></a>
         </div>
         <p class="s-forecast" id="s-forecast" hidden></p>
         <div class="facts" id="s-facts"></div>
@@ -692,7 +694,7 @@
 
 <script src="/plan/vendor/maplibre-gl.js?v=471"></script>
 <script src="/plan/vendor/qrcode.js?v=144"></script>
-<script type="module" src="/plan/plan.js?v=150"></script>
-<script src="/assets/carve-site.js?v=b2a5f843c1" defer></script>
+<script type="module" src="/plan/plan.js?v=179"></script>
+<script src="/assets/carve-site.js?v=472c9024ea" defer></script>
 </body>
 </html>

@@ -2,7 +2,7 @@
 // actions under the planner's fields, and what a suggestion's pin and card
 // say. Pure, for node: scripts/plan-tests/suggest-words.test.mjs.
 
-import { atText, breakCheck, minutesText, offRouteText, suggestFor } from "./stops.js?v=2";
+import { atText, breakCheck, minutesText, offRouteText, suggestFor } from "./stops.js?v=3";
 import { clockText, spotWords } from "./meet-words.js";
 
 /// The three actions: the link under the field, and what a pick does.

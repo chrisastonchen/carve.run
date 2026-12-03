@@ -734,7 +734,7 @@
   // The bar and the phone's menu by who's looking, signed out too (boards
   // N3–N5; Plan ▾ for everyone, Chris 11/12): site-nav.js draws them.
   function siteNav() {
-    safe(function () { import("/assets/site-nav.js?v=601e229b03").catch(function () {}); });
+    safe(function () { import("/assets/site-nav.js?v=976a45cf56").catch(function () {}); });
   }
 
   function ready() { tagLinks(); tagBanner(); myDrivesLink(); siteNav(); phoneSignIn(); sheetApp(); whoProfile(); }

@@ -1,3 +1,6 @@
+/// A route's time (Product's E6-4; as time-words.js driveTime): "42 min",
+/// from an hour "9h 24m" / "1h".
+const driveTime = (minutes) => { const m = Math.max(0, Math.round(Number(minutes) || 0)); return m < 60 ? `${m} min` : m % 60 ? `${Math.floor(m / 60)}h ${m % 60}m` : `${Math.floor(m / 60)}h`; };
 // The break check and stop suggestions (club sprint item 8, v1): from the
 // planner's `along` answer, the stretches over 90 minutes with no stop,
 // and for each the places that would break it, best first. Pure, for
@@ -103,8 +106,8 @@ export function breakCheck(answer, sights = 6) {
 
 const KIND_WORDS = { gas: "Gas", coffee: "Coffee", food: "Food", rest_area: "Rest area", viewpoint: "Viewpoint", attraction: "Worth a look" };
 
-/// "1 h 55" or "45 min".
-export const minutesText = (m) => (m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ` ${String(m % 60).padStart(2, "0")}` : ""}`);
+/// "1h 55m" or "45 min" (E6-4).
+export const minutesText = (m) => driveTime(m);
 
 /// A break's heading when a stretch needs more than one: "Around mile 48".
 export const breakText = (b, miles) => `Around ${atText(b.atKm, miles)}`;

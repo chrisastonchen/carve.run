@@ -5,7 +5,7 @@
 // and their links stay, so a driver's link still opens the route, but not
 // the drive: no meet times, no change alerts, and no free Carve Apex (that
 // comes from the drive's dates).
-import { el, rpc } from "/assets/club-api.js?v=ab5108fda2";
+import { el, rpc } from "/assets/club-api.js?v=155cf57240";
 
 /// The second step's words, by the drive's name.
 export function deleteWords(name) {
@@ -50,6 +50,23 @@ export function confirmRemove(n, several, remove) {
   return ask([removeWords(n, several)], remove, { busy: "Removing…", failed: "Couldn't take it off. Try again.", cls: "cd-remove-dlg" });
 }
 
+/// Leave a club (Chris, 11/30; the words Final): asked once, then
+/// `leave` (club_leave). Resolves true once they've left. An organizer's
+/// says they can't rejoin as one by a link (Product, 11/30: QA's catch).
+export function leaveWords(club, organizer = false) {
+  return {
+    h: `Leave ${club}?`,
+    p: organizer ? "You'll stop organizing its drives and seeing its albums. To organize again, another organizer has to invite you."
+      : "You'll stop seeing its upcoming drives and albums. You can join again from any of its links.",
+    go: "Leave",
+    keep: "Cancel",
+  };
+}
+
+export function confirmLeave(club, leave, { organizer = false } = {}) {
+  return ask([leaveWords(club, organizer)], leave, { busy: "Leaving…", failed: "Couldn't leave. Try again.", cls: "cd-leave-dlg" });
+}
+
 /// A dialog asking each of `steps` ({ h, p, go }) in turn, Keep it at any;
 /// past the last, `act()`. Resolves true once it's done, false if kept.
 function ask(steps, act, { busy, failed, cls = "" }) {
@@ -65,7 +82,7 @@ function ask(steps, act, { busy, failed, cls = "" }) {
   said.setAttribute("role", "status");
   const go = el("button", "go danger", steps[0].go);
   go.type = "button";
-  const keep = el("button", "textlink", "Keep it");
+  const keep = el("button", "textlink", steps[0].keep || "Keep it");
   keep.type = "button";
   const row = el("div", "cd-del-row");
   row.append(go, keep);

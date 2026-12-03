@@ -4,14 +4,14 @@
 // (org-billing). One plan (Chris, 11/10 afternoon): no Change plan, so
 // Cancel plan is the only change. Billing is the owner's alone.
 
-import { $, billing, myOrgs, rpc, signedIn } from "/assets/club-api.js?v=ab5108fda2";
-import { organizersBox } from "/assets/club-organizers.js?v=02d9e595e6";
-import { applyLook } from "/assets/club-look.js?v=858994b899";
-import { FREE_DRIVE_WORDS, billingLine, freeDrivePanel, onFreeDrive, trialStatus } from "/assets/club-words.js?v=f1fe19520d";
+import { $, billing, myOrgs, rpc, signedIn } from "/assets/club-api.js?v=155cf57240";
+import { organizersBox } from "/assets/club-organizers.js?v=6865e71c8c";
+import { applyLook } from "/assets/club-look.js?v=410a150516";
+import { FREE_DRIVE_WORDS, billingLine, freeDrivePanel, onFreeDrive, trialStatus } from "/assets/club-words.js?v=cb0b9e8cf0";
 import { BY_TIER } from "/assets/plans.js?v=eef8e362d6";
-import { clubDeleteWords } from "/assets/club-words.js?v=f1fe19520d";
-import { confirmClubDelete } from "/assets/drive-delete.js?v=b621e64321";
-import { forgetWho } from "/assets/who.js?v=5486dd454d";
+import { clubDeleteWords } from "/assets/club-words.js?v=cb0b9e8cf0";
+import { confirmClubDelete } from "/assets/drive-delete.js?v=d7206792e6";
+import { forgetWho } from "/assets/who.js?v=9353132a2b";
 
 const status = (text) => { $("cp-status").textContent = text || ""; $("cp-status").hidden = !text; };
 const isOwner = (o) => (typeof o?.owner === "boolean" ? o.owner : o?.role === "admin");

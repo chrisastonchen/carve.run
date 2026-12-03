@@ -38,6 +38,32 @@ export const APPEARANCE = {
     ".CheckboxInput--checked": { backgroundColor: "#6FD39A", borderColor: "#6FD39A" },
   },
 };
+/// The appearance in the club's color when the page has one (Chris, 11/27:
+/// every control in the club's color): Stripe's focus and checkbox.
+export function appearanceFor(root = document.documentElement) {
+  const c = root.classList.contains("club-look") ? getComputedStyle(root).getPropertyValue("--club-text").trim() : "";
+  if (!/^#[0-9a-f]{6}$/i.test(c)) return APPEARANCE;
+  return {
+    ...APPEARANCE,
+    variables: { ...APPEARANCE.variables, colorPrimary: c },
+    rules: {
+      ...APPEARANCE.rules,
+      ".Input:focus": { borderColor: c, boxShadow: `0 0 0 1px ${c}` },
+      ".CheckboxInput--checked": { backgroundColor: c, borderColor: c },
+    },
+  };
+}
+
+/// What's still missing when Subscribe is pressed early (Chris, 11/27: a
+/// grey button said nothing): the first of the card, the billing address,
+/// the email, as its fields last said; "" when they all say complete.
+export function missingWords(done, { contact = false } = {}) {
+  if (!done.card) return "Add your card details.";
+  if (!done.address) return "Add your billing address.";
+  if (contact && !done.contact) return "Add your email.";
+  return "";
+}
+
 /// Figtree in Stripe's frames (they can't see the page's own fonts).
 export const FONTS = [{ cssSrc: "https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" }];
 
@@ -151,7 +177,7 @@ export async function openCheckout({ ask, title, terms = "", from = null, onBack
   const Stripe = answer?.client_secret && answer?.publishable_key ? await stripeJs() : null;
   let checkout, actions;
   try {
-    checkout = Stripe(answer.publishable_key).initCheckoutElementsSdk({ clientSecret: answer.client_secret, elementsOptions: { appearance: APPEARANCE, fonts: FONTS } });
+    checkout = Stripe(answer.publishable_key).initCheckoutElementsSdk({ clientSecret: answer.client_secret, elementsOptions: { appearance: appearanceFor(), fonts: FONTS } });
     const loaded = await checkout.loadActions();
     if (loaded?.type !== "success") throw new Error(loaded?.error?.message || "no actions");
     actions = loaded.actions;
@@ -261,7 +287,13 @@ export async function openCheckout({ ask, title, terms = "", from = null, onBack
   address.mount($(".cx-addr-el"));
   if (contact) { $(".cx-contact").hidden = false; contact.mount($(".cx-contact-el")); }
 
+  // Each field's word on itself (its change events), for Subscribe's "Add your …".
+  const done = { card: false, address: false, contact: false };
+  card.on?.("change", (e) => { done.card = !!e?.complete; });
+  address.on?.("change", (e) => { done.address = !!e?.complete; });
+  contact?.on?.("change", (e) => { done.contact = !!e?.complete; });
   let busy = false;
+  let expired = false;
   const paint = (s) => {
     session = s || session;
     const v = summaryOf(session);
@@ -281,7 +313,8 @@ export async function openCheckout({ ask, title, terms = "", from = null, onBack
     $(".cx-go").textContent = busy ? "Processing…" : (!v.trial && payButton?.(v)) || v.button;
     const said = !v.trial && termsFor?.(v);
     if (said) { $(".cx-terms").textContent = said; $(".cx-terms").hidden = false; }
-    $(".cx-go").disabled = busy || !session?.canConfirm;
+    // Pressable unless paying or expired: pressed early, it says what's missing.
+    $(".cx-go").disabled = busy || expired;
     // Applied: the code and Remove in place of the field.
     $(".cx-promo-form").hidden = !!v.discount;
     $(".cx-promo-on").hidden = !v.discount;
@@ -354,6 +387,7 @@ export async function openCheckout({ ask, title, terms = "", from = null, onBack
     if (r?.type !== "error" || now === "complete") return location.replace(paidAddress());
     lock(false);
     if (now === "expired") {
+      expired = true;
       $(".cx-said").textContent = "This checkout expired. Go back and start again.";
       $(".cx-go").disabled = true;
       return;
@@ -363,6 +397,16 @@ export async function openCheckout({ ask, title, terms = "", from = null, onBack
   };
   $(".cx-pay").addEventListener("submit", (e) => {
     e.preventDefault();
+    session = actions.getSession() || session;
+    if (!busy && !session?.canConfirm) {
+      // Not ready: say what's missing, and go to it.
+      const missing = missingWords(done, { contact: !!contact });
+      $(".cx-said").textContent = missing || "Check the details above and try again.";
+      const field = !done.card ? card : !done.address ? address : contact && !done.contact ? contact : null;
+      try { field?.focus?.(); } catch {}
+      (field === card ? $(".cx-card-el") : field === address ? $(".cx-addr-el") : field === contact ? $(".cx-contact") : $(".cx-said")).scrollIntoView?.({ block: "center", behavior: "smooth" });
+      return;
+    }
     pay(undefined, "That didn't go through. Check the card and try again.");
   });
 }

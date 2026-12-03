@@ -20,3 +20,7 @@
 .tour-next:hover { background: #17492F; }
 .tour-skip:focus-visible, .tour-next:focus-visible { outline: 3px solid #2E9E52; outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .tour-ring, .tour-card { transition: none; } }
+/* A single tip (tour.js showTips): no count, one button at the right. */
+.tour-row.single { justify-content: flex-end; }
+/* Off the planner the card is as wide as the window allows. */
+.tip-card { max-width: calc(100vw - 32px); }

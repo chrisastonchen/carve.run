@@ -9,6 +9,7 @@
 // Any failure: the page as it is, the usual sign-in, no detail.
 
 import { SESSION_KEY, SUPABASE_KEY, SUPABASE_URL, store } from "/assets/carve-session.js?v=9c9566882f";
+import { count } from "/assets/site-events.js?v=a350325606";
 
 export const HANDOFF_WORDS = {
   heading: "Continue with the app's account?",
@@ -27,7 +28,8 @@ export async function takeHandoff() {
   const code = window.__carveHandoff;
   delete window.__carveHandoff;
   if (!code) return false;
-  const ended = (_result, value) => value;
+  // Counted once per code: how it ended (Chris's go via DevOps, 12/01).
+  const ended = (result, value) => { count("App Handoff", { result }); return value; };
   try {
     const traded = await post("/functions/v1/web-handoff", { action: "exchange", code });
     if (!traded.ok) return ended("failed", false);

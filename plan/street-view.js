@@ -77,7 +77,13 @@ function shell(label, place, closeLabel, back, onShut = () => {}) {
   };
   // Esc closes; Tab stays inside.
   function keys(e) {
-    if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); shut(); return; }
+    if (e.key === "Escape") {
+      e.preventDefault(); e.stopPropagation();
+      // An open ··· menu closes first, the viewer on the next Escape (QA, 12/01).
+      const open = box.querySelector(".sv-menu:not([hidden])");
+      if (open) { open.hidden = true; const more = box.querySelector(".sv-more"); more?.setAttribute("aria-expanded", "false"); more?.focus(); return; }
+      shut(); return;
+    }
     if (e.key !== "Tab") return;
     const stops = [...box.querySelectorAll("button:not([disabled]), a[href]")];
     if (!stops.length) return;
@@ -120,6 +126,75 @@ export function openPhotoView({ place, photo, back = document.activeElement }) {
   credit.append(licence);
   v.box.append(credit, v.said);
   v.show();
+  return { close: v.shut };
+}
+
+/// Any picture full screen in the same shell (Chris's app note, 12/01: the
+/// drive album's photos): `src` large, `title` on top (may be empty), and
+/// `credit`, the bottom scrim's line (the uploader and when). ✕ and Esc.
+/// On a page without plan.css, its stylesheet first.
+export function openImageView({ src, alt = "", title = "", credit = "", actions = null, back = document.activeElement }) {
+  // Shown once its styles are in, never unstyled (a slow phone).
+  let styled = Promise.resolve();
+  if (!document.querySelector('link[href^="/plan/plan.css"], link[href^="/plan/photo-view.css"]')) {
+    const css = el("link");
+    css.rel = "stylesheet";
+    css.href = "/plan/photo-view.css?v=1";
+    styled = new Promise((done) => { css.onload = done; css.onerror = done; });
+    document.head.append(css);
+  }
+  // An album photo's own actions (Chris's app change, 12/01): ✕ top left, ··· top right.
+  if (actions?.length && !document.querySelector('link[href^="/plan/photo-actions.css"]')) {
+    const css2 = el("link");
+    css2.rel = "stylesheet";
+    css2.href = "/plan/photo-actions.css?v=1";
+    const had = styled;
+    styled = Promise.all([had, new Promise((done) => { css2.onload = done; css2.onerror = done; })]);
+    document.head.append(css2);
+  }
+  const v = shell(title || alt || "Photo", title, "Close the photo", back);
+  v.box.classList.add("sv-photo");
+  const img = el("img", "sv-img");
+  img.alt = alt;
+  img.decoding = "async";
+  img.addEventListener("load", () => v.box.classList.add("in"));
+  img.addEventListener("error", () => { img.remove(); v.said.textContent = "Couldn't open the photo."; });
+  img.src = src;
+  v.stage.append(img);
+  if (credit) v.box.append(el("div", "sv-credit", credit));
+  v.box.append(v.said);
+  // ··· with the photo's actions (`actions`: [{ label, confirm?, run }]): one
+  // with `confirm` asks again first, its label changing; any closes the viewer, then runs.
+  if (actions?.length) {
+    v.box.classList.add("sv-album");
+    const box = el("div", "sv-more-box");
+    const more = el("button", "sv-more", "···");
+    more.type = "button";
+    more.setAttribute("aria-haspopup", "menu");
+    more.setAttribute("aria-expanded", "false");
+    more.setAttribute("aria-label", "More for this photo");
+    const menu = el("div", "sv-menu");
+    menu.setAttribute("role", "menu");
+    menu.hidden = true;
+    const toggle = (open) => { menu.hidden = !open; more.setAttribute("aria-expanded", String(open)); };
+    more.addEventListener("click", (e) => { e.stopPropagation(); toggle(menu.hidden); });
+    v.box.addEventListener("click", (e) => { if (!e.target.closest(".sv-more-box")) toggle(false); });
+    for (const a of actions) {
+      const b = el("button", `sv-menu-item${a.danger ? " danger" : ""}`, a.label);
+      b.type = "button";
+      b.setAttribute("role", "menuitem");
+      let armed = false;
+      b.addEventListener("click", () => {
+        if (a.confirm && !armed) { armed = true; b.textContent = a.confirm; return; }
+        v.shut();
+        a.run();
+      });
+      menu.append(b);
+    }
+    box.append(more, menu);
+    v.box.append(box);
+  }
+  styled.then(() => v.show());
   return { close: v.shut };
 }
 

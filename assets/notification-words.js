@@ -57,7 +57,8 @@ const soloPrice = (plans = []) => {
 };
 
 /// An item's words: { title, detail, answer } where `answer` is true when
-/// Going? can be answered here (one day, not yet answered, still ahead).
+/// Going? can be answered here (one day, not yet answered, still ahead);
+/// `join` when it's a club invitation with Join and Ignore.
 export function itemWords(item, { plans = [] } = {}) {
   const d = item.drive || {};
   const data = item.data || {};
@@ -115,17 +116,38 @@ export function itemWords(item, { plans = [] } = {}) {
         detail: `${drive}: ${n === 1 ? "1 person is" : `${n} people are`} going and haven't been sent the route. Send it from the planner.`,
       };
     }
+    case "club_invite": {
+      // 0155: an invitation waiting for Join or Ignore. The inviter by name,
+      // never an address (none if their account is gone).
+      const name = item.org?.name || "a club";
+      const by = data.inviter;
+      const title = data.role === "organizer"
+        ? (by ? `${by} invited you to be an organizer of ${name}.` : `You're invited to be an organizer of ${name}.`)
+        : (by ? `${by} invited you to join ${name}.` : `You're invited to join ${name}.`);
+      return { title, detail: "", join: true };
+    }
+    case "invite_answered": {
+      // 0121/0157: an answer to an invitation this account sent. The one who
+      // answered by name (else the address typed), never their own address.
+      const name = item.org?.name || "your club";
+      const who = data.who || "Someone";
+      if (!data.accepted) return { title: `${who} declined your invitation to ${name}.`, detail: "" };
+      return { title: data.role === "organizer" ? `${who} is now an organizer of ${name}.` : `${who} joined ${name}.`, detail: "" };
+    }
     case "trial_ending":
       return {
         title: `Your free trial ends ${new Date(data.ends_at).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })}`,
         detail: `${item.org?.name ? `${item.org.name}'s` : "Your"} plan is then billed by the year. Cancel on your club's page before then and nothing is charged.`,
       };
-    // 0189: notes left on a drive's routes, for its organizers, one row a drive an hour (Chris's A, 12/01; Product's
-    // final words). The author by display name or username, never an address; the row opens the notes report.
+    // 0189: notes left on a drive's routes, for its organizers, one row a drive an hour (Chris's A, 12/01).
+    // The author by display name or username, never an address; the row opens the notes report.
     case "note_added": {
       const n = data.count || 1;
       const who = data.who || "Someone";
-      return { title: n === 1 ? `${who} left a note on ${drive}` : `${n} new notes on ${drive}`, detail: "Read, hide or delete notes in the notes report." };
+      return {
+        title: n === 1 ? `${who} left a note on ${drive}` : `${n} new notes on ${drive}`,
+        detail: "Read, hide or delete notes in the notes report.",
+      };
     }
     // 0156: a club's free drive over, no plan (Product's spec 2, Final).
     case "free_drive_ended":
@@ -133,4 +155,17 @@ export function itemWords(item, { plans = [] } = {}) {
     default:
       return null;
   }
+}
+
+/// What a club invitation's row says after Join, and on a refusal.
+export function joinedText(item) {
+  const name = item.org?.name || "the club";
+  return item.data?.role === "organizer" ? `You're an organizer of ${name}.` : `You joined ${name}.`;
+}
+export function inviteRefusalText(code) {
+  if (code === "invite_expired") return "This invitation has expired.";
+  if (code === "not_found" || code === "invite_used" || code === "invite_declined") return "This invitation isn't open any more.";
+  if (code === "too_many") return "Too many tries. Wait a while and try again.";
+  if (code === "sign_in") return "Please sign in again.";
+  return "Couldn't send your answer. Try again.";
 }

@@ -5,7 +5,7 @@
 // Carve links names to accounts by itself: nothing here picks an account.
 // Every change is a click, never a page load.
 
-import { $, el, rpc } from "/assets/club-api.js?v=ab5108fda2";
+import { $, el, rpc } from "/assets/club-api.js?v=155cf57240";
 import { SUPABASE_URL, SUPABASE_KEY, accessToken } from "/assets/carve-session.js?v=9c9566882f";
 import { rowsOfFile } from "/plan/xlsx.js";
 import { parseTable } from "/plan/attendees.js";
@@ -13,7 +13,7 @@ import {
   COLUMNS, MOST_GROUPS, REFUSAL, ROLE_WORD, STATUS, applyPatch, boardLine, findPeople, guessColumns, importRows, initials, linkWords,
   lastWordKey, looksLikeHeader, nameKey, notSavedLine, peopleLine, printGroups, removingLine, repeatLine, summaryParts, whereText,
 } from "/assets/run-groups-words.js?v=97350e9980";
-import { dayText, meetLeave } from "/assets/club-words.js?v=f1fe19520d";
+import { dayText, meetLeave } from "/assets/club-words.js?v=cb0b9e8cf0";
 
 const said = (failure) => REFUSAL[failure?.code] || failure?.message || "Something went wrong. Try again.";
 

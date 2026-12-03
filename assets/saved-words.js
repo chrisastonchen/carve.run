@@ -1,3 +1,6 @@
+/// A route's time (Product's E6-4; as time-words.js driveTime): "42 min",
+/// from an hour "9h 24m" / "1h".
+const driveTime = (minutes) => { const m = Math.max(0, Math.round(Number(minutes) || 0)); return m < 60 ? `${m} min` : m % 60 ? `${Math.floor(m / 60)}h ${m % 60}m` : `${Math.floor(m / 60)}h`; };
 // carve.run/saved/'s words (Chris, 11/13): the routes this account made or
 // saved, grouped, and the events it set reminders for. Pure, for the tests
 // (scripts/plan-tests/saved-words.test.mjs).
@@ -77,7 +80,7 @@ export function routeLine(route, miles = true) {
   const min = Math.round(s / 60);
   return [
     m ? (miles ? `${Math.round(m / 1609.344)} mi` : `${Math.round(m / 1000)} km`) : "",
-    s ? (min < 60 ? `${min} min` : `${Math.floor(min / 60)} h ${String(min % 60).padStart(2, "0")} min`) : "",
+    s ? driveTime(min) : "", // E6-4
     stops ? `${stops} ${stops === 1 ? "stop" : "stops"}` : "",
   ].filter(Boolean).join(" · ");
 }

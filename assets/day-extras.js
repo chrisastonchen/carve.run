@@ -6,13 +6,15 @@
 // shows. Plain route links (no club drive) get none of it.
 // The rules and words are day-words.js's, the apps'.
 
-import { SUPABASE_KEY, SUPABASE_URL } from "/assets/carve-session.js?v=9c9566882f";
+import { SUPABASE_KEY, SUPABASE_URL, accessToken } from "/assets/carve-session.js?v=9c9566882f";
 import {
   alertRows, catalogRoads, catalogRows, clock, daysAhead, degrees, forecastChanges, fractionOf, hazardRows, hourlyRows,
   label, nearest, ordered, shows, stretches, units, zonedInstant,
 } from "/assets/day-words.js?v=fa3c08a5f0";
-import { dayHeadline } from "/assets/club-words.js?v=f1fe19520d";
-import { ALBUM_UI, ROUTE_APEX_UI } from "/plan/club-flags.js?v=5";
+import { dayHeadline } from "/assets/club-words.js?v=cb0b9e8cf0";
+import { applyLook } from "/assets/club-look.js?v=410a150516";
+import { dayLabel as dateChip, drivePath, routePage } from "/assets/drive-words.js?v=b36c6a5fca";
+import { ALBUM_UI, ROUTE_APEX_UI } from "/plan/club-flags.js?v=6";
 
 // The token as /r/ reads it (carve.run/<token>, /r/<token>, /r/?t=), or ?k=.
 const segments = location.pathname.split("/").filter(Boolean);
@@ -118,15 +120,71 @@ function draw({ when, forecast, rows }) {
   window.carveDayExtras = { forecast: forecast.length, rows: rows.map((r) => r.title) };
 }
 
-/// Whose drive and which day, above the route's name (Chris, 11/11).
+/// Whose drive and which day, above the route's name (Chris, 11/11); a
+/// tap to the drive's page (Chris, 11/30: a drive's route says so, its
+/// drive a tap away; day-link.js has the drive's link).
 async function drawHeadline(drive) {
   const line = dayHeadline(drive);
   if (!line) return;
   const title = document.querySelector(".rv .rv-head h1");
   if (!title || document.getElementById("dx-day")) return;
-  const p = el("p", "dx-day", line);
+  const p = el("p", "dx-day");
   p.id = "dx-day";
+  const link = await (window.carveDayLink || Promise.resolve(null)).catch(() => null);
+  if (link?.token) {
+    const a = el("a", "dx-day-link", line);
+    a.href = drivePath(link.token, link.day);
+    p.append(a);
+  } else p.textContent = line;
   title.before(p);
+}
+
+/// A drive's day opened from the drive page (Open route, &route=1; Product's
+/// E3-17, Chris's E2E 11/30): "‹ <drive>" back to the drive page on this day,
+/// and the days' pills, each to its own route page (one with no route yet
+/// greyed, not a link), this one picked. In the headline's place.
+async function drawDayNav(link) {
+  const title = document.querySelector(".rv .rv-head h1");
+  if (!title || document.getElementById("dx-nav")) return;
+  let view = null;
+  try { view = await rpc("drive_view", { p_token: link.token }); } catch {}
+  // The club's colours, as its drive and club pages (Chris's E2E 11/30, E7-2).
+  if (view?.club) applyLook(view.club);
+  // One edit, Edit route at the foot (E7-4): no ✎ Edit by the name.
+  document.documentElement.classList.add("club-day-route");
+  // The drive's organizers edit this day in the drive's planner, its bar and
+  // days with it (QA's S3, 12/01: it opened the plain route editor). Marked,
+  // so route-view.js's owner foot leaves it, whichever runs first.
+  const foot = document.querySelector(".foot.quiet a");
+  if (foot && view?.role === "organizer" && view.drive?.id) {
+    foot.textContent = "Edit route";
+    foot.href = `/plan/?drive=${encodeURIComponent(view.drive.id)}&day=${link.day || 1}`;
+    foot.dataset.clubDay = "1";
+  }
+  const nav = el("nav", "dx-nav");
+  nav.id = "dx-nav";
+  nav.setAttribute("aria-label", "The drive's days");
+  const back = el("a", "dx-back", `‹ ${view?.drive?.name || "The drive"}`);
+  back.href = drivePath(link.token, link.day);
+  nav.append(back);
+  const days = view?.days || [];
+  if (days.length > 1) {
+    const pills = el("div", "dx-days");
+    days.forEach((d, i) => {
+      const text = `Day ${i + 1}${d.date ? ` · ${dateChip(d.date)}` : ""}`;
+      const t = d.routes?.[0]?.share_token;
+      const pill = t && i + 1 !== link.day ? el("a", "dx-pill") : el("span", `dx-pill${t ? " on" : " off"}`);
+      // "Day N" only, in Figtree (E7-8/E7-9).
+      pill.append(`Day ${i + 1}`);
+      if (d.date) pill.title = dateChip(d.date);
+      if (t && i + 1 !== link.day) pill.href = routePage(t);
+      if (i + 1 === link.day) pill.setAttribute("aria-current", "page");
+      if (!t) pill.setAttribute("aria-label", `${text}, no route yet`);
+      pills.append(pill);
+    });
+    nav.append(pills);
+  }
+  (title.closest(".rv-head") || title).before(nav);
 }
 
 /// The drive's words and its album, for anyone with the link (Chris via
@@ -137,10 +195,10 @@ async function drawHeadline(drive) {
 async function drawAlbum() {
   const scroll = document.querySelector(".rv .scroll");
   if (!scroll || document.getElementById("dx-album")) return;
-  if (!document.querySelector('link[href^="/assets/club-refresh.css?v=379cc2f9fe"]')) {
+  if (!document.querySelector('link[href^="/assets/club-refresh.css?v=94d0f546eb"]')) {
     const css = document.createElement("link");
     css.rel = "stylesheet";
-    css.href = "/assets/club-refresh.css?v=379cc2f9fe";
+    css.href = "/assets/club-refresh.css?v=94d0f546eb";
     document.head.append(css);
   }
   // Albums off (phase 1): About this drive only, from drive_album's read.
@@ -162,9 +220,11 @@ async function drawAlbum() {
   sec.append(head, body, file);
   const links = scroll.querySelector(".rv-links");
   if (links) links.before(sec); else scroll.append(sec);
-  const { renderAlbum } = await import("/assets/drive-album.js?v=88203babd2");
-  await renderAlbum({ box: body, add, file, where: { token }, onState: drawAbout });
-  if (!body.childElementCount) sec.remove();
+  const { renderAlbum } = await import("/assets/drive-album.js?v=138e26112c");
+  // Read only for the club (0160): a non-member's not_found leaves no section.
+  let read = false;
+  await renderAlbum({ box: body, add, file, where: { token }, onState: (album) => { read = true; drawAbout(album); } });
+  if (!read || !body.childElementCount) sec.remove();
 }
 
 /// About this drive under the headline, when the organizer wrote one.
@@ -183,10 +243,20 @@ async function start() {
   let drive = null;
   try { drive = await rpc("route_drive", { p_share_token: token }); } catch { return; }
   if (!drive?.day_date) return;
-  drawHeadline(drive);
-  drawAlbum().catch(() => {});
-  // Apex on this route, free from the club (board A1), when it's switched on.
-  if (ROUTE_APEX_UI) import("/assets/apex-card.js?v=2eea06b7d3").then((m) => m.drawApexCard(token, drive.time_zone)).catch(() => {});
+  // Opened from the drive page (&route=1): the day's own only, with the
+  // days to move between (E3-17); the drive's (About, the album, the Apex
+  // card) are on the drive page.
+  const link = params.has("route") ? await (window.carveDayLink || Promise.resolve(null)).catch(() => null) : null;
+  if (link?.token) drawDayNav(link).catch(() => {});
+  else {
+    drawHeadline(drive);
+    // The album is the club's (0160: members only): signed out, not asked.
+    if (await accessToken().catch(() => null)) drawAlbum().catch(() => {});
+    // No join step here (Chris, 11/30): the drive page's cover, once per
+    // drive, is the only join prompt; Open route comes from there.
+    // Apex on this route, free from the club (board A1), when it's switched on.
+    if (ROUTE_APEX_UI) import("/assets/apex-card.js?v=a43e09e78f").then((m) => m.drawApexCard(token, drive.time_zone)).catch(() => {});
+  }
   const zone = drive.time_zone || "UTC";
   const ahead = daysAhead(drive.day_date, zone);
   const what = shows(ahead);

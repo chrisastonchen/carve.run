@@ -1,3 +1,6 @@
+/// A route's time (Product's E6-4; as time-words.js driveTime): "42 min",
+/// from an hour "9h 24m" / "1h".
+const driveTime = (minutes) => { const m = Math.max(0, Math.round(Number(minutes) || 0)); return m < 60 ? `${m} min` : m % 60 ? `${Math.floor(m / 60)}h ${m % 60}m` : `${Math.floor(m / 60)}h`; };
 // A club drive's day as a schedule (club flow mock v11, Chris 11/13): the
 // clock time at every stop, worked out from the leave time, each leg's
 // drive time and each stop's timer; a leg over two hours said where it
@@ -80,10 +83,9 @@ export function clock(minutes) {
   return `${h % 12 || 12}:${String(m % 60).padStart(2, "0")}`;
 }
 
-/// "52 min", "1 h 34 min".
+/// "52 min", "1h 34m" (E6-4).
 export function legTime(seconds) {
-  const m = Math.round(seconds / 60);
-  return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, "0")} min`;
+  return driveTime(seconds / 60);
 }
 
 /// A leg's line: "52 min · 31 mi".

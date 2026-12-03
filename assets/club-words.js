@@ -1,3 +1,6 @@
+/// A route's time (Product's E6-4; as time-words.js driveTime): "42 min",
+/// from an hour "9h 24m" / "1h".
+const driveTime = (minutes) => { const m = Math.max(0, Math.round(Number(minutes) || 0)); return m < 60 ? `${m} min` : m % 60 ? `${Math.floor(m / 60)}h ${m % 60}m` : `${Math.floor(m / 60)}h`; };
 // Club v2's words and rules (Club-v2-Requirements-2026-11-09.md), with no
 // DOM and no network so scripts/plan-tests can run them under node.
 
@@ -61,8 +64,6 @@ export const FREE_DRIVE_WORDS = {
   startClub: "Start Club",
   // Start a club, no card: the line in the trial chip's place, and the button.
   startLine: "Your club's first drive is free. No card needed.",
-  /// Start a club's one line (Chris 12/01): the price from plans.js or org-billing.
-  startHeadLine: (price) => (price ? `Your first club drive is free. Then, ${price} a year. No card needed today.` : "Your first club drive is free. No card needed today."),
   startGo: "Start your club",
   // A new club with none to have (its organizers had one, or a plan): above Start Club's terms.
   none: "You've used your free drive on another club already.",
@@ -423,12 +424,14 @@ export function nextCard(drive, routes = [], { today = isoDay(new Date()), miles
   }
   const done = ds.filter((d) => d.routed).length;
   const open = ds.findIndex((d) => !d.routed);
+  // Chris, 12/01: no pill and no bar on the card; a day still without a
+  // route said in one plain line, nothing when every day has one.
   const progress = { pct: ds.length ? Math.round((done / ds.length) * 100) : 0,
-    text: open >= 0 ? (several ? `Day ${open + 1} needs a route` : "Needs a route") : several ? "Every day has a route" : "Route planned" };
-  const shareAt = ds.findIndex((d) => d.routed && d.route?.share_token);
+    text: open >= 0 ? (several ? `Day ${open + 1} needs a route` : "Needs a route") : "" };
+  // One link covers every day: Open, the drive's page (not Share Day N).
   const acts = [];
   if (open >= 0) acts.push({ kind: "plan", day: open + 1, text: several ? `Plan Day ${open + 1}` : "Plan route", primary: true });
-  if (shareAt >= 0) acts.push({ kind: "share", day: shareAt + 1, token: ds[shareAt].route.share_token, text: several ? `Share Day ${shareAt + 1}` : "Share", primary: open < 0 });
+  acts.push({ kind: "open", text: "Open", primary: open < 0 });
   return { chip: statusChip({ days: ds }, today), when, count, progress, acts, shapeDay: firstRouted, dayName };
 }
 
@@ -446,6 +449,25 @@ export function initials(email = "") {
   const parts = local.split(/[._\-+ ]+/).filter(Boolean);
   const two = parts.length > 1 ? parts[0][0] + parts[1][0] : (parts[0] || "?").slice(0, 2);
   return two.toUpperCase();
+}
+
+/// A name's initials (QA W7), as the server gives the name (account_name:
+/// first and last, else the display name, else the username); "" with no
+/// name, the server's "A Carve driver" for an account with none (0153)
+/// included. organizerInitials falls back to the address.
+export const NO_NAME = "A Carve driver";
+export function nameInitials(name = "") {
+  const parts = String(name === NO_NAME ? "" : name || "").trim().split(/\s+/).filter(Boolean);
+  if (!parts.length) return "";
+  return (parts.length > 1 ? parts[0][0] + parts[parts.length - 1][0] : parts[0].slice(0, 2)).toUpperCase();
+}
+
+/// An organizer's circle (Chris's E2E 11/30, E1-10): their name's initials;
+/// with no name (an account that never set one, which the server sends as
+/// "A Carve driver") or an invite not yet taken, their address's first
+/// letter, as the site's bar shows that account.
+export function organizerInitials(m) {
+  return nameInitials(m?.joined ? m.name : "") || String(m?.email || "").trim().charAt(0).toUpperCase();
 }
 
 /// The trial's quiet meter: { label, used (0–100), text } or, on a paid
@@ -474,10 +496,9 @@ export function inDays(days = [], today = isoDay(new Date())) {
   return n === 0 ? "today" : n === 1 ? "tomorrow" : `in ${n} days`;
 }
 
-/// "1 h 05 min" or "52 min" from seconds.
+/// "1h 5m" or "52 min" from seconds (E6-4).
 export function durationText(seconds) {
-  const m = Math.round((Number(seconds) || 0) / 60);
-  return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, "0")} min`;
+  return driveTime((Number(seconds) || 0) / 60);
 }
 
 /// A routed day's facts: [{ b, rest }]: "84 mi", "2 h 50 min driving", "3 stops".
@@ -546,33 +567,32 @@ export function updatedAgo(iso, now = Date.now()) {
   return `Route updated ${new Date(t).toLocaleDateString("en-US", { month: "short", day: "numeric" })}.`;
 }
 
-// ── Welcome after checkout, and Club home until they're done (mock v11, screen 2) ──
+// ── Club home's words (Product's E1 spec, Chris's E2E 11/30) ──
 
-/// The three first steps, each ticking itself off: Plan (the club has a
-/// drive), Organizers (anyone invited), Get the app (they opened Get on
-/// this account; DevOps, 11/13: no server data for it).
-/// → [{ key, title, line, done, action }]
-/// hasApp: the account has used the app (0122's my_app_use): the step done,
-/// said so, with nothing to press (DevOps, 11/16; re-stamped the same day).
-export function firstSteps({ drives = 0, organizers = 1, cap = 5, gotApp = false, hasApp = false } = {}) {
-  const more = Math.max(0, (Number(cap) || 5) - (Number(organizers) || 1));
-  return [
-    { key: "plan", title: "Plan your first drive", line: "Set the days and meet times, then a route for each day.", done: drives > 0, action: "Plan a drive" },
-    // A full club (QA, 11/13: "Invite up to 0 more."): its seats said, the step done.
-    more > 0
-      ? { key: "invite", title: "Add organizers", line: `Invite up to ${more} more. Each gets Carve Apex while your plan is active.`, done: organizers > 1, action: "Invite" }
-      : { key: "invite", title: "Add organizers", line: `All ${Number(cap) || 5} organizer seats are filled.`, done: true, action: "Invite" },
-    hasApp
-      ? { key: "app", title: "You have the app", line: "You've used Carve on your phone, so you're set to drive.", done: true, action: null }
-      : { key: "app", title: "Get the app", line: "Drive the route turn by turn and see your group on the map.", done: !!gotApp, action: "Get" },
-  ];
+/// The guides behind "Show me how": organize-a-drive's steps.
+export const GUIDE_PLAN = "/car-clubs/organize-a-drive/#step-2";
+export const GUIDE_ORGANIZERS = "/car-clubs/organize-a-drive/#step-6";
+
+/// The Organizers card while you're the club's only organizer (First steps'
+/// Add organizers words, Final 11/30, moved there): how many more it has
+/// room for; a full club says so (QA, 11/13: never "Invite up to 0 more.").
+export function organizersLine(organizers = 1, cap = 5) {
+  const seats = Number(cap) || 5;
+  const more = Math.max(0, seats - (Number(organizers) || 1));
+  return more > 0
+    ? `Give your volunteers their own login to plan and change the club's drives. Invite up to ${more} more.`
+    : `All ${seats} organizer seats are filled.`;
 }
 
-/// "Your free trial runs until Sat, Dec 12. Three steps to your first drive."
-export function welcomeLine(status, now = Date.now()) {
-  const ends = status?.trial_ends_at ? Date.parse(status.trial_ends_at) : NaN;
-  const until = Number.isFinite(ends) && ends > now ? `Your free trial runs until ${new Date(ends).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })}. ` : "";
-  return `${until}Three steps to your first drive.`;
+/// Start a club's header (E1-1): one paragraph, `lead` in bold. The free
+/// first drive leads; the price is what the club pays next (plans.js's, or
+/// org-billing's when it says).
+export function startHead(isFree, price) {
+  const apex = "Every driver on your drives gets Carve Apex at no cost.";
+  return isFree
+    // Chris's line (12/01, as the live site): the price in the lead, so the rest is Apex only.
+    ? { lead: price ? `Your first club drive is free. Then, ${price} a year. No card needed today.` : "Your first club drive is free. No card needed today.", rest: apex }
+    : { lead: price ? `Carve Club is ${price} a year.` : "Carve Club.", rest: `${apex} ${FREE_DRIVE_WORDS.none}` };
 }
 
 /// Delete this club, asked twice (Chris, 11/25 night: a club left at
@@ -596,6 +616,9 @@ export function clubDeleteWords(name, drives = 0, others = 0) {
 /// Carve green, the swatch that keeps today's header; then four more and a
 /// pale grey (the mock's v13 swatches). The list's own color goes first.
 export const CARVE_GREEN = "#6FD39A";
+/// Twelve (Chris, 11/27: more than five): Carve green, then the families of
+/// the clubs on Carve's list (blues and navies, reds, gold, racing green,
+/// orange, slate), and the earlier four.
 export const SWATCHES = [CARVE_GREEN, "#2F6FD6", "#1E3A8A", "#B3162B", "#8F0E1E", "#E2561B", "#E0A12E", "#9C7A1C", "#0B5D1E", "#8C6BD8", "#5C5C62", "#D8DDE0"];
 /// Carve's stock covers (coast is today's band, the default).
 // The stored address of a stock cover, never stamped (stamp-site.py
@@ -650,13 +673,70 @@ export function clubTitle(org) {
 }
 
 /// The album's words (drive_album, 0142: anyone signed in with the drive's
-/// link adds, any time): `empty` with no photos, `note` over the photos.
+/// link adds, any time; Chris's E2E 11/30, E2-6): `line` under the header in
+/// every state, `empty` with no photos (none when you can add: the button
+/// says it), `note` over the photos.
+export const ALBUM_LINE = "People on the drive can upload photos to this shared album.";
 export function albumWords(album) {
   switch (album?.refusal) {
-    case "sign_in": return { empty: "No photos yet. Sign in to add yours.", note: "" };
-    case "full": return { empty: "", note: `You've added ${album.most || 20} photos, the most one person can.` };
-    default: return { empty: album?.organizer ? "No photos yet. Add yours; anyone with the drive's link can sign in and add theirs." : "No photos yet. Add yours.", note: "" };
+    case "sign_in": return { line: ALBUM_LINE, empty: "Sign in to add yours.", note: "" };
+    case "full": return { line: ALBUM_LINE, empty: "", note: `You've added ${album.most || 20} photos, the most for one driver.` };
+    default: return { line: ALBUM_LINE, empty: "", note: "" };
   }
+}
+
+/// Keep the notes?'s count, for one route or a drive's several (QA S3,
+/// 11/30: a two-day drive's said "This route has 4 notes").
+export const keepNotesLine = (n, routes) => routes > 1
+  ? `This drive's routes have ${n} ${n === 1 ? "note" : "notes"} tied to places on them.`
+  : `This route has ${n} ${n === 1 ? "note" : "notes"} tied to places on it.`;
+
+// ── Past Drives (Chris via DevOps, 12/01; past-drives.js draws the cards) ──
+
+/// A climb as the planner says it (as time-words.js climbText): "820 ft", "3.2K ft".
+const climbText = (amount, unit) => {
+  const n = Math.max(0, Math.round(Number(amount) || 0));
+  if (n < 1000) return `${n.toLocaleString("en-US")} ${unit}`;
+  const k = Math.floor(n / 100) / 10;
+  return `${Number.isInteger(k) ? k.toFixed(0) : k.toFixed(1)}K ${unit}`;
+};
+
+/// A drive's first day: its own first_day, else its earliest day's date.
+export const firstDay = (d) => d?.first_day || (d?.days || []).map((x) => x.date).filter(Boolean).sort()[0] || null;
+
+/// "December 2026" from a drive's first day ("2026-12-21").
+export function monthYear(iso) {
+  const m = /^(\d{4})-(\d{2})-\d{2}/.exec(iso || "");
+  if (!m) return "";
+  return new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, 15)).toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
+}
+
+/// Routes' figures summed: meters, seconds, climb (null where none says one).
+export function totals(routes) {
+  const sum = (k) => {
+    const xs = (routes || []).map((r) => Number(r?.[k])).filter((n) => Number.isFinite(n) && n > 0);
+    return xs.length ? xs.reduce((a, b) => a + b, 0) : null;
+  };
+  const climbs = (routes || []).map((r) => r?.climb_meters).filter((n) => Number.isFinite(n));
+  return { meters: sum("distance_meters"), seconds: sum("duration_seconds"), climb: climbs.length ? climbs.reduce((a, b) => a + b, 0) : null };
+}
+
+/// "84 mi · 2h 50m · 3.2K ft" (km and m outside the US and the UK).
+export function statsLine({ meters, seconds, climb }, miles = true) {
+  const parts = [];
+  if (meters > 0) parts.push(miles ? `${Math.round(meters / 1609.344)} mi` : `${Math.round(meters / 1000)} km`);
+  if (seconds > 0) parts.push(driveTime(seconds / 60));
+  if (Number.isFinite(climb)) parts.push(miles ? climbText(climb * 3.28084, "ft") : climbText(climb, "m"));
+  return parts.join(" · ");
+}
+
+/// The section's items, newest first: past drives by their first day, routes
+/// on no drive by when they were added (club_routes' added_at, 0184),
+/// interleaved; a route without a date after the dated ones, in the server's order.
+export function pastItems(drives, routes) {
+  const items = (drives || []).map((d, i) => { const first = firstDay(d); return { kind: "drive", drive: { ...d, first_day: first }, at: first ? Date.parse(`${first}T12:00:00Z`) : null, i }; });
+  (routes || []).filter((r) => !r.drive && r.added !== "drive").forEach((r, i) => items.push({ kind: "route", route: r, at: r.added_at ? Date.parse(r.added_at) : null, i: 1000 + i }));
+  return items.sort((a, b) => (b.at ?? -Infinity) - (a.at ?? -Infinity) || a.i - b.i);
 }
 
 // ── Keep planning drives: the second drive's upgrade (Chris 12/01, option B) ──
@@ -667,15 +747,20 @@ export const UPGRADE_WORDS = {
   /// Under the price (Legal 2H.2: the checkout's Legal 2a sentence).
   renews: "Renews each year until the club's owner cancels.",
   body: "To continue planning drives, upgrade to Carve Club. Here's what you get:",
+  // Chris's words for Club's six, the same wherever Club is listed (12/01, via Product).
   features: [
-    "A link and QR code for each day",
+    "Advanced route planner",
     "Multi-day drives",
     "Pre-drives with your crew",
-    "Carve Apex free for your drivers",
-    // No album until 1.7.9 (Legal, 12/01): phase 2's line says "Run groups and a photo album".
-    "Run groups",
-    "5 organizers, each with Apex",
+    "Offline routing, free for your drivers",
+    "Run groups and photo albums",
+    "Up to 5 co-organizers",
   ],
   go: "Upgrade",
+  /// An organizer who isn't the owner, in Upgrade's place (Chris 12/01, via Product).
+  askOwner: "Ask your club's owner to upgrade.",
+  /// The checkout switched off in the app (0188; Chris 12/01, via Product): in Upgrade's place, no price, no link.
+  needsClub: "Upgrade to plan your next drive.",
+  needsClubAsk: "Ask your club's owner to upgrade so you can plan your next drive.",
   later: "Not now",
 };

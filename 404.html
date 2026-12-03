@@ -33,6 +33,19 @@
   (function () {
     var parts = location.pathname.split("/").filter(Boolean);
     var params = new URLSearchParams(location.search);
+    // A club drive's link: /drive/<token> (twelve characters; 0159) to the
+    // drive page, the day picked (?day=) coming along.
+    if (parts[0] === "drive" && parts[1] && /^[2-9a-kmnp-zA-HJ-NP-Z]{12}$/.test(parts[1])) {
+      params.set("t", parts[1]);
+      location.replace("/drive/?" + params.toString());
+      return;
+    }
+    // A club's link: /club/<token> (twelve characters; 0160) to its page.
+    if (parts[0] === "club" && parts[1] && !parts[2] && /^[2-9a-kmnp-zA-HJ-NP-Z]{12}$/.test(parts[1])) {
+      params.set("t", parts[1]);
+      location.replace("/club/view/?" + params.toString());
+      return;
+    }
     // The long form's path: /r/<token>?d=<route>.
     if (parts[0] === "r") {
       if (parts[1] && !params.get("t")) params.set("t", parts[1]);
@@ -45,38 +58,9 @@
     if (parts.length === 1 && /^([2-9a-kmnp-zA-HJ-NP-Z]{10}|[0-9a-fA-F]{32})$/.test(parts[0])) {
       params.set("t", parts[0]);
       location.replace("/r/?" + params.toString());
-      return;
     }
-    // A drive's or club's link (carve.run/drive/<code>, /club/<code>), until the
-    // phase-2 site and its Worker serve them (Chris's A, DevOps 12/02): a drive
-    // goes to its first day's route link, which the live site and the store
-    // apps open; a club to /club/. The 404's words stay hidden meanwhile.
-    var link = location.pathname.match(/^\/(drive|club)\/([2-9a-km-np-zA-HJ-NP-Z]{12})\/?$/);
-    if (!link) return;
-    if (link[1] === "club") { location.replace("/club/"); return; }
-    document.documentElement.classList.add("link-wait");
-    var shown = function (ready) {
-      var put = function () {
-        document.documentElement.classList.remove("link-wait");
-        if (!ready) return;
-        var h = document.querySelector("main.doc h1"), p = document.querySelector("main.doc .stamp");
-        if (h) h.textContent = "This drive\u2019s route isn\u2019t ready yet.";
-        if (p) p.textContent = "Check back closer to the day.";
-      };
-      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", put); else put();
-    };
-    fetch("https://uvaabajzkzupecemzsug.supabase.co/rest/v1/rpc/drive_view", {
-      method: "POST",
-      headers: { apikey: "sb_publishable_06nXswMcxyIj4PwTOb_0pg_3_IB5r0U", "content-type": "application/json" },
-      body: JSON.stringify({ p_token: link[2] })
-    }).then(function (r) { return r.ok ? r.json() : null; }).then(function (v) {
-      var day = v && v.days && v.days[0], route = day && day.routes && day.routes[0];
-      if (route && /^[2-9a-kmnp-zA-HJ-NP-Z]{10}$/.test(route.share_token || "")) location.replace("/" + route.share_token);
-      else shown(!!v);
-    }).catch(function () { shown(false); });
   })();
 </script>
-<style>html.link-wait main.doc { visibility: hidden; }</style>
 </head>
 <body>
 <div class="terrain" aria-hidden="true"></div>
@@ -127,7 +111,7 @@
   <p class="stamp">There&rsquo;s no page at this address.</p>
   <p><a href="/">Back to carve.run</a></p>
 </main>
-<script type="module" src="/assets/site-bar.js?v=aa5bb39b01"></script>
-<script type="module" src="/assets/site-nav.js?v=601e229b03"></script>
+<script type="module" src="/assets/site-bar.js?v=25efd00268"></script>
+<script type="module" src="/assets/site-nav.js?v=976a45cf56"></script>
 </body>
 </html>

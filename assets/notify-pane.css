@@ -33,6 +33,8 @@
 .nf-choices button { min-width: 80px; height: 44px; padding: 0 16px; border-radius: 999px; border: 2px solid #2A332E; background: #161B18; color: #EEF1EE; font: inherit; font-size: 15px; font-weight: 800; cursor: pointer; }
 .nf-choices button[aria-pressed="true"] { background: #1D5B3A; border-color: #1D5B3A; color: #fff; }
 .nf-choices button:disabled { opacity: .6; }
+/* A club invitation's Join, filled (0155). */
+.nf-choices button.nf-join { background: #1D5B3A; border-color: #1D5B3A; color: #fff; }
 .nf-said-item { color: #9AA39D; font-size: 14px; }
 .nf-more { align-self: center; height: 44px; padding: 0 20px; border-radius: 999px; border: none; background: #EEF1EE; color: #0E1210; font: inherit; font-weight: 800; cursor: pointer; }
 .nf-pane :focus-visible { outline: 3px solid #6FD39A; outline-offset: 2px; }

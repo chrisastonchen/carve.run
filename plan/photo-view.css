@@ -1,0 +1,35 @@
+/* The full-screen photo viewer (street-view.js's shell), for pages without
+   plan.css: the drive page's album (Chris's app note, 12/01). A copy of
+   plan.css's .sv block, loaded by openImageView only when plan.css isn't. */
+body.sv-open { overflow: hidden; }
+.sv { position: fixed; inset: 0; z-index: 1000; background: #000; color: #fff; font-family: "Figtree", system-ui, sans-serif; }
+/* .sv first: MapillaryJS makes the stage .mapillary-viewer, whose own
+   stylesheet (loaded later) sets position: relative, a 0 px tall stage. */
+.sv .sv-stage { position: absolute; inset: 0; }
+.sv-top { position: absolute; inset: 0 0 auto 0; height: 150px; background: linear-gradient(rgba(0,0,0,.72), rgba(0,0,0,0)); pointer-events: none; }
+.sv-bottom { position: absolute; inset: auto 0 0 0; height: 170px; background: linear-gradient(rgba(0,0,0,0), rgba(0,0,0,.78)); pointer-events: none; }
+.sv-head { position: absolute; left: 32px; top: 26px; right: 110px; pointer-events: none; }
+.sv-head b { display: block; font-size: 20px; font-weight: 800; }
+.sv-date { color: rgba(255,255,255,.6); font-size: 11px; font-weight: 500; }
+.sv-old { color: #E8C08A; }
+.sv-close { position: absolute; right: 28px; top: 24px; width: 52px; height: 52px; border-radius: 50%; border: 0; background: rgba(255,255,255,.14); color: #fff; font-size: 24px; cursor: pointer; }
+.sv-steps { position: absolute; left: 50%; bottom: 34px; transform: translateX(-50%); display: flex; align-items: center; gap: 14px; }
+.sv-steps[hidden] { display: none; }
+.sv-steps button { height: 52px; padding: 0 22px; border-radius: 999px; border: 0; background: rgba(255,255,255,.14); color: #fff; font: inherit; font-weight: 800; font-size: 16px; white-space: nowrap; cursor: pointer; }
+.sv-steps button:disabled { opacity: .35; cursor: default; }
+.sv-pos { color: rgba(255,255,255,.75); font-weight: 700; font-size: 14px; min-width: 92px; text-align: center; font-variant-numeric: tabular-nums; }
+.sv-credit { position: absolute; left: 32px; bottom: 40px; color: rgba(255,255,255,.8); font-size: 13px; font-weight: 600; }
+.sv-credit a { color: #fff; }
+.sv-360 { position: absolute; right: 32px; bottom: 44px; background: rgba(0,0,0,.4); color: rgba(255,255,255,.7); border-radius: 4px; padding: 1px 6px; font-weight: 500; font-size: 11px; }
+.sv-360[hidden] { display: none; }
+.sv-said { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); margin: 0; font-size: 17px; font-weight: 700; color: rgba(255,255,255,.85); }
+.sv-said:empty { display: none; }
+/* A Commons photo in the same shell (Chris, 11/15): the picture whole, centred. */
+.sv-photo .sv-stage { display: flex; align-items: center; justify-content: center; padding: 96px 32px 84px; box-sizing: border-box; }
+.sv-img { display: block; max-width: 100%; max-height: 100%; object-fit: contain; opacity: 0; transition: opacity .2s; }
+.sv-photo.in .sv-img { opacity: 1; }
+.sv-credit a { overflow-wrap: anywhere; }
+.sv button:focus-visible, .sv a:focus-visible { outline: 2px solid #6FD39A; outline-offset: 3px; }
+/* Under 1,120 px the credit would run under ‹ Back: the steps go above it. */
+@media (max-width: 1119px) { .sv-steps { bottom: 72px; } .sv-credit { bottom: 24px; } .sv-360 { bottom: 26px; } }
+@media (max-width: 699px) { .sv-photo .sv-stage { padding: 76px 16px 64px; } .sv-head { left: 16px; top: 18px; right: 84px; } .sv-close { right: 16px; top: 14px; } .sv-steps { bottom: 72px; } .sv-credit { left: 16px; bottom: 24px; font-size: 12px; } .sv-360 { right: 16px; bottom: 136px; } }

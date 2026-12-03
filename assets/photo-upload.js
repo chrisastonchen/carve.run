@@ -30,7 +30,9 @@ export async function jpegOf(file, most = MOST_PX) {
 }
 
 /// Upload and check: → { url, width, height }. Throws with words to show.
-export async function uploadPhoto(file, accountId) {
+/// `album`: a drive album's photo (0160): published into the private
+/// album-photos bucket, its path back instead of a URL.
+export async function uploadPhoto(file, accountId, { album = false } = {}) {
   const token = await accessToken().catch(() => null);
   if (!token || !accountId) throw new Error("Sign in to add a photo.");
   const { blob, width, height } = await jpegOf(file);
@@ -49,24 +51,45 @@ export async function uploadPhoto(file, accountId) {
   const checked = await fetch(`${SUPABASE_URL}/functions/v1/screen-photo`, {
     method: "POST",
     headers: { apikey: SUPABASE_KEY, authorization: `Bearer ${token}`, "content-type": "application/json" },
-    body: JSON.stringify({ path }),
+    body: JSON.stringify(album ? { path, album: true } : { path }),
   }).catch(() => null);
   const data = await checked?.json().catch(() => null);
-  if (!checked?.ok || !data?.url) {
+  if (!checked?.ok || !(album ? data?.path : data?.url)) {
     if (checked?.status === 422) throw new Error("That photo can't be shown on Carve. Try another one.");
     if (checked?.status === 429) throw new Error("That's the most photos for today. Try again tomorrow.");
     throw new Error(data?.error && checked?.status !== 502 ? String(data.error) : "Couldn't check the photo. Try again.");
   }
-  return { url: data.url, width, height };
+  return album ? { path: data.path, width, height } : { url: data.url, width, height };
+}
+
+/// Short-lived links to album photos (0160: album-photos is private), signed
+/// by Storage with this session, which signs only what it may see: the
+/// club's members and organizers. `paths`: names inside album-photos.
+/// → { path: url }, missing for any it wouldn't sign.
+export async function signAlbum(paths, seconds = 3600) {
+  if (!paths.length) return {};
+  const token = await accessToken().catch(() => null);
+  if (!token) return {};
+  const r = await fetch(`${SUPABASE_URL}/storage/v1/object/sign/album-photos`, {
+    method: "POST",
+    headers: { apikey: SUPABASE_KEY, authorization: `Bearer ${token}`, "content-type": "application/json" },
+    body: JSON.stringify({ paths, expiresIn: seconds }),
+  }).catch(() => null);
+  const list = r?.ok ? await r.json().catch(() => []) : [];
+  const out = {};
+  for (const x of Array.isArray(list) ? list : []) if (x?.path && x?.signedURL && !x.error) out[x.path] = `${SUPABASE_URL}/storage/v1${x.signedURL}`;
+  return out;
 }
 
 /// Takes a published photo of this account's away again (the album's Delete).
 export async function removePhoto(url, accountId) {
-  const at = url.indexOf("/route-photos/");
-  const path = at >= 0 ? url.slice(at + "/route-photos/".length) : "";
+  // A private album photo is stored as "album-photos/<account>/<id>.jpg" (0160).
+  const bucket = String(url).startsWith("album-photos/") ? "album-photos" : "route-photos";
+  const at = bucket === "album-photos" ? 0 : url.indexOf("/route-photos/");
+  const path = bucket === "album-photos" ? url.slice("album-photos/".length) : at >= 0 ? url.slice(at + "/route-photos/".length) : "";
   if (!path.startsWith(`${(accountId || "").toLowerCase()}/`)) return;
   const token = await accessToken().catch(() => null);
-  await fetch(`${SUPABASE_URL}/storage/v1/object/route-photos/${path}`, {
+  await fetch(`${SUPABASE_URL}/storage/v1/object/${bucket}/${path}`, {
     method: "DELETE",
     headers: { apikey: SUPABASE_KEY, authorization: `Bearer ${token}` },
   }).catch(() => {});

@@ -12,12 +12,9 @@
    top, then one question, Typeform-style, in a column about 860px wide. */
 .cv-o1 { width: 100%; max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; text-align: left; padding: 44px 0 40px; }
 .o1-head { display: flex; flex-direction: column; gap: 18px; }
-.o1-price { margin: 0; display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
-.o1-price b { font-size: 22px; font-weight: 800; }
-.o1-chip { background: var(--green); color: #fff; border-radius: 999px; padding: 4px 12px; font-size: 14px; font-weight: 800; }
-.o1-today { margin: 0; }
-.o1-apex { margin: 0; font-size: 17px; font-weight: 700; color: var(--green-ink); }
-.o1-perks { margin: 2px 0 0; color: var(--ink-2); font-size: 16px; }
+/* One paragraph in the page's body style, its first sentence bold (E1-1). */
+.o1-lede { margin: 0; font-size: 17px; line-height: 1.5; color: inherit; max-width: 640px; }
+.o1-lede b { font-weight: 800; }
 .cv-o1 > .cp-note { margin: 0; }
 .o1-ask { display: flex; flex-direction: column; gap: 36px; margin-top: 52px; }
 .o1-q { display: flex; gap: 16px; align-items: baseline; }
@@ -236,6 +233,47 @@
 .r-diff.late { color: #A3480C; }
 .r-diff.even { color: var(--ink-2); }
 .r-small { font-size: 13px; }
+/* The crew's spots (0152): the map with numbered pins in the club's color,
+   the picked one's card under it (over the map it hid pins), and the list. */
+.r-map-box { border-radius: 14px; overflow: hidden; border: 1px solid var(--rule); }
+.r-map-box[hidden] { display: none; }
+.r-map { height: 340px; }
+.r-pin { width: 30px; height: 30px; padding: 0; border-radius: 50%; border: 2px solid #fff; background: var(--club, #1D5B3A); color: var(--club-ink, #fff);
+  font: 700 14px/1 "Oxanium", "Figtree", sans-serif; display: grid; place-items: center; cursor: pointer; box-shadow: 0 1px 4px rgba(0, 0, 0, .35); }
+.r-pin.group { width: auto; min-width: 30px; padding: 0 8px; border-radius: 15px; letter-spacing: .02em; }
+.r-pin.group.on { width: auto; min-width: 36px; height: 36px; border-radius: 18px; }
+.r-pin.on { width: 36px; height: 36px; font-size: 16px; box-shadow: 0 0 0 3px var(--club, #1D5B3A), 0 2px 8px rgba(0, 0, 0, .45); }
+.r-pin:focus-visible { outline: 3px solid var(--club-text, #1D5B3A); outline-offset: 2px; }
+.r-card { display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; background: var(--paper-2); border-top: 1px solid var(--rule); }
+.r-card[hidden] { display: none; }
+.r-card p { margin: 0; }
+.r-card-item { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; align-items: baseline; }
+.r-card-item > :not(.r-pin-n) { grid-column: 2; }
+.r-card-item:not(:has(.r-pin-n)) { grid-template-columns: 1fr; }
+.r-card-item:not(:has(.r-pin-n)) > * { grid-column: 1; }
+.r-card-item + .r-card-item { padding-top: 10px; border-top: 1px solid var(--rule); }
+.r-card-note { font-size: 15px; }
+.r-mile { font-family: "Oxanium", "Figtree", sans-serif; font-size: 13px; font-weight: 700; color: var(--ink-2); }
+.r-spots { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.r-spot-go { width: 100%; display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; align-items: baseline; text-align: left;
+  padding: 10px 12px; border-radius: 12px; background: var(--paper-2); border: 1px solid var(--rule); color: inherit; font: inherit; }
+button.r-spot-go { cursor: pointer; }
+/* A note's Delete (the notes report, 11/30), beside its row. */
+.r-spot:has(> .r-del) { display: flex; align-items: center; gap: 10px; }
+.r-spot:has(> .r-del) > .r-spot-go { flex: 1; min-width: 0; }
+.r-del { flex: none; font-size: 14px; }
+.r-spot-go[aria-current="true"] { border-color: var(--club-text, #1D5B3A); box-shadow: inset 0 0 0 1px var(--club-text, #1D5B3A); }
+.r-spot-go > :not(.r-pin-n) { grid-column: 2; }
+div.r-spot-go { grid-template-columns: 1fr; }
+div.r-spot-go > * { grid-column: 1; }
+/* The Planner/Review/Voice tag as wide as its word (QA S3, 11/30: it filled the row). */
+.r-spot-go > .r-how { justify-self: start; }
+.r-pin-n { grid-row: 1 / span 3; align-self: start; width: 26px; height: 26px; border-radius: 50%; background: var(--club, #1D5B3A); color: var(--club-ink, #fff);
+  font: 700 13px/1 "Oxanium", "Figtree", sans-serif; display: grid; place-items: center; }
+.r-spot-note { font-size: 15px; }
+.r-spots-earlier { display: flex; flex-direction: column; gap: 10px; }
+.r-spots-earlier:empty { display: none; }
+@media (max-width: 600px) { .r-map { height: 280px; } }
 .r-timers { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
 .r-changes { margin: 0; padding-left: 20px; }
 /* 0103: reviews and times from a route swapped out of the day, tagged. */
@@ -570,7 +608,6 @@ body:has(main.cv-dash.cd-glow) { background: radial-gradient(ellipse 70% 90% at 
 .cv-dash .cd-day-row > .cv-date, .cv-dash .cd-day-row:not(:has(.cv-x)) > .cv-date { grid-column: auto; }
 
 /* Start a club on the glow (mock v11, screen 1): mint chip, mint underline and caret. */
-.cv-dash .o1-chip { background: #6FD39A; color: #0E1210; }
 .cp.cv-dash .cv-o1 .o1-name { color: var(--ink); border-bottom-color: #6FD39A; caret-color: #6FD39A; }
 .cv-dash .o1-n { color: #6FD39A; }
 .cv-dash .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -589,6 +626,12 @@ body:has(main.cv-dash.cd-glow) { background: radial-gradient(ellipse 70% 90% at 
 .cd-step-words b { font-size: 16.5px; }
 .cd-step-words span { color: var(--ink-3); font-size: 14px; }
 .cd-step .go { height: 44px; padding: 0 20px; font-size: 15px; flex: none; }
+/* The row's button with Show me how under it (first-steps.js; Chris, 11/30). */
+/* The button with Show me how beside it, in the words' column of a step card (QA S3, 11/30: it fell into the number's). */
+.cd-step-acts { flex: none; display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.cd-step > .cd-step-acts { grid-column: 2; justify-self: start; }
+.cd-step-acts .go { margin-left: 0 !important; white-space: nowrap; }
+.cd-how { font-size: 13.5px; }
 /* A done step's action goes, but Get stays: it opens the dialog again (Chris, 11/13). */
 .cd-step.done:not(.step-app) .go { display: none; }
 .cd-steps-box { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
@@ -640,14 +683,6 @@ body:has(main.cv-dash.cd-glow) { background: radial-gradient(ellipse 70% 90% at 
 .cd-pick-row i { font-style: normal; font-family: var(--num); font-variant-numeric: tabular-nums; }
 .cd-pick-none { color: #D3D9D5; }
 .cd-pick-said:empty { display: none; }
-.cd-qrbig { align-self: center; width: 168px; height: 168px; background: #fff; border-radius: 14px; padding: 12px; display: block; }
-.cd-qrbig svg { display: block; width: 100%; height: 100%; }
-.cd-stores { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.cd-store { display: flex; align-items: center; gap: 10px; background: #000; border: 1px solid #3A423D; border-radius: 12px; padding: 10px 12px; color: #fff; text-decoration: none; }
-.cd-store svg { width: 22px; height: 22px; flex: none; }
-.cd-store > span { display: flex; flex-direction: column; line-height: 1.15; }
-.cd-store small { font-size: 10.5px; color: #C9CECB; }
-.cd-store b { font-size: 15px; }
 @media (max-width: 900px) {
   .cd-welcome { grid-template-columns: 1fr; gap: 24px; padding-top: 24px; }
   .cd-steps-box .cd-steps { grid-template-columns: 1fr; }
@@ -660,7 +695,6 @@ body:has(main.cv-dash.cd-glow) { background: radial-gradient(ellipse 70% 90% at 
   .cd-steps-box .cd-step { flex-wrap: wrap; }
   .cd-steps-box .cd-step .go { margin-left: 48px; }
 }
-.cv .cd-store, .cv .cd-store b { color: #fff; }
 .cv-dash .cv-home > * { align-self: stretch; }
 .cd-steps-box .cd-step, .cd-steps-box .cd-step:is(*) { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 10px 14px; align-items: start; }
 .cd-steps-box .cd-step .go { grid-column: 2; justify-self: start; margin-left: 0; height: 40px; padding: 0 18px; }
@@ -720,12 +754,6 @@ body:has(main.cv-dash) { --green: #6FD39A; }
 @media (max-width: 640px) {
   .cd-day-row .cd-pick.blank:not(:focus-within)::after { left: 8px; font-size: 14px; }
 }
-/* Get the Carve app, once the first steps are done: a quiet line under the organizers. */
-.cd-getapp { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 12px 2px 4px; font-size: 14px; color: var(--ink-2); }
-.cd-getapp[hidden] { display: none; }
-.cd-getapp-go { flex: none; height: 32px; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(111, 211, 154, .5); background: transparent; color: #6FD39A; font: inherit; font-weight: 800; font-size: 14px; cursor: pointer; }
-.cd-getapp-go:hover { background: rgba(111, 211, 154, .12); }
-.cd-getapp-go:focus-visible { outline: 3px solid #6FD39A; outline-offset: 2px; }
 /* A drive's picture (cover.js): the photo or the satellite view filling the
    shape box, the inset in its corner, the small print over the bottom. */
 .cd-shape.cv-cover { background: #0B0F0D; }

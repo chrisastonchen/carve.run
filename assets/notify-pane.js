@@ -8,10 +8,13 @@
 // with Show earlier. Each opening reads afresh and marks what it shows as
 // read (notifications_read up to the newest), and the bell goes to none.
 // An invitation to a one-day drive still ahead is answered in place
-// (answer_set with the item's own answer token).
+// (answer_set with the item's own answer token). A club invitation (0155's
+// club_invite) has Join and Ignore: org-invite-send's answer, as the
+// invitee, which tells the inviter; either way it leaves the list and the
+// bell's count is read again.
 
 import { SUPABASE_KEY, SUPABASE_URL, SESSION_KEY, accessToken } from "/assets/carve-session.js?v=9c9566882f";
-import { itemWords, whenText } from "/assets/notification-words.js?v=6ad0936edd";
+import { inviteRefusalText, itemWords, joinedText, whenText } from "/assets/notification-words.js?v=59fdc7be04";
 import { PLANS } from "/assets/plans.js?v=eef8e362d6";
 
 const PAGE = 30;
@@ -55,7 +58,7 @@ function build() {
   if (!document.querySelector('link[data-nf-pane]')) {
     const css = document.createElement("link");
     css.rel = "stylesheet";
-    css.href = "/assets/notify-pane.css?v=3761039697";
+    css.href = "/assets/notify-pane.css?v=b4e3bcc62c";
     css.dataset.nfPane = "";
     document.head.append(css);
   }
@@ -103,6 +106,80 @@ function build() {
   });
 }
 
+/// Join (accept) or Ignore (decline) a club invitation: {accepted, …} or a
+/// Failure with the refusal's code.
+async function answerInvite(item, accept) {
+  const token = await accessToken().catch(() => null);
+  if (!token) throw new Failure("sign_in");
+  let response;
+  try {
+    response = await fetch(`${SUPABASE_URL}/functions/v1/org-invite-send`, {
+      method: "POST",
+      headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "answer", accept, org_id: item.org?.id }),
+    });
+  } catch {
+    throw new Failure("offline");
+  }
+  const data = await response.json().catch(() => null);
+  if (!response.ok || data?.error) throw new Failure(response.status === 401 ? "sign_in" : data?.error || "failed");
+  return data;
+}
+
+/// A club invitation's row leaves the list (after a moment, to read what
+/// happened), focus moves on, and the bell counts again.
+/// `had`: focus was in the row when its button was pressed (a disabled
+/// button lets it go, so it's asked then, not now).
+function leave(li, wait, had) {
+  setTimeout(() => {
+    const next = li.nextElementSibling || li.previousElementSibling;
+    li.remove();
+    const list = $("nf-list");
+    if (!list.children.length) show([], false);
+    if (had) (next?.querySelector("button, a") || pane).focus();
+    // The bell (notify-bell.js) hears it and counts again.
+    document.dispatchEvent(new CustomEvent("carve:notifications-changed"));
+  }, wait);
+}
+
+function inviteButtons(item, li) {
+  const choices = el("div", "nf-choices");
+  choices.setAttribute("role", "group");
+  choices.setAttribute("aria-label", `Invitation to ${item.org?.name || "a club"}`);
+  const said = el("span", "nf-said-item");
+  said.setAttribute("role", "status");
+  for (const [accept, label] of [[true, "Join"], [false, "Ignore"]]) {
+    const b = el("button", accept ? "nf-join" : "", label);
+    b.type = "button";
+    b.addEventListener("click", async () => {
+      const had = li.contains(document.activeElement);
+      // Keep focus in the row while it waits (a disabled button drops it).
+      if (had) said.tabIndex = -1, said.focus();
+      for (const x of choices.querySelectorAll("button")) x.disabled = true;
+      said.textContent = accept ? "Joining…" : "";
+      try {
+        await answerInvite(item, accept);
+        if (accept) {
+          said.textContent = joinedText(item);
+          leave(li, 2500, had);
+        } else {
+          leave(li, 0, had);
+        }
+      } catch (failure) {
+        said.textContent = inviteRefusalText(failure.message === "offline" ? "" : failure.message);
+        // Closed on the server (expired, gone, answered): it leaves too.
+        if (["invite_expired", "not_found", "invite_used", "invite_declined"].includes(failure.message)) leave(li, 2500, had);
+        else {
+          for (const x of choices.querySelectorAll("button")) x.disabled = false;
+          b.focus();
+        }
+      }
+    });
+    choices.append(b);
+  }
+  return [choices, said];
+}
+
 const ANSWERS = [["yes", "Going"], ["maybe", "Maybe"], ["no", "No"]];
 const SAID = { yes: "You said Going.", maybe: "You said Maybe.", no: "You said No." };
 
@@ -111,15 +188,17 @@ function row(item) {
   if (!words) return null;
   const li = el("li", `nf-item${item.unread ? " unread" : ""}`);
   li.dataset.id = item.id;
-  const title = el("a", "nf-title");
+  // A club invitation's title isn't a link: its answer is the buttons.
+  const title = el(words.join ? "span" : "a", "nf-title");
   // Screen readers hear "New" before an unread one; the dot is for eyes.
   if (item.unread) title.append(el("span", "nf-sr", "New: "));
   title.append(words.title);
   // carve.run's own pages by path, so a preview stays on the preview.
-  title.href = (item.url || "#").replace(/^https:\/\/carve\.run(?=\/)/, "");
+  if (!words.join) title.href = (item.url || "#").replace(/^https:\/\/carve\.run(?=\/)/, "");
   li.append(title);
   if (words.detail) li.append(el("span", "nf-detail", words.detail));
   li.append(el("span", "nf-when", whenText(item.at)));
+  if (words.join && item.org?.id) li.append(...inviteButtons(item, li));
   if (words.answer && item.data?.answer_token) {
     const choices = el("div", "nf-choices");
     choices.setAttribute("role", "group");

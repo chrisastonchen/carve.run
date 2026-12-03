@@ -1,0 +1,73 @@
+/* carve.run/drive/<token> (drive-page.js): the app's 1.7.9 drive page on
+   the web (Chris, 11/30), built from the club pages' own parts (the drive
+   page's hero, card and menus, the form's chips, the route page's share
+   unit, the join step's dialog). Only what those don't cover is here. */
+
+.dp-status:empty { display: none; }
+.dp .dp-dates { margin: 0; font-size: 18px; font-weight: 700; color: rgba(255, 255, 255, .88); }
+.dp .dv-back:not([href]) { cursor: default; }
+.dp-days { flex-wrap: wrap; }
+/* The day's card: the map at its own shape (/map/ is 1200 × 630), as on the drive page. */
+.dp-route .dv-map.none { aspect-ratio: 1200 / 630; height: auto; }
+.dp-route .dv-rc-body > .dv-day-h { margin: 0; padding: 20px 24px 4px; font-size: 24px; }
+.dp-route .dv-opens { display: flex; gap: 10px; flex-wrap: wrap; }
+.dp-sheet { width: min(460px, calc(100vw - 32px)); }
+.dp-sheet .cd-del-row { margin-top: 14px; }
+
+@media (max-width: 699px) {
+  .dp .dp-dates { font-size: 15px; }
+  /* A phone: Share opens the sheet; the side card is a computer's. */
+  .dp-share-card { display: none; }
+  .dp-days { order: 1; }
+  .dp-route { order: 2; }
+  .dp .dv-about-sec { order: 3; }
+  .dp .dv-album-sec { order: 4; }
+  /* The locked album, last, as on a computer (QA S3, 12/01; E11-3). */
+  .dp-join { order: 9; }
+  .dp-route .dv-open { flex: 1; }
+  /* The app's big route card shows its map on a phone too (the drive page's
+     organizer card leaves it off there, 11/16). */
+  .dp-route .cd-day > .cd-shape { display: block; }
+  .dp-route .dv-rc-body > .dv-day-h { padding: 16px 16px 2px; font-size: 21px; }
+}
+
+/* The day card (Chris's E6-12, option A): the day's plan, no map; the
+   route page has the road. Figures in Oxanium, words in Figtree. */
+.dp-route .dp-daycard { padding: 18px 22px 20px; gap: 12px; }
+.dp-dc-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 40px; }
+.dp-dc-top .dv-lbl { margin: 0; }
+.dp-dc-top .dv-ovf { background: transparent; border-color: var(--dv-line, #2A332E); color: inherit; }
+.dp-daycard .dv-dets.dp-dc-times { display: flex; gap: 32px; padding: 0; border: 0; }
+.dp-dc-way { margin: 0; font-size: 18px; font-weight: 800; line-height: 1.3; overflow-wrap: anywhere; }
+.dp-dc-figs { margin: 0; color: var(--dv-ink2, #C9D1CC); font-size: 15.5px; font-weight: 600; }
+.dp-dc-none { margin: 0; color: var(--dv-dim, #7F8C85); font-weight: 700; }
+.dp-daycard .num, .dp-daycard .dv-det b.num { font-family: "Oxanium", "Figtree", system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+.dp-route .dp-daycard .go.dp-view { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 50px; margin-top: 4px; text-decoration: none; font-size: 16px; }
+.dp-route .dp-daycard .go.dp-plan { align-self: flex-start; text-decoration: none; }
+/* View Route and Add Photos in the club's colour, not mint (E6-12); Carve
+   green clubs keep Carve's. */
+html.club-look .dp-route .go.dp-view, html.club-look #dp-album-add { background: var(--club); color: var(--club-ink); border-color: var(--club); }
+/* The card's ··· gray (Chris, 12/01: E7-7 changed from the club's colour), as the app. */
+.dp-dc-top .dv-ovf, html.club-look .dp-dc-top .dv-ovf { color: var(--dv-dim, #9AA39E); border-color: var(--dv-line, #2A332E); }
+/* The route's map, a small square beside its name and figures (Chris 11/30). */
+.dp-dc-route { display: flex; align-items: center; gap: 14px; }
+.dp-dc-route { align-items: flex-start; }
+/* 64 px till drive-page.js sizes it to the column (name, figures, Meet / Leave). */
+.dp-dc-route .dp-dc-pic { width: 64px; height: 64px; border-radius: 12px; }
+a.dp-dc-pic { display: block; flex: none; }
+a.dp-dc-pic:focus-visible { outline: 3px solid var(--club-text, #6FD39A); outline-offset: 2px; }
+.dp-dc-words .dp-dc-times { margin-top: 4px; }
+.dp-dc-words { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+
+/* Not in the club: the album's place, locked (Chris's app change, 12/01). Carve's
+   stock covers, heavily blurred, decorative only; never members' photos. */
+.dp-join-ph { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 8px 0 14px; border-radius: 14px; overflow: hidden; }
+.dp-join-ph i { aspect-ratio: 1; border-radius: 10px; background: #1E2622 center / cover no-repeat; filter: blur(14px) saturate(.9); transform: scale(1.08); opacity: .8; }
+.dp-join-ph i:nth-child(3n+1) { background-image: url("/assets/club/band-coast.jpg"); }
+.dp-join-ph i:nth-child(3n+2) { background-image: url("/assets/club/desert.jpg"); }
+.dp-join-ph i:nth-child(3n) { background-image: url("/assets/club/forest.jpg"); }
+.dp-join-line { margin: 0 0 12px; font-size: 16px; font-weight: 600; }
+.dp-join-go { min-height: 40px; padding: 0 18px; border: 0; border-radius: 999px; background: #fff; color: #0E1210; font: inherit; font-size: 15px; font-weight: 800; cursor: pointer; }
+.dp-join-go:hover:not(:disabled) { background: #E8ECEA; }
+.dp-join-go:disabled { opacity: .6; cursor: default; }
+.dp-join-go:focus-visible { outline: 3px solid var(--club-text, #6FD39A); outline-offset: 2px; }

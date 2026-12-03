@@ -4,8 +4,8 @@
 // goes straight there. Log in signs in, then the club's home; signed in, it
 // opens /club/.
 
-import { showIntro } from "/assets/club-intro.js?v=04dfbd8c18";
-import { signedIn } from "/assets/club-api.js?v=ab5108fda2";
+import { showIntro } from "/assets/club-intro.js?v=86b2f0715c";
+import { signedIn } from "/assets/club-api.js?v=155cf57240";
 
 const START = "/club/?start=1";
 

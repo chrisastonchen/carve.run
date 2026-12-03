@@ -89,7 +89,7 @@ function wireBar() {
   });
   loadProfile();
   // The bell, loaded only for someone signed in.
-  import("/assets/notify-bell.js?v=0781867a35").then((m) => m.mountBell()).catch(() => {});
+  import("/assets/notify-bell.js?v=8eb386334e").then((m) => m.mountBell()).catch(() => {});
 }
 
 /// The planner's account, as the planner shows it: username and picture.

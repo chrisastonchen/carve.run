@@ -16,10 +16,12 @@
 <link rel="stylesheet" href="/styles.css?v=d7edf0bbe4">
 <link rel="stylesheet" href="/assets/site-bar.css?v=3963f7d70b">
 <link rel="stylesheet" href="/assets/club-pages.css?v=61b181d6bc">
-<link rel="stylesheet" href="/assets/club-v2.css?v=54da85282d">
+<link rel="stylesheet" href="/assets/club-v2.css?v=5aa416ad2a">
 <link rel="stylesheet" href="/assets/home.css?v=6d763bf222">
 <link rel="stylesheet" href="/assets/club-intro.css?v=7644d409bf">
-<link rel="stylesheet" href="/assets/club-refresh.css?v=379cc2f9fe">
+<link rel="stylesheet" href="/assets/club-refresh.css?v=94d0f546eb">
+<link rel="stylesheet" href="/assets/share-unit.css?v=66d5af3df8">
+<link rel="stylesheet" href="/assets/drive-page.css?v=0792d33530">
 <meta name="apple-itunes-app" content="app-id=6808087716">
 
 </head>
@@ -296,9 +298,10 @@
        on top, then one question, Typeform-style. club-home.js fills the
        price, the chip or the no-trial note, and the button's words. -->
   <section class="cv-start cv-o1" id="v-start" hidden>
-    <!-- One line of small text above the question (Chris 12/01, via DevOps): the free first drive, then the price. -->
+    <!-- One paragraph, one style, the free first drive first (Product, from
+         Chris's E2E 11/30: E1-1). club-home.js fills it from plans.js. -->
     <div class="o1-head" aria-label="Club plan">
-      <p class="cp-note o1-today" id="v-trial-note">Your first club drive is free. Then, $499 a year. No card needed today.</p>
+      <p class="o1-lede"><b id="v-trial-note">Your first club drive is free. Then, $499 a year. No card needed today.</b> <span id="v-head-rest">Every driver on your drives gets Carve Apex at no cost.</span></p>
     </div>
     <p class="cp-note v-login-note" id="v-login-note" hidden>This account isn't an organizer of a club yet. Start one below, or ask your club's organizer to add you.</p>
     <p class="cp-note" id="v-individual" hidden>Organizers get everything in Individual with Club. You can cancel Individual in your App Store or Google Play settings.</p>
@@ -330,6 +333,7 @@
         <div class="o1-q"><span class="o1-n" aria-hidden="true">3</span><h2 class="o1-h" id="v-cover-h" tabindex="-1">Pick a cover photo</h2></div>
         <p class="o1-hint">The wide photo across the top of your club page. A photo from one of your drives works well.</p>
         <div class="lk-covers" id="v-covers"></div>
+        <div class="lk-pos" id="v-cover-pos"></div>
         <div class="o1-foot"><button type="button" class="go o1-go o1-next" id="v-next-3">Next</button><button type="button" class="textlink o1-back" data-back="2">Back</button></div>
       </div>
       <div class="o1-step" id="v-step-4" hidden>
@@ -356,7 +360,18 @@
          club's own name), how many drives are coming up and organizers,
          + Plan a drive; ✎ Customize the only way to change the look. -->
     <header class="cl-hero" id="v-band">
-      <a class="glass cl-cust" id="v-customize" href="#">✎ Customize</a>
+      <div class="cl-cust cl-tools">
+        <!-- ··· Customize (Chris, 12/01: in the menu, not its own button), Share club
+             and Leave <club> (Chris, 11/30; clubs_mine 0160), the drive page's ···. -->
+        <div class="cv-more dv-more" id="v-club-more-box" hidden>
+          <button type="button" class="glass cd-more-label" id="v-club-more" aria-haspopup="menu" aria-expanded="false" aria-label="More for this club">···</button>
+          <div class="cv-menu" id="v-club-menu" role="menu" hidden>
+            <a role="menuitem" id="v-customize" href="#">Customize</a>
+            <button type="button" role="menuitem" id="v-club-share">Share club</button>
+            <button type="button" role="menuitem" id="v-club-leave" class="danger" hidden></button>
+          </div>
+        </div>
+      </div>
       <div class="cl-in">
         <span class="cl-logo" id="v-logo" aria-hidden="true"></span>
         <div class="cl-words">
@@ -364,17 +379,19 @@
           <h1 id="v-title"></h1>
           <p class="cd-meta cl-meta" id="v-meta"></p>
         </div>
-        <a class="go" id="v-new" href="/club/drive/">+ Plan a drive</a>
       </div>
     </header>
     <label class="cp-field cd-club-pick" id="v-pick-row" hidden data-moved="My Clubs ▾">Your clubs<select id="v-pick"></select></label>
     <div class="cd-home">
       <div class="cv-main">
         <p class="cp-note" id="v-drives-said" role="status" aria-live="polite"></p>
+        <!-- Before the first drive, the page's one thing (Product, from Chris's
+             E2E 11/30: E1-7 to E1-9): plan it. -->
         <div class="cv-empty" id="v-empty" hidden>
-          <h2>No drives yet</h2>
-          <p class="cp-note">Pick the days, build a route for each one, then share one link with your drivers.</p>
+          <h2>Plan your first drive</h2>
+          <p class="cp-note">Set the days and meet times, add a route for each day, then share one link with your drivers.</p>
           <a class="go" id="v-empty-new" href="/club/drive/">Plan a drive</a>
+          <a class="textlink small cd-how" id="v-empty-how" href="/car-clubs/organize-a-drive/#step-2" target="_blank" rel="noopener">Show me how</a>
         </div>
         <section class="cv-list" id="v-up" aria-labelledby="v-next-h" hidden>
           <h2 class="cd-lbl" id="v-next-h">Next up</h2>
@@ -383,24 +400,58 @@
           <ul class="cd-rows" id="v-up-list"></ul>
           <p class="cp-note" id="v-up-none" hidden>Nothing coming up. Plan the next drive.</p>
         </section>
-        <section class="cv-list" id="v-past" aria-labelledby="v-past-h" hidden>
-          <h2 class="cd-lbl" id="v-past-h">Past</h2>
-          <ul class="cd-rows" id="v-past-list"></ul>
+        <!-- Past Drives (Chris via DevOps, 12/01, as the app's): one section for
+             past drives and the library's routes on no drive, newest first, each
+             a card (past-drives.js). The tour book to start while there's none. -->
+        <section class="cv-list cl-lib pd" id="v-lib" aria-labelledby="v-lib-h" hidden>
+          <div class="cl-lib-head"><h2 class="cd-lbl" id="v-lib-h">Past Drives</h2>
+            <a class="textlink" id="v-lib-add" href="/plan/">+ Add Past Routes</a></div>
+          <div class="cl-lib-none" id="v-lib-none" hidden>
+            <p class="cp-note">Build your club's tour book. Add past routes here.</p>
+            <a class="go" id="v-lib-start" href="/plan/">Get Started</a>
+          </div>
+          <ul class="pd-list" id="v-lib-list"></ul>
+          <p class="cp-note" id="v-lib-said" role="status" aria-live="polite"></p>
         </section>
       </div>
       <aside class="cv-side">
-        <section class="cv-box cd-panel cl-orgz" aria-labelledby="v-orgz-head">
+        <!-- + New Club Drive (Chris, 12/01): out of the cover, above Organizers, its width. -->
+        <a class="go cl-new-drive" id="v-new" href="/club/drive/">+ New Club Drive</a>
+        <!-- Shown once the club has a drive (E1-9). While you're its only
+             organizer: First steps' Add organizers words, Invite an Organizer
+             and Show me how, no circles; with more, their circles. -->
+        <section class="cv-box cd-panel cl-orgz" id="v-orgz-box" aria-labelledby="v-orgz-head" hidden>
           <h2 class="cd-lbl" id="v-orgz-head">Organizers · <span class="num" id="v-orgz-n"></span></h2>
           <div class="cl-avs" id="v-avs" aria-hidden="true"></div>
-          <a class="textlink" id="v-orgz-manage" href="/club/settings/">Manage organizers ›</a>
-          <!-- The list stays in Club settings (no emails here); kept, hidden,
-               for the count. The invite form opens here from Welcome's Invite. -->
-          <div hidden><h2 id="v-orgz-h"></h2><ul class="cv-orgz cd-people" id="v-orgz-list"></ul><button type="button" class="textlink" id="v-orgz-add">+ Invite an organizer</button><p class="cp-note" id="v-orgz-full" hidden>Club has room for 5 organizers.</p></div>
+          <div class="cl-orgz-one" id="v-orgz-one" hidden>
+            <!-- Chris 12/01: the caption and its Show me how (a link at the caption's size), then Invite, then Manage. -->
+            <p class="cl-orgz-cap"><span id="v-orgz-line"></span> <a class="cl-orgz-how" id="v-orgz-how" href="/car-clubs/organize-a-drive/#step-6" target="_blank" rel="noopener">Show me how</a></p>
+            <button type="button" class="textlink" id="v-orgz-add">Invite an Organizer</button>
+          </div>
+          <a class="textlink" id="v-orgz-manage" href="/club/settings/">Manage Organizers</a>
+          <!-- The list stays in Club settings (no emails here); kept, hidden, for the count. -->
+          <div hidden><h2 id="v-orgz-h"></h2><ul class="cv-orgz cd-people" id="v-orgz-list"></ul><p class="cp-note" id="v-orgz-full" hidden>Club has room for 5 organizers.</p></div>
           <form class="cv-orgz-form" id="v-orgz-form" hidden>
             <label class="cp-field">Their email<input type="email" id="v-orgz-email" maxlength="120" autocomplete="off"></label>
             <button type="submit" class="go" id="v-orgz-go">Invite</button>
           </form>
           <p class="cp-note" id="v-orgz-said" role="status" aria-live="polite"></p>
+        </section>
+        <!-- Members (0143, phase 2): organizers only, names only; members see the club in the app. -->
+        <section class="cv-box cd-panel cl-mem" id="v-mem" aria-labelledby="v-mem-head" hidden>
+          <h2 class="cd-lbl" id="v-mem-head">Members · <span class="num" id="v-mem-n"></span></h2>
+          <p class="cp-note" id="v-mem-none" hidden>No members yet. Drivers join from a drive's link, or by your invite.</p>
+          <ul class="cv-orgz cd-people cl-mem-list" id="v-mem-list"></ul>
+          <button type="button" class="textlink" id="v-mem-more" hidden></button>
+          <h3 class="cd-lbl cl-mem-sub" id="v-mem-inv-h" hidden>Invited</h3>
+          <ul class="cv-orgz cd-people cl-mem-list" id="v-mem-invited"></ul>
+          <button type="button" class="textlink" id="v-mem-add">+ Invite members</button>
+          <form class="cv-orgz-form cl-mem-form" id="v-mem-form" hidden>
+            <label class="cp-field">Their emails<textarea id="v-mem-emails" rows="3" maxlength="6000" placeholder="One per line, or separated by commas"></textarea></label>
+            <button type="submit" class="go" id="v-mem-go">Invite</button>
+          </form>
+          <p class="cp-note" id="v-mem-said" role="status" aria-live="polite"></p>
+          <p class="cp-note cl-mem-who">Only organizers see this list. Members see the club's drives and routes in the Carve app.</p>
         </section>
         <section class="cv-box cd-panel cd-trial" aria-labelledby="v-eyebrow">
           <h2 class="cd-lbl" id="v-eyebrow"></h2>
@@ -409,6 +460,8 @@
           <!-- After the free drive (spec §7): Start Club, opening Keep planning drives. -->
           <button type="button" class="go cd-free-go" id="v-free-start" hidden>Upgrade</button>
           <a class="cd-settings" id="v-settings" href="/club/settings/">Club settings ›</a>
+          <!-- The guides and Show tips again (Chris, 11/30: re-openable from Help). -->
+          <a class="cd-settings" id="v-guides" href="/support/#organizers">Guides and tips ›</a>
         </section>
       </aside>
     </div>
@@ -422,7 +475,7 @@
     <div class="lk-grid">
       <section class="cv-box lk-card"><h2 class="cd-lbl">Logo</h2><div class="lk-opts" id="v-c-logo"></div></section>
       <section class="cv-box lk-card"><h2 class="cd-lbl">Color</h2><div id="v-c-color"></div></section>
-      <section class="cv-box lk-card lk-wide"><h2 class="cd-lbl">Cover photo</h2><div class="lk-covers" id="v-c-cover"></div></section>
+      <section class="cv-box lk-card lk-wide"><h2 class="cd-lbl">Cover photo</h2><div class="lk-covers" id="v-c-cover"></div><div class="lk-pos" id="v-c-pos"></div></section>
     </div>
     <p class="cp-note" id="v-custom-said" role="status" aria-live="polite"></p>
     <input type="file" id="v-c-file" accept="image/*" hidden>
@@ -513,6 +566,7 @@
       <div class="o-row"><button type="button" class="go" id="o-save">Save</button><span class="cp-note" id="o-details-said" role="status" aria-live="polite"></span></div>
     </section>
   </div>
+  <dialog class="cd-dlg dp-sheet" id="v-club-sheet" aria-label="Share the club"></dialog>
 </main>
 
 <footer>
@@ -532,8 +586,9 @@
   </div>
 </footer>
 
-<script src="/assets/carve-site.js?v=b2a5f843c1" defer></script>
-<script type="module" src="/assets/site-bar.js?v=aa5bb39b01"></script>
-<script type="module" src="/assets/club-load.js?v=375543bed9"></script>
+<script src="/assets/carve-site.js?v=472c9024ea" defer></script>
+<script type="module" src="/assets/site-bar.js?v=25efd00268"></script>
+<script src="/plan/vendor/qrcode.js?v=144" defer></script>
+<script type="module" src="/assets/club-load.js?v=1e7a64676b"></script>
 </body>
 </html>

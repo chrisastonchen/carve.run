@@ -79,12 +79,22 @@ export function dayChip(day, i) {
 }
 
 /// `hooks` from plan.js: { $, el, rpc, userId, planFromPayload, loadPlan,
-/// hasDraft, done(href) }. → { load, setRoute, back, day }
+/// hasDraft, done(href) }. → { load, setRoute, back, saved, day }
 export function initDriveDay({ ids, $, el, rpc, userId, planFromPayload, loadPlan, hasDraft, done }) {
   let drive = null;
   let routes = [];
+  let token = null; // the drive's own link (0162), for after Save
   const n = ids.day;
   const back = () => `/club/drive/?id=${encodeURIComponent(ids.id)}`;
+  /// Where Save goes (Product's E2-7, Chris's E2E 11/30): the drive page
+  /// with its "Before the drive", on the next day still without a route,
+  /// else the day just saved; the tools page from a server without links.
+  const saved = () => {
+    if (!token) return `${back()}#d-day-${n}`;
+    const days = drive?.days || [];
+    const next = days.findIndex((d, i) => i + 1 !== n && !routeOf(d.id)) + 1;
+    return `/drive/?t=${encodeURIComponent(token)}&day=${next || n}`;
+  };
   const url = (k) => `/plan/?drive=${encodeURIComponent(ids.id)}&day=${k}`;
   const routeOf = (dayId) => routes.filter((r) => r.day_id === dayId).sort((a, b) => a.position - b.position)[0] || null;
 
@@ -99,7 +109,10 @@ export function initDriveDay({ ids, $, el, rpc, userId, planFromPayload, loadPla
   }
 
   async function load() {
-    [drive, routes] = await Promise.all([rpc("drive_get", { p_drive_id: ids.id }), rpc("drive_routes", { p_drive_id: ids.id }).then((x) => x || [])]);
+    let face;
+    [drive, routes, face] = await Promise.all([rpc("drive_get", { p_drive_id: ids.id }), rpc("drive_routes", { p_drive_id: ids.id }).then((x) => x || []),
+      rpc("club_drive", { p_drive_id: ids.id }).catch(() => null)]);
+    token = face?.share_token || null;
     const days = drive.days || [];
     const day = days[n - 1];
     if (!day) throw Object.assign(new Error(`This drive has ${days.length === 1 ? "one day" : `${days.length} days`}.`), { code: "no_day" });
@@ -114,7 +127,8 @@ export function initDriveDay({ ids, $, el, rpc, userId, planFromPayload, loadPla
     }
     const prev = n > 1 ? routeOf(days[n - 2].id) : null;
     const start = dayStart(prev ? planFromPayload(prev.payload || {}) : null, day, n);
-    loadPlan({ name: routeName(), start, leaveAt });
+    // Named at Save, start → end (E6-8), not after the drive.
+    loadPlan({ name: "", start, leaveAt });
     return { start: !!start, near: start ? null : nearOf(days.map((d) => routeOf(d.id)).filter(Boolean).map((r) => planFromPayload(r.payload || {}))) };
   }
 
@@ -132,10 +146,16 @@ export function initDriveDay({ ids, $, el, rpc, userId, planFromPayload, loadPla
     // Too long for the phone's bar (360 px): the date goes first (Chris, 11/16).
     requestAnimationFrame(() => short.classList.toggle("no-date", short.scrollWidth > short.clientWidth + 1));
     $("route-eyebrow").textContent = `Day ${n} schedule`;
-    $("db-days").hidden = days.length < 2;
+    // The day switch as pills above Plan / Import, not in the bar's corner
+    // (Chris's E2E 11/30, E3-11: easy to miss there).
+    const pills = $("db-days");
+    if (!pills.classList.contains("in-panel")) { pills.classList.add("in-panel"); $("intro").before(pills); }
+    pills.hidden = days.length < 2;
     $("db-days").replaceChildren(...days.map((d, i) => {
       // "Day 1" (mock v11), its date said to a screen reader and on hover.
-      const b = el("button", "db-day", `Day ${i + 1}`);
+      const b = el("button", "db-day");
+      // The day's number in Oxanium, "Day" in Figtree (E6-12).
+      b.append(`Day ${i + 1}`); // one font (E7-8)
       b.setAttribute("aria-label", dayChip(d, i));
       b.title = dayChip(d, i);
       b.type = "button";
@@ -161,5 +181,12 @@ export function initDriveDay({ ids, $, el, rpc, userId, planFromPayload, loadPla
     await rpc("drive_day_routes_set", { p_day_id: day.id, p_routes: [{ route_id, share_token, label: "" }] });
   }
 
-  return { load, setRoute, back, routeName, day: () => drive?.days?.[n - 1] || null };
+  /// A name the drive gave its day's route before E6-8 (the drive's, or
+  /// "<drive> · Day N"): never typed, so it's renamed at the next save.
+  const isDayName = (name) => {
+    const d = String(drive?.name || "Drive");
+    return name === d || (name.startsWith(`${d} · Day `) && /^\d+$/.test(name.slice(d.length + 7)));
+  };
+
+  return { load, setRoute, back, saved, routeName, isDayName, day: () => drive?.days?.[n - 1] || null };
 }

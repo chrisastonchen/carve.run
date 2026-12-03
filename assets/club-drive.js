@@ -4,7 +4,7 @@
 //                         Create: one day opens the planner on it; more
 //                         open this drive's page. The drive is the club's
 //                         it was planned from (Product, 11/9).
-//   ?id=<drive>           The drive page: a card per day (Add a route ▾,
+//   ?id=<drive>           The drive page: a card per day (Plan route ▾,
 //                         then Route ▾: edit, replace or remove it; Share
 //                         once it has a route), the pre-run card, More ▾
 //                         Edit details and Delete drive.
@@ -15,18 +15,21 @@
 //                         copies each day's route as a new route and link.
 // Pages never act on a GET: every change is a tap.
 
-import { routeCopy, newShareToken } from "/plan/route-wire.js?v=8";
-import { $, el, insert, myOrgs, rpc, select, sessionUserId, signedIn } from "/assets/club-api.js?v=ab5108fda2";
-import { applyLook, coverOf, logoInto } from "/assets/club-look.js?v=858994b899";
-import { renderAlbum } from "/assets/drive-album.js?v=88203babd2";
-import { ALBUM_UI } from "/plan/club-flags.js?v=5";
-import { uploadPhoto } from "/assets/photo-upload.js?v=c7b700d355";
+import { showTips } from "/plan/tour.js?v=5";
+import { routeCopy, newShareToken } from "/plan/route-wire.js?v=9";
+import { $, el, insert, myOrgs, rpc, select, sessionUserId, signedIn } from "/assets/club-api.js?v=155cf57240";
+import { payClub } from "/assets/club-pay.js?v=4a9269ee22";
+import { applyLook, coverOf, coverYOf, logoInto } from "/assets/club-look.js?v=410a150516";
+import { renderAlbum } from "/assets/drive-album.js?v=138e26112c";
+import { ALBUM_UI } from "/plan/club-flags.js?v=6";
+import { uploadPhoto } from "/assets/photo-upload.js?v=5235892381";
 import { BY_TIER } from "/assets/plans.js?v=eef8e362d6";
-import { confirmDelete, confirmRemove } from "/assets/drive-delete.js?v=b621e64321";
+import { dayCardFacts, dayLabel as dateChip, driveLink, driveLinkText, firstDay, routePage, shareApexLine } from "/assets/drive-words.js?v=b36c6a5fca";
+import { confirmDelete, confirmRemove } from "/assets/drive-delete.js?v=d7206792e6";
 import { timeSelects } from "/assets/club-time.js?v=02f4200f94";
-import { openImport, renderBoard } from "/assets/run-groups.js?v=edfcd1c167";
+import { openImport, renderBoard } from "/assets/run-groups.js?v=222d9b0ab8";
 import { MOST_GROUPS, REFUSAL, boardLine, groupsDown, groupsText, groupsUp } from "/assets/run-groups-words.js?v=97350e9980";
-import { FREE_DRIVE, FREE_DRIVE_WORDS, priceText, DEFAULT_MEET, TIME_MISSING, addDays, apexWindow, datesText, dayWhenProblem, inDays, zoneNow, leaveAfter, libraryParts, libraryRows, meetLeave, prerunDefault, dayText, blankPattern, formProblemAt, routeFacts, shapeSvg, statusChip, timeText, updatedAgo, clubTitle, lookSrc } from "/assets/club-words.js?v=f1fe19520d";
+import { FREE_DRIVE, FREE_DRIVE_WORDS, priceText, DEFAULT_MEET, TIME_MISSING, addDays, apexWindow, datesText, dayWhenProblem, inDays, zoneNow, leaveAfter, libraryParts, libraryRows, meetLeave, prerunDefault, dayText, blankPattern, formProblemAt, statusChip, timeText, updatedAgo, clubTitle, lookSrc, keepNotesLine } from "/assets/club-words.js?v=cb0b9e8cf0";
 
 const q = new URLSearchParams(location.search);
 const status = (text) => { $("cp-status").textContent = text || ""; $("cp-status").hidden = !text; };
@@ -42,10 +45,10 @@ const miles = () => /^en(-(US|GB))?$/i.test(navigator.language || "en-US");
 export const plannerUrl = (driveId, n) => `/plan/?drive=${encodeURIComponent(driveId)}&day=${n}`;
 /// The pre-drive report (O6b) on day n.
 export const reportUrl = (driveId, n) => `/club/drive/report/?id=${encodeURIComponent(driveId)}&day=${n}`;
-export const shareUrl = (token, driveId, n, prerun = false) => `/${encodeURIComponent(token)}?club=${encodeURIComponent(driveId)}&day=${n}${prerun ? "&prerun" : ""}`;
 
 let org = null;
 let drive = null; // drive_get
+let driveToken = null; // the drive's own link (0162's drives.share_token, by club_drive)
 let routes = []; // drive_routes
 let source = null; // Duplicate: the drive copied ({ drive, routes })
 let board = null; // run_group_board (run groups, 0130), or null when it can't be read
@@ -64,8 +67,10 @@ async function start() {
   try {
     orgs = await myOrgs();
     if (q.get("id")) {
-      [drive, routes, board] = await Promise.all([rpc("drive_get", { p_drive_id: q.get("id") }), rpc("drive_routes", { p_drive_id: q.get("id") }).catch(() => []),
-        rpc("run_group_board", { p_drive_id: q.get("id") }).catch(() => null)]);
+      let face;
+      [drive, routes, board, face] = await Promise.all([rpc("drive_get", { p_drive_id: q.get("id") }), rpc("drive_routes", { p_drive_id: q.get("id") }).catch(() => []),
+        rpc("run_group_board", { p_drive_id: q.get("id") }).catch(() => null), rpc("club_drive", { p_drive_id: q.get("id") }).catch(() => null)]);
+      driveToken = face?.share_token || null;
       routes ||= [];
     } else if (q.get("copy")) {
       const [d, r] = await Promise.all([rpc("drive_get", { p_drive_id: q.get("copy") }), rpc("drive_routes", { p_drive_id: q.get("copy") }).catch(() => [])]);
@@ -83,9 +88,13 @@ async function start() {
   $("d-back").setAttribute("href", back);
   // The club's color on its drive pages, the header too (Chris, 11/26).
   applyLook(org);
-  if (source) return openForm(null, source.drive);
-  if (!drive) return openForm(null);
-  if (q.has("edit")) return openForm(drive);
+  // Back from Start Club's checkout on the form: its plan, then the form as typed.
+  const paid = q.has("paid");
+  if (paid) await waitForPlan();
+  const form = (d, copy) => { openForm(d, copy); if (paid) restoreForm(); };
+  if (source) return form(null, source.drive);
+  if (!drive) return form(null);
+  if (q.has("edit")) return form(drive);
   if (q.has("groups")) return renderGroups();
   renderDrive();
 }
@@ -100,7 +109,7 @@ const freeDrive = () => !onPlan() && (drive ? org?.free_drive?.id === drive.id :
 /// No plan and its free drive made: a new drive asks for Club.
 const needsClub = () => !onPlan() && org?.free_drive_state !== "open";
 const nextDriveLine = () => FREE_DRIVE_WORDS.next(Number.isFinite(BY_TIER.club?.year) ? priceText(BY_TIER.club.year) : "");
-let days = []; // [{ id, date, meet, leave, leaveSet, routed }]; leaveSet: Leave chosen, not following Meet
+let days = []; // [{ id, date, meet, leave, leaveSet, routed, place }]; leaveSet: Leave chosen, not following Meet; place: the meet place's name
 let gone = []; // day ids taken off while editing
 let prerun = { on: false, date: "" };
 let confirming = null; // a routed day's id, asked once before it comes off
@@ -130,7 +139,14 @@ async function takePhoto(file) {
 /// focus (Chris via Product, 11/26); a folded line opens them again.
 const FOLDS = [
   ["f-q-name", "Name", () => $("f-name").value.trim()],
-  ["f-q-when", "When", () => { const d = days.filter((x) => x.date); return d.length ? [datesText(d), ...meetLeave(d[0])].join(" · ") : ""; }],
+  // The times only when every day has the same (Chris's E2E 11/30, E2-9: a
+  // three-day drive showed Day 1's for all), else "Times per day".
+  ["f-q-when", "When", () => {
+    const d = days.filter((x) => x.date);
+    if (!d.length) return "";
+    const same = d.every((x) => x.meet === d[0].meet && x.leave === d[0].leave);
+    return [datesText(d), ...(same ? meetLeave(d[0]) : ["Times per day"])].join(" · ");
+  }],
   ["f-prerun", "Pre-drive", () => (prerun.on ? (prerun.date ? dayText(prerun.date) : "") : "No")],
   ["f-groups", "Driving groups", () => groupsText(groupCount) || "No groups"],
 ];
@@ -178,9 +194,9 @@ function openForm(d, copy = null) {
   $("f-name").value = d?.name || (copy ? `${copy.name || "Untitled drive"} (copy)` : "");
   const routed = new Set(routes.map((r) => r.day_id));
   const hm = (t) => (t || "").slice(0, 5);
-  days = d ? d.days.map((x) => ({ id: x.id, date: x.date || "", meet: hm(x.meet), leave: hm(x.leave), leaveSet: true, routed: routed.has(x.id) }))
-    : copy?.days?.length ? copy.days.map((x) => ({ id: crypto.randomUUID(), date: "", meet: hm(x.meet) || DEFAULT_MEET, leave: hm(x.leave) || leaveAfter(hm(x.meet) || DEFAULT_MEET), leaveSet: true, from: x.id }))
-    : [{ id: crypto.randomUUID(), date: "", meet: DEFAULT_MEET, leave: leaveAfter(DEFAULT_MEET), leaveSet: false }];
+  days = d ? d.days.map((x) => ({ id: x.id, date: x.date || "", meet: hm(x.meet), leave: hm(x.leave), leaveSet: true, routed: routed.has(x.id), place: x.place?.name || "" }))
+    : copy?.days?.length ? copy.days.map((x) => ({ id: crypto.randomUUID(), date: "", meet: hm(x.meet) || DEFAULT_MEET, leave: hm(x.leave) || leaveAfter(hm(x.meet) || DEFAULT_MEET), leaveSet: true, from: x.id, place: x.place?.name || "" }))
+    : [{ id: crypto.randomUUID(), date: "", meet: DEFAULT_MEET, leave: leaveAfter(DEFAULT_MEET), leaveSet: false, place: "" }];
   // The pre-drive answer comes with a copy; its date is picked again.
   const pr = d?.prerun || copy?.prerun;
   prerun = { on: !!pr, date: d?.prerun?.date || "" };
@@ -207,9 +223,10 @@ function openForm(d, copy = null) {
   // From About's Edit (#about): at the description, ready to type.
   if (d && location.hash === "#about") {
     const about = $("f-about-in");
-    about.scrollIntoView({ block: "center" });
+    // Focus first: it folds the questions above (shorter page), then in view.
     about.focus({ preventScroll: true });
     about.setSelectionRange(about.value.length, about.value.length);
+    requestAnimationFrame(() => about.scrollIntoView({ block: "center" }));
   } else {
     $("f-name").focus();
   }
@@ -263,6 +280,8 @@ function renderDays() {
     });
     // One row a day (mock v11): DAY N, then Date, Meet and Leave as pickers.
     row.append(el("span", "cd-dn", `Day ${i + 1}`), field("Date", date, "cv-date"), field("Meet", meet), field("Leave", leave));
+    // No meet place field (Product's E2-1, Chris's E2E 11/30): the meet
+    // place is the start of the day's route; a stored one is kept as is.
     if (several) {
       const remove = el("button", confirming === d.id ? "cv-x ask" : "cv-x", confirming === d.id ? "Remove, with its route" : "✕");
       remove.type = "button";
@@ -282,8 +301,80 @@ function renderDays() {
   // The free drive: 4 days at most, said once it's there (0156).
   const full = freeDrive() && days.length >= FREE_DRIVE.days;
   $("f-add-day").hidden = full;
-  $("f-free-note").textContent = full ? FREE_DRIVE_WORDS.limits : "";
-  $("f-free-note").hidden = !full;
+  freeNote(full);
+}
+
+// ── The free drive's limit line, its "start Club" (Product, 11/30) ──
+
+const FORM_KEY = "carve.drive.form"; // the form as typed, through Start Club's checkout
+/// The limit line with "start Club" as a link: Club's checkout over the
+/// form (club-pay.js, as Club home's); Back leaves the form as typed.
+function freeNote(full) {
+  const box = $("f-free-note");
+  box.hidden = !full;
+  if (!full) return box.replaceChildren();
+  const words = FREE_DRIVE_WORDS.limits;
+  const at = words.lastIndexOf("upgrade to Club");
+  const go = el("button", "textlink cd-free-go", "upgrade to Club");
+  go.type = "button";
+  go.addEventListener("click", async () => {
+    go.disabled = true;
+    keepForm();
+    try {
+      await payClub({ org, from: go, onBack: () => { go.disabled = false; dropForm(); } });
+    } catch (failure) {
+      go.disabled = false;
+      dropForm();
+      $("f-err").textContent = failure.message;
+      $("f-err").hidden = false;
+    }
+  });
+  box.replaceChildren(words.slice(0, at), go, words.slice(at + "upgrade to Club".length));
+}
+/// The form as typed, kept for the page Stripe brings back (?paid=1).
+function keepForm() {
+  try {
+    sessionStorage.setItem(FORM_KEY, JSON.stringify({ org: org.id, drive: drive?.id || null, name: $("f-name").value, about: $("f-about-in").value,
+      days, gone, prerun, groupCount, photoUrl }));
+  } catch {}
+}
+const dropForm = () => { try { sessionStorage.removeItem(FORM_KEY); } catch {} };
+/// Back from paying (?paid=1): the club's plan read again (Stripe's word may
+/// take a moment to reach Carve), before the form opens.
+async function waitForPlan() {
+  try { history.replaceState(history.state, "", location.href.replace(/([?&])paid=1&?/, "$1").replace(/[?&]$/, "")); } catch {}
+  for (const end = Date.now() + 20000; !onPlan() && Date.now() < end; await new Promise((r) => setTimeout(r, 1500))) {
+    org = (await myOrgs().catch(() => [])).find((o) => o.id === org.id) || org;
+  }
+}
+/// …then the form as it was typed.
+function restoreForm() {
+  let kept = null;
+  try { kept = JSON.parse(sessionStorage.getItem(FORM_KEY) || "null"); } catch {}
+  dropForm();
+  if (!kept || kept.org !== org.id || (kept.drive || null) !== (drive?.id || null)) return;
+  $("f-name").value = kept.name || "";
+  $("f-about-in").value = kept.about || "";
+  $("f-about-count").textContent = `${$("f-about-in").value.length} / 1000`;
+  days = Array.isArray(kept.days) && kept.days.length ? kept.days : days;
+  gone = Array.isArray(kept.gone) ? kept.gone : gone;
+  prerun = kept.prerun || prerun;
+  groupCount = Number(kept.groupCount) || 0;
+  photoUrl = kept.photoUrl || null;
+  // On a plan now: the pre-drive question as a plan's.
+  $("f-prerun").hidden = !onPlan() && !freeDrive() && !prerun.on;
+  renderPhoto();
+  renderGroupCount();
+  renderDays();
+  renderPrerun();
+}
+
+/// A day's place to send: `kept` (as stored); the form no longer edits it
+/// (E2-1), so it's sent back unchanged.
+function placeOf(d, kept) {
+  const name = (d.place || "").trim();
+  if (kept && (kept.name || "") === name) return kept;
+  return name ? { name } : null;
 }
 
 /// A date typed or picked whole: four year digits, this year or later.
@@ -432,6 +523,14 @@ async function submit(e) {
     return control;
   }).filter(Boolean);
   if (late.length) { wrong(fieldNote(late[0])); return late[0].focus(); }
+  // A duplicate's "Keep the notes?" before anything is made: Escape backs
+  // out of the whole Duplicate, nothing made (QA S3, 11/30, as the join
+  // step's Escape); Try again keeps the answer.
+  if (source && source.keepNotes === undefined) {
+    const keep = await keepNotes(copyTokens());
+    if (keep === null) return;
+    source.keepNotes = keep;
+  }
   $("f-go").disabled = true;
   say(drive ? "Saving…" : "Making the drive…");
   const id = drive?.id || made?.id || crypto.randomUUID();
@@ -443,16 +542,17 @@ async function submit(e) {
       // The drive and its days in one call (0086): a day refused refuses
       // the drive, so none is left empty (DevOps, 11/10).
       made = await rpc("drive_create", { p_org_id: org.id, p_name: name, p_time_zone: zone(), p_id: id,
-        p_days: days.map((d) => ({ date: d.date, meet: d.meet, leave: d.leave, place: null })) });
+        p_days: days.map((d) => ({ date: d.date, meet: d.meet, leave: d.leave, place: placeOf(d, null) })) });
       // The server's day ids, in order, so a retry changes them in place.
       (made.days || []).forEach((x, i) => { if (days[i]) days[i].id = x.id; });
     } else if (name !== base.name) await rpc("drive_update", { p_drive_id: id, p_patch: { name } });
     for (const dayId of gone) await rpc("drive_day_delete", { p_day_id: dayId });
     for (const d of days) {
       const was = (drive || made)?.days?.find((x) => x.id === d.id);
-      // Day N+1 starts where Day N ends: the planner's (O5); the place stays the server's.
-      if (!was || was.date !== d.date || (was.meet || "").slice(0, 5) !== d.meet || (was.leave || "").slice(0, 5) !== d.leave) {
-        await rpc("drive_day_put", { p_drive_id: id, p_day: { id: d.id, date: d.date, meet: d.meet || null, leave: d.leave || null, place: was?.place ?? null } });
+      // The place: as stored (its point too) unless its name changed here.
+      const placeChanged = (was?.place?.name || "") !== (d.place || "").trim();
+      if (!was || placeChanged || was.date !== d.date || (was.meet || "").slice(0, 5) !== d.meet || (was.leave || "").slice(0, 5) !== d.leave) {
+        await rpc("drive_day_put", { p_drive_id: id, p_day: { id: d.id, date: d.date, meet: d.meet || null, leave: d.leave || null, place: placeOf(d, was?.place ?? null) } });
       }
     }
     if (source) await copyRoutes(id);
@@ -496,7 +596,9 @@ async function submit(e) {
     return wrong(`The drive is made, but ${missed.map((n) => `Day ${n}`).join(" and ")}'s route didn't copy. Try again, or plan it from the drive page.`);
   }
   // One day: straight to its route. Several, or a duplicate: the drive page (the wires).
-  location.href = !drive && !source && days.length === 1 ? plannerUrl(id, 1) : `/club/drive/?id=${encodeURIComponent(id)}`;
+  // A new drive opens Day 1's planner, whatever its days (Product's E2-7,
+  // Chris's E2E 11/30); a copy (its routes copied) and an edit, its page.
+  location.href = !drive && !source ? plannerUrl(id, 1) : `/club/drive/?id=${encodeURIComponent(id)}`;
 }
 
 /// A duplicate's routes: each day's from its source day, as a new route
@@ -515,8 +617,49 @@ async function insertCopy(row) {
   }
 }
 
+/// Keep the notes? (Product's Final words, 11/30): how many notes the
+/// routes behind `tokens` have tied to places; none, no question. Discard
+/// is where the focus starts. → true to keep them, false not; null on
+/// Escape (the Duplicate called off).
+async function keepNotes(tokens) {
+  let n = 0;
+  for (const t of tokens) {
+    try { n += ((await rpc("route_notes_list", { p_share_token: t }))?.notes || []).length; } catch {}
+  }
+  if (!n) return false;
+  const dlg = el("dialog", "cd-dlg cd-del-dlg");
+  dlg.setAttribute("aria-labelledby", "cd-keep-h");
+  const h = el("h2", "", "Keep the notes?");
+  h.id = "cd-keep-h";
+  const keep = el("button", "go", "Keep notes");
+  keep.type = "button";
+  const discard = el("button", "textlink", "Discard notes");
+  discard.type = "button";
+  const row = el("div", "cd-del-row");
+  row.append(keep, discard);
+  dlg.append(h, el("p", "", keepNotesLine(n, tokens.length)), row);
+  (document.querySelector("main") || document.body).append(dlg);
+  return new Promise((resolve) => {
+    const done = (v) => { dlg.close(); dlg.remove(); resolve(v); };
+    keep.addEventListener("click", () => done(true));
+    discard.addEventListener("click", () => done(false));
+    // Escape: neither, the Duplicate called off (null).
+    dlg.addEventListener("cancel", (e) => { if (e.target !== dlg) return; e.preventDefault(); done(null); });
+    dlg.showModal();
+    discard.focus();
+  });
+}
+
+/// The links of the routes a duplicate copies: each day's first.
+function copyTokens() {
+  return days.filter((d) => d.from && d.copy !== true)
+    .map((d) => source.routes.filter((r) => r.day_id === d.from).sort((a, b) => a.position - b.position)[0]?.share_token).filter(Boolean);
+}
+
 async function copyRoutes(driveId) {
   const owner = sessionUserId();
+  // "Keep the notes?" was asked before the drive was made (submit).
+  const keep = !!source.keepNotes;
   for (const d of days) {
     if (!d.from || d.copy === true) continue;
     const from = source.routes.filter((r) => r.day_id === d.from).sort((a, b) => a.position - b.position)[0];
@@ -529,6 +672,7 @@ async function copyRoutes(driveId) {
       await insertCopy(copy.row);
       await insert("shares", [{ token, route_id: rid }]);
       await rpc("drive_day_routes_set", { p_day_id: d.id, p_routes: [{ route_id: rid, share_token: token, label: from.label || "" }] });
+      if (keep) await rpc("route_notes_copy", { p_from: from.route_id, p_to: rid, p_sources: ["voice", "review", "marker"] }).catch(() => null);
       d.copy = true;
     } catch {
       d.copy = false;
@@ -538,22 +682,20 @@ async function copyRoutes(driveId) {
 
 // ── The drive page (O4; club flow mock v11, Chris 11/13) ──
 
-/// A day's link, its Copy button beside it (Copied for two seconds). The
-/// link opens the day's route in a new tab (Chris, 11/29: nowhere to open it
-/// but copying), as the organizer: no driver counted.
-function linkRow(route, label = "", n = 1) {
-  const link = `carve.run/${route.share_token}`;
+/// The drive's link, its Copy button beside it (Copied for two seconds).
+/// One link per drive (Chris, 11/30): every share card, code, Copy and Share
+/// is the drive page's, carve.run/drive/<token>, never a day's route link.
+function linkRow(token) {
   const row = el("div", "dv-link");
-  if (label) row.append(el("span", "dv-link-day", label));
-  const text = el("a", "dv-link-t", link);
-  text.href = shareUrl(route.share_token, drive.id, n);
+  const text = el("a", "dv-link-t", driveLinkText(token));
+  text.href = driveLink(token);
   text.target = "_blank";
   text.rel = "noopener";
   const copy = el("button", "go dv-copy", "Copy link");
   copy.type = "button";
   copy.addEventListener("click", async () => {
     try {
-      await navigator.clipboard.writeText(`https://${link}`);
+      await navigator.clipboard.writeText(driveLink(token));
       copy.textContent = "Copied";
     } catch {
       copy.textContent = "Copy didn't work";
@@ -564,15 +706,14 @@ function linkRow(route, label = "", n = 1) {
   return row;
 }
 
-/// The QR code for a link, as SVG (the vendored generator, Kazuhiko Arase, MIT).
-function qrBox(route) {
-  const link = `carve.run/${route.share_token}`;
+/// The QR code for the drive's link, as SVG (the vendored generator, Kazuhiko Arase, MIT).
+function qrBox(token) {
   const qr = el("span", "cd-qr dv-qr");
   qr.setAttribute("role", "img");
-  qr.setAttribute("aria-label", `QR code for ${link}`);
+  qr.setAttribute("aria-label", `QR code for ${driveLinkText(token)}`);
   try {
     const code = window.qrcode(0, "M");
-    code.addData(`https://${link}`);
+    code.addData(driveLink(token));
     code.make();
     qr.innerHTML = code.createSvgTag({ cellSize: 1, margin: 0, scalable: true });
   } catch {
@@ -582,45 +723,40 @@ function qrBox(route) {
 }
 
 /// The Share card (mock v13), pinned on the right: what it's for, the QR
-/// code (the first day still to come), each day's link with Copy (Day N
-/// on a drive of more than one). On a phone, Share (the phone's sheet)
-/// first and the code behind Show QR code. After the drive: the link
-/// alone, for the album (Chris, 11/26: nobody scans in any more).
+/// code and the drive's one link with Copy (Chris, 11/30: the drive link,
+/// not each day's). On a phone, Share (the phone's sheet) first and the code
+/// behind Show QR code. After the drive: the link alone, for the album
+/// (Chris, 11/26: nobody scans in any more).
 function shareCard(ds, apex, past) {
   const box = $("d-share");
-  const routed = ds.map((d, i) => ({ d, n: i + 1 })).filter(({ d }) => d.routed);
-  const several = ds.length > 1;
-  if (!routed.length) {
-    box.replaceChildren(el("h2", "dv-share-h", "Share the drive"), el("p", "", `Add a route to get ${several ? "each day's" : "the drive's"} link and QR code.`));
+  if (!ds.some((d) => d.routed) || !driveToken) {
+    box.replaceChildren(el("h2", "dv-share-h", "Share the drive"), el("p", "", "Plan a route to get the drive's link and QR code."));
     box.id = "d-share";
     return;
   }
   const parts = [];
-  const links = routed.map(({ d, n }) => linkRow(d.route, several ? `Day ${n}` : "", n));
+  const link = linkRow(driveToken);
   if (past) {
-    if (ALBUM_UI) parts.push(el("h2", "dv-k", "Album link"), el("p", "", `Send drivers the drive's link${several ? "s" : ""} to see the album and add theirs.`), ...links);
-    else parts.push(el("h2", "dv-k", several ? "Drive links" : "Drive link"), el("p", "", `Drivers open ${several ? "them" : "it"} to see the route again.`), ...links);
+    if (ALBUM_UI) parts.push(el("h2", "dv-k", "Album link"), el("p", "", "Send drivers the drive's link to see the album and add theirs."), link);
+    else parts.push(el("h2", "dv-k", "Drive link"), el("p", "", "Drivers open it to see the route again."), link);
     box.replaceChildren(...parts);
     box.classList.add("past");
     return;
   }
   box.classList.remove("past");
   parts.push(el("h2", "dv-share-h", "Share the drive"));
-  parts.push(el("p", "", `Drivers open the link on their phone or scan the code. They get Carve Apex free on this route${apex ? ` from ${apex}` : ""}.`));
-  const today = isoToday(driveZone());
-  const first = routed.find(({ d }) => d.date && d.date >= today) || routed[0];
-  const qr = qrBox(first.d.route);
+  // Product's Final line, as the drive page's (QA W6: "this route" on a two-day drive).
+  parts.push(el("p", "", shareApexLine(apex, ds.filter((d) => d.routed).length)));
   const qrWrap = el("div", "dv-qr-wrap");
-  qrWrap.append(qr);
-  if (several) qrWrap.append(el("p", "dv-qr-day", `Day ${first.n}'s code`));
+  qrWrap.append(qrBox(driveToken));
   // A phone's own share sheet (Messages, WhatsApp, Mail), first (mock v13).
   if (navigator.share) {
     const share = el("button", "go dv-share-btn", "Share");
     share.type = "button";
-    share.addEventListener("click", () => navigator.share({ title: drive.name || "Drive", url: `https://carve.run/${first.d.route.share_token}` }).catch(() => {}));
+    share.addEventListener("click", () => navigator.share({ title: drive.name || "Drive", url: driveLink(driveToken) }).catch(() => {}));
     parts.push(share);
   }
-  parts.push(qrWrap, ...links);
+  parts.push(qrWrap, link);
   const showQr = el("button", "linkish dv-qr-show cd-qr-show", "Show QR code");
   showQr.type = "button";
   showQr.addEventListener("click", () => {
@@ -712,11 +848,13 @@ async function renderDrive() {
   const past = chip.tone === "done";
   $("d-page").classList.toggle("past", past);
   // The hero: the photo, the date line, the name large, the status pill.
-  $("d-hero").style.setProperty("--hero", `url("${heroPhoto(ds).replace(/"/g, "%22")}")`);
+  const hero = heroPhoto(ds);
+  $("d-hero").style.setProperty("--hero", `url("${hero.replace(/"/g, "%22")}")`);
+  // The club's cover as the hero: where the club set it in its frame (0149).
+  $("d-hero").style.setProperty("--hero-y", hero === coverOf(org) ? coverYOf(org) : "50%");
   $("d-name").textContent = drive.name || "Untitled drive";
   $("d-line").textContent = [datesText(ds), past ? "" : inDays(ds)].filter(Boolean).join(" · ");
-  $("d-stage").textContent = chip.text;
-  $("d-stage").className = `dv-pill ${chip.tone}`;
+  // No status pill on the cover (Chris, 12/01): the day pills' dots say which days still need a route.
   $("d-back").setAttribute("href", `/club/?org=${encodeURIComponent(drive.org_id)}`);
   $("d-club").textContent = clubTitle(org).name;
   logoInto($("d-logo"), org);
@@ -725,11 +863,16 @@ async function renderDrive() {
   renderAbout();
   // Each day's route card.
   $("d-routes-h").textContent = several ? "The routes" : "The route";
-  $("d-days").replaceChildren(...ds.map((d, i) => routeCard(d, i + 1, several)));
+  // One day at a time (Product's E3-16, Chris's E2E 11/30: the cards were
+  // so big the other days were off screen): #d-day-N (Save route, the
+  // checklist) picks it, else the first day not over (E3-18), kept as the
+  // page draws again.
+  const asked = /^#d-day-(\d+)$/.exec(location.hash);
+  const today = new Date().toLocaleDateString("en-CA", { timeZone: drive.time_zone || undefined });
+  if (asked || !(shownDay >= 1 && shownDay <= ds.length)) shownDay = firstDay(ds, asked ? Number(asked[1]) : null, today);
+  drawDayPills(ds);
+  $("d-days").replaceChildren(routeCard(ds[shownDay - 1], shownDay, several));
   $("d-latest").hidden = !ds.some((d) => d.routed);
-  // Back from saving a day in the planner (#d-day-N): that day's card.
-  const at = /^#d-day-\d+$/.test(location.hash) && document.querySelector(location.hash);
-  if (at) for (const ms of [0, 300, 900]) setTimeout(() => at.scrollIntoView({ block: "start" }), ms);
   shareCard(ds, apex, past);
   // The side's second card: the pre-drive's, only when there is one. No
   // drivers count (Chris, 11/29: drive_signins has had no writer since 0065).
@@ -739,7 +882,7 @@ async function renderDrive() {
   if (pr) {
     $("d-pr-h").textContent = dayText(pr.date);
     $("d-pr-line").textContent = pr.report_ready ? "Your crew's pre-drive is in."
-      : `Your crew drives the route first, before ${dayText(pr.date)}.`;
+      : `Your crew drives the route first, on ${dayText(pr.date)}.`;
     $("d-pr-go").setAttribute("href", reportUrl(drive.id, (pr.days_with_report || [])[0] || 1));
   }
   renderGroupsStep();
@@ -777,6 +920,34 @@ function renderAbout() {
 /// itself) opening the day's route in a new tab (Chris, 11/29); the route's
 /// notes in a box that saves when you leave it. A day with no route: Add a
 /// route ▾.
+let shownDay = null; // the day whose card shows (E3-16)
+/// The days' pills (the drive page's, #dp-days): the one shown pressed, a
+/// day with no route marked with a dot, for drives of 2 days or more.
+function drawDayPills(ds) {
+  const box = $("d-pills");
+  box.hidden = ds.length < 2;
+  box.replaceChildren(...ds.map((d, i) => {
+    const b = el("button", `cv-chip dp-day${d.routed ? "" : " unrouted"}`);
+    // The day's number in Oxanium, "Day" in Figtree (E6-12).
+    // "Day N" only, in Figtree; the day's heading has its date (E7-8/E7-9).
+    b.append(`Day ${i + 1}`);
+    if (d.date) b.title = dateChip(d.date);
+    b.type = "button";
+    b.setAttribute("aria-pressed", String(i + 1 === shownDay));
+    if (!d.routed) b.setAttribute("aria-label", `${b.textContent}, no route yet`);
+    b.addEventListener("click", () => {
+      if (shownDay === i + 1) return;
+      shownDay = i + 1;
+      try { history.replaceState(null, "", `${location.pathname}${location.search}#d-day-${shownDay}`); } catch {}
+      drawDayPills(ds);
+      $("d-days").replaceChildren(routeCard(ds[shownDay - 1], shownDay, ds.length > 1));
+    });
+    return b;
+  }));
+}
+
+/// A figure's cell: its numbers in Oxanium, its words and units in Figtree (Chris's E6-12).
+const figB = (text) => { const b = el("b", "fig"); b.append(...String(text ?? "").split(/(\d[\d,.:]*K?)/).filter(Boolean).map((x) => (/^\d/.test(x) ? el("span", "num", x) : document.createTextNode(x)))); return b; };
 function routeCard(d, n, several) {
   const seq = el("section", "cd-seq dv-day");
   const label = el("h3", "dv-day-h", several ? `Day ${n}${d.date ? ` · ${dayText(d.date)}` : ""}` : "");
@@ -784,26 +955,6 @@ function routeCard(d, n, several) {
   label.hidden = !several;
   seq.setAttribute("aria-labelledby", label.id);
   const card = el("article", `cd-day dv-rc${d.routed ? "" : " unplanned"}`);
-  const map = el("div", "cd-shape dv-map");
-  const svg = d.routed ? shapeSvg(d.route.payload) : "";
-  if (svg) map.innerHTML = svg; // numbers and our colours only (shapeSvg)
-  else {
-    map.classList.add("none");
-    map.append(el("span", "", "No route yet"));
-  }
-  // The card's picture is the route on a map, the whole of it, start and
-  // end marked (the Worker's /map/<token>.png; Chris, 11/30), not the
-  // route's photo: clearly a route. The drawn shape stays under it until
-  // it loads, and if it can't.
-  if (svg) {
-    const img = el("img", "dv-map-img");
-    img.alt = "";
-    img.decoding = "async";
-    img.addEventListener("error", () => { img.remove(); map.classList.remove("has-map"); }, { once: true });
-    img.src = `/map/${encodeURIComponent(d.route.share_token)}.png`;
-    map.classList.add("has-map");
-    map.append(img);
-  }
   const three = [
     ["Choose from your routes", () => openPick(d, n, several)],
     ["Plan a new route", d.routed ? `${plannerUrl(drive.id, n)}&new` : plannerUrl(drive.id, n)],
@@ -812,63 +963,78 @@ function routeCard(d, n, several) {
   const ways = d.routed
     ? routeMenu("···", "dv-ovf", [["Edit route", plannerUrl(drive.id, n)], null,
         ["Replace with one of your routes", three[0][1]], ["Replace with a new route", three[1][1]], ["Replace with an import", three[2][1]], null,
-        ["Open in map", shareUrl(d.route.share_token, drive.id, n)], ["Print directions", `${shareUrl(d.route.share_token, drive.id, n)}&print`], null,
+        ["Open in map", routePage(d.route.share_token)], ["Print directions", routePage(d.route.share_token, true)], null,
         ["Remove from this day", () => removeRoute(d, n, several), "danger"]])
-    : routeMenu("Add a route", "go", three);
-  ways.querySelector(".cd-rmenu-btn").setAttribute("aria-label", d.routed ? `Route menu${several ? ` for Day ${n}` : ""}` : "Add a route");
+    : routeMenu("Plan route", "go", three);
+  ways.querySelector(".cd-rmenu-btn").setAttribute("aria-label", d.routed ? `Route menu${several ? ` for Day ${n}` : ""}` : "Plan route");
   const body = el("div", "cd-day-body dv-rc-body");
   if (d.routed) {
-    const url = shareUrl(d.route.share_token, drive.id, n);
-    // The picture opens the route too; the button below is the one for
-    // keyboards and screen readers.
-    const pic = el("a", "dv-map-open");
+    // The member drive page's compact card, as the app's (Chris, 12/01: the
+    // full-width map took too much room): the date and ···; the route's map
+    // as a small square beside its name, figures and Meet / Leave; View Route.
+    const url = routePage(d.route.share_token);
+    const clock = (hhmm) => { const x = /^(\d{1,2}):(\d{2})/.exec(hhmm || ""); return x ? `${Number(x[1]) % 12 || 12}:${x[2]} ${Number(x[1]) < 12 ? "AM" : "PM"}` : "–"; };
+    const top = el("div", "dp-dc-top");
+    top.append(el("span", "dv-lbl dp-dc-date", d.date ? dateChip(d.date) : `Day ${n}`), ways);
+    const facts = dayCardFacts(d.route, d.route.payload, miles());
+    const pic = el("a", "cl-lib-pic dp-dc-pic");
     pic.href = url;
     pic.target = "_blank";
     pic.rel = "noopener";
-    pic.tabIndex = -1;
-    pic.setAttribute("aria-hidden", "true");
-    map.append(pic, ways);
-    const rowA = el("div", "dv-dets");
-    const clock = (hhmm) => { const x = /^(\d{1,2}):(\d{2})/.exec(hhmm || ""); return x ? `${Number(x[1]) % 12 || 12}:${x[2]} ${Number(x[1]) < 12 ? "AM" : "PM"}` : "–"; };
-    // The meet place: the day's own, else where the route starts (its start's
-    // name, as the drivers' day link says "meet at"; Chris, 11/29), with
-    // Change; with neither, Add a place.
-    const editUrl = `/club/drive/?id=${encodeURIComponent(drive.id)}&edit`;
+    pic.setAttribute("aria-label", "View Route");
+    pic.style.backgroundImage = `url("/map/${encodeURIComponent(d.route.share_token)}.png")`;
+    const words = el("div", "dp-dc-words");
+    const way = el("p", "dp-dc-way", facts.way);
+    way.hidden = !facts.way;
+    const figs = el("p", "dp-dc-figs");
+    figs.replaceChildren(...facts.figures.flatMap((t, i) => [...(i ? [document.createTextNode(" · ")] : []), ...t.split(/(\d[\d,.]*K?)/).filter(Boolean).map((x) => (/^\d/.test(x) ? el("span", "num", x) : document.createTextNode(x)))]));
+    const times = el("div", "dv-dets dp-dc-times");
+    times.append(det("Meet", figB(clock(d.meet))), det("Leave", figB(clock(d.leave))));
+    // The meet place is where the route starts (Product's E2-1): its name, Change to the planner.
     const start = String(d.route.payload?.startName || "").trim();
-    const place = d.place?.name ? el("b", "", d.place.name)
-      : start ? (() => {
-        const box = el("span", "dv-place-start");
-        const change = el("a", "textlink dv-place-change", "Change");
-        change.href = editUrl;
-        change.setAttribute("aria-label", `Change the meet place (now the route's start, ${start})`);
-        box.append(el("b", "", start), change);
-        return box;
-      })()
-      : (() => { const a = el("a", "textlink", "Add a place"); a.href = editUrl; return a; })();
-    rowA.append(det("Meet", el("b", "num", clock(d.meet))), det("Leave", el("b", "num", clock(d.leave))), det("Meet place", place));
-    const facts = routeFacts(d.route.payload, miles());
-    const rowB = el("div", "dv-dets");
-    const [dist, time, stops] = [facts[0]?.b || "–", facts[1]?.b || "–", facts[2]?.b || "0"];
-    rowB.append(det("Distance", el("b", "num", dist)), det("Drive time", el("b", "num", time)), det("Stops", el("b", "num", stops)));
-    const open = el("a", "go dv-open", "Open route");
+    if (start) {
+      const box = el("span", "dv-place-start");
+      const change = el("a", "textlink dv-place-change", "Change");
+      change.href = plannerUrl(drive.id, n);
+      change.setAttribute("aria-label", `Change the meet place (the route's start, ${start})`);
+      box.append(el("b", "", start), change);
+      times.append(det("Meet place", box));
+    }
+    words.append(way, figs, times);
+    const line = el("div", "dp-dc-route");
+    line.append(pic, words);
+    const open = el("a", "go dp-view dv-open", "View Route");
     open.href = url;
     open.target = "_blank";
     open.rel = "noopener";
-    open.setAttribute("aria-label", `Open ${several ? `Day ${n}'s ` : "the "}route in a new tab`);
-    const opens = el("div", "dv-opens");
-    opens.append(open);
-    // The route's notes were here (Chris, 11/30: gone; payload.note kept,
-    // unshown). The card's text slot stays for what Product puts in it.
-    body.append(rowA, rowB, opens);
+    open.setAttribute("aria-label", `View ${several ? `Day ${n}'s ` : "the "}route in a new tab`);
+    card.classList.add("dp-daycard");
+    card.append(top, line, open);
+    seq.classList.add("dp-route");
+    seq.append(label, card);
+    squareTo(pic, words);
+    return seq;
   } else {
-    body.append(el("p", "cd-hint", `Add a route to get ${several ? `Day ${n}'s` : "its"} link and QR code.`));
+    // SDR's president didn't know he could bring his own route (Final words, 11/30).
+    body.append(el("p", "cd-hint", "Plan a new route, choose one of yours, or import one."));
     const acts = el("div", "cd-acts");
     acts.append(ways);
     body.append(acts);
   }
-  card.append(map, body);
+  // Compact, as the routed card (Chris, 12/01): the date, No route yet, the ways in.
+  const top = el("div", "dp-dc-top");
+  top.append(el("span", "dv-lbl dp-dc-date", d.date ? dateChip(d.date) : `Day ${n}`));
+  card.classList.add("dp-daycard");
+  card.append(top, el("p", "dp-dc-none", "No route yet"), body);
+  seq.classList.add("dp-route");
   seq.append(label, card);
   return seq;
+}
+/// `pic` square, its side `words`' height (at most 160 px), as the drive page's card.
+function squareTo(pic, words) {
+  const fit = () => { const h = Math.round(words.getBoundingClientRect().height); if (h > 0) { const side = Math.min(h, 160); pic.style.width = `${side}px`; pic.style.height = `${side}px`; } };
+  requestAnimationFrame(fit);
+  if ("ResizeObserver" in window) new ResizeObserver(fit).observe(words);
 }
 function det(k, value) {
   const box = el("div", "dv-det");
@@ -889,9 +1055,11 @@ function renderGroupsStep() {
   const box = $("d-groups");
   const people = board.people || 0;
   if (!people) {
-    stepChip("ck-groups-s", "Not started");
+    // Groups chosen at Plan a drive, no drivers yet (Chris's E2E 11/30:
+    // E2-8): the groups said, not "Not started".
+    stepChip("ck-groups-s", board.group_count ? groupsText(board.group_count) : "Not started");
     const card = el("div", "ck-g");
-    card.append(el("p", "", "Sort your drivers into groups, each with a Lead and a Sweep. Drivers don't see their group in Carve yet. Tell them at the meet. Used on every day of this drive."));
+    card.append(el("p", "", "Sort your drivers into groups, each with a Lead and a Sweep. Drivers signed in to Carve see their group on the map. Used on every day of this drive."));
     const acts = el("div", "cd-acts");
     const add = el("button", "go ghost", "Add people");
     add.type = "button";
@@ -940,12 +1108,29 @@ function renderGroups() {
     renderBoard($("rg-board"), b, { driveId: drive.id, set, show, print: { drive, club: org?.name || "" } });
   };
   set(board);
+  groupsTour();
   $("g-update").addEventListener("click", () => openImport({ driveId: drive.id, update: board.people > 0, onDone: set }));
   $("g-add").addEventListener("click", async () => {
     $("rg-said").textContent = "";
     try { set(await rpc("run_group_count_set", { p_drive_id: drive.id, p_count: groupsUp(board.group_count) })); }
     catch (failure) { $("rg-said").textContent = REFUSAL[failure.code] || failure.message; }
   });
+}
+
+/// The groups tour (Chris, 11/30; Final words): the board's first open in
+/// this browser, or again from the drive page's Show me how (&tour).
+export const GROUPS_TOUR = [
+  { title: "Import your sign-up list", body: "Upload your sign-up export, such as MotorsportReg's. Carve matches the names to drivers." },
+  { title: "Drag drivers into groups", body: "Set each group's Lead and Sweep the same way." },
+  { title: "One link for every group", body: "Every group drives the drive's one link. Drivers signed in to Carve see their group on the map." },
+];
+function groupsTour() {
+  const force = new URLSearchParams(location.search).has("tour");
+  requestAnimationFrame(() => showTips("groups", [
+    { ...GROUPS_TOUR[0], target: () => $("g-update") },
+    { ...GROUPS_TOUR[1], target: () => document.querySelector("#rg-board .rg-group") },
+    GROUPS_TOUR[2],
+  ], { force }));
 }
 
 // ── Choose from your routes (Chris, 11/25) ──
@@ -1079,6 +1264,8 @@ async function pickRoute(row) {
         delete copy.row.payload.originRouteId;
         await insertCopy(copy.row);
         await insert("shares", [{ token, route_id: rid }]);
+        // Its marker notes come across without asking: the organizer wrote them (Product, 11/30).
+        await rpc("route_notes_copy", { p_from: String(row.id).toLowerCase(), p_to: rid, p_sources: ["marker"] }).catch(() => null);
       }
       ready = { from: row.id, rid, token };
     }
