@@ -1842,17 +1842,19 @@ html.library-refused #bring, html.library-refused .seg { display: none !importan
 /* Chris's E2E 11/30: the note in full, wrapping (E3-4); a short line, not a
    44px button, so a row with Add note stays compact (E3-5); its words under
    the name's (12px in). */
-.row-note { display: block; align-self: flex-start; justify-self: start; width: auto; min-height: 0; margin: -2px 0 0 12px; padding: 2px 0; font-size: 13.5px; line-height: 1.35; text-align: left; max-width: calc(100% - 12px); white-space: normal; overflow-wrap: anywhere; }
+.row-sub { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 6px; margin: -2px 0 0 12px; min-width: 0; }
+.row-mile { flex: none; color: var(--ink-3); font-size: 13.5px; font-weight: 600; white-space: nowrap; }
+.row-note { display: block; align-self: flex-start; justify-self: start; width: auto; min-height: 0; margin: 0; padding: 2px 0; font-size: 13.5px; line-height: 1.35; text-align: left; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
 /* A row with a note line: the badge, ✕ and handle on the name's line, not
    centred on the name and its note together (E3-3). */
-.row:has(> .cell > .row-note) { align-items: flex-start; }
-.row:has(> .cell > .row-note) > .badge { margin-top: 12px; }
-.row:has(> .cell > .row-note) > .clear { margin-top: 8px; }
-.row:has(> .cell > .row-note) > .grip { margin-top: 1px; }
+.row:has(> .cell > .row-sub) { align-items: flex-start; }
+.row:has(> .cell > .row-sub) > .badge { margin-top: 12px; }
+.row:has(> .cell > .row-sub) > .clear { margin-top: 8px; }
+.row:has(> .cell > .row-sub) > .grip { margin-top: 1px; }
 @media (max-width: 699px), (max-height: 560px) {
-  html.phone .rows .row:has(> .cell > .row-note) { align-items: start; }
-  html.phone .rows .row:has(> .cell > .row-note) > .badge { margin-top: 11px; }
-  html.phone .rows .row:has(> .cell > .row-note) > .row-more { margin-top: 7px; }
+  html.phone .rows .row:has(> .cell > .row-sub) { align-items: start; }
+  html.phone .rows .row:has(> .cell > .row-sub) > .badge { margin-top: 11px; }
+  html.phone .rows .row:has(> .cell > .row-sub) > .row-more { margin-top: 7px; }
   html.phone .row-note { min-height: 30px; }
 }
 .row-note.has { color: var(--ink-2, #B9C4BD); }
@@ -1862,4 +1864,3 @@ html.library-refused #bring, html.library-refused .seg { display: none !importan
 /* A point just added, lit up where it landed (E3-6). */
 .row.just-added { background: rgba(111, 211, 154, .18); border-radius: 12px; transition: background .4s; }
 /* A repeated name told apart (E3-14b). */
-.row-where { flex: none; margin-left: 6px; color: var(--ink-3); font-size: 12.5px; font-weight: 600; white-space: nowrap; }

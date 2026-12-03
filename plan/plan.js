@@ -39,7 +39,6 @@ import { initPills } from "./place-pills.js?v=17";
 import { initLayers } from "./layers.js?v=2";
 import { initDraftsSync } from "./drafts-sync.js?v=3";
 import { alongLine, insertionIndex, meters } from "./slots.js?v=2";
-import { nameSuffixes } from "/assets/route-names.js?v=8e0cea2231";
 import { climbText } from "/assets/time-words.js?v=051422b3e1";
 import { PHONE, actionSheet, initPhoneChoice, initPhoneSheet, initRowDrag } from "./phone.js?v=5";
 import { CLUB_STEPS, STEPS, TOUR_KEY, showTips, tipKey, unseen } from "./tour.js?v=5";
@@ -2575,9 +2574,10 @@ function renderRows() {
   // The Suggest links are off the rows (Chris, 11/29: they go with marker notes).
   // A club day's start is its meet place (Product's E2-1, Chris's E2E 11/30).
   list.append(placeRow({ role: "start", point: plan.start, placeholder: DRIVE ? "Meet place" : "Choose a start" }));
+  // Under each marker's row, "Add note • Mile N" (Chris, 12/02): how far along the route it is.
   const line = plan.path?.geometry;
-  const wheres = nameSuffixes(plan.waypoints.map((w) => ({ name: rowName(w, "waypoint"), town: w.town, meters: line?.length > 1 ? alongLine(line, w).along : undefined })), { metric: !miles });
-  plan.waypoints.forEach((w, i) => list.append(placeRow({ role: "waypoint", point: w, index: i, label: labels[i], where: wheres[i] })));
+  const along = (p) => (p && line?.length > 1 ? alongLine(line, p).along : undefined);
+  plan.waypoints.forEach((w, i) => list.append(placeRow({ role: "waypoint", point: w, index: i, label: labels[i], meters: along(w) })));
   // The point just added, lit up for a moment where it landed (E3-6).
   if (flashId) {
     const at = plan.waypoints.findIndex((w) => w.id === flashId);
@@ -2597,7 +2597,7 @@ function renderRows() {
     li.append(markBadge("dest"), textCell(plan.trip === "outAndBack" ? "Back the same way to the start" : "Back to the start"));
     list.append(li);
   } else {
-    list.append(placeRow({ role: "end", point: plan.end, placeholder: "Choose a destination" }));
+    list.append(placeRow({ role: "end", point: plan.end, placeholder: "Choose a destination", meters: along(plan.end) }));
   }
   if (DRIVE) scheduleRows(list);
   // The empty panel already says to search or click the map.
@@ -2675,8 +2675,9 @@ function scheduleRows(list) {
       legNote(li, stop, s.stay ? `Leave ${clock(s.leave)} · ` : "");
     } else if (role === "end" || (li.classList.contains("dest") && !role)) {
       li.prepend(time(plan_.arrive, "arrive"));
-    } else if (!li.classList.contains("suggest-row")) {
+    } else if (role !== "waypoint" && !li.classList.contains("suggest-row")) {
       // The add row keeps the column; a suggest line lines up with the fields by its own indent.
+      // A waypoint has no clock and no empty column either (Chris, 12/02: no extra left indent).
       li.prepend(el("span", "clock"));
     }
   }
@@ -2703,13 +2704,22 @@ function rowName(point, role) {
   return role === "start" ? "Start" : "Destination";
 }
 
-/// Under a marker's row: its note, or Add note (Chris, 11/30).
-function noteLine(role, point) {
+/// Under a marker's row: its note, or Add note (Chris, 11/30), then "• Mile N"
+/// where it is on the route (Chris, 12/02; none for the start).
+function noteLine(role, point, meters) {
   const text = plan.markerNotes?.[markerKey(role, point)] || "";
   const b = el("button", `linkish row-note${text ? " has" : ""}`, text || NOTE_WORDS.add);
   b.type = "button";
   b.addEventListener("click", () => openMarkerNote(role, point));
-  return b;
+  const sub = el("div", "row-sub");
+  sub.append(b);
+  if (Number.isFinite(meters)) sub.append(el("span", "row-mile", `• ${mileWords(meters)}`));
+  return sub;
+}
+
+/// "Mile 15" ("Km 24" in kilometres), from the start along the route.
+function mileWords(meters) {
+  return miles ? `Mile ${Math.round(meters / 1609.344)}` : `Km ${Math.round(meters / 1000)}`;
 }
 
 /// A marker's note, in its window; kept on the plan (Undo has it), sent when
@@ -2767,7 +2777,7 @@ async function syncMarkerNotes(routeId) {
   return !failed;
 }
 
-function placeRow({ role, point, index, label, placeholder, where = "" }) {
+function placeRow({ role, point, index, label, placeholder, meters }) {
   const li = el("li", `row${role === "end" ? " dest" : ""}`);
   li.dataset.role = role;
   if (index !== undefined) li.dataset.index = String(index);
@@ -2787,11 +2797,6 @@ function placeRow({ role, point, index, label, placeholder, where = "" }) {
   input.setAttribute("aria-label", role === "start" ? "Start" : role === "end" ? "Destination" : `${point.type === "stop" ? "Stop" : "Waypoint"} ${label}`);
   input.dataset.focus = role === "waypoint" ? `w${index}` : role;
   wrap.append(input);
-  // A name the route has more than once, told apart (E3-14b): "near <town>" or "· mile N".
-  if (where) {
-    wrap.append(el("small", "row-where", where));
-    input.title = `${input.value} ${where}`;
-  }
   // A phone (QA's iOS pass, 11/16): the name is text, not a live field, so
   // a long press picks the row up instead of selecting the words; a tap
   // swaps the field in, typing as before.
@@ -2817,7 +2822,7 @@ function placeRow({ role, point, index, label, placeholder, where = "" }) {
   if (role === "waypoint") line.append(kindSwitch(point));
   cell.append(line);
   // A placed marker's note line (Chris, 11/30).
-  if (point && (point.lat != null)) cell.append(noteLine(role, point));
+  if (point && (point.lat != null)) cell.append(noteLine(role, point, role === "start" ? undefined : meters));
   li.append(cell);
   attachSearch(li, input, (place) => choosePlace(role, index, place));
 
