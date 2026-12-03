@@ -6,7 +6,7 @@
 // page's own loads; day-extras.js reads the answer for its headline.
 
 import { SUPABASE_KEY, SUPABASE_URL } from "/assets/carve-session.js?v=9c9566882f";
-import { drivePath } from "/assets/drive-words.js?v=b36c6a5fca";
+import { drivePath } from "/assets/drive-words.js?v=51c07cdfe0";
 
 const segments = location.pathname.split("/").filter(Boolean);
 const params = new URLSearchParams(location.search);

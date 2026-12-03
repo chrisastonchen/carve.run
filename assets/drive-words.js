@@ -31,7 +31,9 @@ export const clubShare = (club, token) => ({ title: CLUB_WORDS.shareTitle(club),
 
 /// The drive page's own address: /drive/?t=<token> (GitHub Pages has no
 /// rewrites; 404.html sends /drive/<token> here), with the day picked.
-export const drivePath = (token, day = null) => `/drive/?t=${encodeURIComponent(token)}${day ? `&day=${day}` : ""}`;
+// The path form (Chris 12/02 demo): the Worker serves /drive/<token> as the drive page, and reads a
+// ?t= on any other path as a route link, so /drive/?t= showed "This route couldn't be loaded".
+export const drivePath = (token, day = null) => `/drive/${encodeURIComponent(token)}${day ? `?day=${day}` : ""}`;
 
 /// A day's route page, never sent on to the drive page (the Worker's and
 /// the page's redirect skip &route): the turns, the map, print.

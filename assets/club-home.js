@@ -10,11 +10,11 @@ import { FREE_DRIVE_WORDS, UPGRADE_WORDS, clubTerms, clubTitle, lookSrc, clubDel
 import { askUpgrade } from "/assets/upgrade-dialog.js?v=c96d2ec662";
 import { coverInto } from "/assets/cover.js?v=2aaf1a8688";
 import { confirmClubDelete, confirmDelete, confirmLeave } from "/assets/drive-delete.js?v=d7206792e6";
-import { CLUB_WORDS, clubShare } from "/assets/drive-words.js?v=b36c6a5fca";
+import { CLUB_WORDS, clubShare } from "/assets/drive-words.js?v=51c07cdfe0";
 import { shareSheet } from "/assets/share-unit.js?v=650f92a055";
 import { organizersBox } from "/assets/club-organizers.js?v=6865e71c8c";
 import { membersBox } from "/assets/club-members.js?v=05e45770bf";
-import { libraryBox } from "/assets/club-library.js?v=726c6865b7";
+import { libraryBox } from "/assets/club-library.js?v=6465c89d90";
 import { FINISH_SETUP, unfinished } from "/assets/who-words.js?v=898f216c89";
 import { hideIntro, showIntro } from "/assets/club-intro.js?v=86b2f0715c";
 import { forgetWho } from "/assets/who.js?v=9353132a2b";
@@ -900,7 +900,7 @@ function nextUp(d, routes) {
     else {
       // Open: the drive's page (one link for every day), the tools page till its link is known.
       b.href = `/club/drive/?id=${encodeURIComponent(d.id)}`;
-      rpc("club_drive", { p_drive_id: d.id }).then((f) => { if (f?.share_token) b.href = `/drive/?t=${encodeURIComponent(f.share_token)}`; }).catch(() => {});
+      rpc("club_drive", { p_drive_id: d.id }).then((f) => { if (f?.share_token) b.href = `/drive/${encodeURIComponent(f.share_token)}`; }).catch(() => {});
     }
     acts.append(b);
   }

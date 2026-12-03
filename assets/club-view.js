@@ -15,10 +15,10 @@
 import "/assets/site-bar.js?v=25efd00268";
 import { $, el, linkRpc, rpc, signedIn } from "/assets/club-api.js?v=155cf57240";
 import { applyLook, coverOf, coverYOf, logoInto } from "/assets/club-look.js?v=410a150516";
-import { renderPast } from "/assets/past-drives.js?v=7079aab5f3";
+import { renderPast } from "/assets/past-drives.js?v=dacfa9160a";
 import { confirmLeave } from "/assets/drive-delete.js?v=d7206792e6";
 import { JOIN_WORDS, joinOrSignIn, takePendingJoin } from "/assets/join-step.js?v=cf6a9f26d5";
-import { CLUB_WORDS, clubShare, drivePath } from "/assets/drive-words.js?v=b36c6a5fca";
+import { CLUB_WORDS, clubShare, drivePath } from "/assets/drive-words.js?v=51c07cdfe0";
 import { shareSheet } from "/assets/share-unit.js?v=650f92a055";
 import { count } from "/assets/site-events.js?v=a350325606";
 

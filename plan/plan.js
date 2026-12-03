@@ -24,7 +24,7 @@ import { addPins } from "/assets/events.js?v=b133592880";
 import { closures, closureTitle, closureWords } from "./closures.js?v=6";
 import { initGroup } from "./group.js?v=15";
 import { initDraftsEntry } from "./drives-list.js?v=2";
-import { initDriveDay } from "./drive-day.js?v=13";
+import { initDriveDay } from "./drive-day.js?v=14";
 import { breakLine, clock, legLine, scheduleOf, stayChoices } from "./schedule.js?v=5";
 import { figureNodes } from "./figures.js?v=1";
 import { CLUB_V2 } from "./club-flags.js?v=6";
@@ -34,7 +34,7 @@ import { WORDS as NOTE_WORDS, editNote, markerKey, markerNotesOf, mergeNotes, no
 import { fitTo } from "./fit.js?v=1";
 import { drawRoadNames, stretches } from "/assets/road-names.js?v=45fdbd4cb0";
 import { foldCopies, partOf } from "/assets/saved-words.js?v=5184469614";
-import { driveLink, drivePath } from "/assets/drive-words.js?v=b36c6a5fca";
+import { driveLink, drivePath } from "/assets/drive-words.js?v=51c07cdfe0";
 import { initPills } from "./place-pills.js?v=17";
 import { initLayers } from "./layers.js?v=2";
 import { initDraftsSync } from "./drafts-sync.js?v=3";

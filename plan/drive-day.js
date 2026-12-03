@@ -93,7 +93,7 @@ export function initDriveDay({ ids, $, el, rpc, userId, planFromPayload, loadPla
     if (!token) return `${back()}#d-day-${n}`;
     const days = drive?.days || [];
     const next = days.findIndex((d, i) => i + 1 !== n && !routeOf(d.id)) + 1;
-    return `/drive/?t=${encodeURIComponent(token)}&day=${next || n}`;
+    return `/drive/${encodeURIComponent(token)}?day=${next || n}`;
   };
   const url = (k) => `/plan/?drive=${encodeURIComponent(ids.id)}&day=${k}`;
   const routeOf = (dayId) => routes.filter((r) => r.day_id === dayId).sort((a, b) => a.position - b.position)[0] || null;

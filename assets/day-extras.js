@@ -13,7 +13,7 @@ import {
 } from "/assets/day-words.js?v=fa3c08a5f0";
 import { dayHeadline } from "/assets/club-words.js?v=cb0b9e8cf0";
 import { applyLook } from "/assets/club-look.js?v=410a150516";
-import { dayLabel as dateChip, drivePath, routePage } from "/assets/drive-words.js?v=b36c6a5fca";
+import { dayLabel as dateChip, drivePath, routePage } from "/assets/drive-words.js?v=51c07cdfe0";
 import { ALBUM_UI, ROUTE_APEX_UI } from "/plan/club-flags.js?v=6";
 
 // The token as /r/ reads it (carve.run/<token>, /r/<token>, /r/?t=), or ?k=.
