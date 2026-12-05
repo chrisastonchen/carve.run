@@ -1,5 +1,9 @@
 {
  "flagged": {
+  "allegany-state-park-route-1": {
+   "coverage": 0.63,
+   "since": "2026-12-04"
+  },
   "arthur-highway-sorell-port-arthur": {
    "coverage": 0.72,
    "since": "2026-11-22"
@@ -20,10 +24,6 @@
    "coverage": 0.05,
    "since": "2026-11-12"
   },
-  "blue-ridge-parkway-roanoke-mabry-mill": {
-   "coverage": 0.58,
-   "since": "2026-11-14"
-  },
   "brandon-gap": {
    "coverage": 0.45,
    "since": "2026-12-01"
@@ -33,7 +33,7 @@
    "since": "2026-11-30"
   },
   "cayuse-pass-highway-123": {
-   "coverage": 0.16,
+   "coverage": 0.03,
    "since": "2026-11-19"
   },
   "chinook-pass": {
@@ -75,10 +75,6 @@
   "guardsman-pass": {
    "coverage": 0.27,
    "since": "2026-11-01"
-  },
-  "highway-1-finland-ely": {
-   "coverage": 0.42,
-   "since": "2026-11-30"
   },
   "highway-120-east": {
    "coverage": 0.17,
@@ -128,10 +124,6 @@
    "coverage": 0.01,
    "since": "2026-11-01"
   },
-  "md-36-georges-creek": {
-   "coverage": 0.66,
-   "since": "2026-12-03"
-  },
   "monitor-pass": {
    "coverage": 0.03,
    "since": "2026-11-14"
@@ -145,11 +137,11 @@
    "since": "2026-12-01"
   },
   "needles-highway": {
-   "coverage": 0.47,
+   "coverage": 0.45,
    "since": "2026-12-01"
   },
   "north-cape-coastal-drive": {
-   "coverage": 0.71,
+   "coverage": 0.39,
    "since": "2026-11-06"
   },
   "north-cascades-highway": {
@@ -165,7 +157,7 @@
    "since": "2026-11-01"
   },
   "parowan-canyon-cedar-breaks": {
-   "coverage": 0.6,
+   "coverage": 0.66,
    "since": "2026-11-30"
   },
   "platte-clove-road": {
@@ -188,13 +180,13 @@
    "coverage": 0.69,
    "since": "2026-11-13"
   },
-  "stevens-canyon-road": {
-   "coverage": 0.2,
-   "since": "2026-11-30"
-  },
   "storm-king-highway": {
    "coverage": 0.57,
    "since": "2026-10-24"
+  },
+  "tasman-highway-launceston-st-helens": {
+   "coverage": 0.63,
+   "since": "2026-12-04"
   },
   "trail-ridge-road": {
    "coverage": 0.01,
@@ -202,5 +194,5 @@
   }
  },
  "format": 1,
- "updated": "2026-12-04T14:08:52Z"
+ "updated": "2026-12-05T14:08:37Z"
 }
