@@ -770,7 +770,7 @@ export function openPicker({ group, role, box }) {
     });
     send.id = "rg-invite-go";
     row.append(email, send);
-    after.append(row, el("p", "rg-note", `They get this drive's link and a note that they're Group ${group}'s ${ROLE_WORD[role]}. When they sign up with this email, Carve links them.`));
+    after.append(row, el("p", "rg-note", `They get the route's link and a note that they're Group ${group}'s ${ROLE_WORD[role]}. When they sign up with this email, Carve links them.`));
   }
   return m;
 }

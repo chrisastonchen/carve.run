@@ -24,10 +24,10 @@ import { renderAlbum } from "/assets/drive-album.js?v=138e26112c";
 import { ALBUM_UI } from "/plan/club-flags.js?v=6";
 import { uploadPhoto } from "/assets/photo-upload.js?v=5235892381";
 import { BY_TIER } from "/assets/plans.js?v=eef8e362d6";
-import { dayCardFacts, dayLabel as dateChip, dayShareLabel, driveLink, driveLinkText, firstDay, routeLink, routeLinkText, routePage, shareApexLine } from "/assets/drive-words.js?v=449171fdf9";
+import { dayCardFacts, dayLabel as dateChip, dayShareLabel, firstDay, routeLink, routeLinkText, routePage, shareApexLine } from "/assets/drive-words.js?v=449171fdf9";
 import { confirmDelete, confirmRemove } from "/assets/drive-delete.js?v=d7206792e6";
 import { timeSelects } from "/assets/club-time.js?v=02f4200f94";
-import { openImport, renderBoard } from "/assets/run-groups.js?v=222d9b0ab8";
+import { openImport, renderBoard } from "/assets/run-groups.js?v=9c9a8c2981";
 import { MOST_GROUPS, REFUSAL, boardLine, groupsDown, groupsText, groupsUp } from "/assets/run-groups-words.js?v=97350e9980";
 import { FREE_DRIVE, FREE_DRIVE_WORDS, priceText, DEFAULT_MEET, TIME_MISSING, addDays, apexWindow, datesText, dayWhenProblem, inDays, zoneNow, leaveAfter, libraryParts, libraryRows, meetLeave, prerunDefault, dayText, blankPattern, formProblemAt, statusChip, timeText, updatedAgo, clubTitle, lookSrc, keepNotesLine } from "/assets/club-words.js?v=cb0b9e8cf0";
 
@@ -735,10 +735,16 @@ function shareCard(ds, apex, past) {
     return;
   }
   const parts = [];
-  if (past && driveToken) {
-    const link = linkRow(driveLink(driveToken), driveLinkText(driveToken));
-    if (ALBUM_UI) parts.push(el("h2", "dv-k", "Album link"), el("p", "", "Send drivers the drive's link to see the album and add theirs."), link);
-    else parts.push(el("h2", "dv-k", "Drive link"), el("p", "", "Drivers open it to see the route again."), link);
+  if (past) {
+    // After the drive: the route link(s), to drive it again. No Album link row: a route link
+    // shows no album (Chris, 12/05); drivers reach the album from the club page.
+    const routed = ds.map((d, i) => ({ n: i + 1, date: d.date, token: d.route?.share_token })).filter((d) => d.token);
+    const many = routed.length > 1;
+    parts.push(el("h2", "dv-k", many ? "Route links" : "Route link"), el("p", "", many ? "Drivers open them to see the routes again." : "Drivers open it to see the route again."));
+    for (const d of routed) {
+      if (ds.length > 1) parts.push(el("h3", "dv-k", dayShareLabel(d.n, d.date)));
+      parts.push(linkRow(routeLink(d.token), routeLinkText(d.token)));
+    }
     box.replaceChildren(...parts);
     box.classList.add("past");
     return;
@@ -1129,7 +1135,7 @@ function renderGroups() {
 export const GROUPS_TOUR = [
   { title: "Import your sign-up list", body: "Upload your sign-up export, such as MotorsportReg's. Carve matches the names to drivers." },
   { title: "Drag drivers into groups", body: "Set each group's Lead and Sweep the same way." },
-  { title: "One link for every group", body: "Every group drives the drive's one link. Drivers signed in to Carve see their group on the map." },
+  { title: "One link for every group", body: "Every group drives the same route link. Drivers signed in to Carve see their group on the map." },
 ];
 function groupsTour() {
   const force = new URLSearchParams(location.search).has("tour");

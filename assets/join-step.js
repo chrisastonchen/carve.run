@@ -70,6 +70,9 @@ export async function joinOrSignIn(token) {
   }
 }
 
+/// Whether a join for `token` waits (back from signing in), without taking it.
+export const joinWaiting = (token) => store.get(PENDING, sessionStorage) === token;
+
 /// Back from signing in: whether a join for `token` waits (taken once).
 export function takePendingJoin(token) {
   const waiting = store.get(PENDING, sessionStorage) === token;

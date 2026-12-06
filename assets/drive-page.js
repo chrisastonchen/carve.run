@@ -23,7 +23,7 @@ import { renderAlbum } from "/assets/drive-album.js?v=138e26112c";
 import { confirmDelete } from "/assets/drive-delete.js?v=d7206792e6";
 import { WORDS, clockText, dayCardFacts, dayLabel, datesLine, dayShareLabel, drivePath, firstDay, routeLink, routePage, shareApexLine } from "/assets/drive-words.js?v=449171fdf9";
 import { showTips } from "/plan/tour.js?v=5";
-import { JOIN_WORDS, coverStep, joinOrSignIn } from "/assets/join-step.js?v=cf6a9f26d5";
+import { JOIN_WORDS, coverStep, joinOrSignIn, joinWaiting } from "/assets/join-step.js?v=2a4edca5f8";
 import { shareSheet, shareUnit } from "/assets/share-unit.js?v=650f92a055";
 
 const params = new URLSearchParams(location.search);
@@ -57,7 +57,9 @@ async function start() {
   day = firstDay(view.days, Number(params.get("day")) || view.day, today);
   inside = await signedIn().catch(() => false);
   render();
-  if (view.role == null) cover();
+  // No cover screen asking to sign up or join (Chris, 12/05): the drive shows at once. Only a join
+  // the album's Sign up or Log in started (back from signing in) finishes here.
+  if (view.role == null && joinWaiting(view.token)) cover();
   // No Before the drive checklist (Chris, 12/01: "i thought i told you to
   // remove these steps"); the share tip once, the first time every day has
   // a route, on the Share the drive card.
@@ -305,7 +307,8 @@ function openSheet() {
 
 // ── the share tip (organizers; Organizer-Coaching-2026-11-30.md) ──
 
-const SHARE_TIP = { title: "One link for the whole drive", body: "Send it to everyone, every run group included. Drivers pay nothing. Print the QR code for the meet sheet." };
+// A multi-day drive has a link for each day (Product 12/05).
+const SHARE_TIP = () => ({ title: view.days.length > 1 ? "A link for each day's route" : "One link for the whole drive", body: "Send it to everyone, every run group included. Drivers pay nothing. Print the QR code for the meet sheet." });
 
 /// The Share the drive card's tip (Final words): beside the card on a
 /// computer, the Share button on a phone.
@@ -313,7 +316,7 @@ function showShareTip(force) {
   const card = $("dp-share-card");
   const target = () => (card.getClientRects().length ? card : $("dp-share"));
   if (force) target().scrollIntoView({ block: "center", behavior: "smooth" });
-  setTimeout(() => showTips("share", [{ ...SHARE_TIP, target }], { force }), force ? 400 : 0);
+  setTimeout(() => showTips("share", [{ ...SHARE_TIP(), target }], { force }), force ? 400 : 0);
 }
 
 // ── the album (members and organizers; 0159/0160) ────────────────────
