@@ -10,6 +10,11 @@ const driveTime = (minutes) => { const m = Math.max(0, Math.round(Number(minutes
 export const driveLink = (token) => `https://carve.run/drive/${token}`;
 export const driveLinkText = (token) => `carve.run/drive/${token}`;
 export const clubLink = (token) => `https://carve.run/club/${token}`;
+/// A day's route link, as a club drive shares it again (Chris, 12/05): the route page's own.
+export const routeLink = (dayToken) => `https://carve.run/${dayToken}`;
+export const routeLinkText = (dayToken) => `carve.run/${dayToken}`;
+/// A multi-day drive's share, one per day: "Day 1 · Sat, Jan 9".
+export const dayShareLabel = (n, iso) => (dayLabel(iso) ? `Day ${n} · ${dayLabel(iso)}` : `Day ${n}`);
 
 /// A club's page and its ··· (Product's Final words, 11/30).
 export const CLUB_WORDS = {
@@ -138,7 +143,7 @@ export function firstDay(days = [], linkDay = null, today = "") {
 // ── words (Product's Final copy, 11/30; Chris reviews it all before 1.7.9) ──
 export const WORDS = {
   shareTitle: "Share the drive",
-  noRouteYet: "Plan a route to get the drive's link and QR code.",
+  noRouteYet: "Plan a route to get its link and QR code.",
   // Signed out and signed in alike (Product's E6-1).
   coverLine: (club) => `Join ${club} for its photo albums, past drives and upcoming drives.`,
   join: "Sign up or Log in",

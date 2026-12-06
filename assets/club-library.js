@@ -5,7 +5,7 @@
 // (/plan/?library=<club>), which adds it here.
 
 import { $, armReset, rpc, WORDS } from "/assets/club-api.js?v=155cf57240";
-import { renderPast } from "/assets/past-drives.js?v=dacfa9160a";
+import { renderPast } from "/assets/past-drives.js?v=b7bdd828f8";
 
 /// Club home's Past Drives (Chris via DevOps, 12/01; past-drives.js): the
 /// club's past drives and its library's routes on no drive, as cards.

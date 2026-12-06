@@ -10,11 +10,11 @@ import { FREE_DRIVE_WORDS, UPGRADE_WORDS, clubTerms, clubTitle, lookSrc, clubDel
 import { askUpgrade } from "/assets/upgrade-dialog.js?v=c96d2ec662";
 import { coverInto } from "/assets/cover.js?v=2aaf1a8688";
 import { confirmClubDelete, confirmDelete, confirmLeave } from "/assets/drive-delete.js?v=d7206792e6";
-import { CLUB_WORDS, clubShare } from "/assets/drive-words.js?v=51c07cdfe0";
+import { CLUB_WORDS, clubShare } from "/assets/drive-words.js?v=449171fdf9";
 import { shareSheet } from "/assets/share-unit.js?v=650f92a055";
 import { organizersBox } from "/assets/club-organizers.js?v=6865e71c8c";
 import { membersBox } from "/assets/club-members.js?v=05e45770bf";
-import { libraryBox } from "/assets/club-library.js?v=6465c89d90";
+import { libraryBox } from "/assets/club-library.js?v=8d5e922594";
 import { FINISH_SETUP, unfinished } from "/assets/who-words.js?v=898f216c89";
 import { hideIntro, showIntro } from "/assets/club-intro.js?v=86b2f0715c";
 import { forgetWho } from "/assets/who.js?v=9353132a2b";

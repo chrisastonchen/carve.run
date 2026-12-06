@@ -6,7 +6,6 @@
 // page's own loads; day-extras.js reads the answer for its headline.
 
 import { SUPABASE_KEY, SUPABASE_URL } from "/assets/carve-session.js?v=9c9566882f";
-import { drivePath } from "/assets/drive-words.js?v=51c07cdfe0";
 
 const segments = location.pathname.split("/").filter(Boolean);
 const params = new URLSearchParams(location.search);
@@ -19,6 +18,5 @@ window.carveDayLink = !token ? Promise.resolve(null) : fetch(`${SUPABASE_URL}/re
   body: JSON.stringify({ p_share_token: token }),
 }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
 
-window.carveDayLink.then((link) => {
-  if (link?.token && !params.has("route")) location.replace(drivePath(link.token, link.day));
-});
+// No redirect to the drive page (Chris, 12/05): a shared route link opens as the
+// route; day-extras.js gives it the drive's ‹ back link.

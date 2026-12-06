@@ -21,7 +21,7 @@ import { applyLook, coverOf, coverYOf, logoInto } from "/assets/club-look.js?v=4
 import { apexWindow } from "/assets/club-words.js?v=cb0b9e8cf0";
 import { renderAlbum } from "/assets/drive-album.js?v=138e26112c";
 import { confirmDelete } from "/assets/drive-delete.js?v=d7206792e6";
-import { WORDS, clockText, dayCardFacts, dayLabel, datesLine, driveLink, drivePath, firstDay, routePage, shareApexLine } from "/assets/drive-words.js?v=51c07cdfe0";
+import { WORDS, clockText, dayCardFacts, dayLabel, datesLine, dayShareLabel, drivePath, firstDay, routeLink, routePage, shareApexLine } from "/assets/drive-words.js?v=449171fdf9";
 import { showTips } from "/plan/tour.js?v=5";
 import { JOIN_WORDS, coverStep, joinOrSignIn } from "/assets/join-step.js?v=cf6a9f26d5";
 import { shareSheet, shareUnit } from "/assets/share-unit.js?v=650f92a055";
@@ -263,7 +263,7 @@ function renderAbout() {
   $("dp-about-text").replaceChildren(...text.split(/\n\s*\n/).map((p) => el("p", "", p.trim())));
 }
 
-// ── sharing: the route page's share unit, the drive's link (Chris, 11/30) ──
+// ── sharing: each day's route link (Chris, 12/05: drives share the route again) ──
 
 /// "Drivers open the link on their phone or scan the code. They get Carve
 /// Apex free on the drive's routes from <date> to <date>." (Final; the
@@ -271,7 +271,11 @@ function renderAbout() {
 function shareLine() {
   return shareApexLine(apexWindow(view.days), view.days.reduce((n, d) => n + (d?.routes || []).length, 0));
 }
-const unit = () => shareUnit({ title: "Share the drive", line: shareLine(), link: driveLink(view.token), label: "The drive's link" });
+/// The routed days' links: one for a one-day drive, "Day 1 · Sat, Jan 9" each on more.
+const dayLinks = () => view.days.map((d, i) => ({ n: i + 1, date: d.date, token: d.routes?.[0]?.share_token }))
+  .filter((d) => d.token).map((d) => ({ ...d, link: routeLink(d.token), title: view.days.length > 1 ? dayShareLabel(d.n, d.date) : "Share the drive" }));
+const unit = () => dayLinks().flatMap((d, i) =>
+  shareUnit({ title: d.title, line: i === 0 ? shareLine() : "", link: d.link, label: view.days.length > 1 ? `${d.title}: the route's link` : "The route's link" }));
 
 /// On a computer, beside the page.
 function renderShareCard() {
@@ -292,7 +296,11 @@ function renderShareCard() {
 
 /// Share: the same unit in a sheet, the phone's own share first where it has one.
 function openSheet() {
-  shareSheet($("dp-sheet"), { title: "Share the drive", line: shareLine(), link: driveLink(view.token), label: "The drive's link", name: view.drive.name });
+  // The day on screen, else the first with a route.
+  const links = dayLinks();
+  const d = links.find((x) => x.n === day) || links[0];
+  if (!d) return;
+  shareSheet($("dp-sheet"), { title: d.title, line: shareLine(), link: d.link, label: "The route's link", name: view.drive.name });
 }
 
 // ── the share tip (organizers; Organizer-Coaching-2026-11-30.md) ──

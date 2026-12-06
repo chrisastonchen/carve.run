@@ -34,7 +34,7 @@ import { WORDS as NOTE_WORDS, editNote, markerKey, markerNotesOf, mergeNotes, no
 import { fitTo } from "./fit.js?v=1";
 import { drawRoadNames, stretches } from "/assets/road-names.js?v=45fdbd4cb0";
 import { foldCopies, partOf } from "/assets/saved-words.js?v=5184469614";
-import { driveLink, drivePath } from "/assets/drive-words.js?v=51c07cdfe0";
+import { drivePath } from "/assets/drive-words.js?v=449171fdf9";
 import { initPills } from "./place-pills.js?v=17";
 import { initLayers } from "./layers.js?v=2";
 import { initDraftsSync } from "./drafts-sync.js?v=3";
@@ -3872,7 +3872,8 @@ async function enrich() {
 // tap away (Chris, 11/30: one link per drive; routes_drives, 0160): the
 // drive it's next on, else the latest, as Saved picks.
 let onDrive = null;
-const shareLink = () => (onDrive?.token ? driveLink(onDrive.token) : `${SITE}/${plan.token}`);
+// The route's own link, on a club drive too (Chris, 12/05); "Part of …" still opens the drive page.
+const shareLink = () => `${SITE}/${plan.token}`;
 
 async function driveOfPlan() {
   const id = String(plan.id || "").toLowerCase();
@@ -3888,9 +3889,6 @@ async function driveOfPlan() {
   $("s-part").textContent = partOf(drive);
   $("s-part").href = drivePath(drive.token);
   $("s-part").hidden = false;
-  $("link-out").value = shareLink().replace("https://", "");
-  $("link-out").setAttribute("aria-label", "The drive's link");
-  drawQR();
 }
 
 function showSaved() {

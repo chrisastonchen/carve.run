@@ -24,7 +24,7 @@ import { renderAlbum } from "/assets/drive-album.js?v=138e26112c";
 import { ALBUM_UI } from "/plan/club-flags.js?v=6";
 import { uploadPhoto } from "/assets/photo-upload.js?v=5235892381";
 import { BY_TIER } from "/assets/plans.js?v=eef8e362d6";
-import { dayCardFacts, dayLabel as dateChip, driveLink, driveLinkText, firstDay, routePage, shareApexLine } from "/assets/drive-words.js?v=51c07cdfe0";
+import { dayCardFacts, dayLabel as dateChip, dayShareLabel, driveLink, driveLinkText, firstDay, routeLink, routeLinkText, routePage, shareApexLine } from "/assets/drive-words.js?v=449171fdf9";
 import { confirmDelete, confirmRemove } from "/assets/drive-delete.js?v=d7206792e6";
 import { timeSelects } from "/assets/club-time.js?v=02f4200f94";
 import { openImport, renderBoard } from "/assets/run-groups.js?v=222d9b0ab8";
@@ -682,20 +682,20 @@ async function copyRoutes(driveId) {
 
 // ── The drive page (O4; club flow mock v11, Chris 11/13) ──
 
-/// The drive's link, its Copy button beside it (Copied for two seconds).
-/// One link per drive (Chris, 11/30): every share card, code, Copy and Share
-/// is the drive page's, carve.run/drive/<token>, never a day's route link.
-function linkRow(token) {
+/// A link, its Copy button beside it (Copied for two seconds): a day's route
+/// link (Chris, 12/05: drives share each day's route again), or after the
+/// drive the drive page's, for its album.
+function linkRow(link, shown) {
   const row = el("div", "dv-link");
-  const text = el("a", "dv-link-t", driveLinkText(token));
-  text.href = driveLink(token);
+  const text = el("a", "dv-link-t", shown);
+  text.href = link;
   text.target = "_blank";
   text.rel = "noopener";
   const copy = el("button", "go dv-copy", "Copy link");
   copy.type = "button";
   copy.addEventListener("click", async () => {
     try {
-      await navigator.clipboard.writeText(driveLink(token));
+      await navigator.clipboard.writeText(link);
       copy.textContent = "Copied";
     } catch {
       copy.textContent = "Copy didn't work";
@@ -706,14 +706,14 @@ function linkRow(token) {
   return row;
 }
 
-/// The QR code for the drive's link, as SVG (the vendored generator, Kazuhiko Arase, MIT).
-function qrBox(token) {
+/// The QR code for a link, as SVG (the vendored generator, Kazuhiko Arase, MIT).
+function qrBox(link, shown) {
   const qr = el("span", "cd-qr dv-qr");
   qr.setAttribute("role", "img");
-  qr.setAttribute("aria-label", `QR code for ${driveLinkText(token)}`);
+  qr.setAttribute("aria-label", `QR code for ${shown}`);
   try {
     const code = window.qrcode(0, "M");
-    code.addData(driveLink(token));
+    code.addData(link);
     code.make();
     qr.innerHTML = code.createSvgTag({ cellSize: 1, margin: 0, scalable: true });
   } catch {
@@ -729,14 +729,14 @@ function qrBox(token) {
 /// (Chris, 11/26: nobody scans in any more).
 function shareCard(ds, apex, past) {
   const box = $("d-share");
-  if (!ds.some((d) => d.routed) || !driveToken) {
-    box.replaceChildren(el("h2", "dv-share-h", "Share the drive"), el("p", "", "Plan a route to get the drive's link and QR code."));
+  if (!ds.some((d) => d.routed)) {
+    box.replaceChildren(el("h2", "dv-share-h", "Share the drive"), el("p", "", "Plan a route to get its link and QR code."));
     box.id = "d-share";
     return;
   }
   const parts = [];
-  const link = linkRow(driveToken);
-  if (past) {
+  if (past && driveToken) {
+    const link = linkRow(driveLink(driveToken), driveLinkText(driveToken));
     if (ALBUM_UI) parts.push(el("h2", "dv-k", "Album link"), el("p", "", "Send drivers the drive's link to see the album and add theirs."), link);
     else parts.push(el("h2", "dv-k", "Drive link"), el("p", "", "Drivers open it to see the route again."), link);
     box.replaceChildren(...parts);
@@ -747,16 +747,23 @@ function shareCard(ds, apex, past) {
   parts.push(el("h2", "dv-share-h", "Share the drive"));
   // Product's Final line, as the drive page's (QA W6: "this route" on a two-day drive).
   parts.push(el("p", "", shareApexLine(apex, ds.filter((d) => d.routed).length)));
-  const qrWrap = el("div", "dv-qr-wrap");
-  qrWrap.append(qrBox(driveToken));
-  // A phone's own share sheet (Messages, WhatsApp, Mail), first (mock v13).
-  if (navigator.share) {
-    const share = el("button", "go dv-share-btn", "Share");
-    share.type = "button";
-    share.addEventListener("click", () => navigator.share({ title: drive.name || "Drive", url: driveLink(driveToken) }).catch(() => {}));
-    parts.push(share);
-  }
-  parts.push(qrWrap, link);
+  // Each routed day's route link (Chris, 12/05): one on a one-day drive, "Day 1 · Sat, Jan 9" each on more.
+  ds.forEach((d, i) => {
+    const token = d.route?.share_token;
+    if (!d.routed || !token) return;
+    const link = routeLink(token), shown = routeLinkText(token);
+    if (ds.length > 1) parts.push(el("h3", "dv-k", dayShareLabel(i + 1, d.date)));
+    // A phone's own share sheet (Messages, WhatsApp, Mail), first (mock v13).
+    if (navigator.share) {
+      const share = el("button", "go dv-share-btn", "Share");
+      share.type = "button";
+      share.addEventListener("click", () => navigator.share({ title: drive.name || "Drive", url: link }).catch(() => {}));
+      parts.push(share);
+    }
+    const qrWrap = el("div", "dv-qr-wrap");
+    qrWrap.append(qrBox(link, shown));
+    parts.push(qrWrap, linkRow(link, shown));
+  });
   const showQr = el("button", "linkish dv-qr-show cd-qr-show", "Show QR code");
   showQr.type = "button";
   showQr.addEventListener("click", () => {

@@ -277,16 +277,7 @@ function wireLink(token, name) {
     if (out) out.value = link.replace("https://", "");
   };
   show();
-  // A club drive's day opened from its page (&route=1): one link per drive
-  // (Chris, 11/30; Drive-Links): the code and the link are the drive's, on
-  // this day (E7-5). The printout keeps the route's own.
-  if (new URLSearchParams(location.search).has("route")) {
-    (window.carveDayLink || Promise.resolve(null)).then((l) => {
-      if (!l?.token) return;
-      link = `https://carve.run/drive/${l.token}${l.day ? `?day=${l.day}` : ""}`;
-      show(true);
-    }).catch(() => {});
-  }
+  // A club drive's day shares the route's own link (Chris, 12/05).
   $("rv-copy")?.addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText(link);

@@ -14,7 +14,7 @@
 import "/assets/site-bar.js?v=25efd00268";
 import { $, el, myOrgs, rpc, select, signedIn } from "/assets/club-api.js?v=155cf57240";
 import { boxOf, foldCopies, matching, partOf, pictureOf, routeLine, savedGroups, thinLine } from "/assets/saved-words.js?v=5184469614";
-import { drivePath } from "/assets/drive-words.js?v=51c07cdfe0";
+import { drivePath } from "/assets/drive-words.js?v=449171fdf9";
 import { MAP_STYLE, NO_PHOTO, PHONE, addRoadLayers, railArrows } from "/assets/explore-map.js?v=8e77971e79";
 import { cardHTML as eventCard, finishPictures, pinElement } from "/assets/events.js?v=b133592880";
 

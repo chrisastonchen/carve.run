@@ -53,7 +53,7 @@
 }
 /* end light theme */
 </style>
-<script type="module" src="/assets/day-link.js?v=e0fe976a23"></script>
+<script type="module" src="/assets/day-link.js?v=43ad6247da"></script>
 </head>
 <body>
 <svg style="display:none" aria-hidden="true">
@@ -1088,7 +1088,7 @@ const RouteProfile = (() => {
       // A club drive's day: its weather and road conditions (day-extras.js),
       // only with CLUB_V2 on: the live site, without club-flags.js or with it
       // off, asks route_drive nothing.
-      import("/plan/club-flags.js?v=6").then((f) => { if (f.CLUB_V2) import("/assets/day-extras.js?v=e4b06a1849"); }).catch(() => {});
+      import("/plan/club-flags.js?v=6").then((f) => { if (f.CLUB_V2) import("/assets/day-extras.js?v=b4f3708b39"); }).catch(() => {});
       if (CLUB) import("/assets/club-share.js?v=1286496a31");
       // A club drive's day, to a driver: the drive pass (P1).
       else import("/assets/route-pass.js?v=a36b18cb99");
@@ -1100,7 +1100,7 @@ const RouteProfile = (() => {
     }
   })();
 </script>
-<script type="module" src="/assets/route-view.js?v=6b3d68b7e1"></script>
+<script type="module" src="/assets/route-view.js?v=f44c4a1684"></script>
 <script type="module" src="/assets/share-plan.js?v=b61f624889"></script>
 <script src="/plan/vendor/qrcode.js?v=144" defer></script>
 <script src="/plan/vendor/maplibre-gl.js?v=471" defer></script>

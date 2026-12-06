@@ -16,7 +16,7 @@
 import { el, rpc } from "/assets/club-api.js?v=155cf57240";
 import { heartButton, wireHearts } from "/assets/hearts.js?v=483a176e86";
 import { shareSheet } from "/assets/share-unit.js?v=650f92a055";
-import { drivePath, routePage } from "/assets/drive-words.js?v=51c07cdfe0";
+import { drivePath, routePage } from "/assets/drive-words.js?v=449171fdf9";
 import { signAlbum } from "/assets/photo-upload.js?v=5235892381";
 import { monthYear, pastItems, statsLine, totals } from "/assets/club-words.js?v=cb0b9e8cf0";
 

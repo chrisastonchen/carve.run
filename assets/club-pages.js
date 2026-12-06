@@ -10,7 +10,7 @@
 
 import { SUPABASE_KEY, SUPABASE_URL, SESSION_KEY, accessToken } from "/assets/carve-session.js?v=9c9566882f";
 import { CLUB_V2 } from "/plan/club-flags.js?v=6";
-import { linkEnded } from "/assets/link-ended.js?v=930ada191b";
+import { linkEnded } from "/assets/link-ended.js?v=5a7b5165b2";
 
 const $ = (id) => document.getElementById(id);
 const APP_STORE = "https://apps.apple.com/app/carve-route-planner/id6808087716?ct=drive-page";
