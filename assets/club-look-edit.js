@@ -5,8 +5,8 @@
 // list's suggestions ({ logo_url, color }) and, in Customize, the club's
 // own route photos. Uploads go through screen-photo (photo-upload.js).
 import { el, sessionUserId } from "/assets/club-api.js?v=155cf57240";
-import { CARVE_GREEN, DEFAULT_COVER, STOCK_COVERS, SWATCHES, clubTitle, lookColors, lookSrc } from "/assets/club-words.js?v=cb0b9e8cf0";
-import { coverYOf, logoInto } from "/assets/club-look.js?v=410a150516";
+import { CARVE_GREEN, DEFAULT_COVER, STOCK_COVERS, SWATCHES, clubTitle, lookColors, lookSrc } from "/assets/club-words.js?v=faa9a64a58";
+import { coverYOf, logoInto } from "/assets/club-look.js?v=deaa5677d5";
 import { uploadPhoto } from "/assets/photo-upload.js?v=5235892381";
 
 /// A file asked for, uploaded and checked: → its URL, or null when they

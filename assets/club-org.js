@@ -11,7 +11,7 @@
 import { SUPABASE_KEY, SUPABASE_URL, SESSION_KEY, accessToken } from "/assets/carve-session.js?v=9c9566882f";
 // The plans' names, limits and prices come from one place, plans.json
 // (scripts/pricing/build_plans.py writes plans.js from it).
-import { CONTACT, PLANS } from "/assets/plans.js?v=eef8e362d6";
+import { CONTACT, PLANS } from "/assets/plans.js?v=b09e29c7f1";
 import { openCheckout, tidyReturn } from "/assets/club-checkout.js?v=13a12b323e";
 
 const $ = (id) => document.getElementById(id);

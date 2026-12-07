@@ -12,10 +12,10 @@
 //     club and Leave <club> (not the last organizer's).
 //   - an organizer: their own Club home (/club/?org=).
 
-import "/assets/site-bar.js?v=25efd00268";
+import "/assets/site-bar.js?v=9c098e1d72";
 import { $, el, linkRpc, rpc, signedIn } from "/assets/club-api.js?v=155cf57240";
-import { applyLook, coverOf, coverYOf, logoInto } from "/assets/club-look.js?v=410a150516";
-import { renderPast } from "/assets/past-drives.js?v=b7bdd828f8";
+import { applyLook, coverOf, coverYOf, logoInto } from "/assets/club-look.js?v=deaa5677d5";
+import { renderPast } from "/assets/past-drives.js?v=0364da1e0a";
 import { confirmLeave } from "/assets/drive-delete.js?v=d7206792e6";
 import { JOIN_WORDS, joinOrSignIn, takePendingJoin } from "/assets/join-step.js?v=2a4edca5f8";
 import { CLUB_WORDS, clubShare, drivePath } from "/assets/drive-words.js?v=449171fdf9";

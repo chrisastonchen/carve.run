@@ -44,7 +44,7 @@ export function mountBell(bar = document.querySelector(".bar")) {
 }
 
 async function toggle(bell) {
-  const pane = await import("/assets/notify-pane.js?v=cf668feac5");
+  const pane = await import("/assets/notify-pane.js?v=3f86b9455b");
   if (pane.isOpen()) pane.closePane();
   else pane.openPane(bell);
 }

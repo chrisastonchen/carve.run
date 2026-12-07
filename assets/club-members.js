@@ -6,7 +6,7 @@
 // Members themselves see the club in the app's Club tab, not here.
 
 import { $, armReset, el, inviteSend, rpc, WORDS } from "/assets/club-api.js?v=155cf57240";
-import { inviteWords } from "/assets/club-organizers.js?v=6865e71c8c";
+import { inviteWords } from "/assets/club-organizers.js?v=b7e597609c";
 
 /// How many names show before Show all.
 const SHOWN = 8;

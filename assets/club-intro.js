@@ -4,8 +4,8 @@
 // place; a club's first drive is free, no card (0156; Product's lines). The clips play only while on screen, muted and
 // inline; the posters alone for reduced motion or Save-Data.
 
-import { BY_TIER } from "/assets/plans.js?v=eef8e362d6";
-import { FREE_DRIVE_WORDS, priceText } from "/assets/club-words.js?v=cb0b9e8cf0";
+import { BY_TIER } from "/assets/plans.js?v=b09e29c7f1";
+import { FREE_DRIVE_WORDS, priceText } from "/assets/club-words.js?v=faa9a64a58";
 
 const $ = (id) => document.getElementById(id);
 

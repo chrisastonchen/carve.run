@@ -7,5 +7,5 @@ await takeHandoff();
 
 if (new URLSearchParams(location.search).has("paid")) document.getElementById("cp-status").textContent = "Finishing your payment…";
 
-if (CLUB_V2) import("/assets/club-home.js?v=060279b7a2");
-else import("/assets/club-org.js?v=eb1fe6be51");
+if (CLUB_V2) import("/assets/club-home.js?v=70a88e7324");
+else import("/assets/club-org.js?v=55ebd25b08");

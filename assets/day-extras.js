@@ -11,8 +11,8 @@ import {
   alertRows, catalogRoads, catalogRows, clock, daysAhead, degrees, forecastChanges, fractionOf, hazardRows, hourlyRows,
   label, nearest, ordered, shows, stretches, units, zonedInstant,
 } from "/assets/day-words.js?v=fa3c08a5f0";
-import { dayHeadline } from "/assets/club-words.js?v=cb0b9e8cf0";
-import { applyLook } from "/assets/club-look.js?v=410a150516";
+import { dayHeadline } from "/assets/club-words.js?v=faa9a64a58";
+import { applyLook } from "/assets/club-look.js?v=deaa5677d5";
 import { dayLabel as dateChip, drivePath, routePage } from "/assets/drive-words.js?v=449171fdf9";
 import { ALBUM_UI, ROUTE_APEX_UI } from "/plan/club-flags.js?v=6";
 
@@ -220,7 +220,7 @@ async function drawAlbum() {
   sec.append(head, body, file);
   const links = scroll.querySelector(".rv-links");
   if (links) links.before(sec); else scroll.append(sec);
-  const { renderAlbum } = await import("/assets/drive-album.js?v=138e26112c");
+  const { renderAlbum } = await import("/assets/drive-album.js?v=a1c3f2f213");
   // Read only for the club (0160): a non-member's not_found leaves no section.
   let read = false;
   await renderAlbum({ box: body, add, file, where: { token }, onState: (album) => { read = true; drawAbout(album); } });
@@ -255,7 +255,7 @@ async function start() {
     // No join step here (Chris, 11/30): the drive page's cover, once per
     // drive, is the only join prompt; Open route comes from there.
     // Apex on this route, free from the club (board A1), when it's switched on.
-    if (ROUTE_APEX_UI) import("/assets/apex-card.js?v=a43e09e78f").then((m) => m.drawApexCard(token, drive.time_zone)).catch(() => {});
+    if (ROUTE_APEX_UI) import("/assets/apex-card.js?v=8ba5597219").then((m) => m.drawApexCard(token, drive.time_zone)).catch(() => {});
   }
   const zone = drive.time_zone || "UTC";
   const ahead = daysAhead(drive.day_date, zone);

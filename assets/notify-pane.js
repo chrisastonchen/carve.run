@@ -15,7 +15,7 @@
 
 import { SUPABASE_KEY, SUPABASE_URL, SESSION_KEY, accessToken } from "/assets/carve-session.js?v=9c9566882f";
 import { inviteRefusalText, itemWords, joinedText, whenText } from "/assets/notification-words.js?v=59fdc7be04";
-import { PLANS } from "/assets/plans.js?v=eef8e362d6";
+import { PLANS } from "/assets/plans.js?v=b09e29c7f1";
 
 const PAGE = 30;
 const CLOSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';

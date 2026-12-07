@@ -11,7 +11,7 @@
 // all of a short list, the ones in view of a long one; a dot at each start
 // stands in until then.
 
-import "/assets/site-bar.js?v=25efd00268";
+import "/assets/site-bar.js?v=9c098e1d72";
 import { $, el, myOrgs, rpc, select, signedIn } from "/assets/club-api.js?v=155cf57240";
 import { boxOf, foldCopies, matching, partOf, pictureOf, routeLine, savedGroups, thinLine } from "/assets/saved-words.js?v=5184469614";
 import { drivePath } from "/assets/drive-words.js?v=449171fdf9";

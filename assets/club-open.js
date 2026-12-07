@@ -13,7 +13,7 @@
 
 import { SUPABASE_KEY, SUPABASE_URL } from "/assets/carve-session.js?v=9c9566882f";
 import { myOrgs, rpc, signedIn } from "/assets/club-api.js?v=155cf57240";
-import { dayText, timeText } from "/assets/club-words.js?v=cb0b9e8cf0";
+import { dayText, timeText } from "/assets/club-words.js?v=faa9a64a58";
 
 const segments = location.pathname.split("/").filter(Boolean);
 const params = new URLSearchParams(location.search);

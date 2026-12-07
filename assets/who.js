@@ -8,7 +8,7 @@
 // sign-out or another account clears it.
 import { SESSION_KEY, SUPABASE_KEY, SUPABASE_URL, accessToken, store } from "/assets/carve-session.js?v=9c9566882f";
 import { clubsOf, memberClubsOf, setupOf, stateOf } from "/assets/who-words.js?v=898f216c89";
-import { PLANS } from "/assets/plans.js?v=eef8e362d6";
+import { PLANS } from "/assets/plans.js?v=b09e29c7f1";
 
 const KEPT = "carve.who";
 const KEEP_MS = 10 * 60_000;

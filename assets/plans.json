@@ -1,5 +1,5 @@
 {
-  "about": "Carve's plans, in one place (club sprint item 5). scripts/pricing/build_plans.py writes, from this, the pricing page's organizer card, plan lines and Individual's prices, and web/assets/plans.js?v=a1e99a533b; the server's plan_limits holds the same organizers (a test checks they match); Stripe's prices are set by the lookup keys carve_<plan>_<interval> (docs/Stripe-Setup.md on club-stripe). Three plans (Chris, 11/10 afternoon: one plan for organizers): for drivers, Free and Individual (the store Apex); for organizers, Club, $499 a year, with multi-day drives, pre-drives, smart planning for every organizer and 5 organizers, and no driver cap shown. Club: a club's first drive is free, with no card (one drive of up to 4 days, whose first day is within 180 days of when it's made; Free-First-Drive-2026-11-30.md); its second drive needs Club, charged that day, with no trial (firstDriveFree). Club has no trialDays (Chris, 12/01: no club trial anywhere on the site); clubs already in one read their own end date from the server (trial_ends_at). Group is gone: an org still on the old 'group' tier reads as Club (oldTiers). Custom quotes (more than 5 organizers, invoicing, event help) are by contact. drivers: 0, no club drives; null, no driver cap shown.",
+  "about": "Carve's plans, in one place (club sprint item 5). scripts/pricing/build_plans.py writes, from this, the pricing page's organizer card, plan lines and Individual's prices, and web/assets/plans.js?v=a1e99a533b; the server's plan_limits holds the same organizers (a test checks they match); Stripe's prices are set by the lookup keys carve_<plan>_<interval> (docs/Stripe-Setup.md on club-stripe). Three plans (Chris, 11/10 afternoon: one plan for organizers): for drivers, Free and Individual (the store Apex); for organizers, Club, $499 a year, with multi-day drives, pre-drives, smart planning for every organizer and 10 organizers, and no driver cap shown. Club: a club's first drive is free, with no card (one drive of up to 4 days, whose first day is within 180 days of when it's made; Free-First-Drive-2026-11-30.md); its second drive needs Club, charged that day, with no trial (firstDriveFree). Club has no trialDays (Chris, 12/01: no club trial anywhere on the site); clubs already in one read their own end date from the server (trial_ends_at). Group is gone: an org still on the old 'group' tier reads as Club (oldTiers). Custom quotes (more than 10 organizers, invoicing, event help) are by contact. drivers: 0, no club drives; null, no driver cap shown.",
   "contact": "chris@carve.run",
   "plans": [
     {
@@ -30,7 +30,7 @@
       "for": "organizers",
       "tagline": "For car clubs and chapters",
       "drivers": null,
-      "organizers": 5,
+      "organizers": 10,
       "year": "499",
       "firstDriveFree": true,
       "oldTiers": [

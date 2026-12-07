@@ -754,7 +754,7 @@ export const UPGRADE_WORDS = {
     "Pre-drives with your crew",
     "Offline routing, free for your drivers",
     "Run groups and photo albums",
-    "Up to 5 co-organizers",
+    "Up to 10 co-organizers",
   ],
   go: "Upgrade",
   /// An organizer who isn't the owner, in Upgrade's place (Chris 12/01, via Product).

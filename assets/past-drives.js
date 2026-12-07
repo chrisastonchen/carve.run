@@ -18,7 +18,7 @@ import { heartButton, wireHearts } from "/assets/hearts.js?v=483a176e86";
 import { shareSheet } from "/assets/share-unit.js?v=650f92a055";
 import { drivePath, routePage } from "/assets/drive-words.js?v=449171fdf9";
 import { signAlbum } from "/assets/photo-upload.js?v=5235892381";
-import { monthYear, pastItems, statsLine, totals } from "/assets/club-words.js?v=cb0b9e8cf0";
+import { monthYear, pastItems, statsLine, totals } from "/assets/club-words.js?v=faa9a64a58";
 
 const TOKEN = /^[A-Za-z0-9]{10}$/;
 const SHARE_PATH = "M12 3v12M7.5 7.5 12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7";

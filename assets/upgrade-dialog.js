@@ -8,8 +8,8 @@
 
 import { el } from "/assets/club-api.js?v=155cf57240";
 import { count } from "/assets/site-events.js?v=a350325606";
-import { BY_TIER } from "/assets/plans.js?v=eef8e362d6";
-import { UPGRADE_WORDS, priceText } from "/assets/club-words.js?v=cb0b9e8cf0";
+import { BY_TIER } from "/assets/plans.js?v=b09e29c7f1";
+import { UPGRADE_WORDS, priceText } from "/assets/club-words.js?v=faa9a64a58";
 
 const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 

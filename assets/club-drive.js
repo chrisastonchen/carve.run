@@ -18,18 +18,18 @@
 import { showTips } from "/plan/tour.js?v=5";
 import { routeCopy, newShareToken } from "/plan/route-wire.js?v=9";
 import { $, el, insert, myOrgs, rpc, select, sessionUserId, signedIn } from "/assets/club-api.js?v=155cf57240";
-import { payClub } from "/assets/club-pay.js?v=4a9269ee22";
-import { applyLook, coverOf, coverYOf, logoInto } from "/assets/club-look.js?v=410a150516";
-import { renderAlbum } from "/assets/drive-album.js?v=138e26112c";
+import { payClub } from "/assets/club-pay.js?v=3302ff4e98";
+import { applyLook, coverOf, coverYOf, logoInto } from "/assets/club-look.js?v=deaa5677d5";
+import { renderAlbum } from "/assets/drive-album.js?v=a1c3f2f213";
 import { ALBUM_UI } from "/plan/club-flags.js?v=6";
 import { uploadPhoto } from "/assets/photo-upload.js?v=5235892381";
-import { BY_TIER } from "/assets/plans.js?v=eef8e362d6";
+import { BY_TIER } from "/assets/plans.js?v=b09e29c7f1";
 import { dayCardFacts, dayLabel as dateChip, dayShareLabel, firstDay, routeLink, routeLinkText, routePage, shareApexLine } from "/assets/drive-words.js?v=449171fdf9";
 import { confirmDelete, confirmRemove } from "/assets/drive-delete.js?v=d7206792e6";
 import { timeSelects } from "/assets/club-time.js?v=02f4200f94";
-import { openImport, renderBoard } from "/assets/run-groups.js?v=9c9a8c2981";
+import { openImport, renderBoard } from "/assets/run-groups.js?v=afe7c6a225";
 import { MOST_GROUPS, REFUSAL, boardLine, groupsDown, groupsText, groupsUp } from "/assets/run-groups-words.js?v=97350e9980";
-import { FREE_DRIVE, FREE_DRIVE_WORDS, priceText, DEFAULT_MEET, TIME_MISSING, addDays, apexWindow, datesText, dayWhenProblem, inDays, zoneNow, leaveAfter, libraryParts, libraryRows, meetLeave, prerunDefault, dayText, blankPattern, formProblemAt, statusChip, timeText, updatedAgo, clubTitle, lookSrc, keepNotesLine } from "/assets/club-words.js?v=cb0b9e8cf0";
+import { FREE_DRIVE, FREE_DRIVE_WORDS, priceText, DEFAULT_MEET, TIME_MISSING, addDays, apexWindow, datesText, dayWhenProblem, inDays, zoneNow, leaveAfter, libraryParts, libraryRows, meetLeave, prerunDefault, dayText, blankPattern, formProblemAt, statusChip, timeText, updatedAgo, clubTitle, lookSrc, keepNotesLine } from "/assets/club-words.js?v=faa9a64a58";
 
 const q = new URLSearchParams(location.search);
 const status = (text) => { $("cp-status").textContent = text || ""; $("cp-status").hidden = !text; };

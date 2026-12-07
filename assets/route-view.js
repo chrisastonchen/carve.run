@@ -11,7 +11,7 @@
 import { markerLabels, turnKind, formatDistance, formatDuration, usesMiles } from "/plan/route-wire.js";
 import { nameSuffixes } from "/assets/route-names.js?v=8e0cea2231";
 import { climbText, driveTime } from "/assets/time-words.js?v=051422b3e1";
-import { session, signedIn } from "/assets/site-bar.js?v=25efd00268";
+import { session, signedIn } from "/assets/site-bar.js?v=9c098e1d72";
 import { drawRoadNames, stretches } from "/assets/road-names.js?v=45fdbd4cb0";
 import { initLayers } from "/plan/layers.js?v=2";
 

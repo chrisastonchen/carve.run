@@ -7,8 +7,8 @@
 
 import { $, armReset, el, myOrgs, rpc, signedIn } from "/assets/club-api.js?v=155cf57240";
 import { showTips } from "/plan/tour.js?v=5";
-import { dayText } from "/assets/club-words.js?v=cb0b9e8cf0";
-import { applyLook } from "/assets/club-look.js?v=410a150516";
+import { dayText } from "/assets/club-words.js?v=faa9a64a58";
+import { applyLook } from "/assets/club-look.js?v=deaa5677d5";
 import { dayReviews, daySpots, dayTabs, notesAsSpots, groupLabel, groupPins } from "/assets/club-report-words.js?v=2e45d3bfb6";
 import { decodeLine } from "/assets/day-words.js?v=fa3c08a5f0";
 

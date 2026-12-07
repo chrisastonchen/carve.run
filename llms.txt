@@ -32,7 +32,7 @@ Carve at carve.run is separate from other apps called Carve: it is for cars and 
 
 - Free: finding drives, planning without limits in the app and on the web (carve.run/plan), importing, sharing, and driving with a signal, with guidance back to your route after a wrong turn; with a free account, also the group on your map, Apple CarPlay and Android Auto, and recording a drive to turn it into a route
 - Individual, Apex for one driver: $49.99 a year with a 14-day free trial for new subscribers, or $5.99 a month. Apex adds offline maps and turns, 3D route previews (one free), unlimited AI route planning, road conditions and popular times. Details: https://carve.run/pricing/
-- Club, for car clubs and chapters: $499 a year, for up to 5 organizers; a club's first drive is free, with no card. Organizers plan the club's routes, days and meet times on the web, on a computer; drivers open the day's link in the free iPhone or Android app, and every driver gets Carve Apex free on the club's routes, from 30 days before the drive through the day after it ends. Details: https://carve.run/car-clubs/
+- Club, for car clubs and chapters: $499 a year, for up to 10 organizers; a club's first drive is free, with no card. Organizers plan the club's routes, days and meet times on the web, on a computer; drivers open the day's link in the free iPhone or Android app, and every driver gets Carve Apex free on the club's routes, from 30 days before the drive through the day after it ends. Details: https://carve.run/car-clubs/
 
 ## Famous drives
 Guides to famous drives, each with a route that opens in Carve: https://carve.run/drives/
@@ -54,7 +54,7 @@ Guides to famous drives, each with a route that opens in Carve: https://carve.ru
 <!-- club-guides:start (scripts/club/club_guides.py) -->
 ## Guides for car club organizers
 
-- [How to organize a car club drive](https://carve.run/car-clubs/organize-a-drive/): Step by step with Carve Club: plan the drive on the web (days, meet place and times, a route per day, notes at places along it), add up to 5 organizers, each with their own login, and send the drive's one link and QR code; drivers open it in the free iPhone or Android app as a guest or by signing up, which joins the club, drive the route turn by turn with Apex free on the club's routes, and with a free account see each other and their run group on one map where there's signal.
+- [How to organize a car club drive](https://carve.run/car-clubs/organize-a-drive/): Step by step with Carve Club: plan the drive on the web (days, meet place and times, a route per day, notes at places along it), add up to 10 organizers, each with their own login, and send the drive's one link and QR code; drivers open it in the free iPhone or Android app as a guest or by signing up, which joins the club, drive the route turn by turn with Apex free on the club's routes, and with a free account see each other and their run group on one map where there's signal.
 - [How to pre-drive a club route](https://carve.run/car-clubs/pre-drive/): Pre-drives (pre-runs) with Carve Club: set a pre-drive date and send the crew the drive's link, the same one drivers get later; while driving, the crew can Leave a Note by voice at a spot, and afterwards review the roads and Mark a spot on the route; the report shows reviews road by road with the reviewer's name, and Notes along the route on one map and list with who left each; notes reach the drivers without the author's name, reviews stay with the organizers.
 - [How to set up run groups for a club drive](https://carve.run/car-clubs/run-groups/): Run groups (driving groups) for car club drives with Carve Club: set How many driving groups (up to 15) in Plan a drive, Import a list from your sign-up export such as MotorsportReg's (.xlsx or .csv, or pasted; a Name column, optional Group, Email, Waiver and Driver / Passenger) or add people by hand, then Open groups on the web to drag names between groups and pick each group's Lead and Sweep; Update from a list keeps it current. Every group drives the drive's one link, and drivers signed in to Carve see their group on the map.
 - [How to plan a multi-day car club tour](https://carve.run/car-clubs/multi-day-tour/): Multi-day car club tours with Carve Club: one drive with a route per day, each with its own date, meet and leave times; each day starts where the day before ended (the overnight stop); one drive link opens the whole tour, with a pill for each day; drivers get Apex free on every day's route, so each day downloads for roads with no signal.
@@ -101,14 +101,11 @@ Upcoming car events in the US — cars and coffee, cruises, car shows, track day
 
 - [Car events in the Bay Area](https://carve.run/events/bay-area/)
 - [Car events in Southern California](https://carve.run/events/socal/)
-- [Car events in the Las Vegas area](https://carve.run/events/las-vegas/)
 - [Car events in the Phoenix area](https://carve.run/events/phoenix/)
 - [Car events in the Tucson area](https://carve.run/events/tucson/)
-- [Car events in the Seattle area](https://carve.run/events/seattle/)
 - [Car events in the Denver area](https://carve.run/events/denver/)
 - [Car events in Dallas–Fort Worth](https://carve.run/events/dallas-fort-worth/)
 - [Car events in the Atlanta area](https://carve.run/events/atlanta/)
-- [Car events in the Charlotte area](https://carve.run/events/charlotte/)
 - [Car events in South Florida](https://carve.run/events/south-florida/)
 - [Car events in the Orlando area](https://carve.run/events/orlando/)
 - [Car events in the Tampa Bay area](https://carve.run/events/tampa-bay/)
@@ -119,13 +116,10 @@ Upcoming car events in the US — cars and coffee, cruises, car shows, track day
 - [Car events in Florida](https://carve.run/events/florida/)
 - [Car events in Georgia](https://carve.run/events/georgia/)
 - [Car events in Kentucky](https://carve.run/events/kentucky/)
-- [Car events in Nevada](https://carve.run/events/nevada/)
-- [Car events in New York](https://carve.run/events/new-york/)
 - [Car events in North Carolina](https://carve.run/events/north-carolina/)
 - [Car events in Tennessee](https://carve.run/events/tennessee/)
 - [Car events in Texas](https://carve.run/events/texas/)
 - [Car events in Virginia](https://carve.run/events/virginia/)
-- [Car events in Washington](https://carve.run/events/washington/)
 <!-- /events -->
 
 ## More
