@@ -12,6 +12,7 @@
 // the default: the dialog itself takes the focus, so Enter does nothing.
 // Signed out, Join signs in (or up) and comes back here, then joins.
 
+import { forgetWho } from "/assets/who.js?v=103bd0a855";
 import { SUPABASE_KEY, SUPABASE_URL, accessToken } from "/assets/carve-session.js?v=9c9566882f";
 import { ensureProfile } from "/assets/club-api.js?v=155cf57240";
 import { count } from "/assets/site-events.js?v=a350325606";
@@ -58,6 +59,7 @@ export async function joinOrSignIn(token) {
     const { data, signedIn } = await call("club_join", { p_token: token });
     if (!signedIn) throw Object.assign(new Error("sign_in"), { code: "sign_in" });
     count("Club Joined", { via: "club_page" });
+    forgetWho(); // the bar's My Clubs ▾ with it (Chris 12/08)
     return data;
   } catch (failure) {
     if (failure.code !== "sign_in" && !/JWT|permission denied/i.test(failure.message || "")) throw failure;
@@ -230,6 +232,7 @@ async function doJoin(ui, step, token, onJoined = null) {
     const { data, signedIn } = await call("club_join", { p_token: token });
     if (!signedIn) throw Object.assign(new Error("sign_in"), { code: "sign_in" });
     count("Club Joined", { via: "drive_page" });
+    forgetWho(); // the bar's My Clubs ▾ with it (Chris 12/08)
     if (onJoined) return onJoined();
     joined(ui, data?.club || step.club);
   } catch (failure) {

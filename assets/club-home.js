@@ -1020,6 +1020,7 @@ function wireClubMore() {
     menu(false);
     if (await confirmLeave(clubTitle(org).name, () => rpc("club_leave", { p_org_id: org.id }), { organizer: true })) {
       count("Club Left", { role: "organizer" });
+      forgetWho(); // the bar's My Clubs ▾ without it (Chris 12/08: it stayed after leaving)
       location.replace("/club/");
     }
   });

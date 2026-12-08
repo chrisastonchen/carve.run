@@ -16,8 +16,9 @@ import "/assets/site-bar.js?v=9c098e1d72";
 import { $, el, linkRpc, rpc, signedIn } from "/assets/club-api.js?v=155cf57240";
 import { applyLook, coverOf, coverYOf, logoInto } from "/assets/club-look.js?v=deaa5677d5";
 import { renderPast } from "/assets/past-drives.js?v=0364da1e0a";
+import { forgetWho } from "/assets/who.js?v=103bd0a855";
 import { confirmLeave } from "/assets/drive-delete.js?v=d7206792e6";
-import { JOIN_WORDS, joinOrSignIn, takePendingJoin } from "/assets/join-step.js?v=2a4edca5f8";
+import { JOIN_WORDS, joinOrSignIn, takePendingJoin } from "/assets/join-step.js?v=30dd5d7469";
 import { CLUB_WORDS, clubShare, drivePath } from "/assets/drive-words.js?v=449171fdf9";
 import { shareSheet } from "/assets/share-unit.js?v=650f92a055";
 import { count } from "/assets/site-events.js?v=a350325606";
@@ -150,6 +151,7 @@ function wire() {
     menu(false);
     if (await confirmLeave(shortName(), () => rpc("club_leave", { p_org_id: view.org_id }))) {
       count("Club Left", { role: "member" });
+      forgetWho(); // the bar's My Clubs ▾ without it (Chris 12/08: it stayed after leaving)
       view = await load().catch(() => view);
       render();
     }

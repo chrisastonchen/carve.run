@@ -23,7 +23,7 @@ import { renderAlbum } from "/assets/drive-album.js?v=a1c3f2f213";
 import { confirmDelete } from "/assets/drive-delete.js?v=d7206792e6";
 import { WORDS, clockText, dayCardFacts, dayLabel, datesLine, dayShareLabel, drivePath, firstDay, routeLink, routePage, shareApexLine } from "/assets/drive-words.js?v=449171fdf9";
 import { showTips } from "/plan/tour.js?v=5";
-import { JOIN_WORDS, coverStep, joinOrSignIn, joinWaiting } from "/assets/join-step.js?v=2a4edca5f8";
+import { JOIN_WORDS, coverStep, joinOrSignIn, joinWaiting } from "/assets/join-step.js?v=30dd5d7469";
 import { shareSheet, shareUnit } from "/assets/share-unit.js?v=650f92a055";
 
 const params = new URLSearchParams(location.search);
