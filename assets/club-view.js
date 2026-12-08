@@ -11,6 +11,8 @@
 //   - a member: the same with upcoming drives to their pages; ··· Share
 //     club and Leave <club> (not the last organizer's).
 //   - an organizer: their own Club home (/club/?org=).
+// Leaving or joining clears the tab's kept answer (forgetWho), so the bar's
+// My Clubs ▾ is right at once (Chris 12/08).
 
 import "/assets/site-bar.js?v=9c098e1d72";
 import { $, el, linkRpc, rpc, signedIn } from "/assets/club-api.js?v=155cf57240";
