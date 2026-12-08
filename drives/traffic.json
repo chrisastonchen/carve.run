@@ -28,10 +28,6 @@
    "coverage": 0.55,
    "since": "2026-12-06"
   },
-  "brandon-gap": {
-   "coverage": 0.45,
-   "since": "2026-12-01"
-  },
   "cascade-lakes-highway": {
    "coverage": 0.46,
    "since": "2026-11-30"
@@ -49,12 +45,12 @@
    "since": "2026-10-31"
   },
   "decker-canyon-road": {
-   "coverage": 0.31,
+   "coverage": 0.06,
    "since": "2026-12-02"
   },
-  "duffey-lake-road": {
-   "coverage": 0.53,
-   "since": "2026-12-05"
+  "delaware-river-road-new-hope-easton": {
+   "coverage": 0.55,
+   "since": "2026-12-07"
   },
   "ebbetts-pass": {
    "coverage": 0.36,
@@ -88,9 +84,17 @@
    "coverage": 0.27,
    "since": "2026-11-01"
   },
+  "highway-1-finland-ely": {
+   "coverage": 0.42,
+   "since": "2026-12-07"
+  },
   "highway-120-east": {
    "coverage": 0.17,
    "since": "2026-11-14"
+  },
+  "highway-14-columbia-gorge": {
+   "coverage": 0.68,
+   "since": "2026-12-07"
   },
   "highway-260-ohio": {
    "coverage": 0.39,
@@ -132,6 +136,10 @@
    "coverage": 0.6,
    "since": "2026-11-06"
   },
+  "lookout-mountain-parkway-mentone": {
+   "coverage": 0.53,
+   "since": "2026-12-07"
+  },
   "macquarie-pass": {
    "coverage": 0.15,
    "since": "2026-12-06"
@@ -139,6 +147,10 @@
   "mckenzie-pass": {
    "coverage": 0.01,
    "since": "2026-11-01"
+  },
+  "md-36-georges-creek": {
+   "coverage": 0.66,
+   "since": "2026-12-07"
   },
   "monitor-pass": {
    "coverage": 0.03,
@@ -212,6 +224,10 @@
    "coverage": 0.69,
    "since": "2026-11-13"
   },
+  "stevens-canyon-road": {
+   "coverage": 0.2,
+   "since": "2026-12-07"
+  },
   "storm-king-highway": {
    "coverage": 0.57,
    "since": "2026-10-24"
@@ -230,5 +246,5 @@
   }
  },
  "format": 1,
- "updated": "2026-12-07T14:09:36Z"
+ "updated": "2026-12-08T14:08:22Z"
 }
