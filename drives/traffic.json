@@ -100,9 +100,9 @@
    "coverage": 0.39,
    "since": "2026-12-05"
   },
-  "highway-58-carrizo-plain": {
-   "coverage": 0.03,
-   "since": "2026-12-02"
+  "highways-133-60-muscoda-prairie-du-chien": {
+   "coverage": 0.37,
+   "since": "2026-12-08"
   },
   "highwood-pass": {
    "coverage": 0.0,
@@ -119,6 +119,10 @@
   "kings-canyon-scenic-byway": {
    "coverage": 0.19,
    "since": "2026-11-14"
+  },
+  "klondike-highway-white-pass": {
+   "coverage": 0.48,
+   "since": "2026-12-08"
   },
   "lake-hughes-road": {
    "coverage": 0.51,
@@ -147,10 +151,6 @@
   "mckenzie-pass": {
    "coverage": 0.01,
    "since": "2026-11-01"
-  },
-  "md-36-georges-creek": {
-   "coverage": 0.66,
-   "since": "2026-12-07"
   },
   "monitor-pass": {
    "coverage": 0.03,
@@ -246,5 +246,5 @@
   }
  },
  "format": 1,
- "updated": "2026-12-08T14:08:22Z"
+ "updated": "2026-12-09T14:08:41Z"
 }
