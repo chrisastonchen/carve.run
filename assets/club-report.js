@@ -5,7 +5,7 @@
 // pins in the club's color, and the list); no stop times (0193, Chris 12/02). Organizers only: the
 // server refuses anyone else (not_organizer).
 
-import { $, armReset, el, myOrgs, rpc, signedIn } from "/assets/club-api.js?v=155cf57240";
+import { $, armReset, el, myOrgs, rpc, signedIn } from "/assets/club-api.js?v=ed05725443";
 import { showTips } from "/plan/tour.js?v=5";
 import { dayText } from "/assets/club-words.js?v=faa9a64a58";
 import { applyLook } from "/assets/club-look.js?v=deaa5677d5";

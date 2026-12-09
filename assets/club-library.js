@@ -4,8 +4,8 @@
 // removed (asked twice). + Add Past Routes opens the planner on Import
 // (/plan/?library=<club>), which adds it here.
 
-import { $, armReset, rpc, WORDS } from "/assets/club-api.js?v=155cf57240";
-import { renderPast } from "/assets/past-drives.js?v=0364da1e0a";
+import { $, armReset, rpc, WORDS } from "/assets/club-api.js?v=ed05725443";
+import { renderPast } from "/assets/past-drives.js?v=eb38a53ed7";
 
 /// Club home's Past Drives (Chris via DevOps, 12/01; past-drives.js): the
 /// club's past drives and its library's routes on no drive, as cards.

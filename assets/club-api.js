@@ -2,7 +2,7 @@
 // org-billing as the signed-in organizer, with failures said plainly.
 // club-org.js (v1, behind CLUB_V2) keeps its own copy.
 
-import { SUPABASE_KEY, SUPABASE_URL, SESSION_KEY, accessToken } from "/assets/carve-session.js?v=9c9566882f";
+import { SUPABASE_KEY, SUPABASE_URL, SESSION_KEY, accessToken } from "/assets/carve-session.js?v=9a2cb34985";
 
 export class Failure extends Error {}
 
@@ -101,7 +101,7 @@ export async function signedIn() {
 
 /// The signed-in account's email, from the stored session.
 export function sessionEmail() {
-  try { return JSON.parse(localStorage.getItem(SESSION_KEY) || "{}")?.user?.email || ""; } catch { return ""; }
+  try { const e = JSON.parse(localStorage.getItem(SESSION_KEY) || "{}")?.user?.email || ""; return /\.invalid$/i.test(e.trim()) ? "" : e; } catch { return ""; }
 }
 
 /// The signed-in account's id, from the stored session.

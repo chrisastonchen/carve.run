@@ -5,7 +5,7 @@
 // opens /club/.
 
 import { showIntro } from "/assets/club-intro.js?v=b2ef2505af";
-import { signedIn } from "/assets/club-api.js?v=155cf57240";
+import { signedIn } from "/assets/club-api.js?v=ed05725443";
 
 const START = "/club/?start=1";
 

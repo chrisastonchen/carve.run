@@ -8,7 +8,7 @@
 // Apex, no account needed, no cap shown). Signed in only; every change is
 // a tap.
 
-import { SUPABASE_KEY, SUPABASE_URL, SESSION_KEY, accessToken } from "/assets/carve-session.js?v=9c9566882f";
+import { SUPABASE_KEY, SUPABASE_URL, SESSION_KEY, accessToken, realEmail } from "/assets/carve-session.js?v=9a2cb34985";
 // The plans' names, limits and prices come from one place, plans.json
 // (scripts/pricing/build_plans.py writes plans.js from it).
 import { CONTACT, PLANS } from "/assets/plans.js?v=b09e29c7f1";
@@ -157,7 +157,7 @@ async function loadOrgs(prefer) {
   $("o-register").hidden = !!org;
   $("o-org").hidden = !org;
   if (!org) {
-    if (!$("o-contact").value) $("o-contact").value = JSON.parse(localStorage.getItem(SESSION_KEY) || "{}")?.user?.email || "";
+    if (!$("o-contact").value) $("o-contact").value = realEmail(JSON.parse(localStorage.getItem(SESSION_KEY) || "{}")?.user?.email) || "";
     return;
   }
   members = null;

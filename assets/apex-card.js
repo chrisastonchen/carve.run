@@ -4,7 +4,7 @@
 // apex-words.js's. Nothing to claim: the app reads the same route_apex.
 // route_apex is POST only (the first call in the lead window starts it).
 
-import { SUPABASE_KEY, SUPABASE_URL } from "/assets/carve-session.js?v=9c9566882f";
+import { SUPABASE_KEY, SUPABASE_URL } from "/assets/carve-session.js?v=9a2cb34985";
 import { apexCard } from "/assets/apex-words.js?v=dc3ff3eb05";
 import { BY_TIER } from "/assets/plans.js?v=b09e29c7f1";
 import { priceText } from "/assets/club-words.js?v=faa9a64a58";

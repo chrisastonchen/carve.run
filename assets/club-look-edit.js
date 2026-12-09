@@ -4,10 +4,10 @@
 // for none: the first letter on the pages, Carve's coast, Carve green); `extra` the
 // list's suggestions ({ logo_url, color }) and, in Customize, the club's
 // own route photos. Uploads go through screen-photo (photo-upload.js).
-import { el, sessionUserId } from "/assets/club-api.js?v=155cf57240";
+import { el, sessionUserId } from "/assets/club-api.js?v=ed05725443";
 import { CARVE_GREEN, DEFAULT_COVER, STOCK_COVERS, SWATCHES, clubTitle, lookColors, lookSrc } from "/assets/club-words.js?v=faa9a64a58";
 import { coverYOf, logoInto } from "/assets/club-look.js?v=deaa5677d5";
-import { uploadPhoto } from "/assets/photo-upload.js?v=5235892381";
+import { uploadPhoto } from "/assets/photo-upload.js?v=5d342e561b";
 
 /// A file asked for, uploaded and checked: → its URL, or null when they
 /// changed their mind. `say` shows progress and failures; `busy(on)` is

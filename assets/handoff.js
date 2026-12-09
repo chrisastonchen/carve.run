@@ -8,7 +8,7 @@
 // account: nothing to do. As another: ask first, never switch silently.
 // Any failure: the page as it is, the usual sign-in, no detail.
 
-import { SESSION_KEY, SUPABASE_KEY, SUPABASE_URL, store } from "/assets/carve-session.js?v=9c9566882f";
+import { realEmail, SESSION_KEY, SUPABASE_KEY, SUPABASE_URL, store } from "/assets/carve-session.js?v=9a2cb34985";
 import { count } from "/assets/site-events.js?v=a350325606";
 
 export const HANDOFF_WORDS = {
@@ -38,7 +38,7 @@ export async function takeHandoff() {
     const now = store.get(SESSION_KEY);
     const current = now?.refresh_token ? String(now.user?.id || "").toLowerCase() : "";
     if (current && current === String(userId).toLowerCase()) return ended("same", true);
-    if (current && !(await askSwitch(now.user?.email))) return ended("kept", false);
+    if (current && !(await askSwitch(realEmail(now.user?.email)))) return ended("kept", false);
     const verified = await post("/auth/v1/verify", { type: "magiclink", token_hash: tokenHash });
     if (!verified.ok) return ended("failed", false);
     const data = await verified.json();
@@ -47,7 +47,7 @@ export async function takeHandoff() {
       access_token: data.access_token,
       refresh_token: data.refresh_token,
       expires_at: data.expires_at || Math.floor(Date.now() / 1000) + (data.expires_in || 3600),
-      user: { id: data.user?.id, email: data.user?.email },
+      user: { id: data.user?.id, email: realEmail(data.user?.email) },
     });
     try { localStorage.removeItem("carve.who.hint"); } catch {}
     window.dispatchEvent(new Event("carve:session"));

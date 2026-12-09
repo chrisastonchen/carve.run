@@ -11,8 +11,8 @@
 // pitch comes out again (share_page.js draws it for everyone and holds it
 // hidden, html.club-wait, while a signed-in visitor is checked).
 
-import { SUPABASE_KEY, SUPABASE_URL } from "/assets/carve-session.js?v=9c9566882f";
-import { myOrgs, rpc, signedIn } from "/assets/club-api.js?v=155cf57240";
+import { SUPABASE_KEY, SUPABASE_URL } from "/assets/carve-session.js?v=9a2cb34985";
+import { myOrgs, rpc, signedIn } from "/assets/club-api.js?v=ed05725443";
 import { dayText, timeText } from "/assets/club-words.js?v=faa9a64a58";
 
 const segments = location.pathname.split("/").filter(Boolean);

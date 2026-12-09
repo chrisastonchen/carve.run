@@ -6,7 +6,7 @@
 // promo codes there) and Not now. Esc and ✕ close it, as Not now does. Not
 // for the free drive's own limits (4 days, 180 days): that line stays inline.
 
-import { el } from "/assets/club-api.js?v=155cf57240";
+import { el } from "/assets/club-api.js?v=ed05725443";
 import { count } from "/assets/site-events.js?v=a350325606";
 import { BY_TIER } from "/assets/plans.js?v=b09e29c7f1";
 import { UPGRADE_WORDS, priceText } from "/assets/club-words.js?v=faa9a64a58";

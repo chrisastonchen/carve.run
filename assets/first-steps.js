@@ -4,7 +4,7 @@
 // it, "Show me how" (the step's guide, or its tour again).
 //   step: { key, title, line, done, action, href?, onAct?, how?: { href } | { onClick } }
 
-import { el } from "/assets/club-api.js?v=155cf57240";
+import { el } from "/assets/club-api.js?v=ed05725443";
 
 export const SHOW_ME_HOW = "Show me how";
 

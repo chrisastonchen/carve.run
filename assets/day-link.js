@@ -5,7 +5,7 @@
 // rest (/r/?t=, an old link a crawler cached). Asked at once, beside the
 // page's own loads; day-extras.js reads the answer for its headline.
 
-import { SUPABASE_KEY, SUPABASE_URL } from "/assets/carve-session.js?v=9c9566882f";
+import { SUPABASE_KEY, SUPABASE_URL } from "/assets/carve-session.js?v=9a2cb34985";
 
 const segments = location.pathname.split("/").filter(Boolean);
 const params = new URLSearchParams(location.search);

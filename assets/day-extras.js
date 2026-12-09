@@ -6,7 +6,7 @@
 // shows. Plain route links (no club drive) get none of it.
 // The rules and words are day-words.js's, the apps'.
 
-import { SUPABASE_KEY, SUPABASE_URL, accessToken } from "/assets/carve-session.js?v=9c9566882f";
+import { SUPABASE_KEY, SUPABASE_URL, accessToken } from "/assets/carve-session.js?v=9a2cb34985";
 import {
   alertRows, catalogRoads, catalogRows, clock, daysAhead, degrees, forecastChanges, fractionOf, hazardRows, hourlyRows,
   label, nearest, ordered, shows, stretches, units, zonedInstant,
@@ -220,7 +220,7 @@ async function drawAlbum() {
   sec.append(head, body, file);
   const links = scroll.querySelector(".rv-links");
   if (links) links.before(sec); else scroll.append(sec);
-  const { renderAlbum } = await import("/assets/drive-album.js?v=a1c3f2f213");
+  const { renderAlbum } = await import("/assets/drive-album.js?v=66c0c5719e");
   // Read only for the club (0160): a non-member's not_found leaves no section.
   let read = false;
   await renderAlbum({ box: body, add, file, where: { token }, onState: (album) => { read = true; drawAbout(album); } });
@@ -255,7 +255,7 @@ async function start() {
     // No join step here (Chris, 11/30): the drive page's cover, once per
     // drive, is the only join prompt; Open route comes from there.
     // Apex on this route, free from the club (board A1), when it's switched on.
-    if (ROUTE_APEX_UI) import("/assets/apex-card.js?v=8ba5597219").then((m) => m.drawApexCard(token, drive.time_zone)).catch(() => {});
+    if (ROUTE_APEX_UI) import("/assets/apex-card.js?v=fda244e200").then((m) => m.drawApexCard(token, drive.time_zone)).catch(() => {});
   }
   const zone = drive.time_zone || "UTC";
   const ahead = daysAhead(drive.day_date, zone);

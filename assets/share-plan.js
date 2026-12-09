@@ -6,7 +6,7 @@
 // description and notes along the route cover it); its text stays in the
 // route, untouched.
 // plan_view: migration 0046.
-import { SUPABASE_KEY, SUPABASE_URL, accessToken } from "/assets/carve-session.js?v=9c9566882f";
+import { SUPABASE_KEY, SUPABASE_URL, accessToken } from "/assets/carve-session.js?v=9a2cb34985";
 
 const TOKEN_SHAPE = /^([A-Za-z0-9]{10}|[0-9a-fA-F]{32})$/;
 

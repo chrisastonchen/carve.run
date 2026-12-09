@@ -15,15 +15,15 @@
 // step's dialog. The day picked is in the address (?day=n). The drive's
 // tools (groups, pre-drive, the route picker) stay on /club/drive/?id=.
 
-import "/assets/site-bar.js?v=9c098e1d72";
-import { $, el, linkRpc, sessionUserId, signedIn } from "/assets/club-api.js?v=155cf57240";
+import "/assets/site-bar.js?v=f25516fa29";
+import { $, el, linkRpc, sessionUserId, signedIn } from "/assets/club-api.js?v=ed05725443";
 import { applyLook, coverOf, coverYOf, logoInto } from "/assets/club-look.js?v=deaa5677d5";
 import { apexWindow } from "/assets/club-words.js?v=faa9a64a58";
-import { renderAlbum } from "/assets/drive-album.js?v=a1c3f2f213";
-import { confirmDelete } from "/assets/drive-delete.js?v=d7206792e6";
+import { renderAlbum } from "/assets/drive-album.js?v=66c0c5719e";
+import { confirmDelete } from "/assets/drive-delete.js?v=18e64c0c07";
 import { WORDS, clockText, dayCardFacts, dayLabel, datesLine, dayShareLabel, drivePath, firstDay, routeLink, routePage, shareApexLine } from "/assets/drive-words.js?v=449171fdf9";
 import { showTips } from "/plan/tour.js?v=5";
-import { JOIN_WORDS, coverStep, joinOrSignIn, joinWaiting } from "/assets/join-step.js?v=30dd5d7469";
+import { JOIN_WORDS, coverStep, joinOrSignIn, joinWaiting } from "/assets/join-step.js?v=b07e892c2c";
 import { shareSheet, shareUnit } from "/assets/share-unit.js?v=650f92a055";
 
 const params = new URLSearchParams(location.search);

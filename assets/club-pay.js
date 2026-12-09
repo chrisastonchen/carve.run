@@ -3,13 +3,13 @@
 // line's "start Club"): the card step's terms and button (Legal 2a), from
 // org-billing's preview, following a promo code. Back leaves everything as
 // it was; paid, Stripe brings the page back with ?paid=1.
-import { billing } from "/assets/club-api.js?v=155cf57240";
+import { billing } from "/assets/club-api.js?v=ed05725443";
 import { UPGRADE_WORDS, clubPayButton, clubTerms } from "/assets/club-words.js?v=faa9a64a58";
 import { openCheckout } from "/assets/club-checkout.js?v=13a12b323e";
-import { forgetWho } from "/assets/who.js?v=103bd0a855";
+import { forgetWho } from "/assets/who.js?v=814f91f535";
 import { BY_TIER } from "/assets/plans.js?v=b09e29c7f1";
 import { count, from as eventsFrom } from "/assets/site-events.js?v=a350325606";
-import { SUPABASE_KEY, SUPABASE_URL } from "/assets/carve-session.js?v=9c9566882f";
+import { SUPABASE_KEY, SUPABASE_URL } from "/assets/carve-session.js?v=9a2cb34985";
 
 /// Chris's switch for the club checkout in the app (0188 app_flags, 12/01):
 /// opened from the app (?app=1, with its storefront country, &sf=XX; both kept

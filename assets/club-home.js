@@ -5,25 +5,25 @@
 // each Draft, Ready or Completed), its organizers and a link to Club
 // settings. No price here, and no member or driver lists.
 
-import { $, billing, el, ensureProfile, inviteSend, myOrgs, publicRpc, rpc, select, sessionEmail, signedIn } from "/assets/club-api.js?v=155cf57240";
+import { $, billing, el, ensureProfile, inviteSend, myOrgs, publicRpc, rpc, select, sessionEmail, signedIn } from "/assets/club-api.js?v=ed05725443";
 import { FREE_DRIVE_WORDS, UPGRADE_WORDS, clubTerms, clubTitle, lookSrc, clubDeleteWords, freeDrivePanel, organizersLine, startHead, nextCard, onFreeDrive, priceText, rowLine, shapeSvg, splitHome, statusChip, trialMeter, trialStatus, STOCK_COVERS, organizerInitials } from "/assets/club-words.js?v=faa9a64a58";
-import { askUpgrade } from "/assets/upgrade-dialog.js?v=63155ae209";
+import { askUpgrade } from "/assets/upgrade-dialog.js?v=226eb7e796";
 import { coverInto } from "/assets/cover.js?v=2aaf1a8688";
-import { confirmClubDelete, confirmDelete, confirmLeave } from "/assets/drive-delete.js?v=d7206792e6";
+import { confirmClubDelete, confirmDelete, confirmLeave } from "/assets/drive-delete.js?v=18e64c0c07";
 import { CLUB_WORDS, clubShare } from "/assets/drive-words.js?v=449171fdf9";
 import { shareSheet } from "/assets/share-unit.js?v=650f92a055";
-import { organizersBox } from "/assets/club-organizers.js?v=b7e597609c";
-import { membersBox } from "/assets/club-members.js?v=46d14c009a";
-import { libraryBox } from "/assets/club-library.js?v=b3de012538";
+import { organizersBox } from "/assets/club-organizers.js?v=6410afab17";
+import { membersBox } from "/assets/club-members.js?v=5797c31bbd";
+import { libraryBox } from "/assets/club-library.js?v=b1d15a1ebb";
 import { FINISH_SETUP, unfinished } from "/assets/who-words.js?v=898f216c89";
 import { hideIntro, showIntro } from "/assets/club-intro.js?v=b2ef2505af";
-import { forgetWho } from "/assets/who.js?v=103bd0a855";
+import { forgetWho } from "/assets/who.js?v=814f91f535";
 import { BY_TIER, PLANS } from "/assets/plans.js?v=b09e29c7f1";
 import { listMatch, loadDirectory, wireNames } from "/assets/club-names.js?v=72347666d4";
 import { applyLook, coverOf, coverYOf, logoInto } from "/assets/club-look.js?v=deaa5677d5";
-import { drawColor, drawCover, drawCoverPosition, drawLogo, drawPreview, picker } from "/assets/club-look-edit.js?v=05afe8e09e";
+import { drawColor, drawCover, drawCoverPosition, drawLogo, drawPreview, picker } from "/assets/club-look-edit.js?v=8c315fc1ba";
 import { payingEntry, tidyReturn } from "/assets/club-checkout.js?v=13a12b323e";
-import { checkoutOff, clubPreview, payClub as payShared } from "/assets/club-pay.js?v=3302ff4e98";
+import { checkoutOff, clubPreview, payClub as payShared } from "/assets/club-pay.js?v=8c669f0ed6";
 import { count, from as eventsFrom } from "/assets/site-events.js?v=a350325606";
 
 const status = (text) => { $("cp-status").textContent = text || ""; $("cp-status").hidden = !text; };

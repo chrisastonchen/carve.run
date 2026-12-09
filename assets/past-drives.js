@@ -13,11 +13,11 @@
 //     empty, as it has no drive date (added_at only orders it, DevOps).
 //   - A route on a drive shows only in its drive's card.
 
-import { el, rpc } from "/assets/club-api.js?v=155cf57240";
-import { heartButton, wireHearts } from "/assets/hearts.js?v=483a176e86";
+import { el, rpc } from "/assets/club-api.js?v=ed05725443";
+import { heartButton, wireHearts } from "/assets/hearts.js?v=dff5ab869f";
 import { shareSheet } from "/assets/share-unit.js?v=650f92a055";
 import { drivePath, routePage } from "/assets/drive-words.js?v=449171fdf9";
-import { signAlbum } from "/assets/photo-upload.js?v=5235892381";
+import { signAlbum } from "/assets/photo-upload.js?v=5d342e561b";
 import { monthYear, pastItems, statsLine, totals } from "/assets/club-words.js?v=faa9a64a58";
 
 const TOKEN = /^[A-Za-z0-9]{10}$/;

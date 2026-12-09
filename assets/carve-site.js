@@ -526,7 +526,8 @@
           access_token: data.access_token,
           refresh_token: data.refresh_token,
           expires_at: data.expires_at || Math.floor(Date.now() / 1000) + (data.expires_in || 3600),
-          user: { id: data.user && data.user.id, email: data.user && data.user.email }
+          // Never a stand-in email (0214's <id>@account.carve.invalid): none.
+          user: { id: data.user && data.user.id, email: data.user && data.user.email && !/\.invalid$/i.test(data.user.email.trim()) ? data.user.email : null }
         };
         localStorage.setItem(SESSION_KEY, JSON.stringify(session));
         // The site's bar asks again at once (who.js), not after the page changes (Chris, 11/24).
@@ -734,7 +735,7 @@
   // The bar and the phone's menu by who's looking, signed out too (boards
   // N3–N5; Plan ▾ for everyone, Chris 11/12): site-nav.js draws them.
   function siteNav() {
-    safe(function () { import("/assets/site-nav.js?v=b976b31db6").catch(function () {}); });
+    safe(function () { import("/assets/site-nav.js?v=e3a7f3c83d").catch(function () {}); });
   }
 
   function ready() { tagLinks(); tagBanner(); myDrivesLink(); siteNav(); phoneSignIn(); sheetApp(); whoProfile(); }

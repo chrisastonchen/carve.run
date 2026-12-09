@@ -4,7 +4,7 @@
 // 2 MB in the page, uploaded to the private route-photo-uploads bucket in
 // the account's own folder, then screen-photo's model looks at it; one it
 // allows is published into route-photos and its public URL comes back.
-import { SUPABASE_KEY, SUPABASE_URL, accessToken } from "/assets/carve-session.js?v=9c9566882f";
+import { SUPABASE_KEY, SUPABASE_URL, accessToken } from "/assets/carve-session.js?v=9a2cb34985";
 
 const MOST_PX = 2400;
 const MOST_BYTES = 2 * 1024 * 1024;

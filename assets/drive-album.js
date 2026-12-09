@@ -5,8 +5,8 @@
 // nobody sees who added which, only "yours".
 // Your own you can delete; organizers hide any (the file stays); anyone
 // signed in can report one, as route photos.
-import { armReset, el, publicRpc, rpc, sessionUserId, signedIn, WORDS } from "/assets/club-api.js?v=155cf57240";
-import { removePhoto, signAlbum, uploadPhoto } from "/assets/photo-upload.js?v=5235892381";
+import { armReset, el, publicRpc, rpc, sessionUserId, signedIn, WORDS } from "/assets/club-api.js?v=ed05725443";
+import { removePhoto, signAlbum, uploadPhoto } from "/assets/photo-upload.js?v=5d342e561b";
 import { openImageView } from "/plan/street-view.js?v=6";
 import { albumWords } from "/assets/club-words.js?v=faa9a64a58";
 import { count } from "/assets/site-events.js?v=a350325606";

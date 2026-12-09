@@ -14,13 +14,13 @@
 // Leaving or joining clears the tab's kept answer (forgetWho), so the bar's
 // My Clubs ▾ is right at once (Chris 12/08).
 
-import "/assets/site-bar.js?v=9c098e1d72";
-import { $, el, linkRpc, rpc, signedIn } from "/assets/club-api.js?v=155cf57240";
+import "/assets/site-bar.js?v=f25516fa29";
+import { $, el, linkRpc, rpc, signedIn } from "/assets/club-api.js?v=ed05725443";
 import { applyLook, coverOf, coverYOf, logoInto } from "/assets/club-look.js?v=deaa5677d5";
-import { renderPast } from "/assets/past-drives.js?v=0364da1e0a";
-import { forgetWho } from "/assets/who.js?v=103bd0a855";
-import { confirmLeave } from "/assets/drive-delete.js?v=d7206792e6";
-import { JOIN_WORDS, joinOrSignIn, takePendingJoin } from "/assets/join-step.js?v=30dd5d7469";
+import { renderPast } from "/assets/past-drives.js?v=eb38a53ed7";
+import { forgetWho } from "/assets/who.js?v=814f91f535";
+import { confirmLeave } from "/assets/drive-delete.js?v=18e64c0c07";
+import { JOIN_WORDS, joinOrSignIn, takePendingJoin } from "/assets/join-step.js?v=b07e892c2c";
 import { CLUB_WORDS, clubShare, drivePath } from "/assets/drive-words.js?v=449171fdf9";
 import { shareSheet } from "/assets/share-unit.js?v=650f92a055";
 import { count } from "/assets/site-events.js?v=a350325606";

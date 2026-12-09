@@ -12,9 +12,9 @@
 // the default: the dialog itself takes the focus, so Enter does nothing.
 // Signed out, Join signs in (or up) and comes back here, then joins.
 
-import { forgetWho } from "/assets/who.js?v=103bd0a855";
-import { SUPABASE_KEY, SUPABASE_URL, accessToken } from "/assets/carve-session.js?v=9c9566882f";
-import { ensureProfile } from "/assets/club-api.js?v=155cf57240";
+import { forgetWho } from "/assets/who.js?v=814f91f535";
+import { SUPABASE_KEY, SUPABASE_URL, accessToken } from "/assets/carve-session.js?v=9a2cb34985";
+import { ensureProfile } from "/assets/club-api.js?v=ed05725443";
 import { count } from "/assets/site-events.js?v=a350325606";
 
 const PHONE = "(max-width: 699px), (max-height: 560px)";

@@ -5,8 +5,8 @@
 // one gets the member invite email, org-invite-send). Remove asks twice.
 // Members themselves see the club in the app's Club tab, not here.
 
-import { $, armReset, el, inviteSend, rpc, WORDS } from "/assets/club-api.js?v=155cf57240";
-import { inviteWords } from "/assets/club-organizers.js?v=b7e597609c";
+import { $, armReset, el, inviteSend, rpc, WORDS } from "/assets/club-api.js?v=ed05725443";
+import { inviteWords } from "/assets/club-organizers.js?v=6410afab17";
 
 /// How many names show before Show all.
 const SHOWN = 8;

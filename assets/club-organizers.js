@@ -5,7 +5,7 @@
 // (twice, never the owner). The limit is the server's (organizer_cap),
 // else the plan's. A new address gets the invite email (org-invite-send).
 
-import { $, el, inviteSend, rpc } from "/assets/club-api.js?v=155cf57240";
+import { $, el, inviteSend, rpc } from "/assets/club-api.js?v=ed05725443";
 import { BY_TIER } from "/assets/plans.js?v=b09e29c7f1";
 import { NO_NAME } from "/assets/club-words.js?v=faa9a64a58";
 

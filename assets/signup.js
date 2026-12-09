@@ -5,7 +5,7 @@
 // the drive (App Dev, 11/9). The questions and their checks are
 // signup-form.js's. Nothing is sent until the last question's Sign up.
 
-import { SUPABASE_KEY, SUPABASE_URL } from "/assets/carve-session.js?v=9c9566882f";
+import { SUPABASE_KEY, SUPABASE_URL } from "/assets/carve-session.js?v=9a2cb34985";
 import { STYLES, driveLine, payload, problem, questions } from "/assets/signup-form.js?v=9df381390a";
 import { CLUB_V2 } from "/plan/club-flags.js?v=6";
 import { linkEnded } from "/assets/link-ended.js?v=5a7b5165b2";

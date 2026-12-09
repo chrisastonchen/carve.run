@@ -5,8 +5,8 @@
 // Carve links names to accounts by itself: nothing here picks an account.
 // Every change is a click, never a page load.
 
-import { $, el, rpc } from "/assets/club-api.js?v=155cf57240";
-import { SUPABASE_URL, SUPABASE_KEY, accessToken } from "/assets/carve-session.js?v=9c9566882f";
+import { $, el, rpc } from "/assets/club-api.js?v=ed05725443";
+import { SUPABASE_URL, SUPABASE_KEY, accessToken } from "/assets/carve-session.js?v=9a2cb34985";
 import { rowsOfFile } from "/plan/xlsx.js";
 import { parseTable } from "/plan/attendees.js";
 import {

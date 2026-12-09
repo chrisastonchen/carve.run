@@ -4,14 +4,14 @@
 // (org-billing). One plan (Chris, 11/10 afternoon): no Change plan, so
 // Cancel plan is the only change. Billing is the owner's alone.
 
-import { $, billing, myOrgs, rpc, signedIn } from "/assets/club-api.js?v=155cf57240";
-import { organizersBox } from "/assets/club-organizers.js?v=b7e597609c";
+import { $, billing, myOrgs, rpc, signedIn } from "/assets/club-api.js?v=ed05725443";
+import { organizersBox } from "/assets/club-organizers.js?v=6410afab17";
 import { applyLook } from "/assets/club-look.js?v=deaa5677d5";
 import { FREE_DRIVE_WORDS, billingLine, freeDrivePanel, onFreeDrive, trialStatus } from "/assets/club-words.js?v=faa9a64a58";
 import { BY_TIER } from "/assets/plans.js?v=b09e29c7f1";
 import { clubDeleteWords } from "/assets/club-words.js?v=faa9a64a58";
-import { confirmClubDelete } from "/assets/drive-delete.js?v=d7206792e6";
-import { forgetWho } from "/assets/who.js?v=103bd0a855";
+import { confirmClubDelete } from "/assets/drive-delete.js?v=18e64c0c07";
+import { forgetWho } from "/assets/who.js?v=814f91f535";
 
 const status = (text) => { $("cp-status").textContent = text || ""; $("cp-status").hidden = !text; };
 const isOwner = (o) => (typeof o?.owner === "boolean" ? o.owner : o?.role === "admin");

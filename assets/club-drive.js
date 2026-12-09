@@ -17,17 +17,17 @@
 
 import { showTips } from "/plan/tour.js?v=5";
 import { routeCopy, newShareToken } from "/plan/route-wire.js?v=9";
-import { $, el, insert, myOrgs, rpc, select, sessionUserId, signedIn } from "/assets/club-api.js?v=155cf57240";
-import { payClub } from "/assets/club-pay.js?v=3302ff4e98";
+import { $, el, insert, myOrgs, rpc, select, sessionUserId, signedIn } from "/assets/club-api.js?v=ed05725443";
+import { payClub } from "/assets/club-pay.js?v=8c669f0ed6";
 import { applyLook, coverOf, coverYOf, logoInto } from "/assets/club-look.js?v=deaa5677d5";
-import { renderAlbum } from "/assets/drive-album.js?v=a1c3f2f213";
+import { renderAlbum } from "/assets/drive-album.js?v=66c0c5719e";
 import { ALBUM_UI } from "/plan/club-flags.js?v=6";
-import { uploadPhoto } from "/assets/photo-upload.js?v=5235892381";
+import { uploadPhoto } from "/assets/photo-upload.js?v=5d342e561b";
 import { BY_TIER } from "/assets/plans.js?v=b09e29c7f1";
 import { dayCardFacts, dayLabel as dateChip, dayShareLabel, firstDay, routeLink, routeLinkText, routePage, shareApexLine } from "/assets/drive-words.js?v=449171fdf9";
-import { confirmDelete, confirmRemove } from "/assets/drive-delete.js?v=d7206792e6";
+import { confirmDelete, confirmRemove } from "/assets/drive-delete.js?v=18e64c0c07";
 import { timeSelects } from "/assets/club-time.js?v=02f4200f94";
-import { openImport, renderBoard } from "/assets/run-groups.js?v=afe7c6a225";
+import { openImport, renderBoard } from "/assets/run-groups.js?v=7ab3c3759a";
 import { MOST_GROUPS, REFUSAL, boardLine, groupsDown, groupsText, groupsUp } from "/assets/run-groups-words.js?v=97350e9980";
 import { FREE_DRIVE, FREE_DRIVE_WORDS, priceText, DEFAULT_MEET, TIME_MISSING, addDays, apexWindow, datesText, dayWhenProblem, inDays, zoneNow, leaveAfter, libraryParts, libraryRows, meetLeave, prerunDefault, dayText, blankPattern, formProblemAt, statusChip, timeText, updatedAgo, clubTitle, lookSrc, keepNotesLine } from "/assets/club-words.js?v=faa9a64a58";
 

@@ -15,6 +15,11 @@ export const SUPABASE_URL = DEV_BACKEND?.url || "https://uvaabajzkzupecemzsug.su
 export const SUPABASE_KEY = DEV_BACKEND?.key || "sb_publishable_06nXswMcxyIj4PwTOb_0pg_3_IB5r0U";
 export const SESSION_KEY = "carve.plan.session";
 
+/// The account's email as the site may keep and show it: never a stand-in
+/// (0214: an account with no email signs in from the app as
+/// <id>@account.carve.invalid, which is no one's address), so none.
+export const realEmail = (email) => (typeof email === "string" && email.trim() && !/\.invalid$/i.test(email.trim()) ? email : null);
+
 export const store = {
   get(key) {
     try { return JSON.parse(localStorage.getItem(key) || "null"); } catch { return null; }
