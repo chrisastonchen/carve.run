@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="/assets/club-v2.css?v=5aa416ad2a">
 <link rel="stylesheet" href="/assets/home.css?v=6d763bf222">
 <link rel="stylesheet" href="/assets/club-intro.css?v=7644d409bf">
-<link rel="stylesheet" href="/assets/club-refresh.css?v=94d0f546eb">
+<link rel="stylesheet" href="/assets/club-refresh.css?v=74b267d5b9">
 <link rel="stylesheet" href="/assets/share-unit.css?v=66d5af3df8">
 <link rel="stylesheet" href="/assets/drive-page.css?v=0792d33530">
 <meta name="apple-itunes-app" content="app-id=6808087716">
@@ -321,6 +321,12 @@
           <input type="text" class="o1-name" id="v-name" maxlength="80" autocomplete="off" placeholder="Ridge Road Club">
           <ul class="o1-names" id="v-names" role="listbox" aria-label="Clubs with this name" hidden></ul>
         </div>
+        <!-- An account with no email (most old Apple sign-ins, from the app; 0214):
+             the club's contact asked for here (Product 12/09, Legal N-6). -->
+        <div class="o1-email" id="v-email-box" hidden>
+          <label class="cp-field">Your email<input type="email" id="v-email" maxlength="120" autocomplete="email"></label>
+          <p class="o1-hint">Your club's receipts come here. Its organizers can see this address.</p>
+        </div>
         <div class="o1-foot"><button type="button" class="go o1-go o1-next" id="v-next-1" disabled>Next</button></div>
       </div>
       <div class="o1-step" id="v-step-2" hidden>
@@ -587,8 +593,8 @@
 </footer>
 
 <script src="/assets/carve-site.js?v=0801f4438b" defer></script>
-<script type="module" src="/assets/site-bar.js?v=f25516fa29"></script>
+<script type="module" src="/assets/site-bar.js?v=7f4e88657d"></script>
 <script src="/plan/vendor/qrcode.js?v=144" defer></script>
-<script type="module" src="/assets/club-load.js?v=a8e969ee3d"></script>
+<script type="module" src="/assets/club-load.js?v=378afce85c"></script>
 </body>
 </html>

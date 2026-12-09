@@ -26,6 +26,8 @@ let tabs = [];
 let day = 1;
 
 async function start() {
+  // Signed in by the app's hand-off first, when there's one (this page's head; App Dev 12/09).
+  await (window.carveHandoffDone || null);
   if (!(await signedIn())) {
     status("");
     $("o-signin").hidden = false;

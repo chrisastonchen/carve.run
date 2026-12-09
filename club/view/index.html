@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="en">
 <head>
+<!-- The app's hand-off (#h=<one-time code>, 0186): out of the address before anything else runs, traded once (handoff.js); the page waits for it (window.carveHandoffDone) before it asks who's signed in (App Dev 12/09, S2). -->
+<script>(function(){if(!/(^#|&)h=/.test(location.hash))return;var m=/(?:^#|&)h=([A-Za-z0-9_-]{43})(?:&|$)/.exec(location.hash);try{history.replaceState(null,"",location.pathname+location.search)}catch(e){location.hash=""}window.carveFromApp=true;if(!m)return;window.__carveHandoff=m[1];window.carveHandoffDone=import("/assets/handoff.js?v=84ae1a3de5").then(function(x){return x.takeHandoff()}).catch(function(){return false});})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Club | Carve</title>
@@ -16,7 +18,7 @@
 <link rel="stylesheet" href="/assets/club-v2.css?v=5aa416ad2a">
 <link rel="stylesheet" href="/assets/home.css?v=6d763bf222">
 <link rel="stylesheet" href="/assets/run-groups.css?v=af96d3f260">
-<link rel="stylesheet" href="/assets/club-refresh.css?v=94d0f546eb">
+<link rel="stylesheet" href="/assets/club-refresh.css?v=74b267d5b9">
 <link rel="stylesheet" href="/assets/share-unit.css?v=66d5af3df8">
 <link rel="stylesheet" href="/assets/drive-page.css?v=0792d33530">
 <meta name="apple-itunes-app" content="app-id=6808087716">
@@ -141,6 +143,6 @@
 </main>
 <script src="/assets/carve-site.js?v=0801f4438b" defer></script>
 <script src="/plan/vendor/qrcode.js?v=144" defer></script>
-<script type="module" src="/assets/club-view.js?v=8973d0c642"></script>
+<script type="module" src="/assets/club-view.js?v=afa11544ad"></script>
 </body>
 </html>

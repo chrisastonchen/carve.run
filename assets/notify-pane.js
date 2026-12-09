@@ -14,7 +14,7 @@
 // bell's count is read again.
 
 import { SUPABASE_KEY, SUPABASE_URL, SESSION_KEY, accessToken } from "/assets/carve-session.js?v=9a2cb34985";
-import { inviteRefusalText, itemWords, joinedText, whenText } from "/assets/notification-words.js?v=59fdc7be04";
+import { inviteRefusalText, itemWords, joinedText, whenText } from "/assets/notification-words.js?v=f0add42c54";
 import { PLANS } from "/assets/plans.js?v=b09e29c7f1";
 
 const PAGE = 30;

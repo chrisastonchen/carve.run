@@ -15,7 +15,7 @@
 // step's dialog. The day picked is in the address (?day=n). The drive's
 // tools (groups, pre-drive, the route picker) stay on /club/drive/?id=.
 
-import "/assets/site-bar.js?v=f25516fa29";
+import "/assets/site-bar.js?v=7f4e88657d";
 import { $, el, linkRpc, sessionUserId, signedIn } from "/assets/club-api.js?v=ed05725443";
 import { applyLook, coverOf, coverYOf, logoInto } from "/assets/club-look.js?v=deaa5677d5";
 import { apexWindow } from "/assets/club-words.js?v=faa9a64a58";

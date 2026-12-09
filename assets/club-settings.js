@@ -20,6 +20,8 @@ let org = null;
 let plan = null; // org-billing's status
 
 async function start() {
+  // Signed in by the app's hand-off first, when there's one (this page's head; App Dev 12/09).
+  await (window.carveHandoffDone || null);
   if (!(await signedIn())) {
     status("");
     $("o-signin").hidden = false;
@@ -42,6 +44,7 @@ async function start() {
   $("s-back").textContent = `‹ ${org.name}`;
   $("s-back").setAttribute("href", `/club/?org=${encodeURIComponent(org.id)}`);
   $("s-name").value = org.name;
+  showContact();
   organizersBox("s-orgz", () => org, { removable: true }).load();
   wire();
   renderPlan();
@@ -83,13 +86,35 @@ async function portal(button) {
   }
 }
 
+// ── The club's contact (N-7, 0216; Product 12/09) ──
+export const CONTACT_WORDS = {
+  needed: (club) => `${club} needs a contact email. Add one so its receipts reach you.`,
+  empty: "Add an email address first.",
+  bad: "That email doesn't look right.",
+};
+/// Its contact; a club with none (its last contact's account went) says so above the field; the bell's
+/// #contact opens it there.
+function showContact() {
+  $("s-contact").value = org.contact_email || "";
+  $("s-contact-need").textContent = org.contact_needed ? CONTACT_WORDS.needed(org.name) : "";
+  $("s-contact-need").hidden = !org.contact_needed;
+  // The bell's #contact, or the apps' ?section=contact (their hand-off owns the fragment; as route-visibility).
+  if (location.hash === "#contact" || new URLSearchParams(location.search).get("section") === "contact") setTimeout(() => { $("contact").scrollIntoView({ block: "center" }); $("s-contact").focus({ preventScroll: true }); }, 0);
+}
+
 function wire() {
   $("s-save").addEventListener("click", async () => {
     const name = $("s-name").value.trim();
     if (!name) return ($("s-club-said").textContent = "Add the name.");
+    const contact = $("s-contact").value.trim();
+    // An email always (none refused by Carve too); sent when it changed or the club has none.
+    if (!contact) { $("s-contact").focus(); return ($("s-club-said").textContent = CONTACT_WORDS.empty); }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(contact) || /\.invalid$/i.test(contact)) { $("s-contact").focus(); return ($("s-club-said").textContent = CONTACT_WORDS.bad); }
+    const patch = { name, ...(org.contact_needed || contact.toLowerCase() !== String(org.contact_email || "").toLowerCase() ? { contact_email: contact } : {}) };
     try {
-      org = { ...org, ...(await rpc("org_update", { p_org_id: org.id, p_patch: { name } })) };
+      org = { ...org, ...(await rpc("org_update", { p_org_id: org.id, p_patch: patch })) };
       $("s-back").textContent = `‹ ${org.name}`;
+      showContact();
       $("s-club-said").textContent = "Saved.";
     } catch (failure) {
       $("s-club-said").textContent = failure.message;

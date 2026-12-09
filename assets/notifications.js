@@ -3,7 +3,7 @@
 // it goes back where they came from, or home. Without JavaScript the page
 // says so (index.html's noscript).
 
-import { openPane } from "/assets/notify-pane.js?v=47fa9d4149";
+import { openPane } from "/assets/notify-pane.js?v=90a3ec2b1a";
 
 const back = () => {
   let fromHere = false;

@@ -440,6 +440,7 @@ function renderStart() {
   // …and its owner can delete it (Chris, 11/25 night), quietly, under the terms.
   $("v-delete").hidden = !(org && org.owner === true && unfinished(org, CLUB_TIERS));
   nameTyped();
+  $("v-email-box").hidden = !askEmail();
   $("v-start-changed").hidden = true;
   setTimeout(() => $("v-name").focus({ preventScroll: true }), 0);
   // The free first drive (0156): a new club is made with no card, unless
@@ -494,6 +495,21 @@ async function deleteClub() {
   location.href = "/club/";
 }
 
+/// An account with no email of its own (0214: a stand-in reads as none): the
+/// club's contact is asked for in step 1 (Product 12/09, Legal N-6).
+const askEmail = () => !org && !sessionEmail();
+const EMAIL_WORDS = { empty: "Add an email address first.", bad: "That email doesn't look right." };
+/// The email typed, or why it won't do (said, and focused).
+function typedEmail() {
+  const v = $("v-email").value.trim();
+  const why = !v ? EMAIL_WORDS.empty : !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v) || /\.invalid$/i.test(v) ? EMAIL_WORDS.bad : null;
+  if (!why) return v;
+  $("v-start-said").textContent = why;
+  $("v-start-said").classList.add("err");
+  $("v-email").focus({ preventScroll: true });
+  return null;
+}
+
 /// The button waits for a name (O1 redesign); Enter starts it as a press does.
 const nameTyped = () => {
   const empty = !$("v-name").value.trim();
@@ -526,6 +542,7 @@ const pickLook = picker($("v-look-file"), sayStart, holdStep);
 async function goStep(n) {
   if (uploading || (n > 1 && !$("v-name").value.trim())) return;
   if (n === 2 && step === 1) {
+    if (askEmail() && !typedEmail()) return;
     // The list match decides the ready answers: its logo, its color.
     const was = link;
     link = listMatch(await directory().catch(() => []), $("v-name").value);
@@ -630,6 +647,9 @@ async function startClub() {
   $("v-start-changed").hidden = true;
   const name = $("v-name").value.trim();
   if (!name) return say("Add your club's name.");
+  // A new club's contact: the account's email, or the one asked for.
+  const contact = org ? null : askEmail() ? typedEmail() : sessionEmail();
+  if (!org && !contact) return;
   if (!free && (await checkoutOff())) return say(UPGRADE_WORDS.needsClub);
   $("v-start-go").disabled = true;
   say(free ? "Making your club…" : "Opening checkout…");
@@ -639,7 +659,7 @@ async function startClub() {
       // A profile first, so its organizer never shows blank (Product, 11/30).
       await ensureProfile().catch(() => false);
       // A list match links the club and its region (Chris via Product, 11/26).
-      org = await rpc("org_create", { p_kind: link?.club_id ? "club" : "group", p_name: name, p_contact_email: sessionEmail() || null, p_club_id: link?.club_id || null, p_region_id: link?.region_id || null });
+      org = await rpc("org_create", { p_kind: link?.club_id ? "club" : "group", p_name: name, p_contact_email: contact, p_club_id: link?.club_id || null, p_region_id: link?.region_id || null });
       history.replaceState(null, "", `/club/?org=${org.id}`);
       count("Club Started", { from: eventsFrom() });
     } else if (org.name !== name) {

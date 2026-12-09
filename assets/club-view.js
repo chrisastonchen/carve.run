@@ -14,7 +14,7 @@
 // Leaving or joining clears the tab's kept answer (forgetWho), so the bar's
 // My Clubs ▾ is right at once (Chris 12/08).
 
-import "/assets/site-bar.js?v=f25516fa29";
+import "/assets/site-bar.js?v=7f4e88657d";
 import { $, el, linkRpc, rpc, signedIn } from "/assets/club-api.js?v=ed05725443";
 import { applyLook, coverOf, coverYOf, logoInto } from "/assets/club-look.js?v=deaa5677d5";
 import { renderPast } from "/assets/past-drives.js?v=eb38a53ed7";
@@ -43,6 +43,8 @@ async function load() {
 let inside = false; // signed in (a member or not)
 
 async function start() {
+  // Signed in by the app's hand-off first, when there's one (this page's head; App Dev 12/09): the club is read as them.
+  await (window.carveHandoffDone || null);
   if (!/^[2-9a-km-np-zA-HJ-NP-Z]{12}$/.test(token)) return status("This link isn't a club's. Check it and try again.");
   try {
     view = await load();

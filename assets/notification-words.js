@@ -152,6 +152,11 @@ export function itemWords(item, { plans = [] } = {}) {
     // 0156: a club's free drive over, no plan (Product's spec 2, Final).
     case "free_drive_ended":
       return { title: "Your free drive is done", detail: "Upgrade on your club's page to plan the next drive." };
+    // 0216 (N-7): a club's contact after an organizer's account went (Product's receipts words, 12/09).
+    case "contact_moved":
+      return { title: `You're now ${item.org?.name || "your club"}'s contact. Its receipts go to ${data.email || "your email"}. You can change it in Club settings.`, detail: "" };
+    case "contact_needed":
+      return { title: `${item.org?.name || "Your club"} needs a contact email. Add one so its receipts reach you.`, detail: "" };
     default:
       return null;
   }
