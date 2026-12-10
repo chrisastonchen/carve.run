@@ -48,10 +48,6 @@
    "coverage": 0.06,
    "since": "2026-12-02"
   },
-  "delaware-river-road-new-hope-easton": {
-   "coverage": 0.55,
-   "since": "2026-12-07"
-  },
   "ebbetts-pass": {
    "coverage": 0.36,
    "since": "2026-11-01"
@@ -93,16 +89,12 @@
    "since": "2026-11-14"
   },
   "highway-14-columbia-gorge": {
-   "coverage": 0.68,
+   "coverage": 0.29,
    "since": "2026-12-07"
   },
   "highway-260-ohio": {
    "coverage": 0.39,
    "since": "2026-12-05"
-  },
-  "highways-133-60-muscoda-prairie-du-chien": {
-   "coverage": 0.37,
-   "since": "2026-12-08"
   },
   "highwood-pass": {
    "coverage": 0.0,
@@ -246,5 +238,5 @@
   }
  },
  "format": 1,
- "updated": "2026-12-09T14:08:41Z"
+ "updated": "2026-12-10T14:08:41Z"
 }
