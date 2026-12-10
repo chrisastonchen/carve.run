@@ -862,15 +862,14 @@ async function loadDrives() {
 /// org_drives' days (with routed) and drive_get's (with the times).
 const mergeDays = (brief = [], full = []) => brief.map((d) => ({ ...(full || []).find((x) => x.id === d.id), ...d }));
 
-/// A drive's picture, in the photo order (Chris via Product, 11/26), as the
-/// drive page's hero: the route's own photo, then the drive's, then the
-/// Wikimedia one (or the satellite view), once on screen (cover.js). With
-/// no route, the drive's photo, else the box as it is. The Next card and
-/// the rows under it (Chris, 11/27).
+/// A drive's picture, in the photo order (Chris 12/08, 12/09; as the apps;
+/// was 11/26's route-first): the drive's own photo (an organizer's upload)
+/// first, and with one the route's never shows; then the route's own photo,
+/// then the Wikimedia one (or the satellite view), once on screen
+/// (cover.js). With no route, the drive's photo, else the box as it is. The
+/// Next card and the rows under it (Chris, 11/27).
 function photoInto(box, payload, drivePhoto) {
-  const photo = payload?.photo?.url || "";
-  const own = /\/route-photos\//.test(photo) && !/\/route-photos\/commons\//.test(photo);
-  if (payload) return coverInto(box, !own && drivePhoto ? { ...payload, photo: { url: lookSrc(drivePhoto) } } : payload);
+  if (payload) return coverInto(box, drivePhoto ? { ...payload, photo: { url: lookSrc(drivePhoto) } } : payload);
   if (!drivePhoto) return;
   const img = el("img", "cv-photo");
   img.alt = "";
@@ -883,10 +882,10 @@ function photoInto(box, payload, drivePhoto) {
 
 /// A row's picture in that order: { url, credit? } or null.
 export function rowPhoto(payload, drivePhoto) {
+  if (drivePhoto) return { url: lookSrc(drivePhoto) };
   const photo = payload?.photo?.url || "";
   const own = /\/route-photos\//.test(photo) && !/\/route-photos\/commons\//.test(photo);
   if (own) return { url: photo };
-  if (drivePhoto) return { url: lookSrc(drivePhoto) };
   if (photo) return { url: photo, credit: payload.photo.credit || "Wikimedia Commons" };
   return null;
 }
@@ -957,7 +956,7 @@ function row(d, routes, drivePhoto = null) {
   if (svg) thumb.innerHTML = svg; // numbers and our colours only (shapeSvg)
   const words = el("span", "v-drive-words");
   words.append(el("b", "", d.name || "Untitled drive"), el("span", "", rowLine(d.days, routes || [], miles())));
-  // The Next card's photo order (Chris, 11/27): the route's own, the drive's,
+  // The photo order (Chris 12/08, 12/09): the drive's own, the route's own,
   // Wikimedia (credited under the line); with none, the route's line as before.
   const pick = rowPhoto(first?.payload, drivePhoto);
   if (pick) {

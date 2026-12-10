@@ -841,13 +841,13 @@ function closeRouteMenus() {
   for (const b of document.querySelectorAll(".cd-rmenu-btn")) b.setAttribute("aria-expanded", "false");
 }
 
-/// The drive's hero picture, in the order of the app's plan (Chris via
-/// Product, 11/26): the first route's own photo, then the drive's photo,
-/// then the route's Wikimedia one, then the club's cover.
+/// The drive's hero picture (Chris 12/08, 12/09; as the apps; was 11/26's
+/// route-first): the drive's own photo (an organizer's upload) first, and
+/// with one the route's never shows; then the first route's own photo, then
+/// its Wikimedia one, then the club's cover.
 function heroPhoto(ds) {
   const photo = ds.find((d) => d.routed)?.route?.payload?.photo?.url || "";
-  const own = photo && /\/route-photos\//.test(photo) && !/\/route-photos\/commons\//.test(photo) ? photo : "";
-  return lookSrc(own || drive.photo_url || photo) || coverOf(org);
+  return lookSrc(drive.photo_url || photo) || coverOf(org);
 }
 
 async function renderDrive() {
