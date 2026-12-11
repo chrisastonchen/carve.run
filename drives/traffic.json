@@ -28,6 +28,10 @@
    "coverage": 0.55,
    "since": "2026-12-06"
   },
+  "cane-river-la-494": {
+   "coverage": 0.22,
+   "since": "2026-12-10"
+  },
   "cascade-lakes-highway": {
    "coverage": 0.46,
    "since": "2026-11-30"
@@ -136,10 +140,6 @@
    "coverage": 0.53,
    "since": "2026-12-07"
   },
-  "macquarie-pass": {
-   "coverage": 0.15,
-   "since": "2026-12-06"
-  },
   "mckenzie-pass": {
    "coverage": 0.01,
    "since": "2026-11-01"
@@ -151,10 +151,6 @@
   "monument-valley-us-163": {
    "coverage": 0.52,
    "since": "2026-11-30"
-  },
-  "mount-baldy-road": {
-   "coverage": 0.39,
-   "since": "2026-12-01"
   },
   "mount-blue-sky-road": {
    "coverage": 0.02,
@@ -238,5 +234,5 @@
   }
  },
  "format": 1,
- "updated": "2026-12-10T14:08:41Z"
+ "updated": "2026-12-11T14:08:22Z"
 }
