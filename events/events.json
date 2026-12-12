@@ -1,591 +1,6 @@
 {
- "generatedAt": "2026-12-11T13:12:50Z",
+ "generatedAt": "2026-12-12T03:30:56Z",
  "events": [
-  {
-   "id": "46d9d683-5b9f-4555-a30a-f519f4f97cb5",
-   "token": "8qq6KQB",
-   "kind": "track",
-   "name": "Chin Track Days Open Track – Sebring",
-   "venue": "Sebring International Raceway",
-   "address": "113 Midway Dr, Sebring, FL 33870",
-   "locality": "Sebring, FL",
-   "lat": 27.45958,
-   "lon": -81.35026,
-   "timeZone": "America/New_York",
-   "next": [
-    {
-     "start": "2026-12-11T13:00:00Z",
-     "end": "2026-12-11T22:00:00Z"
-    }
-   ],
-   "repeats": null,
-   "cars": "Experienced drivers (open-track day)",
-   "cost": null,
-   "organizer": "Chin Track Days",
-   "sourceUrl": "https://www.motorsportreg.com/events/chin-track-days-sebring-intl-raceway-open-897863",
-   "registerUrl": "https://www.chintrackdays.com",
-   "lastConfirmed": "2026-12-11",
-   "timeUnknown": true,
-   "image": {
-    "url": "https://carve.run/events/media/8cf76da0c7d4f6bcdd2d.jpg",
-    "credit": "Mark Seymour from UK · CC BY 2.0 · Wikimedia Commons",
-    "page": "https://commons.wikimedia.org/wiki/File:Sebring_2014_-_-27_GT_Daytona_-_Dempsey_Racing_Porsche_911_997_-_Joe_Foster_Patrick_Dempsey_Andrew_Davis_(13206975465).jpg"
-   },
-   "logo": null,
-   "circuit": null,
-   "about": {
-    "text": "Chin Track Days, the leading track event provider in the United States. We maintain our own dedicated website for driver registration and event information.\r\n\r\nFor complete event details and registration, please visit:\r\nwww.ChinTrackDays.com\r\n\r\nChin Track Days offers the largest calendar of HPDE track events in the USA, featuring lower enrollment, fewer run groups, and more track time.\r\n\r\nNote: Registration is not available through MotorsportsReg. Please register directly at www.ChinTrackDays.com.",
-    "source": "organizer",
-    "page": "https://www.motorsportreg.com/events/chin-track-days-sebring-intl-raceway-open-897863"
-   },
-   "notes": "Friday open-track day ahead of the weekend HPDE.",
-   "membersOnly": null,
-   "series": "4ca4872fb3"
-  },
-  {
-   "id": "b267ec08-36c1-404e-a3a7-cf80319a737f",
-   "token": "6Nsiazm",
-   "kind": "track",
-   "name": "Track Day Xperience Christmas Laps – Homestead",
-   "venue": "Homestead-Miami Speedway",
-   "address": "One Speedway Blvd, Homestead, FL 33035",
-   "locality": "Homestead, FL",
-   "lat": 25.45491,
-   "lon": -80.41119,
-   "timeZone": "America/New_York",
-   "next": [
-    {
-     "start": "2026-12-11T13:00:00Z",
-     "end": "2026-12-11T22:00:00Z"
-    }
-   ],
-   "repeats": null,
-   "cars": "Beginners to racers welcome",
-   "cost": null,
-   "organizer": "Track Day Xperience (Selfmade Motorsports)",
-   "sourceUrl": "https://www.motorsportreg.com/events/track-day-xperience-homestead-miami-speedway-hpde-810697",
-   "registerUrl": "https://trackdayxperience.com/product/tdx-at-homestead-miami-speedway-12-11-26/",
-   "lastConfirmed": "2026-12-11",
-   "timeUnknown": true,
-   "image": {
-    "url": "https://carve.run/events/media/8ac565074a0c3ca1cef9.jpg",
-    "credit": "Track Day Xperience (Selfmade Motorsports) via MotorsportReg",
-    "page": "https://www.motorsportreg.com/events/track-day-xperience-homestead-miami-speedway-hpde-810697"
-   },
-   "logo": null,
-   "circuit": null,
-   "about": {
-    "text": "Brought to you by Selfmade Motorsports.\r\nCelebrate the Holidays, Miami style, with your TDX family and friends.\r\nCool temps NASCAR turns 3 and 4, parade laps, and more...\r\nTons of safe fun track time at this NASCAR championship track. \r\nBeginner to racers, eveyone is welcome. So, get off the couch.. join us and celebrate the season at Homestead.\r\nEarly bird pricing too!\r\n\"Its not just a track day...",
-    "source": "organizer",
-    "page": "https://www.motorsportreg.com/events/track-day-xperience-homestead-miami-speedway-hpde-810697"
-   },
-   "notes": "Holiday-themed HPDE with parade laps; early-bird pricing on the TDX site.",
-   "membersOnly": null,
-   "series": "947d3c9c5d"
-  },
-  {
-   "id": "748c4e8e-ccbc-5df6-bd65-6c6ba316ace5",
-   "token": "KvLrBKW",
-   "kind": "track",
-   "name": "BimmerWorld BMW CCA Club Race School",
-   "venue": "Roebling Road Raceway",
-   "address": null,
-   "locality": "Bloomingdale, GA",
-   "lat": 32.17301,
-   "lon": -81.32076,
-   "timeZone": "America/New_York",
-   "next": [
-    {
-     "start": "2026-12-11T13:00:00Z",
-     "end": "2026-12-11T22:00:00Z"
-    }
-   ],
-   "repeats": null,
-   "cars": null,
-   "cost": null,
-   "organizer": "BMW CCA - Club Racing - Tarheel Chapter",
-   "sourceUrl": "https://www.motorsportreg.com/events/bimmerworld-bmw-cca-club-race-school-roebling-road-raceway-racing-tarheel-525994",
-   "registerUrl": "https://www.motorsportreg.com/events/bimmerworld-bmw-cca-club-race-school-roebling-road-raceway-racing-tarheel-525994",
-   "lastConfirmed": "2026-12-11",
-   "timeUnknown": true,
-   "image": {
-    "url": "https://carve.run/events/media/12f60fa2db0686ec572d.jpg",
-    "credit": "National Agriculture Imagery Program · Public domain · Wikimedia Commons",
-    "page": "https://commons.wikimedia.org/wiki/File:Roebling_Road_Raceway_aerial_photo_20231009.jpg"
-   },
-   "logo": null,
-   "circuit": null,
-   "about": {
-    "text": "Join us for the BMW CCA Race School at Roebling Road, Dec. 10-11, 2026.\n\nThursday: 5 on-track sessions, 5 classroom sessions. Friday: 3 on-track sessions, 3 classroom sessions.\n\nTwo packages:\n\nStandard Race School, $850. Includes the graduation certificate you need to apply for a competition license with BMW CCA Club Racing, NASA, PCA, SCCA and other sanctioning bodies.\n\nRace School Experience, $650. The same two days, same instructors, same evaluation, without the certificate. For drivers who want the training and the seat time but aren't chasing a license right now.",
-    "source": "organizer",
-    "page": "https://www.motorsportreg.com/events/bimmerworld-bmw-cca-club-race-school-roebling-road-raceway-racing-tarheel-525994"
-   },
-   "notes": null,
-   "membersOnly": null,
-   "series": "42a3ff552a"
-  },
-  {
-   "id": "9c072a4e-fecb-551c-9f31-6d950fbf79e9",
-   "token": "vqBnexh",
-   "kind": "track",
-   "name": " 2026 EMRA Racing | HPDE/Time Attack/Racing",
-   "venue": "Office of the Registrar",
-   "address": null,
-   "locality": "Massapequa, NY",
-   "lat": 40.86649,
-   "lon": -73.03566,
-   "timeZone": "America/New_York",
-   "next": [
-    {
-     "start": "2026-12-11T13:00:00Z",
-     "end": "2026-12-11T22:00:00Z"
-    }
-   ],
-   "repeats": null,
-   "cars": null,
-   "cost": null,
-   "organizer": "EMRA - Eastern Motor Racing Assoc.",
-   "sourceUrl": "https://www.motorsportreg.com/events/2026-emra-racing-hpde-time-attack-office-of-registrar-eastern-motor-assoc-679798",
-   "registerUrl": "https://www.motorsportreg.com/events/2026-emra-racing-hpde-time-attack-office-of-registrar-eastern-motor-assoc-679798",
-   "lastConfirmed": "2026-12-11",
-   "timeUnknown": true,
-   "image": {
-    "url": "https://carve.run/events/media/fb29af5e865a85052007.jpg",
-    "credit": "EMRA - Eastern Motor Racing Assoc. via MotorsportReg",
-    "page": "https://www.motorsportreg.com/events/2026-emra-racing-hpde-time-attack-office-of-registrar-eastern-motor-assoc-679798"
-   },
-   "logo": null,
-   "circuit": null,
-   "about": {
-    "text": "EMRA Racing's 2026 Season HPDE | Time Attack | Racing\n\nOver 55 years of Time Trials and Racing!\n\nApr 4, 2026\n\nEMRA’s Winter Thaw @ Lime Rock Park\n\nLime Rock Park, Lakeville, CT\n\n✓ Completed\n\nMay 16, 2026\n\nEMRA’s Spring Fling @ Pocono Southeast\n\nPocono Raceway, Long Pond, PA\n\n✓ Completed\n\nJul 18–19, 2026\n\nEMRA's Sizzling Summer @ Lightning & Thunderbolt\n\nNJMP, Millville, NJ\n\n✓ Completed\n\nAug 29–30, 2026\n\nEMRA's End of Summer Showdown @ Pocono South & SE\n\nPocono Raceway, Long Pond, PA\n\n✓ Completed\n\nOct 17, 2026\n\nEMRA’s Back to School Bash @ Lime Rock Park\n\nLime Rock Park, Lakeville, CT\n\n✓ Completed\n\nJan 1, 2026\n\nEMRA 2026 Membership Renewal & Number Reservation\n\nOffice of the Registrar, Massapequa, NY\n\n✓ Completed\n\nAbout\n\nWho is EMRA? The Eastern Motor Racing Association, has a storied history of over fifty years in organizing timed events. Dedicated to cultivating a competitive, secure, and welcoming atmosphere, EMRA functions as a non-profit entity propelled by its passionate members. Our core objective is to provide enthusiasts with avenues for Time Attack, Racing, and Driver Education, prioritizing efficient track usage and cost-effectiveness. Established in 1969 and holding the prestigious Vanderbilt Cup, EMRA remains steadfast in representing its clubs, overseeing the sanctioning of Time Attack, Racing, and Performance Education activities to this day.\n\nHave Questions? Contact us!",
-    "source": "organizer",
-    "page": "https://www.motorsportreg.com/events/2026-emra-racing-hpde-time-attack-office-of-registrar-eastern-motor-assoc-679798"
-   },
-   "notes": null,
-   "membersOnly": null,
-   "series": "3ba0baadc5"
-  },
-  {
-   "id": "a262286b-a742-5926-b39b-6357fcd985cf",
-   "token": "dyGYajy",
-   "kind": "track",
-   "name": "2027 MassTuning TrackFest Schedule",
-   "venue": "Monticello Motor Club",
-   "address": null,
-   "locality": "Monticello, NY",
-   "lat": 41.61668,
-   "lon": -74.69536,
-   "timeZone": "America/New_York",
-   "next": [
-    {
-     "start": "2026-12-11T13:00:00Z",
-     "end": "2026-12-11T22:00:00Z"
-    }
-   ],
-   "repeats": null,
-   "cars": null,
-   "cost": null,
-   "organizer": "MassTuning",
-   "sourceUrl": "https://www.motorsportreg.com/events/2026-masstuning-trackfest-schedule-monticello-motor-club-368148",
-   "registerUrl": "https://www.motorsportreg.com/events/2026-masstuning-trackfest-schedule-monticello-motor-club-368148",
-   "lastConfirmed": "2026-12-11",
-   "timeUnknown": true,
-   "image": {
-    "url": "https://carve.run/events/media/887fd8574e7d901b0f9f.jpg",
-    "credit": "MassTuning via MotorsportReg",
-    "page": "https://www.motorsportreg.com/events/2026-masstuning-trackfest-schedule-monticello-motor-club-368148"
-   },
-   "logo": null,
-   "circuit": null,
-   "about": {
-    "text": "The largest track day schedule in the Northeast. Every road course in the area. Quality events offering the most seat time and best value.\n\nPlease select an event below for more details and registration!\n\nHigh-Performance Driving Events at Northeast Tracks:\n\n• November 8: Monticello Motor Club – FULL COURSE | $499\n\n• November 13: Thompson Speedway | $299\n\n• November 14: Thompson Speedway | $349\n\n• November 15: Thompson Speedway | $349 [LADIES DAY]\n\n• November 20: Lime Rock Park – FULL COURSE | $349\n\n• November 21: Lime Rock Park – FULL COURSE | $399\n\nTo socialize online about these track days, join us on Facebook!",
-    "source": "organizer",
-    "page": "https://www.motorsportreg.com/events/2026-masstuning-trackfest-schedule-northeast-usa-368148"
-   },
-   "notes": null,
-   "membersOnly": null,
-   "series": "3d1cdc315c"
-  },
-  {
-   "id": "f675afa5-a701-5485-9904-ddac7f325dcb",
-   "token": "JEpZfE4",
-   "kind": "track",
-   "name": "2027 SCDA Track Days | Season Calendar",
-   "venue": "SCDA Track Days",
-   "address": null,
-   "locality": "New York, NY",
-   "lat": 41.29594,
-   "lon": -73.14566,
-   "timeZone": "America/New_York",
-   "next": [
-    {
-     "start": "2026-12-11T13:00:00Z",
-     "end": "2026-12-11T22:00:00Z"
-    },
-    {
-     "start": "2026-12-12T13:00:00Z",
-     "end": "2026-12-12T22:00:00Z"
-    },
-    {
-     "start": "2026-12-13T13:00:00Z",
-     "end": "2026-12-13T22:00:00Z"
-    },
-    {
-     "start": "2026-12-14T13:00:00Z",
-     "end": "2026-12-14T22:00:00Z"
-    }
-   ],
-   "repeats": null,
-   "cars": null,
-   "cost": null,
-   "organizer": "Sports Car Driving Association-SCDA",
-   "sourceUrl": "https://www.motorsportreg.com/events/2027-scda-track-days-season-calendar-sports-car-driving-association-970825",
-   "registerUrl": "https://www.motorsportreg.com/events/2027-scda-track-days-season-calendar-sports-car-driving-association-970825",
-   "lastConfirmed": "2026-12-11",
-   "timeUnknown": true,
-   "image": {
-    "url": "https://carve.run/events/media/2ee3e9256af105c29e36.jpg",
-    "credit": "Sports Car Driving Association-SCDA via MotorsportReg",
-    "page": "https://www.motorsportreg.com/events/2027-scda-track-days-season-calendar-sports-car-driving-association-970825"
-   },
-   "logo": null,
-   "circuit": null,
-   "about": {
-    "text": "2027 SCDA Track Days\n\nSeason Schedule & Registration\n\nChoose an event below to see its schedule, run groups, pricing, and registration. Multi-day events may share a registration page.\n\nJanuary\n\n• 16 · Lime Rock Park Winter Car Control Clinic\n\n• 30 · Lime Rock Park Winter Car Control Clinic\n\nFebruary\n\n• 20 · Lime Rock Park Winter Car Control Clinic\n\nMarch\n\n• 12 · New Jersey Motorsports Park Lightning Track Day\n\n• 13 · New Jersey Motorsports Park Thunderbolt Track Day\n\n• 20 · Lime Rock Park Car Control Clinic\n\n• 20 · Lime Rock Park Track Day\n\nApril\n\n• 9 · Thompson Speedway Motorsports Park Track Day\n\n• 19 · Lime Rock Park Track Day\n\n• 19 · Lime Rock Park Car Control Clinic\n\n• 26 · Palmer Motorsports Park Track Day\n\nMay\n\n• 1 · Thompson Speedway Motorsports Park Track Day\n\n• 3 · Watkins Glen International Long Course Track Day\n\n• 4 · Watkins Glen International Long Course Open Track Day\n\n• 17 · Lime Rock Park Track Day\n\n• 17 · Lime Rock Park Car Control Clinic\n\n• 29 · Pocono Raceway Mega Course Track Day\n\n• 30 · Pocono Raceway Mega Course Open Track Day\n\nJune\n\n• 4 · Club Motorsports Track Day\n\n• 5 · Club Motorsports Track Day\n\n• 10 · Lime Rock Park Track Day\n\n• 10 · Lime Rock Park Car Control Clinic\n\n• 14 · Thompson Speedway Motorsports Park Track Day\n\n• 28 · New Jersey Motorsports Park Lightning Track Day\n\n• 29 · New Jersey Motorsports Park Thunderbolt Track Day\n\nJuly\n\n• 3 · Thompson Speedway Motorsports Park Open Track Day\n\n• 12 · Watkins Glen International Long Course Track Day\n\n• 13 · Watkins Glen International Long Course Track Day\n\n• 15 · Lime Rock Park Car Control Clinic\n\n• 15 · Lime Rock Park Track Day\n\n• 23 · New Hampshire Motor Speedway Track Day\n\n• 26 · Palmer Motorsports Park Counterclockwise Track Day\n\nAugust\n\n• 9 · Monticello Motor Club Track Day — Event information · registration pending\n\n• 14 · Lime Rock Park Track Day\n\n• 22 · Thompson Speedway Motorsports Park Track Day\n\n• 30 · Watkins Glen International Long Course Track Day…",
-    "source": "organizer",
-    "page": "https://www.motorsportreg.com/events/2027-scda-track-days-season-calendar-sports-car-driving-association-970825"
-   },
-   "notes": null,
-   "membersOnly": null,
-   "series": "e477c9ca5d"
-  },
-  {
-   "id": "981024af-1220-5587-8d8f-949950e4be56",
-   "token": "VJGPh6M",
-   "kind": "track",
-   "name": "Open Car Day @TGPR (December 11, 2026)",
-   "venue": "Talladega Gran Prix Raceway_main",
-   "address": null,
-   "locality": "Munford, AL",
-   "lat": 33.50678,
-   "lon": -85.99916,
-   "timeZone": "America/Chicago",
-   "next": [
-    {
-     "start": "2026-12-11T14:00:00Z",
-     "end": "2026-12-11T23:00:00Z"
-    }
-   ],
-   "repeats": null,
-   "cars": null,
-   "cost": null,
-   "organizer": "Talladega Gran Prix Raceway",
-   "sourceUrl": "https://www.motorsportreg.com/events/open-car-day-tgpr-december-11-2026-talladega-gran-prix-raceway-main-729659",
-   "registerUrl": "https://www.motorsportreg.com/events/open-car-day-tgpr-december-11-2026-talladega-gran-prix-raceway-main-729659",
-   "lastConfirmed": "2026-12-11",
-   "timeUnknown": true,
-   "image": {
-    "url": "https://carve.run/events/media/7cad252a0f7ef4852ed9.jpg",
-    "credit": "Talladega Gran Prix Raceway via MotorsportReg",
-    "page": "https://www.motorsportreg.com/events/open-car-day-tgpr-december-11-2026-talladega-gran-prix-raceway-main-729659"
-   },
-   "logo": null,
-   "circuit": null,
-   "about": {
-    "text": "Come join us at TGPR as we host Open Car Days where we open up the raceway for anyone looking to drive their car on a safe, open track! Bring your suped-up station wagon or your polished Porsche — these events are for all makes and models! Grab a friend, grab your helmet, and put the pedal to the metal without fear of a traffic citation.\n\n-Early Bird Pricing is only $170 per driver for a full Day on the track!\n\n-For anyone who signs up within 14 days of an event, the price increases by $20.00 (Late Fee)\n\n-Trackside registrations -on event day- the price is an additional $25.00\n\nNo Electric Vehicles or Hybrids Allowed\n\nCharging of Alternative Fuel Vehicles or Electric Vehicles is prohibited on TGPR property. TGPR prohibits the participation of Alternative Fuel Vehicles or Electric Vehicles in events at TGPR due to safety concerns.\n\nAdditional driver(s)\n\nIf you have multiple drivers for the same car in the same skill group, only one driver needs to pay the full registration fee. The other driver’s sign-up as additional drivers at a reduced rate at TGPR’s gate day of Event.\n\nIf you will be in different skill groups, then you each need to pay the full registration fee as you will be filling a spot in those groups.\n\nGroups\n\nNovice- No experience or has previously been on a road course with an instructor but not solo. This driver is unfamiliar with flags and trackday procedures such as the \"point by\" and needs several sessions to get up to speed.\n\nIntermediate- This driver has recently been approved to drive solo on other tracks or has participated in at least 2 of our events as a Novice. They are familiar with trackday procedures and flags and can point another drive by before they get stuck behind them. This driver will take a session to get up to speed.…",
-    "source": "organizer",
-    "page": "https://www.motorsportreg.com/events/open-car-day-tgpr-december-11-2026-talladega-gran-prix-raceway-main-729659"
-   },
-   "notes": null,
-   "membersOnly": null,
-   "series": "3a929c9f49"
-  },
-  {
-   "id": "d7b09142-7b9b-4a00-98e3-d3607ef58d3e",
-   "token": "i9Ldz6o",
-   "kind": "track",
-   "name": "ProAutoSports Platinum Track Day at Firebird East",
-   "venue": "Firebird Motorsports Park (East track)",
-   "address": "20000 S Maricopa Rd, Chandler, AZ 85226",
-   "locality": "Chandler, AZ",
-   "lat": 33.2713,
-   "lon": -111.9692,
-   "timeZone": "America/Phoenix",
-   "next": [
-    {
-     "start": "2026-12-11T15:00:00Z",
-     "end": "2026-12-11T19:00:00Z"
-    }
-   ],
-   "repeats": null,
-   "cars": "Open-passing drivers with prior HPDE experience",
-   "cost": "$349.99",
-   "organizer": "ProAutoSports Track Days",
-   "sourceUrl": "https://www.motorsportreg.com/events/proautosports-platinum-firebird-east-motorsports-park-track-days-120914",
-   "registerUrl": "https://www.motorsportreg.com/events/proautosports-platinum-firebird-east-motorsports-park-track-days-120914",
-   "lastConfirmed": "2026-12-11",
-   "timeUnknown": null,
-   "image": {
-    "url": "https://carve.run/events/media/b70ba0d36e8772b27312.png",
-    "credit": "ProAutoSports Track Days via MotorsportReg",
-    "page": "https://www.motorsportreg.com/events/proautosports-platinum-firebird-east-motorsports-park-track-days-120914"
-   },
-   "logo": null,
-   "circuit": null,
-   "about": {
-    "text": "Come on out and join in on the fun at Platinum Tack Days at Firebird East! Platinum Track Days feature:\n\n• Four hours of open track- drivers can enter/exit at their own pace at anytime\n\n• Free Lap Timing for all participants\n\n• Catered Lunch\n\nAll drivers must have gone through a ProAutoSports Orientation class, or have prior HPDE track experience. Our New Member Orientation Class will not be offered at this event.\n\nIt is an open passing event, so you must be comfortable running in our Orange or Green Street groups to participate. You don't have to be a current PRO member, but you will need prior open-passing track experience to drive (contact the office for more info).\n\nThe entry fee for the event is $349.99, and the track will be hot from 8:00am until 12:00pm.\n\nFor more information contact us via email: info@proautosports.com or call the office: 480-664-3872.\n\nHope to see you at Platinum!",
-    "source": "organizer",
-    "page": "https://www.motorsportreg.com/events/proautosports-platinum-firebird-east-motorsports-park-track-days-120914"
-   },
-   "notes": "Four hours of open lapping with lunch and timing; no novice orientation at this one.",
-   "membersOnly": null,
-   "series": "ef64171484"
-  },
-  {
-   "id": "90a15c8f-6afe-5580-8f66-354c5a4b5159",
-   "token": "QJHs7Xb",
-   "kind": "track",
-   "name": "Xtreme Xperience @ Firebird Raceway #2",
-   "venue": "Wild Horse Pass Raceway",
-   "address": null,
-   "locality": "Chandler, AZ",
-   "lat": 33.26824,
-   "lon": -111.96779,
-   "timeZone": "America/Phoenix",
-   "next": [
-    {
-     "start": "2026-12-11T15:00:00Z",
-     "end": "2026-12-12T00:00:00Z"
-    },
-    {
-     "start": "2026-12-12T15:00:00Z",
-     "end": "2026-12-13T00:00:00Z"
-    },
-    {
-     "start": "2026-12-13T15:00:00Z",
-     "end": "2026-12-14T00:00:00Z"
-    }
-   ],
-   "repeats": null,
-   "cars": null,
-   "cost": null,
-   "organizer": "Xtreme Xperience",
-   "sourceUrl": "https://www.motorsportreg.com/events/xtreme-xperience-firebird-raceway-2-wild-horse-pass-538616",
-   "registerUrl": "https://www.motorsportreg.com/events/xtreme-xperience-firebird-raceway-2-wild-horse-pass-538616",
-   "lastConfirmed": "2026-12-11",
-   "timeUnknown": true,
-   "image": {
-    "url": "https://carve.run/events/media/82a79e584478b8585759.png",
-    "credit": "Xtreme Xperience via MotorsportReg",
-    "page": "https://www.motorsportreg.com/events/xtreme-xperience-firebird-raceway-2-wild-horse-pass-538616"
-   },
-   "logo": null,
-   "circuit": null,
-   "about": {
-    "text": "Xtreme Xperience Worker Registration - Firebird Raceway #2 (West Track... WOOHOO)\n\nAirport is Phoenix International (PHX)\n\nThis registration is for staff and volunteers. If you are not an existing member of our staff and would like to join us for one or more of our tour stops this year, please reach out to info@xxspeed.com. Please reference motorsportreg.com and list the position you are interested in. We are currently looking for local help for the following areas: Professional Driving Instructor, and Guest Service Associate. Please check other events for other available positions.\n\nThis registration is for workers only. If you are a participant, please visit out website xxspeed.com.\n\nAnyone attending our event not as a participant will be requested to register here.",
-    "source": "organizer",
-    "page": "https://www.motorsportreg.com/events/xtreme-xperience-firebird-raceway-2-wild-horse-pass-538616"
-   },
-   "notes": null,
-   "membersOnly": null,
-   "series": "0aac73b4e3"
-  },
-  {
-   "id": "386c94a5-29a9-5ea8-ae0b-874b58eb1c30",
-   "token": "4G3Cfna",
-   "kind": "cruise",
-   "name": "2026 Alpine Rallye Avant le Ski",
-   "venue": "A-Basin Ski Area",
-   "address": null,
-   "locality": "Dillon , CO",
-   "lat": 39.63411,
-   "lon": -105.87147,
-   "timeZone": "America/Denver",
-   "next": [
-    {
-     "start": "2026-12-11T15:00:00Z",
-     "end": "2026-12-12T00:00:00Z"
-    }
-   ],
-   "repeats": null,
-   "cars": null,
-   "cost": null,
-   "organizer": "Alpine Rallye Avant le Ski",
-   "sourceUrl": "https://www.motorsportreg.com/events/alpine-rallye-avant-le-ski-a-basin-area-road-rally-524157",
-   "registerUrl": "https://www.motorsportreg.com/events/alpine-rallye-avant-le-ski-a-basin-area-road-rally-524157",
-   "lastConfirmed": "2026-12-11",
-   "timeUnknown": true,
-   "image": {
-    "url": "https://carve.run/events/media/0d5f2a365c514cb4071c.jpg",
-    "credit": "Alpine Rallye Avant le Ski via MotorsportReg",
-    "page": "https://www.motorsportreg.com/events/alpine-rallye-avant-le-ski-a-basin-area-road-rally-524157"
-   },
-   "logo": null,
-   "circuit": null,
-   "about": {
-    "text": "Alpine Rallye \"Avant le Ski\" is a skier's summit up Loveland pass to Arapahoe Basin Ski Area in new & vintage sportscars or motorcycles. Once a year, ski & motorsport enthusiasts rendezvous at the Wooly Mammoth Parking Lot and Rallye to Arapahoe Basin Ski Area for a day of Colorado Skiing. Gear up with your skis and join us! All sportscars or motorcycles are welcome to attend but must carry a set of skis or a snowboard.",
-    "source": "organizer",
-    "page": "https://www.motorsportreg.com/events/alpine-rallye-avant-le-ski-a-basin-area-road-rally-524157"
-   },
-   "notes": null,
-   "membersOnly": null,
-   "series": "de12281ae7"
-  },
-  {
-   "id": "cb0921cf-63b4-5f07-9fd4-7b5e9d9ba165",
-   "token": "08HfU9U",
-   "kind": "autocross",
-   "name": "Club Sportiva | Sonoma Autocross Experience",
-   "venue": "Sonoma Raceway",
-   "address": null,
-   "locality": "Sonoma, CA",
-   "lat": 38.15767,
-   "lon": -122.45083,
-   "timeZone": "America/Los_Angeles",
-   "next": [
-    {
-     "start": "2026-12-11T16:00:00Z",
-     "end": "2026-12-12T01:00:00Z"
-    }
-   ],
-   "repeats": null,
-   "cars": null,
-   "cost": null,
-   "organizer": "Club Sportiva",
-   "sourceUrl": "https://www.motorsportreg.com/events/club-sportiva-sonoma-autocross-experience-raceway-704927",
-   "registerUrl": "https://www.motorsportreg.com/events/club-sportiva-sonoma-autocross-experience-raceway-704927",
-   "lastConfirmed": "2026-12-11",
-   "timeUnknown": true,
-   "image": {
-    "url": "https://carve.run/events/media/cc4bdf9a68728c1709d4.jpg",
-    "credit": "Nan Palmero from San Antonio, TX, USA · CC BY 2.0 · Wikimedia Commons",
-    "page": "https://commons.wikimedia.org/wiki/File:Infineon_Sonoma_Raceway_(9326311015).jpg"
-   },
-   "logo": null,
-   "circuit": null,
-   "about": {
-    "text": "REGISTER & VIEW EVENT POLICIES ON CLUBSPORTIVA.COM\n\n*15 Car Private Event*\n\nRegistration and payment are completed directly through Club Sportiva. Non-member admission is $450. Please review the event policies on the linked page before registering.\n\nSonoma Raceway Autocross Experience\n\nNon-members welcome — $450 per participant. No Club Sportiva membership required.\n\nJoin Club Sportiva on Friday, December 11, 2026, from 8:00 AM to 12:00 PM Pacific at Sonoma Raceway for an exciting morning of autocross.\n\nPut your driving skills to the test on a timed cone course designed to challenge precision, control, and confidence behind the wheel. Technical turns and transitions reward smooth inputs, quick thinking, and consistent execution, with an emphasis on driver skill and vehicle handling over outright speed.\n\nWhether you are new to autocross or a seasoned enthusiast, enjoy the opportunity to sharpen your skills in a controlled environment and share friendly competition with fellow automotive enthusiasts and Club Sportiva members.\n\nFollowing the event, we will coordinate an optional group lunch for registered attendees—a chance to unwind, swap stories, and get to know the Club Sportiva community.",
-    "source": "organizer",
-    "page": "https://www.motorsportreg.com/events/club-sportiva-sonoma-autocross-experience-raceway-704927"
-   },
-   "notes": null,
-   "membersOnly": null,
-   "series": "489fccae83"
-  },
-  {
-   "id": "bd0719e8-4ec1-567c-9856-0c3b5e08fbce",
-   "token": "GJVTet0",
-   "kind": "track",
-   "name": "Speed District @ Buttonwillow Raceway (13CW)",
-   "venue": "Buttonwillow Raceway - Classic",
-   "address": null,
-   "locality": "Buttonwillow, CA",
-   "lat": 35.48803,
-   "lon": -119.54649,
-   "timeZone": "America/Los_Angeles",
-   "next": [
-    {
-     "start": "2026-12-11T16:00:00Z",
-     "end": "2026-12-12T01:00:00Z"
-    }
-   ],
-   "repeats": null,
-   "cars": null,
-   "cost": null,
-   "organizer": "Speed District",
-   "sourceUrl": "https://www.motorsportreg.com/events/speed-district-buttonwillow-raceway-classic-open-track-783923",
-   "registerUrl": "https://www.motorsportreg.com/events/speed-district-buttonwillow-raceway-classic-open-track-783923",
-   "lastConfirmed": "2026-12-11",
-   "timeUnknown": true,
-   "image": null,
-   "logo": {
-    "url": "https://carve.run/events/media/d9179b0985c2a3e0ca56.png",
-    "page": "https://speeddistrict.com/",
-    "background": "#F2F2F4",
-    "crop": [
-     0.051,
-     0.041,
-     0.893,
-     0.918
-    ]
-   },
-   "circuit": null,
-   "about": {
-    "text": "Speed District returns to Buttonwillow for the final event of 2026 - Friday, December 11, Classic 13CW course. Over 3 hours of track time across three run groups (Beginner, Intermediate, Advanced), 20 minutes on track every hour, 8am to 5pm. Field capped at 65 drivers. Overnight camping and gates open all night, so you can arrive Thursday evening. Full day $425, half day $300. Photography, timing and coaching included - no hidden fees. Register at www.speeddistrict.com.",
-    "source": "organizer",
-    "page": "https://www.motorsportreg.com/events/speed-district-buttonwillow-raceway-classic-open-track-783923"
-   },
-   "notes": null,
-   "membersOnly": null,
-   "series": "df6d47c780"
-  },
-  {
-   "id": "f5937930-3439-495e-82d4-e07de072a178",
-   "token": "pqeNyaf",
-   "kind": "cruise",
-   "name": "Old Town Friday Night Muscle Car Show & Cruise",
-   "venue": "Old Town Entertainment District",
-   "address": "5770 W Irlo Bronson Memorial Hwy, Kissimmee, FL 34746",
-   "locality": "Kissimmee, FL",
-   "lat": 28.33266,
-   "lon": -81.51542,
-   "timeZone": "America/New_York",
-   "next": [
-    {
-     "start": "2026-12-11T20:00:00Z",
-     "end": null
-    },
-    {
-     "start": "2026-12-18T20:00:00Z",
-     "end": null
-    },
-    {
-     "start": "2026-12-25T20:00:00Z",
-     "end": null
-    },
-    {
-     "start": "2027-01-01T20:00:00Z",
-     "end": null
-    },
-    {
-     "start": "2027-01-08T20:00:00Z",
-     "end": null
-    },
-    {
-     "start": "2027-01-15T20:00:00Z",
-     "end": null
-    }
-   ],
-   "repeats": "Every Friday",
-   "cars": "Show-quality muscle cars 1964 and newer, plus hot rods and classics up to 1985 (no patina)",
-   "cost": "Free for cars and spectators",
-   "organizer": "Old Town Entertainment District",
-   "sourceUrl": "https://www.myoldtownusa.com/car-shows-events",
-   "registerUrl": null,
-   "lastConfirmed": "2026-12-07",
-   "timeUnknown": null,
-   "image": null,
-   "logo": {
-    "url": "https://carve.run/events/media/438e3037bfdbbd0f558b.jpg",
-    "page": "https://www.myoldtownusa.com/",
-    "background": "#F2F2F4",
-    "crop": [
-     0.0,
-     0.0,
-     1.0,
-     1.0
-    ]
-   },
-   "circuit": null,
-   "about": {
-    "text": "Join us at Old Town for weekly celebrations of the automobile's rich history, making it Florida's prime destination for car shows. For nearly 35 years, Old Town has welcomed car enthusiasts from around the world.",
-    "source": "organizer",
-    "page": "https://www.myoldtownusa.com/car-shows-events"
-   },
-   "notes": "Register on-site 3–7:30 PM; the cruise down the brick streets starts at 8:30 PM. A Holiday Cruiser Toy Drive edition runs Dec 4–5.",
-   "membersOnly": null,
-   "series": "c8ab1e397a"
-  },
   {
    "id": "ca1dfc18-de73-4fc2-9cf8-a0d30322e103",
    "token": "gYhztqC",
@@ -907,6 +322,55 @@
    "series": "18384f20d7"
   },
   {
+   "id": "f675afa5-a701-5485-9904-ddac7f325dcb",
+   "token": "JEpZfE4",
+   "kind": "track",
+   "name": "2027 SCDA Track Days | Season Calendar",
+   "venue": "SCDA Track Days",
+   "address": null,
+   "locality": "New York, NY",
+   "lat": 41.29594,
+   "lon": -73.14566,
+   "timeZone": "America/New_York",
+   "next": [
+    {
+     "start": "2026-12-12T13:00:00Z",
+     "end": "2026-12-12T22:00:00Z"
+    },
+    {
+     "start": "2026-12-13T13:00:00Z",
+     "end": "2026-12-13T22:00:00Z"
+    },
+    {
+     "start": "2026-12-14T13:00:00Z",
+     "end": "2026-12-14T22:00:00Z"
+    }
+   ],
+   "repeats": null,
+   "cars": null,
+   "cost": null,
+   "organizer": "Sports Car Driving Association-SCDA",
+   "sourceUrl": "https://www.motorsportreg.com/events/2027-scda-track-days-season-calendar-sports-car-driving-association-970825",
+   "registerUrl": "https://www.motorsportreg.com/events/2027-scda-track-days-season-calendar-sports-car-driving-association-970825",
+   "lastConfirmed": "2026-12-11",
+   "timeUnknown": true,
+   "image": {
+    "url": "https://carve.run/events/media/2ee3e9256af105c29e36.jpg",
+    "credit": "Sports Car Driving Association-SCDA via MotorsportReg",
+    "page": "https://www.motorsportreg.com/events/2027-scda-track-days-season-calendar-sports-car-driving-association-970825"
+   },
+   "logo": null,
+   "circuit": null,
+   "about": {
+    "text": "2027 SCDA Track Days\n\nSeason Schedule & Registration\n\nChoose an event below to see its schedule, run groups, pricing, and registration. Multi-day events may share a registration page.\n\nJanuary\n\n• 16 · Lime Rock Park Winter Car Control Clinic\n\n• 30 · Lime Rock Park Winter Car Control Clinic\n\nFebruary\n\n• 20 · Lime Rock Park Winter Car Control Clinic\n\nMarch\n\n• 12 · New Jersey Motorsports Park Lightning Track Day\n\n• 13 · New Jersey Motorsports Park Thunderbolt Track Day\n\n• 20 · Lime Rock Park Car Control Clinic\n\n• 20 · Lime Rock Park Track Day\n\nApril\n\n• 9 · Thompson Speedway Motorsports Park Track Day\n\n• 19 · Lime Rock Park Track Day\n\n• 19 · Lime Rock Park Car Control Clinic\n\n• 26 · Palmer Motorsports Park Track Day\n\nMay\n\n• 1 · Thompson Speedway Motorsports Park Track Day\n\n• 3 · Watkins Glen International Long Course Track Day\n\n• 4 · Watkins Glen International Long Course Open Track Day\n\n• 17 · Lime Rock Park Track Day\n\n• 17 · Lime Rock Park Car Control Clinic\n\n• 29 · Pocono Raceway Mega Course Track Day\n\n• 30 · Pocono Raceway Mega Course Open Track Day\n\nJune\n\n• 4 · Club Motorsports Track Day\n\n• 5 · Club Motorsports Track Day\n\n• 10 · Lime Rock Park Track Day\n\n• 10 · Lime Rock Park Car Control Clinic\n\n• 14 · Thompson Speedway Motorsports Park Track Day\n\n• 28 · New Jersey Motorsports Park Lightning Track Day\n\n• 29 · New Jersey Motorsports Park Thunderbolt Track Day\n\nJuly\n\n• 3 · Thompson Speedway Motorsports Park Open Track Day\n\n• 12 · Watkins Glen International Long Course Track Day\n\n• 13 · Watkins Glen International Long Course Track Day\n\n• 15 · Lime Rock Park Car Control Clinic\n\n• 15 · Lime Rock Park Track Day\n\n• 23 · New Hampshire Motor Speedway Track Day\n\n• 26 · Palmer Motorsports Park Counterclockwise Track Day\n\nAugust\n\n• 9 · Monticello Motor Club Track Day — Event information · registration pending\n\n• 14 · Lime Rock Park Track Day\n\n• 22 · Thompson Speedway Motorsports Park Track Day\n\n• 30 · Watkins Glen International Long Course Track Day…",
+    "source": "organizer",
+    "page": "https://www.motorsportreg.com/events/2027-scda-track-days-season-calendar-sports-car-driving-association-970825"
+   },
+   "notes": null,
+   "membersOnly": null,
+   "series": "e477c9ca5d"
+  },
+  {
    "id": "46771c19-122f-59c8-8479-ab31e817eb66",
    "token": "v1KDDRu",
    "kind": "track",
@@ -1206,6 +670,51 @@
    "notes": "Food and toy drive; bring a new toy and five cans of food.",
    "membersOnly": null,
    "series": "1180e7d2e2"
+  },
+  {
+   "id": "90a15c8f-6afe-5580-8f66-354c5a4b5159",
+   "token": "QJHs7Xb",
+   "kind": "track",
+   "name": "Xtreme Xperience @ Firebird Raceway #2",
+   "venue": "Wild Horse Pass Raceway",
+   "address": null,
+   "locality": "Chandler, AZ",
+   "lat": 33.26824,
+   "lon": -111.96779,
+   "timeZone": "America/Phoenix",
+   "next": [
+    {
+     "start": "2026-12-12T15:00:00Z",
+     "end": "2026-12-13T00:00:00Z"
+    },
+    {
+     "start": "2026-12-13T15:00:00Z",
+     "end": "2026-12-14T00:00:00Z"
+    }
+   ],
+   "repeats": null,
+   "cars": null,
+   "cost": null,
+   "organizer": "Xtreme Xperience",
+   "sourceUrl": "https://www.motorsportreg.com/events/xtreme-xperience-firebird-raceway-2-wild-horse-pass-538616",
+   "registerUrl": "https://www.motorsportreg.com/events/xtreme-xperience-firebird-raceway-2-wild-horse-pass-538616",
+   "lastConfirmed": "2026-12-11",
+   "timeUnknown": true,
+   "image": {
+    "url": "https://carve.run/events/media/82a79e584478b8585759.png",
+    "credit": "Xtreme Xperience via MotorsportReg",
+    "page": "https://www.motorsportreg.com/events/xtreme-xperience-firebird-raceway-2-wild-horse-pass-538616"
+   },
+   "logo": null,
+   "circuit": null,
+   "about": {
+    "text": "Xtreme Xperience Worker Registration - Firebird Raceway #2 (West Track... WOOHOO)\n\nAirport is Phoenix International (PHX)\n\nThis registration is for staff and volunteers. If you are not an existing member of our staff and would like to join us for one or more of our tour stops this year, please reach out to info@xxspeed.com. Please reference motorsportreg.com and list the position you are interested in. We are currently looking for local help for the following areas: Professional Driving Instructor, and Guest Service Associate. Please check other events for other available positions.\n\nThis registration is for workers only. If you are a participant, please visit out website xxspeed.com.\n\nAnyone attending our event not as a participant will be requested to register here.",
+    "source": "organizer",
+    "page": "https://www.motorsportreg.com/events/xtreme-xperience-firebird-raceway-2-wild-horse-pass-538616"
+   },
+   "notes": null,
+   "membersOnly": null,
+   "series": "0aac73b4e3"
   },
   {
    "id": "6b728994-5076-59b7-bacd-2c65e4165d6b",
@@ -1727,6 +1236,47 @@
    "notes": null,
    "membersOnly": null,
    "series": "cdbf3031b8"
+  },
+  {
+   "id": "0efd4d44-9501-48e0-8f5d-68ca59804053",
+   "token": "0AGpmLT",
+   "kind": "coffee",
+   "name": "PCA-GGR Cars and Coffee — Fairfield / Travis AFB Toy Drive",
+   "venue": "One Lake Club House",
+   "address": "2480 One Lake Dr, Fairfield, CA 94533",
+   "locality": "Fairfield, CA",
+   "lat": 38.2932,
+   "lon": -121.9593,
+   "timeZone": "America/Los_Angeles",
+   "next": [
+    {
+     "start": "2026-12-12T17:00:00Z",
+     "end": "2026-12-12T19:00:00Z"
+    }
+   ],
+   "repeats": null,
+   "cars": "All makes welcome",
+   "cost": "Free",
+   "organizer": "PCA Golden Gate Region",
+   "sourceUrl": "https://www.instagram.com/p/Dgy1e3CAG4M/",
+   "registerUrl": null,
+   "lastConfirmed": "2026-12-11",
+   "timeUnknown": null,
+   "image": {
+    "url": "https://carve.run/events/media/ffd1b4aaca71c863e72c.jpg",
+    "credit": "Flyer photo: George Komoto",
+    "page": "https://www.instagram.com/p/Dgy1e3CAG4M/"
+   },
+   "logo": null,
+   "circuit": null,
+   "about": {
+    "text": "Cars and coffee hosted by PCA Golden Gate Region. Every make is welcome, it's free, and there's nothing to register for. Bring a new, unwrapped toy for the families of Travis Air Force Base.",
+    "source": "carve",
+    "page": null
+   },
+   "notes": "Cars and coffee hosted by PCA Golden Gate Region. Every make is welcome, it's free, and there's nothing to register for. Bring a new, unwrapped toy for the families of Travis Air Force Base.",
+   "membersOnly": null,
+   "series": "62bab37caf"
   },
   {
    "id": "b180c264-de7c-4c04-b501-90c7c7fc3d02",
@@ -2811,6 +2361,73 @@
    "notes": "Weekday-morning meet on the 1st and 3rd Fridays.",
    "membersOnly": null,
    "series": "cb26ad6e12"
+  },
+  {
+   "id": "f5937930-3439-495e-82d4-e07de072a178",
+   "token": "pqeNyaf",
+   "kind": "cruise",
+   "name": "Old Town Friday Night Muscle Car Show & Cruise",
+   "venue": "Old Town Entertainment District",
+   "address": "5770 W Irlo Bronson Memorial Hwy, Kissimmee, FL 34746",
+   "locality": "Kissimmee, FL",
+   "lat": 28.33266,
+   "lon": -81.51542,
+   "timeZone": "America/New_York",
+   "next": [
+    {
+     "start": "2026-12-18T20:00:00Z",
+     "end": null
+    },
+    {
+     "start": "2026-12-25T20:00:00Z",
+     "end": null
+    },
+    {
+     "start": "2027-01-01T20:00:00Z",
+     "end": null
+    },
+    {
+     "start": "2027-01-08T20:00:00Z",
+     "end": null
+    },
+    {
+     "start": "2027-01-15T20:00:00Z",
+     "end": null
+    },
+    {
+     "start": "2027-01-22T20:00:00Z",
+     "end": null
+    }
+   ],
+   "repeats": "Every Friday",
+   "cars": "Show-quality muscle cars 1964 and newer, plus hot rods and classics up to 1985 (no patina)",
+   "cost": "Free for cars and spectators",
+   "organizer": "Old Town Entertainment District",
+   "sourceUrl": "https://www.myoldtownusa.com/car-shows-events",
+   "registerUrl": null,
+   "lastConfirmed": "2026-12-07",
+   "timeUnknown": null,
+   "image": null,
+   "logo": {
+    "url": "https://carve.run/events/media/438e3037bfdbbd0f558b.jpg",
+    "page": "https://www.myoldtownusa.com/",
+    "background": "#F2F2F4",
+    "crop": [
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ]
+   },
+   "circuit": null,
+   "about": {
+    "text": "Join us at Old Town for weekly celebrations of the automobile's rich history, making it Florida's prime destination for car shows. For nearly 35 years, Old Town has welcomed car enthusiasts from around the world.",
+    "source": "organizer",
+    "page": "https://www.myoldtownusa.com/car-shows-events"
+   },
+   "notes": "Register on-site 3–7:30 PM; the cruise down the brick streets starts at 8:30 PM. A Holiday Cruiser Toy Drive edition runs Dec 4–5.",
+   "membersOnly": null,
+   "series": "c8ab1e397a"
   },
   {
    "id": "2fcdeadb-f805-442f-b4e2-19fc269d4518",
@@ -11488,7 +11105,7 @@
    "lastConfirmed": "2026-12-11",
    "timeUnknown": true,
    "image": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Texas_Motor_Speedway_Fort_Worth%2C_TX_%E2%80%93_Drivers_get_out_of_their_cars_to_discuses_cars_while_others_such_as_myself_are_just_happy_for_this_rare_opportunity_to_drive_my_own_car_at_the_distinguished_Texas_speedway._-_panoramio.jpg/1920px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://carve.run/events/media/1166a59f8bff13fc7852.jpg",
     "credit": "Dameon Hudson · CC BY 3.0 · Wikimedia Commons",
     "page": "https://commons.wikimedia.org/wiki/File:Texas_Motor_Speedway_Fort_Worth,_TX_%E2%80%93_Drivers_get_out_of_their_cars_to_discuses_cars_while_others_such_as_myself_are_just_happy_for_this_rare_opportunity_to_drive_my_own_car_at_the_distinguished_Texas_speedway._-_panoramio.jpg"
    },
