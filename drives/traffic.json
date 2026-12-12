@@ -24,20 +24,12 @@
    "coverage": 0.05,
    "since": "2026-11-12"
   },
-  "blue-ridge-parkway-rockfish-gap": {
-   "coverage": 0.55,
-   "since": "2026-12-06"
-  },
-  "cane-river-la-494": {
-   "coverage": 0.22,
-   "since": "2026-12-10"
-  },
   "cascade-lakes-highway": {
    "coverage": 0.46,
    "since": "2026-11-30"
   },
   "cayuse-pass-highway-123": {
-   "coverage": 0.16,
+   "coverage": 0.03,
    "since": "2026-11-19"
   },
   "chinook-pass": {
@@ -76,29 +68,21 @@
    "coverage": 0.05,
    "since": "2026-12-05"
   },
-  "green-gables-shore-route-6-20": {
-   "coverage": 0.53,
-   "since": "2026-11-30"
-  },
   "guardsman-pass": {
    "coverage": 0.27,
    "since": "2026-11-01"
-  },
-  "highway-1-finland-ely": {
-   "coverage": 0.42,
-   "since": "2026-12-07"
   },
   "highway-120-east": {
    "coverage": 0.17,
    "since": "2026-11-14"
   },
-  "highway-14-columbia-gorge": {
-   "coverage": 0.29,
-   "since": "2026-12-07"
-  },
   "highway-260-ohio": {
    "coverage": 0.39,
    "since": "2026-12-05"
+  },
+  "highway-99-marble-canyon": {
+   "coverage": 0.47,
+   "since": "2026-12-11"
   },
   "highwood-pass": {
    "coverage": 0.0,
@@ -120,10 +104,6 @@
    "coverage": 0.48,
    "since": "2026-12-08"
   },
-  "lake-hughes-road": {
-   "coverage": 0.51,
-   "since": "2026-10-24"
-  },
   "larch-mountain-road": {
    "coverage": 0.67,
    "since": "2026-11-30"
@@ -132,13 +112,13 @@
    "coverage": 0.63,
    "since": "2026-10-29"
   },
+  "lobethal-road-norton-summit": {
+   "coverage": 0.33,
+   "since": "2026-12-11"
+  },
   "looking-glass-road": {
    "coverage": 0.6,
    "since": "2026-11-06"
-  },
-  "lookout-mountain-parkway-mentone": {
-   "coverage": 0.53,
-   "since": "2026-12-07"
   },
   "mckenzie-pass": {
    "coverage": 0.01,
@@ -157,15 +137,19 @@
    "since": "2026-12-05"
   },
   "needles-highway": {
-   "coverage": 0.47,
+   "coverage": 0.45,
    "since": "2026-12-01"
+  },
+  "newfound-gap-road": {
+   "coverage": 0.42,
+   "since": "2026-12-11"
   },
   "norris-madison-gibbon-canyon": {
    "coverage": 0.0,
    "since": "2026-12-05"
   },
   "north-cape-coastal-drive": {
-   "coverage": 0.71,
+   "coverage": 0.39,
    "since": "2026-11-06"
   },
   "north-cascades-highway": {
@@ -212,10 +196,6 @@
    "coverage": 0.69,
    "since": "2026-11-13"
   },
-  "stevens-canyon-road": {
-   "coverage": 0.2,
-   "since": "2026-12-07"
-  },
   "storm-king-highway": {
    "coverage": 0.57,
    "since": "2026-10-24"
@@ -223,6 +203,14 @@
   "sunrise-road-mount-rainier": {
    "coverage": 0.0,
    "since": "2026-12-05"
+  },
+  "surf-highway-45": {
+   "coverage": 0.59,
+   "since": "2026-12-11"
+  },
+  "tasman-highway-launceston-st-helens": {
+   "coverage": 0.63,
+   "since": "2026-12-11"
   },
   "teton-park-road": {
    "coverage": 0.01,
@@ -234,5 +222,5 @@
   }
  },
  "format": 1,
- "updated": "2026-12-11T14:08:22Z"
+ "updated": "2026-12-12T14:08:40Z"
 }
