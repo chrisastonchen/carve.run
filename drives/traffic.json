@@ -12,10 +12,6 @@
    "coverage": 0.72,
    "since": "2026-11-22"
   },
-  "badlands-loop-road": {
-   "coverage": 0.49,
-   "since": "2026-12-12"
-  },
   "battle-highway": {
    "coverage": 0.11,
    "since": "2026-12-01"
@@ -28,12 +24,16 @@
    "coverage": 0.05,
    "since": "2026-11-12"
   },
+  "cane-river-la-494": {
+   "coverage": 0.22,
+   "since": "2026-12-13"
+  },
   "cascade-lakes-highway": {
    "coverage": 0.46,
    "since": "2026-11-30"
   },
   "cayuse-pass-highway-123": {
-   "coverage": 0.03,
+   "coverage": 0.16,
    "since": "2026-11-19"
   },
   "chinook-pass": {
@@ -47,10 +47,6 @@
   "decker-canyon-road": {
    "coverage": 0.06,
    "since": "2026-12-02"
-  },
-  "diamondback-nc-226a": {
-   "coverage": 0.66,
-   "since": "2026-12-12"
   },
   "ebbetts-pass": {
    "coverage": 0.36,
@@ -80,10 +76,6 @@
    "coverage": 0.27,
    "since": "2026-11-01"
   },
-  "highway-1-marin": {
-   "coverage": 0.55,
-   "since": "2026-12-12"
-  },
   "highway-120-east": {
    "coverage": 0.17,
    "since": "2026-11-14"
@@ -91,10 +83,6 @@
   "highway-260-ohio": {
    "coverage": 0.39,
    "since": "2026-12-05"
-  },
-  "highway-33-ojai-ventucopa": {
-   "coverage": 0.64,
-   "since": "2026-12-12"
   },
   "highway-99-marble-canyon": {
    "coverage": 0.47,
@@ -116,10 +104,6 @@
    "coverage": 0.19,
    "since": "2026-11-14"
   },
-  "klondike-highway-white-pass": {
-   "coverage": 0.48,
-   "since": "2026-12-08"
-  },
   "larch-mountain-road": {
    "coverage": 0.67,
    "since": "2026-11-30"
@@ -135,6 +119,10 @@
   "looking-glass-road": {
    "coverage": 0.6,
    "since": "2026-11-06"
+  },
+  "macquarie-pass": {
+   "coverage": 0.15,
+   "since": "2026-12-13"
   },
   "mckenzie-pass": {
    "coverage": 0.01,
@@ -152,12 +140,8 @@
    "coverage": 0.02,
    "since": "2026-12-05"
   },
-  "natchez-trace-tennessee": {
-   "coverage": 0.7,
-   "since": "2026-12-12"
-  },
   "needles-highway": {
-   "coverage": 0.45,
+   "coverage": 0.47,
    "since": "2026-12-01"
   },
   "norris-madison-gibbon-canyon": {
@@ -165,7 +149,7 @@
    "since": "2026-12-05"
   },
   "north-cape-coastal-drive": {
-   "coverage": 0.39,
+   "coverage": 0.71,
    "since": "2026-11-06"
   },
   "north-cascades-highway": {
@@ -179,10 +163,6 @@
   "ogden-canyon-monte-cristo": {
    "coverage": 0.47,
    "since": "2026-12-01"
-  },
-  "old-kings-highway-6a": {
-   "coverage": 0.11,
-   "since": "2026-12-12"
   },
   "onion-valley-road": {
    "coverage": 0.57,
@@ -231,12 +211,8 @@
   "trail-ridge-road": {
    "coverage": 0.01,
    "since": "2026-10-24"
-  },
-  "tunnel-of-trees-m-119": {
-   "coverage": 0.54,
-   "since": "2026-12-12"
   }
  },
  "format": 1,
- "updated": "2026-12-13T14:08:24Z"
+ "updated": "2026-12-14T14:08:53Z"
 }
