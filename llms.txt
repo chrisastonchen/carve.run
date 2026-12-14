@@ -120,7 +120,6 @@ Upcoming car events in the US — cars and coffee, cruises, car shows, track day
 - [Car events in North Carolina](https://carve.run/events/north-carolina/)
 - [Car events in Tennessee](https://carve.run/events/tennessee/)
 - [Car events in Texas](https://carve.run/events/texas/)
-- [Car events in Virginia](https://carve.run/events/virginia/)
 - [Car events in Washington](https://carve.run/events/washington/)
 <!-- /events -->
 
