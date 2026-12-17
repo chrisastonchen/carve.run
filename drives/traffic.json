@@ -4,10 +4,6 @@
    "coverage": 0.03,
    "since": "2026-12-05"
   },
-  "arthur-highway-sorell-port-arthur": {
-   "coverage": 0.72,
-   "since": "2026-11-22"
-  },
   "battle-highway": {
    "coverage": 0.11,
    "since": "2026-12-01"
@@ -19,6 +15,10 @@
   "beaver-canyon-highway-153": {
    "coverage": 0.05,
    "since": "2026-11-12"
+  },
+  "bouquet-canyon-road": {
+   "coverage": 0.01,
+   "since": "2026-12-16"
   },
   "cascade-lakes-highway": {
    "coverage": 0.46,
@@ -68,17 +68,9 @@
    "coverage": 0.27,
    "since": "2026-11-01"
   },
-  "highway-1-finland-ely": {
-   "coverage": 0.42,
-   "since": "2026-12-14"
-  },
   "highway-120-east": {
    "coverage": 0.17,
    "since": "2026-11-14"
-  },
-  "highway-14-columbia-gorge": {
-   "coverage": 0.68,
-   "since": "2026-12-14"
   },
   "highway-260-ohio": {
    "coverage": 0.39,
@@ -120,10 +112,6 @@
    "coverage": 0.6,
    "since": "2026-11-06"
   },
-  "lookout-mountain-parkway-mentone": {
-   "coverage": 0.53,
-   "since": "2026-12-14"
-  },
   "macquarie-pass": {
    "coverage": 0.15,
    "since": "2026-12-13"
@@ -145,8 +133,12 @@
    "since": "2026-12-05"
   },
   "needles-highway": {
-   "coverage": 0.47,
+   "coverage": 0.45,
    "since": "2026-12-01"
+  },
+  "newfound-gap-road": {
+   "coverage": 0.44,
+   "since": "2026-12-16"
   },
   "norris-madison-gibbon-canyon": {
    "coverage": 0.0,
@@ -171,10 +163,6 @@
   "onion-valley-road": {
    "coverage": 0.57,
    "since": "2026-11-01"
-  },
-  "page-mill-to-pescadero": {
-   "coverage": 0.59,
-   "since": "2026-12-05"
   },
   "parowan-canyon-cedar-breaks": {
    "coverage": 0.66,
@@ -222,5 +210,5 @@
   }
  },
  "format": 1,
- "updated": "2026-12-16T14:08:38Z"
+ "updated": "2026-12-17T14:08:06Z"
 }
