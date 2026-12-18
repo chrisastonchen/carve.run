@@ -112,10 +112,6 @@
    "coverage": 0.6,
    "since": "2026-11-06"
   },
-  "macquarie-pass": {
-   "coverage": 0.15,
-   "since": "2026-12-13"
-  },
   "mckenzie-pass": {
    "coverage": 0.01,
    "since": "2026-11-01"
@@ -145,7 +141,7 @@
    "since": "2026-12-05"
   },
   "north-cape-coastal-drive": {
-   "coverage": 0.71,
+   "coverage": 0.61,
    "since": "2026-11-06"
   },
   "north-cascades-highway": {
@@ -171,6 +167,10 @@
   "platte-clove-road": {
    "coverage": 0.53,
    "since": "2026-11-30"
+  },
+  "qu-appelle-highway-56": {
+   "coverage": 0.61,
+   "since": "2026-12-17"
   },
   "rockefeller-parkway-west-thumb": {
    "coverage": 0.01,
@@ -200,6 +200,10 @@
    "coverage": 0.0,
    "since": "2026-12-05"
   },
+  "tasman-highway-launceston-st-helens": {
+   "coverage": 0.63,
+   "since": "2026-12-17"
+  },
   "teton-park-road": {
    "coverage": 0.01,
    "since": "2026-12-05"
@@ -210,5 +214,5 @@
   }
  },
  "format": 1,
- "updated": "2026-12-17T14:08:06Z"
+ "updated": "2026-12-18T14:08:15Z"
 }
