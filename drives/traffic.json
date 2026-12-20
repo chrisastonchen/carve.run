@@ -4,6 +4,10 @@
    "coverage": 0.03,
    "since": "2026-12-05"
   },
+  "badlands-loop-road": {
+   "coverage": 0.49,
+   "since": "2026-12-19"
+  },
   "battle-highway": {
    "coverage": 0.11,
    "since": "2026-12-01"
@@ -68,6 +72,14 @@
    "coverage": 0.27,
    "since": "2026-11-01"
   },
+  "hanging-rock-nc-66-89": {
+   "coverage": 0.68,
+   "since": "2026-12-19"
+  },
+  "highway-1-marin": {
+   "coverage": 0.55,
+   "since": "2026-12-19"
+  },
   "highway-120-east": {
    "coverage": 0.17,
    "since": "2026-11-14"
@@ -75,6 +87,10 @@
   "highway-260-ohio": {
    "coverage": 0.38,
    "since": "2026-12-05"
+  },
+  "highway-74-whitewater-minnesota": {
+   "coverage": 0.42,
+   "since": "2026-12-19"
   },
   "highwood-pass": {
    "coverage": 0.0,
@@ -124,6 +140,10 @@
    "coverage": 0.02,
    "since": "2026-12-05"
   },
+  "natchez-trace-tennessee": {
+   "coverage": 0.7,
+   "since": "2026-12-19"
+  },
   "needles-highway": {
    "coverage": 0.45,
    "since": "2026-12-01"
@@ -155,6 +175,10 @@
   "onion-valley-road": {
    "coverage": 0.57,
    "since": "2026-11-01"
+  },
+  "page-mill-to-pescadero": {
+   "coverage": 0.59,
+   "since": "2026-12-19"
   },
   "parowan-canyon-cedar-breaks": {
    "coverage": 0.66,
@@ -202,5 +226,5 @@
   }
  },
  "format": 1,
- "updated": "2026-12-19T14:08:39Z"
+ "updated": "2026-12-20T14:08:26Z"
 }
