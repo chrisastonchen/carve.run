@@ -4,10 +4,6 @@
    "coverage": 0.03,
    "since": "2026-12-05"
   },
-  "badlands-loop-road": {
-   "coverage": 0.49,
-   "since": "2026-12-19"
-  },
   "battle-highway": {
    "coverage": 0.11,
    "since": "2026-12-01"
@@ -24,12 +20,16 @@
    "coverage": 0.01,
    "since": "2026-12-16"
   },
+  "cane-river-la-494": {
+   "coverage": 0.22,
+   "since": "2026-12-20"
+  },
   "cascade-lakes-highway": {
    "coverage": 0.46,
    "since": "2026-11-30"
   },
   "cayuse-pass-highway-123": {
-   "coverage": 0.03,
+   "coverage": 0.16,
    "since": "2026-11-19"
   },
   "chinook-pass": {
@@ -49,7 +49,7 @@
    "since": "2026-11-01"
   },
   "elbow-valley-highway-66": {
-   "coverage": 0.61,
+   "coverage": 0.59,
    "since": "2026-12-01"
   },
   "emigration-canyon-sr-65": {
@@ -72,25 +72,13 @@
    "coverage": 0.27,
    "since": "2026-11-01"
   },
-  "hanging-rock-nc-66-89": {
-   "coverage": 0.68,
-   "since": "2026-12-19"
-  },
-  "highway-1-marin": {
-   "coverage": 0.55,
-   "since": "2026-12-19"
-  },
   "highway-120-east": {
    "coverage": 0.17,
    "since": "2026-11-14"
   },
   "highway-260-ohio": {
-   "coverage": 0.38,
+   "coverage": 0.39,
    "since": "2026-12-05"
-  },
-  "highway-74-whitewater-minnesota": {
-   "coverage": 0.42,
-   "since": "2026-12-19"
   },
   "highwood-pass": {
    "coverage": 0.0,
@@ -108,10 +96,6 @@
    "coverage": 0.19,
    "since": "2026-11-14"
   },
-  "klondike-highway-white-pass": {
-   "coverage": 0.48,
-   "since": "2026-12-15"
-  },
   "little-tujunga-canyon-road": {
    "coverage": 0.63,
    "since": "2026-10-29"
@@ -123,6 +107,10 @@
   "looking-glass-road": {
    "coverage": 0.6,
    "since": "2026-11-06"
+  },
+  "macquarie-pass": {
+   "coverage": 0.15,
+   "since": "2026-12-20"
   },
   "mckenzie-pass": {
    "coverage": 0.01,
@@ -140,24 +128,16 @@
    "coverage": 0.02,
    "since": "2026-12-05"
   },
-  "natchez-trace-tennessee": {
-   "coverage": 0.7,
-   "since": "2026-12-19"
-  },
   "needles-highway": {
    "coverage": 0.45,
    "since": "2026-12-01"
-  },
-  "newfound-gap-road": {
-   "coverage": 0.44,
-   "since": "2026-12-16"
   },
   "norris-madison-gibbon-canyon": {
    "coverage": 0.0,
    "since": "2026-12-05"
   },
   "north-cape-coastal-drive": {
-   "coverage": 0.29,
+   "coverage": 0.71,
    "since": "2026-11-06"
   },
   "north-cascades-highway": {
@@ -175,10 +155,6 @@
   "onion-valley-road": {
    "coverage": 0.57,
    "since": "2026-11-01"
-  },
-  "page-mill-to-pescadero": {
-   "coverage": 0.59,
-   "since": "2026-12-19"
   },
   "parowan-canyon-cedar-breaks": {
    "coverage": 0.66,
@@ -226,5 +202,5 @@
   }
  },
  "format": 1,
- "updated": "2026-12-20T14:08:26Z"
+ "updated": "2026-12-21T14:09:06Z"
 }
