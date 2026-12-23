@@ -25,7 +25,7 @@
   // A club drive's day is dark in either device setting, its map too (club flow mock v11, Chris 11/13).
   try { if (/[?&]drive=/.test(location.search) && !/[?&]group\b/.test(location.search)) document.documentElement.classList.add("night"); } catch (e) {}
 </script>
-<link rel="stylesheet" href="/plan/plan.css?v=94">
+<link rel="stylesheet" href="/plan/plan.css?v=95">
 <link rel="stylesheet" href="/plan/tour.css?v=2">
 <link rel="stylesheet" href="/plan/club-steps.css">
 </head>
@@ -638,6 +638,18 @@
   </form>
 </dialog>
 
+<!-- A club day left with a change that has no line to save (as 2.0). -->
+<dialog class="sheet-dialog" id="exit-dialog" aria-labelledby="exit-title">
+  <form method="dialog">
+    <h2 id="exit-title">Exit without saving?</h2>
+    <p class="dim">Your route isn't saved.</p>
+    <div class="dialog-actions">
+      <button type="submit" class="pill grey" value="cancel" autofocus>Go Back</button>
+      <button type="submit" class="pill green" value="exit">Yes, Exit</button>
+    </div>
+  </form>
+</dialog>
+
 <dialog class="sheet-dialog" id="account" aria-labelledby="acc-title">
   <button type="button" class="round x-top" id="acc-close" aria-label="Close"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
   <div data-step="choose">
@@ -694,7 +706,7 @@
 
 <script src="/plan/vendor/maplibre-gl.js?v=471"></script>
 <script src="/plan/vendor/qrcode.js?v=144"></script>
-<script type="module" src="/plan/plan.js?v=183"></script>
+<script type="module" src="/plan/plan.js?v=184"></script>
 <script src="/assets/carve-site.js?v=0801f4438b" defer></script>
 </body>
 </html>

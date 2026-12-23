@@ -198,6 +198,7 @@ function settle() {
   planEpoch++;
   clearTimeout(routeTimer);
   routeAsk++;
+  routing = null;
 }
 
 /// One way, round trip or out and back, as the app does it
@@ -338,8 +339,11 @@ function rowsAfterTyping() {
 }
 
 let draftTimer = 0;
+/// A club day left without its changes: nothing kept after that.
+let dayLeft = false;
 function saveDraft() {
   clearTimeout(draftTimer);
+  if (dayLeft) return;
   draftTimer = setTimeout(() => store.set(DRAFT_KEY, { plan, saved, draftId }), 250);
   routeDrafts?.changed();
 }
@@ -1095,7 +1099,7 @@ async function startDriveDay() {
       else if (plan.start && fitRoute()) fitOnRoute = !plan.path;
       for (const spot of [plan.start, plan.end]) if (spot && !spot.label) nameSpot(spot);
     },
-    done: (href) => driveDone(href),
+    done: (href) => driveDone(href, true),
   });
   try {
     const got = await day.load();
@@ -1158,8 +1162,31 @@ function openNear(spot) {
 /// A club day's Save waiting on the account's name (E3-0, Chris's E2E 11/30):
 /// where it goes once the username is claimed.
 let driveAfterName = null;
-async function driveDone(href = driveDay?.back()) {
+/// Exit without saving? Yes goes to `to`. → false: not saved.
+let exitTo = null;
+function askExit(to) {
+  exitTo = to;
+  $("exit-dialog").returnValue = "";
+  $("exit-dialog").showModal();
+  return false;
+}
+function exitDay(to) {
+  dayLeft = true;
+  clearTimeout(draftTimer);
+  store.remove(DRAFT_KEY);
+  location.href = to;
+}
+/// `leaving`: ‹ or a day pill, which may go without saving when there's no line to save (asked).
+async function driveDone(href = driveDay?.back(), leaving = false) {
   if (!driveDay || driveSaving) return;
+  // Places of theirs with no line yet (not a day that opened without one, as
+  // it was) are a change like any other: the line first. One place alone, on
+  // a day with no route, can't have one: nothing to save.
+  const unlined = !plan.path && !!(plan.start || plan.end || plan.waypoints.length) && (driveBaseline !== "" || history.back.length > 0);
+  const hadRoute = driveBaseline || plan.id || plan.driveRoute;
+  if (unlined && (routable() || hadRoute)) {
+    if (!(await lineReady(leaving && href)) || driveSaving) return;
+  }
   const unchanged = driveBaseline !== null && driveKey() === driveBaseline;
   if (!plan.path || (unchanged && plan.elevationProfile)) {
     // Nothing to save: no draft left behind either. A day left empty (Start
@@ -1168,10 +1195,7 @@ async function driveDone(href = driveDay?.back()) {
     // Its markers' notes changed alone still go to its route.
     const id = plan.id || plan.driveRoute?.id;
     if (plan.path && id && !(await syncMarkerNotes(id))) return;
-    clearTimeout(draftTimer);
-    store.remove(DRAFT_KEY);
-    location.href = href;
-    return;
+    return exitDay(href);
   }
   // A route needs its owner's profile (routes.owner_id → profiles): an
   // account that never claimed a username (signed in some way that skipped
@@ -2317,17 +2341,24 @@ function findTowns() {
 
 let routeTimer = 0;
 let routeAsk = 0;
+/// The ask that's out for the plan as it is (→ why it failed), else null.
+let routing = null;
+const askRoute = () => (routing = route());
 function scheduleRoute() {
   clearTimeout(routeTimer);
+  // An ask still out is for the places as they were: its line isn't this plan's.
+  routeAsk++;
+  routing = null;
   plan.path = null;
   plan.roads = [];
   drawRoute();
   renderFigures();
   if (!routable()) return;
-  routeTimer = setTimeout(route, ROUTE_DELAY_MS);
+  routeTimer = setTimeout(askRoute, ROUTE_DELAY_MS);
 }
 
 async function route() {
+  clearTimeout(routeTimer);
   const ask = ++routeAsk;
   const open = openEnded();
   const end = loops() ? plan.start : open ? plan.waypoints[plan.waypoints.length - 1] : plan.end;
@@ -2356,7 +2387,40 @@ async function route() {
     if (ask !== routeAsk) return;
     if (unroutedRoad()) return;
     toast(failure.message, true);
+    return failure.message;
+  } finally {
+    if (ask === routeAsk) routing = null;
   }
+}
+
+/// The line, before anything is saved or left: places without one wait for the
+/// ask that's out, else one more. → false with still none (said why; the page,
+/// the draft and the change stay), or when what they'd save was taken back
+/// meanwhile (a road that wouldn't route, an undo). `leaveTo`: with none it's
+/// asked whether to go there without saving.
+const LINE_WAIT_MS = 20_000;
+let lineWaiting = false;
+async function lineReady(leaveTo) {
+  if (plan.path) return true;
+  if (lineWaiting) return false;
+  lineWaiting = true;
+  const edits = history.back.length;
+  const late = new Promise((done) => setTimeout(done, LINE_WAIT_MS, "Couldn't reach Carve. Check the connection and try again."));
+  let why = "";
+  render({ keepTyping: true });
+  busy(true, "Saving…");
+  try {
+    while (!plan.path && !why && routable()) why = (await Promise.race([routing || askRoute(), late])) || "";
+  } finally {
+    busy(false);
+    lineWaiting = false;
+    render({ keepTyping: true });
+  }
+  if (plan.path) return history.back.length >= edits;
+  if (leaveTo) return askExit(leaveTo);
+  why ||= !plan.start ? "Choose a start." : loops() ? "Add a stop or waypoint." : "Choose a destination.";
+  toast(`Not saved. ${why}`, true, { stay: true });
+  return false;
 }
 
 /// A name the route has more than once gets its town, as the apps name them
@@ -2470,7 +2534,7 @@ function render({ keepTyping = false } = {}) {
   drawPins();
   findTowns();
   // A drive's day: Done, back to the drive page, with or without a route.
-  $("save").disabled = DRIVE ? !driveDay : !plan.path || libraryRefused;
+  $("save").disabled = lineWaiting || (DRIVE ? !driveDay : !plan.path || libraryRefused);
   if (DRIVE) $("db-done").disabled = $("save").disabled;
   // One label for a club day and your own route (Chris, 11/15: was Done on a day).
   // A club drive's day: Save route, one click back to the drive page at
@@ -4381,6 +4445,8 @@ function busy(on, message) {
   if (on && message) {
     busyMessage = message;
     toast(message);
+    // Said until it's done, however long that takes.
+    clearTimeout(toastTimer);
   } else if (!on && busyMessage && $("toast").textContent === busyMessage) {
     $("toast").hidden = true;
     busyMessage = null;
@@ -4452,6 +4518,7 @@ function wire() {
   });
   $("redo").addEventListener("click", redo);
   $("start-over").addEventListener("click", () => $("start-over-dialog").showModal());
+  $("exit-dialog").addEventListener("close", () => { if ($("exit-dialog").returnValue === "exit") exitDay(exitTo); });
   $("start-over-dialog").addEventListener("close", () => {
     if ($("start-over-dialog").returnValue !== "clear") return;
     planAnother();

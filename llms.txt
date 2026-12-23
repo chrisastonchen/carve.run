@@ -101,6 +101,7 @@ Upcoming car events in the US — cars and coffee, cruises, car shows, track day
 
 - [Car events in the Bay Area](https://carve.run/events/bay-area/)
 - [Car events in Southern California](https://carve.run/events/socal/)
+- [Car events in the Las Vegas area](https://carve.run/events/las-vegas/)
 - [Car events in the Phoenix area](https://carve.run/events/phoenix/)
 - [Car events in the Tucson area](https://carve.run/events/tucson/)
 - [Car events in the Seattle area](https://carve.run/events/seattle/)
@@ -119,7 +120,8 @@ Upcoming car events in the US — cars and coffee, cruises, car shows, track day
 - [Car events in Georgia](https://carve.run/events/georgia/)
 - [Car events in Kentucky](https://carve.run/events/kentucky/)
 - [Car events in Michigan](https://carve.run/events/michigan/)
-- [Car events in New York](https://carve.run/events/new-york/)
+- [Car events in Minnesota](https://carve.run/events/minnesota/)
+- [Car events in Nevada](https://carve.run/events/nevada/)
 - [Car events in North Carolina](https://carve.run/events/north-carolina/)
 - [Car events in Tennessee](https://carve.run/events/tennessee/)
 - [Car events in Texas](https://carve.run/events/texas/)
