@@ -60,6 +60,10 @@
    "coverage": 0.36,
    "since": "2026-11-17"
   },
+  "gatineau-park-parkways": {
+   "coverage": 0.54,
+   "since": "2026-12-22"
+  },
   "going-to-the-sun-road": {
    "coverage": 0.02,
    "since": "2026-10-24"
@@ -96,9 +100,9 @@
    "coverage": 0.19,
    "since": "2026-11-14"
   },
-  "kootenay-pass-highway-3": {
-   "coverage": 0.08,
-   "since": "2026-12-21"
+  "klondike-highway-white-pass": {
+   "coverage": 0.48,
+   "since": "2026-12-22"
   },
   "larch-mountain-road": {
    "coverage": 0.67,
@@ -107,10 +111,6 @@
   "little-tujunga-canyon-road": {
    "coverage": 0.63,
    "since": "2026-10-29"
-  },
-  "lobethal-road-norton-summit": {
-   "coverage": 0.33,
-   "since": "2026-12-11"
   },
   "looking-glass-road": {
    "coverage": 0.6,
@@ -145,7 +145,7 @@
    "since": "2026-12-05"
   },
   "north-cape-coastal-drive": {
-   "coverage": 0.61,
+   "coverage": 0.71,
    "since": "2026-11-06"
   },
   "north-cascades-highway": {
@@ -218,5 +218,5 @@
   }
  },
  "format": 1,
- "updated": "2026-12-22T14:08:47Z"
+ "updated": "2026-12-23T14:18:17Z"
 }
