@@ -1,6 +1,47 @@
 {
- "generatedAt": "2026-12-22T13:20:01Z",
+ "generatedAt": "2026-12-23T13:11:47Z",
  "events": [
+  {
+   "id": "f001c7f4-28be-51a4-aeaf-b82dfdaabc74",
+   "token": "jKFgJPB",
+   "kind": "track",
+   "name": "Homestead Driving Club Track Day",
+   "venue": "Homestead Miami Speedway",
+   "address": null,
+   "locality": "Homestead, FL",
+   "lat": 25.45491,
+   "lon": -80.41119,
+   "timeZone": "America/New_York",
+   "next": [
+    {
+     "start": "2026-12-23T13:00:00Z",
+     "end": "2026-12-23T22:00:00Z"
+    }
+   ],
+   "repeats": null,
+   "cars": null,
+   "cost": null,
+   "organizer": "Homestead Driving Club",
+   "sourceUrl": "https://www.motorsportreg.com/events/homestead-driving-club-track-day-miami-speedway-369602",
+   "registerUrl": "https://www.motorsportreg.com/events/homestead-driving-club-track-day-miami-speedway-369602",
+   "lastConfirmed": "2026-12-23",
+   "timeUnknown": true,
+   "image": {
+    "url": "https://carve.run/events/media/f5f414bd61020b634be9.jpg",
+    "credit": "Homestead Driving Club via MotorsportReg",
+    "page": "https://www.motorsportreg.com/events/homestead-driving-club-track-day-miami-speedway-369602"
+   },
+   "logo": null,
+   "circuit": null,
+   "about": {
+    "text": "Track Day at Homestead Miami Speedway\n\nHomestead Drivers Club was founded to open up a new world of experiences to car, and speed enthusiasts, with various activities and special events throughout the year.\n\nHomestead Driving Club welcomes all car brands, drivers, and even race teams.",
+    "source": "organizer",
+    "page": "https://www.motorsportreg.com/events/homestead-driving-club-track-day-miami-speedway-369602"
+   },
+   "notes": null,
+   "membersOnly": null,
+   "series": "6df0a0ed03"
+  },
   {
    "id": "9bf0b70e-8a30-59ee-9925-e74a99cce523",
    "token": "jUe1gDp",
@@ -14,8 +55,8 @@
    "timeZone": "America/New_York",
    "next": [
     {
-     "start": "2026-12-22T13:00:00Z",
-     "end": "2026-12-22T22:00:00Z"
+     "start": "2026-12-23T13:00:00Z",
+     "end": "2026-12-23T22:00:00Z"
     }
    ],
    "repeats": null,
@@ -24,7 +65,7 @@
    "organizer": "BMW CCA - Boston Chapter",
    "sourceUrl": "https://www.motorsportreg.com/events/2027-track-day-schedule-boston-bmw-cca-071947",
    "registerUrl": "https://www.motorsportreg.com/events/2027-track-day-schedule-boston-bmw-cca-071947",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/7d7eed8d1f5836814947.jpg",
@@ -55,10 +96,6 @@
    "timeZone": "America/New_York",
    "next": [
     {
-     "start": "2026-12-22T13:00:00Z",
-     "end": "2026-12-22T22:00:00Z"
-    },
-    {
      "start": "2026-12-23T13:00:00Z",
      "end": "2026-12-23T22:00:00Z"
     },
@@ -85,7 +122,7 @@
    "organizer": "COM Sports Car Club",
    "sourceUrl": "https://www.motorsportreg.com/events/2027-comscc-schedule-new-england-com-sports-car-club-105054",
    "registerUrl": "https://www.motorsportreg.com/events/2027-comscc-schedule-new-england-com-sports-car-club-105054",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/905498083cddb0d6d5b4.jpg",
@@ -116,8 +153,8 @@
    "timeZone": "America/New_York",
    "next": [
     {
-     "start": "2026-12-22T13:00:00Z",
-     "end": "2026-12-22T22:00:00Z"
+     "start": "2026-12-23T13:00:00Z",
+     "end": "2026-12-23T22:00:00Z"
     }
    ],
    "repeats": null,
@@ -126,7 +163,7 @@
    "organizer": "EMRA - Eastern Motor Racing Assoc.",
    "sourceUrl": "https://www.motorsportreg.com/events/2026-emra-racing-hpde-time-attack-office-of-registrar-eastern-motor-assoc-679798",
    "registerUrl": "https://www.motorsportreg.com/events/2026-emra-racing-hpde-time-attack-office-of-registrar-eastern-motor-assoc-679798",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/ad4e9f7a62f0544237bc.jpg",
@@ -157,8 +194,8 @@
    "timeZone": "America/New_York",
    "next": [
     {
-     "start": "2026-12-22T13:00:00Z",
-     "end": "2026-12-22T22:00:00Z"
+     "start": "2026-12-23T13:00:00Z",
+     "end": "2026-12-23T22:00:00Z"
     }
    ],
    "repeats": null,
@@ -167,7 +204,7 @@
    "organizer": "MassTuning",
    "sourceUrl": "https://www.motorsportreg.com/events/2026-masstuning-trackfest-schedule-monticello-motor-club-368148",
    "registerUrl": "https://www.motorsportreg.com/events/2026-masstuning-trackfest-schedule-monticello-motor-club-368148",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/887fd8574e7d901b0f9f.jpg",
@@ -198,10 +235,6 @@
    "timeZone": "America/Chicago",
    "next": [
     {
-     "start": "2026-12-22T14:00:00Z",
-     "end": "2026-12-22T23:00:00Z"
-    },
-    {
      "start": "2026-12-23T14:00:00Z",
      "end": "2026-12-23T23:00:00Z"
     },
@@ -224,7 +257,7 @@
    "organizer": "The Driver's Edge",
    "sourceUrl": "https://www.motorsportreg.com/events/drivers-edge-msr-houston-hpde-101254",
    "registerUrl": "https://www.motorsportreg.com/events/drivers-edge-msr-houston-hpde-101254",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/521f3934a9ec212d89b8.jpg",
@@ -255,10 +288,6 @@
    "timeZone": "America/Chicago",
    "next": [
     {
-     "start": "2026-12-22T14:00:00Z",
-     "end": "2026-12-22T23:00:00Z"
-    },
-    {
      "start": "2026-12-23T14:00:00Z",
      "end": "2026-12-23T23:00:00Z"
     },
@@ -281,7 +310,7 @@
    "organizer": "The Driver's Edge",
    "sourceUrl": "https://www.motorsportreg.com/events/drivers-edge-eagles-canyon-raceway-hpde-574940",
    "registerUrl": "https://www.motorsportreg.com/events/drivers-edge-eagles-canyon-raceway-hpde-574940",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/9b44ef73d27492a470cd.jpg",
@@ -298,47 +327,6 @@
    "notes": null,
    "membersOnly": null,
    "series": "a0b256d126"
-  },
-  {
-   "id": "f001c7f4-28be-51a4-aeaf-b82dfdaabc74",
-   "token": "jKFgJPB",
-   "kind": "track",
-   "name": "Homestead Driving Club Track Day",
-   "venue": "Homestead Miami Speedway",
-   "address": null,
-   "locality": "Homestead, FL",
-   "lat": 25.45491,
-   "lon": -80.41119,
-   "timeZone": "America/New_York",
-   "next": [
-    {
-     "start": "2026-12-23T13:00:00Z",
-     "end": "2026-12-23T22:00:00Z"
-    }
-   ],
-   "repeats": null,
-   "cars": null,
-   "cost": null,
-   "organizer": "Homestead Driving Club",
-   "sourceUrl": "https://www.motorsportreg.com/events/homestead-driving-club-track-day-miami-speedway-369602",
-   "registerUrl": "https://www.motorsportreg.com/events/homestead-driving-club-track-day-miami-speedway-369602",
-   "lastConfirmed": "2026-12-22",
-   "timeUnknown": true,
-   "image": {
-    "url": "https://carve.run/events/media/f5f414bd61020b634be9.jpg",
-    "credit": "Homestead Driving Club via MotorsportReg",
-    "page": "https://www.motorsportreg.com/events/homestead-driving-club-track-day-miami-speedway-369602"
-   },
-   "logo": null,
-   "circuit": null,
-   "about": {
-    "text": "Track Day at Homestead Miami Speedway\n\nHomestead Drivers Club was founded to open up a new world of experiences to car, and speed enthusiasts, with various activities and special events throughout the year.\n\nHomestead Driving Club welcomes all car brands, drivers, and even race teams.",
-    "source": "organizer",
-    "page": "https://www.motorsportreg.com/events/homestead-driving-club-track-day-miami-speedway-369602"
-   },
-   "notes": null,
-   "membersOnly": null,
-   "series": "6df0a0ed03"
   },
   {
    "id": "ca1dfc18-de73-4fc2-9cf8-a0d30322e103",
@@ -383,7 +371,7 @@
    "organizer": "Bob's Big Boy Burbank",
    "sourceUrl": "https://www.bobs.net/pages/classic-car-show",
    "registerUrl": null,
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": null,
    "image": null,
    "logo": {
@@ -450,7 +438,7 @@
    "organizer": "Hunt Valley Horsepower",
    "sourceUrl": "https://www.horsepowering.com/every-saturday-morning",
    "registerUrl": null,
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": null,
    "image": null,
    "logo": {
@@ -505,7 +493,7 @@
    "organizer": "Cooper's Garage",
    "sourceUrl": "https://www.coopersgaragetn.com/event/cars-and-coffee-november-2026",
    "registerUrl": null,
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": null,
    "image": null,
    "logo": {
@@ -552,7 +540,7 @@
    "organizer": "Streetside Classics",
    "sourceUrl": "https://www.streetsideclassics.com/events/508",
    "registerUrl": null,
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": null,
    "image": null,
    "logo": null,
@@ -609,7 +597,7 @@
    "organizer": "Portland Cars and Coffee",
    "sourceUrl": "https://portlandcarsandcoffee.com/calendar/",
    "registerUrl": null,
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": null,
    "image": null,
    "logo": {
@@ -676,7 +664,7 @@
    "organizer": "Donut Derelicts",
    "sourceUrl": "https://donutderelicts.net/",
    "registerUrl": null,
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": null,
    "logo": {
@@ -723,7 +711,7 @@
    "organizer": "PCA - California Inland",
    "sourceUrl": "https://www.motorsportreg.com/events/pca-cal-inland-boxing-day-tour-santa-clarita-valley-california-698373",
    "registerUrl": "https://www.motorsportreg.com/events/pca-cal-inland-boxing-day-tour-santa-clarita-valley-california-698373",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/faa5ad378b354bf922b5.jpg",
@@ -906,7 +894,7 @@
    "organizer": "Anthem Cars and Coffee",
    "sourceUrl": "https://anthemcarsandcoffee.com/listing/cars-and-coffee-az/",
    "registerUrl": null,
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": null,
    "image": null,
    "logo": {
@@ -973,7 +961,7 @@
    "organizer": "Supercar Sunday",
    "sourceUrl": "https://www.supercarsunday.com/pages/schedule",
    "registerUrl": null,
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": null,
    "image": null,
    "logo": null,
@@ -1010,7 +998,7 @@
    "organizer": "Tamale Track Days",
    "sourceUrl": "https://www.motorsportreg.com/events/tamale-track-days-chuckwalla-valley-raceway-open-960309",
    "registerUrl": "https://www.motorsportreg.com/events/tamale-track-days-chuckwalla-valley-raceway-open-960309",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/8c133f546931eaf6ab3e.jpg",
@@ -1051,7 +1039,7 @@
    "organizer": "Dominion Raceway - Drivers Club",
    "sourceUrl": "https://www.motorsportreg.com/events/member-driving-day-wednesday-12-30-dominion-raceway-drivers-club-617761",
    "registerUrl": "https://www.motorsportreg.com/events/member-driving-day-wednesday-12-30-dominion-raceway-drivers-club-617761",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/654b5bcd8529e9dff7d5.jpg",
@@ -1092,7 +1080,7 @@
    "organizer": "SCCA - Ozark Mountain Region",
    "sourceUrl": "https://www.motorsportreg.com/events/omr-scca-autocross-2026-event-fake-crowder-college-ozark-mountain-860446",
    "registerUrl": "https://www.motorsportreg.com/events/omr-scca-autocross-2026-event-fake-crowder-college-ozark-mountain-860446",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/7ccb864b4b529ba130c3.jpg",
@@ -1153,7 +1141,7 @@
    "organizer": "Sports Car Driving Experience",
    "sourceUrl": "https://www.motorsportreg.com/events/sports-car-driving-experience-sebring-intl-raceway-hpde-074229",
    "registerUrl": "https://www.motorsportreg.com/events/sports-car-driving-experience-sebring-intl-raceway-hpde-074229",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/559efff3a2f0fd2e2605.jpg",
@@ -1194,7 +1182,7 @@
    "organizer": "BINGE Track Days",
    "sourceUrl": "https://www.motorsportreg.com/events/binge-track-days-2027-season-pass-ncm-motorsports-park-981583",
    "registerUrl": "https://www.motorsportreg.com/events/binge-track-days-2027-season-pass-ncm-motorsports-park-981583",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/bc41f7d6a8c9a8ce271b.jpg",
@@ -1255,7 +1243,7 @@
    "organizer": "North East Track Club (NETC)",
    "sourceUrl": "https://www.motorsportreg.com/events/northeast-track-club-6-day-vip-pass-njmp-north-east-netc-707056",
    "registerUrl": "https://www.motorsportreg.com/events/northeast-track-club-6-day-vip-pass-njmp-north-east-netc-707056",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/36eb468eafff48c70da8.png",
@@ -1316,7 +1304,7 @@
    "organizer": "PCA - Riesentoter",
    "sourceUrl": "https://www.motorsportreg.com/events/riesentoter-pca-2027-track-schedule-philadelphia-pa-628088",
    "registerUrl": "https://www.motorsportreg.com/events/riesentoter-pca-2027-track-schedule-philadelphia-pa-628088",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/f5e0f4c0dbec0d31e557.jpg",
@@ -1357,7 +1345,7 @@
    "organizer": "PCA - Sacramento Valley Region - Events",
    "sourceUrl": "https://www.motorsportreg.com/events/new-years-day-tour-2027-castle-oaks-golf-club-pca-sacramento-valley-events-360491",
    "registerUrl": "https://www.motorsportreg.com/events/new-years-day-tour-2027-castle-oaks-golf-club-pca-sacramento-valley-events-360491",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/978f5aca9d7c73a36ffa.jpg",
@@ -1398,7 +1386,7 @@
    "organizer": "PCA - Redwood",
    "sourceUrl": "https://www.motorsportreg.com/events/oneonefunrun-2027-gotts-roadside-st-helena-pca-redwood-713831",
    "registerUrl": "https://www.motorsportreg.com/events/oneonefunrun-2027-gotts-roadside-st-helena-pca-redwood-713831",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/6677742de49a0acf874a.jpg",
@@ -1459,7 +1447,7 @@
    "organizer": "Porsche Owners Club",
    "sourceUrl": "https://www.motorsportreg.com/events/porsche-owners-club-sprint-trophy-series-700397",
    "registerUrl": "https://www.motorsportreg.com/events/porsche-owners-club-sprint-trophy-series-700397",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/8f929e424fd5e6438477.jpg",
@@ -1500,7 +1488,7 @@
    "organizer": "PCA - Greater Columbia Region",
    "sourceUrl": "https://www.motorsportreg.com/events/1-fun-run-red-lion-hotel-pasco-airport-pca-greater-columbia-909714",
    "registerUrl": "https://www.motorsportreg.com/events/1-fun-run-red-lion-hotel-pasco-airport-pca-greater-columbia-909714",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/f26b8e645bda139fc53d.jpg",
@@ -1561,7 +1549,7 @@
    "organizer": "Danville Livery (shopping center)",
    "sourceUrl": "https://www.danvillelivery.com/",
    "registerUrl": null,
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": null,
    "image": null,
    "logo": null,
@@ -1606,7 +1594,7 @@
    "organizer": "Cars & Coffee Morrisville, Inc.",
    "sourceUrl": "https://www.carsandcoffeemorrisville.com/",
    "registerUrl": null,
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": null,
    "image": null,
    "logo": null,
@@ -1647,7 +1635,7 @@
    "organizer": "Chin Track Days",
    "sourceUrl": "https://www.motorsportreg.com/events/chin-track-days-sebring-intl-raceway-hpde-817161",
    "registerUrl": "https://www.motorsportreg.com/events/chin-track-days-sebring-intl-raceway-hpde-817161",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/559efff3a2f0fd2e2605.jpg",
@@ -1688,7 +1676,7 @@
    "organizer": "SCCA - Finger Lakes Region - Solo",
    "sourceUrl": "https://www.motorsportreg.com/events/long-way-home-27-road-rally-wadsworth-grill-scca-finger-lakes-solo-551210",
    "registerUrl": "https://www.motorsportreg.com/events/long-way-home-27-road-rally-wadsworth-grill-scca-finger-lakes-solo-551210",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/aef1372bfdfefbdab25e.jpg",
@@ -1737,7 +1725,7 @@
    "organizer": "Scuderia Southwest",
    "sourceUrl": "https://www.scuderiasouthwest.com/content.aspx?page_id=22&club_id=531885&module_id=359039",
    "registerUrl": null,
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": null,
    "image": {
     "url": "https://carve.run/events/media/56eb6cfed9431902f1a5.png",
@@ -1786,7 +1774,7 @@
    "organizer": "XLR8 Cars and Coffee at Musselman Honda Circuit",
    "sourceUrl": "https://mhcircuit.com/event/xlr8-cars-and-coffee-2026-11-07/",
    "registerUrl": null,
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": null,
    "image": null,
    "logo": {
@@ -1841,7 +1829,7 @@
    "organizer": "Fourtillfour",
    "sourceUrl": "https://fourtillfour.com/blogs/news/fourtillfour-event-schedule",
    "registerUrl": null,
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": null,
    "image": null,
    "logo": {
@@ -1896,7 +1884,7 @@
    "organizer": "Adam's Polishes",
    "sourceUrl": "https://adamspolishes.com/pages/events-north-america-tour",
    "registerUrl": null,
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": null,
    "image": null,
    "logo": {
@@ -1963,7 +1951,7 @@
    "organizer": "Conejo Valley Cars & Coffee",
    "sourceUrl": "https://www.cvcarsandcoffee.com/",
    "registerUrl": null,
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": null,
    "image": null,
    "logo": {
@@ -2010,7 +1998,7 @@
    "organizer": "High Plains Raceway",
    "sourceUrl": "https://www.motorsportreg.com/events/tentative-cars-lapping-saturday-jan-2-high-plains-raceway-703352",
    "registerUrl": "https://www.motorsportreg.com/events/tentative-cars-lapping-saturday-jan-2-high-plains-raceway-703352",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/c4e303eb2a0bdec7881e.jpg",
@@ -2059,7 +2047,7 @@
    "organizer": "Cars & Coffee Utah",
    "sourceUrl": "https://carsandcoffeeutah.com/pages/faq",
    "registerUrl": null,
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": null,
    "image": null,
    "logo": {
@@ -2106,7 +2094,7 @@
    "organizer": "ProFormance Racing School",
    "sourceUrl": "https://proformanceracingschool.com/event/one-day-high-performance-driving-experience-3/",
    "registerUrl": "https://proformanceracingschool.com/event/one-day-high-performance-driving-experience-3/",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": null,
    "image": {
     "url": "https://carve.run/events/media/27f632064645fb98f928.jpg",
@@ -2192,7 +2180,7 @@
    "organizer": "Performance Driving Group",
    "sourceUrl": "https://www.motorsportreg.com/events/performance-driving-group-homestead-miami-speedway-hpde-713615",
    "registerUrl": "https://www.performancedrivinggroup.com",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/b538c1af54f1be3b67f6.jpg",
@@ -2233,7 +2221,7 @@
    "organizer": "Performance Motorsport Club",
    "sourceUrl": "https://www.motorsportreg.com/events/performance-motorsport-club-st-lucie-county-fairgrounds-autocross-solo-370180",
    "registerUrl": "https://www.motorsportreg.com/events/performance-motorsport-club-st-lucie-county-fairgrounds-autocross-solo-370180",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/dfe18faade8596c42f86.jpg",
@@ -2274,7 +2262,7 @@
    "organizer": "Sports Car Driving Experience",
    "sourceUrl": "https://www.motorsportreg.com/events/sports-car-driving-experience-homestead-miami-speedway-hpde-119067",
    "registerUrl": "https://www.motorsportreg.com/events/sports-car-driving-experience-homestead-miami-speedway-hpde-119067",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/d2bc8c2b079e56a4d849.jpg",
@@ -2315,7 +2303,7 @@
    "organizer": "MBCA - Peachtree",
    "sourceUrl": "https://www.motorsportreg.com/events/mbca-stars-coffee-janaury-2027-rbm-of-alpharetta-peachtree-982869",
    "registerUrl": "https://www.motorsportreg.com/events/mbca-stars-coffee-janaury-2027-rbm-of-alpharetta-peachtree-982869",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/8706e0cc12a542e8bf25.jpg",
@@ -2364,7 +2352,7 @@
    "organizer": "Orlando Cars and Coffee / Gateway City Coffee",
    "sourceUrl": "https://sanfordfl.gov/events/orlando-cars-coffee/",
    "registerUrl": null,
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": null,
    "image": null,
    "logo": null,
@@ -2409,7 +2397,7 @@
    "organizer": "Caffeine & Octane (High Octane Events)",
    "sourceUrl": "https://www.caffeineandoctane.com/c-o-atlanta",
    "registerUrl": null,
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": null,
    "image": null,
    "logo": {
@@ -2456,7 +2444,7 @@
    "organizer": "SCCA - Delta Region",
    "sourceUrl": "https://www.motorsportreg.com/events/delta-solo-january-event-1-nola-motorsports-park-scca-310893",
    "registerUrl": "https://www.motorsportreg.com/events/delta-solo-january-event-1-nola-motorsports-park-scca-310893",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/48bb3afcc7aaf2411849.jpg",
@@ -2497,7 +2485,7 @@
    "organizer": "SCCA - Houston Region - Solo",
    "sourceUrl": "https://www.motorsportreg.com/events/houscca-2027-autocross-1-katy-legacy-stadium-scca-houston-solo-511076",
    "registerUrl": "https://www.motorsportreg.com/events/houscca-2027-autocross-1-katy-legacy-stadium-scca-houston-solo-511076",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/71b0a86907b37682eb89.jpg",
@@ -2538,7 +2526,7 @@
    "organizer": "High Plains Raceway",
    "sourceUrl": "https://www.motorsportreg.com/events/tentative-motorcycles-lapping-sunday-jan-3-high-plains-raceway-383421",
    "registerUrl": "https://www.motorsportreg.com/events/tentative-motorcycles-lapping-sunday-jan-3-high-plains-raceway-383421",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/c4e303eb2a0bdec7881e.jpg",
@@ -2579,7 +2567,7 @@
    "organizer": "Arizona Cars and Coffee",
    "sourceUrl": "https://arizonacarsandcoffee.com/best-of-arizona-cars-and-coffee/",
    "registerUrl": "https://arizonacarsandcoffee.com/best-of-arizona-cars-and-coffee/",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": null,
    "image": null,
    "logo": {
@@ -2681,7 +2669,7 @@
    "organizer": "Sebring Driving Club",
    "sourceUrl": "https://www.motorsportreg.com/events/sebring-driving-club-intl-raceway-membership-051691",
    "registerUrl": "https://www.motorsportreg.com/events/sebring-driving-club-intl-raceway-membership-051691",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/559efff3a2f0fd2e2605.jpg",
@@ -2758,7 +2746,7 @@
    "id": "8604f4f2-b4b1-5106-9792-3341eea23e72",
    "token": "baWwTTu",
    "kind": "track",
-   "name": "Homestead Driving Club Track Day",
+   "name": "Florida Driving Club | Homestead Track Day, Jan 7",
    "venue": "Homestead Miami Speedway",
    "address": null,
    "locality": "Homestead, FL",
@@ -2775,14 +2763,14 @@
    "cars": null,
    "cost": null,
    "organizer": "Homestead Driving Club",
-   "sourceUrl": "https://www.motorsportreg.com/events/homestead-driving-club-track-day-miami-speedway-108875",
-   "registerUrl": "https://www.motorsportreg.com/events/homestead-driving-club-track-day-miami-speedway-108875",
-   "lastConfirmed": "2026-12-22",
+   "sourceUrl": "https://www.motorsportreg.com/events/florida-driving-club-homestead-track-day-jan-7-miami-speedway-108875",
+   "registerUrl": "https://www.motorsportreg.com/events/florida-driving-club-homestead-track-day-jan-7-miami-speedway-108875",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
-    "url": "https://carve.run/events/media/f5f414bd61020b634be9.jpg",
+    "url": "https://carve.run/events/media/797a57a743c08b13cb71.jpg",
     "credit": "Homestead Driving Club via MotorsportReg",
-    "page": "https://www.motorsportreg.com/events/homestead-driving-club-track-day-miami-speedway-108875"
+    "page": "https://www.motorsportreg.com/events/florida-driving-club-homestead-track-day-jan-7-miami-speedway-108875"
    },
    "logo": null,
    "circuit": null,
@@ -2793,7 +2781,7 @@
    },
    "notes": null,
    "membersOnly": null,
-   "series": "6df0a0ed03"
+   "series": "aa61794401"
   },
   {
    "id": "2f942a58-8252-5d7e-9be0-4b7c16115eff",
@@ -2818,7 +2806,7 @@
    "organizer": "PCA - Arizona",
    "sourceUrl": "https://www.motorsportreg.com/events/copper-corridor-driving-tour-silver-king-smokehouse-pca-arizona-315704",
    "registerUrl": "https://www.motorsportreg.com/events/copper-corridor-driving-tour-silver-king-smokehouse-pca-arizona-315704",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/ffc7a14c44f6b8f94781.jpg",
@@ -2859,7 +2847,7 @@
    "organizer": "SoCal Drivers Club",
    "sourceUrl": "https://www.motorsportreg.com/events/sdc-buttonwillow-cw13-jan-8th-40-car-limit-raceway-classic-socal-drivers-club-804411",
    "registerUrl": "https://www.motorsportreg.com/events/sdc-buttonwillow-cw13-jan-8th-40-car-limit-raceway-classic-socal-drivers-club-804411",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/53d15b24a32d7f7b82b2.png",
@@ -2963,7 +2951,7 @@
    "organizer": "Motorsports Productions (World of Wheels)",
    "sourceUrl": "https://worldofwheels.net/chattanooga/",
    "registerUrl": null,
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": null,
    "image": null,
    "logo": {
@@ -3069,7 +3057,7 @@
    "organizer": "Gulfcoast Autocrossers",
    "sourceUrl": "https://www.motorsportreg.com/events/gcac-2027-points-event-1-test-n-tune-buckingham-airfield-gulfcoast-autocrossers-569810",
    "registerUrl": "https://www.motorsportreg.com/events/gcac-2027-points-event-1-test-n-tune-buckingham-airfield-gulfcoast-autocrossers-569810",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/e61d28a7720c079ef611.jpg",
@@ -3110,7 +3098,7 @@
    "organizer": "SCCA - Detroit Region",
    "sourceUrl": "https://www.motorsportreg.com/events/son-of-sno-drift-xxix-aubrees-pizzeria-grill-scca-detroit-528775",
    "registerUrl": "https://www.motorsportreg.com/events/son-of-sno-drift-xxix-aubrees-pizzeria-grill-scca-detroit-528775",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/c4a068ba0b98dc795b15.jpg",
@@ -3151,7 +3139,7 @@
    "organizer": "SCCA Phoenix AZ Solo Region",
    "sourceUrl": "https://www.motorsportreg.com/events/spring-2027-event-1-pasr-phoenix-raceway-scca-az-solo-295259",
    "registerUrl": "https://www.motorsportreg.com/events/spring-2027-event-1-pasr-phoenix-raceway-scca-az-solo-295259",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": null,
    "image": {
     "url": "https://carve.run/events/media/4f25ce0e299f5101edbf.jpg",
@@ -3192,7 +3180,7 @@
    "organizer": "SCCA - Land O' Lakes Region - Road Rally",
    "sourceUrl": "https://www.motorsportreg.com/events/mizzys-training-rally-pizza-scca-land-o-lakes-road-289043",
    "registerUrl": "https://www.motorsportreg.com/events/mizzys-training-rally-pizza-scca-land-o-lakes-road-289043",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/6bf72dea814e129d9089.jpg",
@@ -3233,7 +3221,7 @@
    "organizer": "SCCA - South Texas Border Region",
    "sourceUrl": "https://www.motorsportreg.com/events/stbr-autocross-1-coastal-bend-aviators-stadium-scca-south-texas-border-313531",
    "registerUrl": "https://www.motorsportreg.com/events/stbr-autocross-1-coastal-bend-aviators-stadium-scca-south-texas-border-313531",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/d231f898917ad3a97cba.jpg",
@@ -3274,7 +3262,7 @@
    "organizer": "High Plains Raceway",
    "sourceUrl": "https://www.motorsportreg.com/events/tentative-motorcycles-lapping-saturday-jan-9-high-plains-raceway-308318",
    "registerUrl": "https://www.motorsportreg.com/events/tentative-motorcycles-lapping-saturday-jan-9-high-plains-raceway-308318",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/c4e303eb2a0bdec7881e.jpg",
@@ -3364,7 +3352,7 @@
    "organizer": "ProFormance Racing School",
    "sourceUrl": "https://proformanceracingschool.com/event/one-day-high-performance-driving-experience-4/",
    "registerUrl": "https://proformanceracingschool.com/event/one-day-high-performance-driving-experience-4/",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": null,
    "image": {
     "url": "https://carve.run/events/media/27f632064645fb98f928.jpg",
@@ -3405,7 +3393,7 @@
    "organizer": "PCA - California Inland",
    "sourceUrl": "https://www.motorsportreg.com/events/pca-cal-inland-2nd-sat-tour-january-castaic-lake-state-recreation-area-063007",
    "registerUrl": "https://www.motorsportreg.com/events/pca-cal-inland-2nd-sat-tour-january-castaic-lake-state-recreation-area-063007",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/f99fca2873ca65868d4c.jpg",
@@ -3450,7 +3438,7 @@
    "organizer": "SCCA - San Diego Region - Solo",
    "sourceUrl": "https://www.motorsportreg.com/events/san-diego-scca-autocross-dec-5th-6th-lake-elsinore-storm-stadium-solo-055656",
    "registerUrl": "https://www.motorsportreg.com/events/san-diego-scca-autocross-dec-5th-6th-lake-elsinore-storm-stadium-solo-055656",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/76c1cf5b76e03aae6501.jpg",
@@ -3495,7 +3483,7 @@
    "organizer": "Speedsf.com",
    "sourceUrl": "https://www.motorsportreg.com/events/speed-sf-thunderhill-east-1-9-10-raceway-park-speedsf-com-577781",
    "registerUrl": "https://www.motorsportreg.com/events/speed-sf-thunderhill-east-1-9-10-raceway-park-speedsf-com-577781",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/96b8d2ad09522fb5041a.jpg",
@@ -3544,7 +3532,7 @@
    "organizer": "Downtown Chandler Community Partnership with Volturo Luxury Lifestyle",
    "sourceUrl": "https://downtownchandler.org/events/downtown-chandler-cars-and-coffee",
    "registerUrl": null,
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": null,
    "image": null,
    "logo": {
@@ -3599,7 +3587,7 @@
    "organizer": "Vistancia Car Club",
    "sourceUrl": "https://vistanciacarclub.com",
    "registerUrl": null,
-   "lastConfirmed": "2026-12-21",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": null,
    "image": null,
    "logo": {
@@ -3646,7 +3634,7 @@
    "organizer": "High Plains Raceway",
    "sourceUrl": "https://www.motorsportreg.com/events/tentative-cars-lapping-sunday-jan-10-high-plains-raceway-636336",
    "registerUrl": "https://www.motorsportreg.com/events/tentative-cars-lapping-sunday-jan-10-high-plains-raceway-636336",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/c4e303eb2a0bdec7881e.jpg",
@@ -3687,7 +3675,7 @@
    "organizer": "Festivals of Speed",
    "sourceUrl": "https://festivalsofspeed.com/events/legends-of-stuttgart-coachman-park-clearwater-fl/",
    "registerUrl": null,
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": null,
    "image": null,
    "logo": {
@@ -3742,7 +3730,7 @@
    "organizer": "Audi Club North America - Golden Gate Chapter",
    "sourceUrl": "https://www.motorsportreg.com/events/audi-winter-driving-event-2027-thunderhill-raceway-park-club-na-golden-gate-585408",
    "registerUrl": "https://www.motorsportreg.com/events/audi-winter-driving-event-2027-thunderhill-raceway-park-club-na-golden-gate-585408",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/ebdf8e3d1ccfd4931ad7.jpg",
@@ -3929,7 +3917,7 @@
    "organizer": "Detroit Auto Dealers Association",
    "sourceUrl": "https://detroitautoshow.com/",
    "registerUrl": null,
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": null,
    "logo": {
@@ -3984,7 +3972,7 @@
    "organizer": "Charlotte Motor Speedway (presented by HendrickCars.com)",
    "sourceUrl": "https://www.charlottemotorspeedway.com/experiences/cars-and-coffee/",
    "registerUrl": null,
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": null,
    "image": null,
    "logo": {
@@ -4031,7 +4019,7 @@
    "organizer": "SCCA - Buccaneer Region - Jax Solo",
    "sourceUrl": "https://www.motorsportreg.com/events/jax-solo-autocross-event-1-gainesville-regional-airport-scca-buccaneer-760104",
    "registerUrl": "https://www.motorsportreg.com/events/jax-solo-autocross-event-1-gainesville-regional-airport-scca-buccaneer-760104",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": null,
    "logo": {
@@ -4078,7 +4066,7 @@
    "organizer": "NCM Motorsports Park",
    "sourceUrl": "https://www.motorsportreg.com/events/ncm-autocross-motorsports-park-694136",
    "registerUrl": "https://www.motorsportreg.com/events/ncm-autocross-motorsports-park-694136",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/de6405f10d1c35e7e983.jpg",
@@ -4119,7 +4107,7 @@
    "organizer": "SCCA - Finger Lakes Region - Solo",
    "sourceUrl": "https://www.motorsportreg.com/events/18th-annual-ithaca-winter-road-rally-chilis-grill-bar-scca-finger-lakes-solo-190022",
    "registerUrl": "https://www.motorsportreg.com/events/18th-annual-ithaca-winter-road-rally-chilis-grill-bar-scca-finger-lakes-solo-190022",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/05e045cd8c05a8319e0b.jpg",
@@ -4168,7 +4156,7 @@
    "organizer": "Adam's Polishes",
    "sourceUrl": "https://adamspolishes.com/pages/events-north-america-tour",
    "registerUrl": null,
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": null,
    "image": null,
    "logo": {
@@ -4223,7 +4211,7 @@
    "organizer": "Jaguar Club of Southern New England (JCSNE)",
    "sourceUrl": "https://jcsne.clubexpress.com/content.aspx?page_id=4001&club_id=124803",
    "registerUrl": null,
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": null,
    "image": null,
    "logo": {
@@ -4270,7 +4258,7 @@
    "organizer": "Talladega Gran Prix Raceway",
    "sourceUrl": "https://www.motorsportreg.com/events/open-car-day-tgpr-january-16-2027-talladega-gran-prix-raceway-main-893327",
    "registerUrl": "https://www.motorsportreg.com/events/open-car-day-tgpr-january-16-2027-talladega-gran-prix-raceway-main-893327",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/7cad252a0f7ef4852ed9.jpg",
@@ -4311,7 +4299,7 @@
    "organizer": "Apex Driving Academy",
    "sourceUrl": "https://www.motorsportreg.com/events/apex-hpde-by-gspeed-ecr-2-7-ccw-on-jan-16th-eagles-canyon-raceway-driving-889760",
    "registerUrl": "https://www.motorsportreg.com/events/apex-hpde-by-gspeed-ecr-2-7-ccw-on-jan-16th-eagles-canyon-raceway-driving-889760",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/9b44ef73d27492a470cd.jpg",
@@ -4360,7 +4348,7 @@
    "organizer": "BMW CCA Tejas Chapter (with 2002 Forever Chapter)",
    "sourceUrl": "https://www.tejaschapter.org/events/november-2026-cars-coffee",
    "registerUrl": null,
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": null,
    "image": null,
    "logo": {
@@ -4385,51 +4373,6 @@
    "series": "6659358e3b"
   },
   {
-   "id": "64509f42-8d5a-41cb-9dbe-63173fbcf923",
-   "token": "JquYphq",
-   "kind": "track",
-   "name": "ProAutoSports Season Opener at Firebird East",
-   "venue": "Firebird Motorsports Park (East track)",
-   "address": "20000 S Maricopa Rd, Chandler, AZ 85226",
-   "locality": "Chandler, AZ",
-   "lat": 33.2713,
-   "lon": -111.9692,
-   "timeZone": "America/Phoenix",
-   "next": [
-    {
-     "start": "2027-01-16T15:00:00Z",
-     "end": "2027-01-17T00:00:00Z"
-    },
-    {
-     "start": "2027-01-17T15:00:00Z",
-     "end": "2027-01-18T00:00:00Z"
-    }
-   ],
-   "repeats": null,
-   "cars": "Street cars in HPDE; open- and closed-wheel racing and karts",
-   "cost": null,
-   "organizer": "ProAutoSports Track Days",
-   "sourceUrl": "https://www.motorsportreg.com/events/proautosports-track-days-firebird-motorsports-park-combined-651980",
-   "registerUrl": "https://www.motorsportreg.com/events/proautosports-track-days-firebird-motorsports-park-combined-651980",
-   "lastConfirmed": "2026-12-22",
-   "timeUnknown": true,
-   "image": {
-    "url": "https://carve.run/events/media/ab6e679736288583d308.jpg",
-    "credit": "ProAutoSports Track Days via MotorsportReg",
-    "page": "https://www.motorsportreg.com/events/proautosports-track-days-firebird-motorsports-park-combined-651980"
-   },
-   "logo": null,
-   "circuit": null,
-   "about": {
-    "text": "Come join Arizona’s Premier High-Performance Driving and Road Racing Organization for our season opener at the Firebird Motorsport Park's East Track!\r\n\r\nThis event will feature:\r\n\r\nHigh Performance Drivers Education (HPDE Driving for Street Cars)\r\nOpen Wheel Racing\r\nClosed Wheel Racing\r\nKart Racing\r\nHotLap Time Trial Series\r\nNew Member Orientation- Saturday\r\n\r\nOnline Registration will open approximately one month before the event. Hope to see you there!",
-    "source": "organizer",
-    "page": "https://www.motorsportreg.com/events/proautosports-track-days-firebird-motorsports-park-combined-651980"
-   },
-   "notes": "Online registration opens about a month before.",
-   "membersOnly": null,
-   "series": "61c46de412"
-  },
-  {
    "id": "ae977170-18d2-4e09-b802-04ee5b390fea",
    "token": "o6qFjUN",
    "kind": "show",
@@ -4452,7 +4395,7 @@
    "organizer": "Judge's Car & Truck Shows / Clearwater Historical Society",
    "sourceUrl": "https://judgescarshows.eventsmart.com/",
    "registerUrl": null,
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": null,
    "image": null,
    "logo": {
@@ -4507,7 +4450,7 @@
    "organizer": "BMW CCA Tejas Chapter (with 2002 Forever Chapter)",
    "sourceUrl": "https://www.tejaschapter.org/events/december-2026-cars-coffee",
    "registerUrl": null,
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": null,
    "image": null,
    "logo": {
@@ -4554,7 +4497,7 @@
    "organizer": "PCA - Southern Arizona",
    "sourceUrl": "https://www.motorsportreg.com/events/pca-sar-cinnamon-roll-tour-drive-lunch-fuerstenaus-home-southern-arizona-658541",
    "registerUrl": "https://www.motorsportreg.com/events/pca-sar-cinnamon-roll-tour-drive-lunch-fuerstenaus-home-southern-arizona-658541",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/7da351279343d469d304.jpg",
@@ -4571,6 +4514,51 @@
    "notes": null,
    "membersOnly": null,
    "series": "602710d799"
+  },
+  {
+   "id": "d2c36f76-aec2-5d08-a685-14a161508799",
+   "token": "aRChRbL",
+   "kind": "track",
+   "name": "ProAutoSports Track Days @ Firebird East",
+   "venue": "Firebird Motorsports Park",
+   "address": null,
+   "locality": "Chandler, AZ",
+   "lat": 33.27132,
+   "lon": -111.96919,
+   "timeZone": "America/Phoenix",
+   "next": [
+    {
+     "start": "2027-01-16T15:00:00Z",
+     "end": "2027-01-17T00:00:00Z"
+    },
+    {
+     "start": "2027-01-17T15:00:00Z",
+     "end": "2027-01-18T00:00:00Z"
+    }
+   ],
+   "repeats": null,
+   "cars": null,
+   "cost": null,
+   "organizer": "ProAutoSports Track Days",
+   "sourceUrl": "https://www.motorsportreg.com/events/proautosports-track-days-firebird-east-motorsports-park-136638",
+   "registerUrl": "https://www.motorsportreg.com/events/proautosports-track-days-firebird-east-motorsports-park-136638",
+   "lastConfirmed": "2026-12-23",
+   "timeUnknown": true,
+   "image": {
+    "url": "https://carve.run/events/media/b7c1361928e479b3b012.jpg",
+    "credit": "ProAutoSports Track Days via MotorsportReg",
+    "page": "https://www.motorsportreg.com/events/proautosports-track-days-firebird-east-motorsports-park-136638"
+   },
+   "logo": null,
+   "circuit": null,
+   "about": {
+    "text": "Come join Arizona’s Premier High Performance Driving and Road Racing Organization as we kick off 2027 with a fun filled two day event at the Firebird Motorsports Park's East Track!\n\nThis event will feature:\n\n• High Performance Drivers Education (HPDE Driving for Street Cars)\n\n• Road Racing- Open Wheel Race Cars, Closed Wheel Race Cars\n\n• HotLap Time Trial Series\n\n• New Member Orientation (for all first time participants)\n\nFor more information, check out our website: www.proautosports.com, shoot us an email: info@proautosports.com, or call the office: 480-664-3872.\n\nHope to see you at the track!",
+    "source": "organizer",
+    "page": "https://www.motorsportreg.com/events/proautosports-track-days-firebird-east-motorsports-park-136638"
+   },
+   "notes": null,
+   "membersOnly": null,
+   "series": "94db0d234b"
   },
   {
    "id": "443a8ce7-ff62-5ac0-875f-be21cf5dbedc",
@@ -4595,7 +4583,7 @@
    "organizer": "High Plains Raceway",
    "sourceUrl": "https://www.motorsportreg.com/events/tentative-cars-lapping-saturday-jan-16-high-plains-raceway-289474",
    "registerUrl": "https://www.motorsportreg.com/events/tentative-cars-lapping-saturday-jan-16-high-plains-raceway-289474",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/c4e303eb2a0bdec7881e.jpg",
@@ -4644,7 +4632,7 @@
    "organizer": "Porsche Club of America - Loma Prieta Region",
    "sourceUrl": "https://lprpca.org/event-calendar/",
    "registerUrl": null,
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": null,
    "image": null,
    "logo": {
@@ -4691,7 +4679,7 @@
    "organizer": "ProFormance Racing School",
    "sourceUrl": "https://proformanceracingschool.com/event/one-day-high-performance-driving-experience-5/",
    "registerUrl": "https://proformanceracingschool.com/event/one-day-high-performance-driving-experience-5/",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": null,
    "image": {
     "url": "https://carve.run/events/media/27f632064645fb98f928.jpg",
@@ -4732,7 +4720,7 @@
    "organizer": "SCCA - SMSCC - Road Rally",
    "sourceUrl": "https://www.motorsportreg.com/events/inaugural-an-scrrc-road-rally-starbucks-scca-smscc-437697",
    "registerUrl": "https://www.motorsportreg.com/events/inaugural-an-scrrc-road-rally-starbucks-scca-smscc-437697",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/eeeb5d4d9d41d42335dc.jpg",
@@ -4773,7 +4761,7 @@
    "organizer": "Race Pace Track Days",
    "sourceUrl": "https://www.motorsportreg.com/events/january-saturday-chuckwalla-cw-valley-raceway-race-pace-track-days-089119",
    "registerUrl": "https://www.motorsportreg.com/events/january-saturday-chuckwalla-cw-valley-raceway-race-pace-track-days-089119",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/8c133f546931eaf6ab3e.jpg",
@@ -4869,7 +4857,7 @@
    "organizer": "G2 Motorsports Park",
    "sourceUrl": "https://www.motorsportreg.com/events/g2-hpde-track-day-1-16-2027-motorsports-park-252503",
    "registerUrl": "https://www.motorsportreg.com/events/g2-hpde-track-day-1-16-2027-motorsports-park-252503",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/841802204b119b285b63.jpg",
@@ -4918,7 +4906,7 @@
    "organizer": "San Diego Automotive Museum",
    "sourceUrl": "https://sdautomuseum.org/pages/events",
    "registerUrl": null,
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": null,
    "image": null,
    "logo": {
@@ -5012,7 +5000,7 @@
    "organizer": "High Plains Raceway",
    "sourceUrl": "https://www.motorsportreg.com/events/tentative-motorcycles-lapping-sunday-jan-17-high-plains-raceway-196220",
    "registerUrl": "https://www.motorsportreg.com/events/tentative-motorcycles-lapping-sunday-jan-17-high-plains-raceway-196220",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/c4e303eb2a0bdec7881e.jpg",
@@ -5053,7 +5041,7 @@
    "organizer": "Race Pace Track Days",
    "sourceUrl": "https://www.motorsportreg.com/events/january-sunday-chuckwalla-cw-valley-raceway-race-pace-track-days-042530",
    "registerUrl": "https://www.motorsportreg.com/events/january-sunday-chuckwalla-cw-valley-raceway-race-pace-track-days-042530",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/8c133f546931eaf6ab3e.jpg",
@@ -5094,7 +5082,7 @@
    "organizer": "PCA - San Diego Region",
    "sourceUrl": "https://www.motorsportreg.com/events/pca-sdr-autocross-january-17-2027-north-island-credit-union-amp-san-diego-055218",
    "registerUrl": "https://www.motorsportreg.com/events/pca-sdr-autocross-january-17-2027-north-island-credit-union-amp-san-diego-055218",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/c0faa46ba2676b68cd56.jpg",
@@ -5135,7 +5123,7 @@
    "organizer": "Pueblo Motorsports Park",
    "sourceUrl": "https://www.motorsportreg.com/events/winter-open-lapping-combined-cars-motorcycles-pueblo-motorsports-park-546138",
    "registerUrl": "https://www.motorsportreg.com/events/winter-open-lapping-combined-cars-motorcycles-pueblo-motorsports-park-546138",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": null,
    "image": {
     "url": "https://carve.run/events/media/16d0748bcfe2d85f7628.jpg",
@@ -5176,7 +5164,7 @@
    "organizer": "PCA - Arizona",
    "sourceUrl": "https://www.motorsportreg.com/events/ladies-west-valley-drive-to-verrado-grille-pca-arizona-395953",
    "registerUrl": "https://www.motorsportreg.com/events/ladies-west-valley-drive-to-verrado-grille-pca-arizona-395953",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/f265e4c5400e8e189311.jpg",
@@ -5198,7 +5186,7 @@
    "id": "da9b61b6-26ed-524f-b9cf-65f60a5b17d7",
    "token": "GZikMXJ",
    "kind": "track",
-   "name": "Homestead Driving Club Track Day",
+   "name": "Florida Driving Club | Homestead Track Day, Jan 21",
    "venue": "Homestead Miami Speedway",
    "address": null,
    "locality": "Homestead, FL",
@@ -5215,14 +5203,14 @@
    "cars": null,
    "cost": null,
    "organizer": "Homestead Driving Club",
-   "sourceUrl": "https://www.motorsportreg.com/events/homestead-driving-club-track-day-miami-speedway-736423",
-   "registerUrl": "https://www.motorsportreg.com/events/homestead-driving-club-track-day-miami-speedway-736423",
-   "lastConfirmed": "2026-12-22",
+   "sourceUrl": "https://www.motorsportreg.com/events/florida-driving-club-homestead-track-day-jan-21-miami-speedway-736423",
+   "registerUrl": "https://www.motorsportreg.com/events/florida-driving-club-homestead-track-day-jan-21-miami-speedway-736423",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
-    "url": "https://carve.run/events/media/f5f414bd61020b634be9.jpg",
+    "url": "https://carve.run/events/media/797a57a743c08b13cb71.jpg",
     "credit": "Homestead Driving Club via MotorsportReg",
-    "page": "https://www.motorsportreg.com/events/homestead-driving-club-track-day-miami-speedway-736423"
+    "page": "https://www.motorsportreg.com/events/florida-driving-club-homestead-track-day-jan-21-miami-speedway-736423"
    },
    "logo": null,
    "circuit": null,
@@ -5233,13 +5221,13 @@
    },
    "notes": null,
    "membersOnly": null,
-   "series": "6df0a0ed03"
+   "series": "372b0c77dd"
   },
   {
    "id": "5fcf9473-fa79-5198-90bf-cdc491c8d2cf",
    "token": "2C12oTF",
    "kind": "track",
-   "name": "Homestead Driving Club Track Day",
+   "name": "Florida Driving Club | Homestead Track Day, Jan 22",
    "venue": "Homestead Miami Speedway",
    "address": null,
    "locality": "Homestead, FL",
@@ -5256,14 +5244,14 @@
    "cars": null,
    "cost": null,
    "organizer": "Homestead Driving Club",
-   "sourceUrl": "https://www.motorsportreg.com/events/homestead-driving-club-track-day-miami-speedway-366325",
-   "registerUrl": "https://www.motorsportreg.com/events/homestead-driving-club-track-day-miami-speedway-366325",
-   "lastConfirmed": "2026-12-22",
+   "sourceUrl": "https://www.motorsportreg.com/events/florida-driving-club-homestead-track-day-jan-22-miami-speedway-366325",
+   "registerUrl": "https://www.motorsportreg.com/events/florida-driving-club-homestead-track-day-jan-22-miami-speedway-366325",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
-    "url": "https://carve.run/events/media/f5f414bd61020b634be9.jpg",
+    "url": "https://carve.run/events/media/797a57a743c08b13cb71.jpg",
     "credit": "Homestead Driving Club via MotorsportReg",
-    "page": "https://www.motorsportreg.com/events/homestead-driving-club-track-day-miami-speedway-366325"
+    "page": "https://www.motorsportreg.com/events/florida-driving-club-homestead-track-day-jan-22-miami-speedway-366325"
    },
    "logo": null,
    "circuit": null,
@@ -5274,7 +5262,7 @@
    },
    "notes": null,
    "membersOnly": null,
-   "series": "6df0a0ed03"
+   "series": "8bab259c87"
   },
   {
    "id": "a8582e38-8fd6-551a-a2bc-275152d06c5f",
@@ -5307,7 +5295,7 @@
    "organizer": "PCA - Arizona Mountain",
    "sourceUrl": "https://www.motorsportreg.com/events/2027-tri-state-extravaganza-northern-arizona-pca-mountain-575634",
    "registerUrl": "https://www.motorsportreg.com/events/2027-tri-state-extravaganza-northern-arizona-pca-mountain-575634",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/613cbe0c9eb71e9c143a.jpg",
@@ -5352,7 +5340,7 @@
    "organizer": "Chin Track Days",
    "sourceUrl": "https://www.motorsportreg.com/events/chin-track-days-homestead-miami-speedway-hpde-048472",
    "registerUrl": "https://www.motorsportreg.com/events/chin-track-days-homestead-miami-speedway-hpde-048472",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/2a814fbae5b7b14d8b64.jpg",
@@ -5397,7 +5385,7 @@
    "organizer": "PCA - Suncoast Florida",
    "sourceUrl": "https://www.motorsportreg.com/events/pca-suncoast-florida-sebring-intl-raceway-hpde-439160",
    "registerUrl": "https://www.motorsportreg.com/events/pca-suncoast-florida-sebring-intl-raceway-hpde-439160",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/559efff3a2f0fd2e2605.jpg",
@@ -5442,7 +5430,7 @@
    "organizer": "Track Day Xperience",
    "sourceUrl": "https://www.motorsportreg.com/events/track-day-xperience-roebling-road-raceway-hpde-454842",
    "registerUrl": "https://www.motorsportreg.com/events/track-day-xperience-roebling-road-raceway-hpde-454842",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/12f60fa2db0686ec572d.jpg",
@@ -5483,7 +5471,7 @@
    "organizer": "NCM Motorsports Park",
    "sourceUrl": "https://www.motorsportreg.com/events/introduction-to-high-performance-driving-ncm-motorsports-park-783780",
    "registerUrl": "https://www.motorsportreg.com/events/introduction-to-high-performance-driving-ncm-motorsports-park-783780",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/36719fac8e4cd10a7b5f.jpg",
@@ -5581,7 +5569,7 @@
    "organizer": "High Plains Raceway",
    "sourceUrl": "https://www.motorsportreg.com/events/tentative-motorcycles-lapping-saturday-jan-23-high-plains-raceway-760124",
    "registerUrl": "https://www.motorsportreg.com/events/tentative-motorcycles-lapping-saturday-jan-23-high-plains-raceway-760124",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/c4e303eb2a0bdec7881e.jpg",
@@ -5622,7 +5610,7 @@
    "organizer": "ProFormance Racing School",
    "sourceUrl": "https://proformanceracingschool.com/event/one-day-high-performance-driving-experience-6/",
    "registerUrl": "https://proformanceracingschool.com/event/one-day-high-performance-driving-experience-6/",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": null,
    "image": {
     "url": "https://carve.run/events/media/27f632064645fb98f928.jpg",
@@ -5667,7 +5655,7 @@
    "organizer": "SCCA San Diego Region",
    "sourceUrl": "https://www.motorsportreg.com/events/san-diego-scca-open-track-weekend-jan-23-24-2027-chuckwalla-valley-raceway-solo-498510",
    "registerUrl": "https://www.motorsportreg.com/events/san-diego-scca-open-track-weekend-jan-23-24-2027-chuckwalla-valley-raceway-solo-498510",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/8c133f546931eaf6ab3e.jpg",
@@ -5712,7 +5700,7 @@
    "organizer": "Speedsf.com",
    "sourceUrl": "https://www.motorsportreg.com/events/speed-sf-auto-x-drift-1-23-24-sonoma-raceway-speedsf-com-322982",
    "registerUrl": "https://www.motorsportreg.com/events/speed-sf-auto-x-drift-1-23-24-sonoma-raceway-speedsf-com-322982",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/cc4bdf9a68728c1709d4.jpg",
@@ -5757,7 +5745,7 @@
    "organizer": "Speedsf.com",
    "sourceUrl": "https://www.motorsportreg.com/events/speed-sf-sonoma-raceway-full-track-1-23-24-speedsf-com-225882",
    "registerUrl": "https://www.motorsportreg.com/events/speed-sf-sonoma-raceway-full-track-1-23-24-speedsf-com-225882",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/cc4bdf9a68728c1709d4.jpg",
@@ -5802,7 +5790,7 @@
    "organizer": "VARA",
    "sourceUrl": "https://www.motorsportreg.com/events/vara-university-2027-buttonwillow-raceway-classic-765343",
    "registerUrl": "https://www.motorsportreg.com/events/vara-university-2027-buttonwillow-raceway-classic-765343",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/d0235084903c21a7dbb8.jpg",
@@ -5843,7 +5831,7 @@
    "organizer": "Performance Motorsport Club",
    "sourceUrl": "https://www.motorsportreg.com/events/performance-motorsport-club-st-lucie-county-fairgrounds-autocross-solo-118777",
    "registerUrl": "https://www.motorsportreg.com/events/performance-motorsport-club-st-lucie-county-fairgrounds-autocross-solo-118777",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/8a25c4ec04569ded877e.jpg",
@@ -5884,7 +5872,7 @@
    "organizer": "SCCA Phoenix AZ Solo Region",
    "sourceUrl": "https://www.motorsportreg.com/events/spring-2027-event-2-pasr-phoenix-raceway-scca-az-solo-512717",
    "registerUrl": "https://www.motorsportreg.com/events/spring-2027-event-2-pasr-phoenix-raceway-scca-az-solo-512717",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": null,
    "image": {
     "url": "https://carve.run/events/media/4f25ce0e299f5101edbf.jpg",
@@ -5925,7 +5913,7 @@
    "organizer": "High Plains Raceway",
    "sourceUrl": "https://www.motorsportreg.com/events/tentative-cars-lapping-sunday-jan-24-high-plains-raceway-679825",
    "registerUrl": "https://www.motorsportreg.com/events/tentative-cars-lapping-sunday-jan-24-high-plains-raceway-679825",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/c4e303eb2a0bdec7881e.jpg",
@@ -5966,7 +5954,7 @@
    "organizer": "Arizona Concours d'Elegance / Scottsdale Arts",
    "sourceUrl": "https://arizonaconcours.org/event/",
    "registerUrl": null,
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": null,
    "image": null,
    "logo": {
@@ -6013,7 +6001,7 @@
    "organizer": "Thunderhill Raceway Park",
    "sourceUrl": "https://www.motorsportreg.com/events/3-mile-sfr-scca-open-test-race-street-thunderhill-raceway-park-493656",
    "registerUrl": "https://www.motorsportreg.com/events/3-mile-sfr-scca-open-test-race-street-thunderhill-raceway-park-493656",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/96b8d2ad09522fb5041a.jpg",
@@ -6054,7 +6042,7 @@
    "organizer": "Atlanta Motorsports Park - KS",
    "sourceUrl": "https://www.motorsportreg.com/events/kart-racing-school-atlanta-motorsports-park-ks-256097",
    "registerUrl": "https://www.motorsportreg.com/events/kart-racing-school-atlanta-motorsports-park-ks-256097",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/e9161b0608561525d99a.jpg",
@@ -6095,7 +6083,7 @@
    "organizer": "Chin Track Days",
    "sourceUrl": "https://www.motorsportreg.com/events/chin-track-days-sebring-intl-raceway-open-672246",
    "registerUrl": "https://www.motorsportreg.com/events/chin-track-days-sebring-intl-raceway-open-672246",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/559efff3a2f0fd2e2605.jpg",
@@ -6136,7 +6124,7 @@
    "organizer": "SoCal Drivers Club",
    "sourceUrl": "https://www.motorsportreg.com/events/sdc-buttonwillow-cw13-jan-29th-40-car-limit-raceway-classic-socal-drivers-club-055061",
    "registerUrl": "https://www.motorsportreg.com/events/sdc-buttonwillow-cw13-jan-29th-40-car-limit-raceway-classic-socal-drivers-club-055061",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/53d15b24a32d7f7b82b2.png",
@@ -6185,7 +6173,7 @@
    "organizer": "Xtreme Xperience",
    "sourceUrl": "https://www.motorsportreg.com/events/xtreme-xperience-sonoma-raceway-1-525776",
    "registerUrl": "https://www.motorsportreg.com/events/xtreme-xperience-sonoma-raceway-1-525776",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/cc4bdf9a68728c1709d4.jpg",
@@ -6226,7 +6214,7 @@
    "organizer": "Sebring Autocross",
    "sourceUrl": "https://www.motorsportreg.com/events/sebring-autocross-presented-by-chin-track-days-intl-raceway-417383",
    "registerUrl": "https://www.motorsportreg.com/events/sebring-autocross-presented-by-chin-track-days-intl-raceway-417383",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/559efff3a2f0fd2e2605.jpg",
@@ -6271,7 +6259,7 @@
    "organizer": "Chin Track Days",
    "sourceUrl": "https://www.motorsportreg.com/events/chin-track-days-sebring-intl-raceway-hpde-721342",
    "registerUrl": "https://www.motorsportreg.com/events/chin-track-days-sebring-intl-raceway-hpde-721342",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/559efff3a2f0fd2e2605.jpg",
@@ -6312,7 +6300,7 @@
    "organizer": "SCCA - Neohio Region - Road Rally",
    "sourceUrl": "https://www.motorsportreg.com/events/2027-ohio-winter-rally-dibellas-subs-scca-neohio-road-770407",
    "registerUrl": "https://www.motorsportreg.com/events/2027-ohio-winter-rally-dibellas-subs-scca-neohio-road-770407",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/133faf2e24057ca10a46.jpg",
@@ -6353,7 +6341,7 @@
    "organizer": "PCA - Southern Arizona",
    "sourceUrl": "https://www.motorsportreg.com/events/sar-drive-tour-to-sahuarita-car-show-quail-creek-veterans-municipal-park-609213",
    "registerUrl": "https://www.motorsportreg.com/events/sar-drive-tour-to-sahuarita-car-show-quail-creek-veterans-municipal-park-609213",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/9c888d66cd753053e789.jpg",
@@ -6394,7 +6382,7 @@
    "organizer": "High Plains Raceway",
    "sourceUrl": "https://www.motorsportreg.com/events/tentative-cars-lapping-saturday-jan-30-high-plains-raceway-377878",
    "registerUrl": "https://www.motorsportreg.com/events/tentative-cars-lapping-saturday-jan-30-high-plains-raceway-377878",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/c4e303eb2a0bdec7881e.jpg",
@@ -6435,7 +6423,7 @@
    "organizer": "ProFormance Racing School",
    "sourceUrl": "https://proformanceracingschool.com/event/one-day-high-performance-driving-experience-7/",
    "registerUrl": "https://proformanceracingschool.com/event/one-day-high-performance-driving-experience-7/",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": null,
    "image": {
     "url": "https://carve.run/events/media/27f632064645fb98f928.jpg",
@@ -6476,7 +6464,7 @@
    "organizer": "BMW CCA - Golden Gate Chapter - Autocross",
    "sourceUrl": "https://www.motorsportreg.com/events/ggc-ax-competitive-event-1-30-2027-alameda-point-bmw-cca-golden-gate-autocross-895372",
    "registerUrl": "https://www.motorsportreg.com/events/ggc-ax-competitive-event-1-30-2027-alameda-point-bmw-cca-golden-gate-autocross-895372",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/8ae1b6d0770e6b4b8332.jpg",
@@ -6521,7 +6509,7 @@
    "organizer": "Speed Ventures",
    "sourceUrl": "https://www.motorsportreg.com/events/speed-ventures-buttonwillow-raceway-circuit-hpde-529500",
    "registerUrl": "https://www.motorsportreg.com/events/speed-ventures-buttonwillow-raceway-circuit-hpde-529500",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/55210a4a1c8b5786cab2.png",
@@ -6562,7 +6550,7 @@
    "organizer": "SCCA - Las Vegas Region",
    "sourceUrl": "https://www.motorsportreg.com/events/lvrscca-time-trial-3-las-vegas-motor-speedway-orc-scca-576554",
    "registerUrl": "https://www.motorsportreg.com/events/lvrscca-time-trial-3-las-vegas-motor-speedway-orc-scca-576554",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/79a23cc9aed0f756ea87.png",
@@ -6650,7 +6638,7 @@
    "organizer": "High Plains Raceway",
    "sourceUrl": "https://www.motorsportreg.com/events/tentative-motorcycles-lapping-sunday-jan-31-high-plains-raceway-528213",
    "registerUrl": "https://www.motorsportreg.com/events/tentative-motorcycles-lapping-sunday-jan-31-high-plains-raceway-528213",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/c4e303eb2a0bdec7881e.jpg",
@@ -6691,7 +6679,7 @@
    "organizer": "PCA - Palm Springs Region",
    "sourceUrl": "https://www.motorsportreg.com/events/psr-driving-tour-to-borrego-springs-shops-at-palm-desert-pca-976103",
    "registerUrl": "https://www.motorsportreg.com/events/psr-driving-tour-to-borrego-springs-shops-at-palm-desert-pca-976103",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/f2604000faea7965bc9d.jpg",
@@ -6713,7 +6701,7 @@
    "id": "909b611c-8929-5c43-acb6-472fa327cbe4",
    "token": "jKrykLi",
    "kind": "track",
-   "name": "Homestead Driving Club Track Day",
+   "name": "Florida Driving Club | Homestead Track Day, Feb 3",
    "venue": "Homestead Miami Speedway",
    "address": null,
    "locality": "Homestead, FL",
@@ -6730,14 +6718,14 @@
    "cars": null,
    "cost": null,
    "organizer": "Homestead Driving Club",
-   "sourceUrl": "https://www.motorsportreg.com/events/homestead-driving-club-track-day-miami-speedway-878655",
-   "registerUrl": "https://www.motorsportreg.com/events/homestead-driving-club-track-day-miami-speedway-878655",
-   "lastConfirmed": "2026-12-22",
+   "sourceUrl": "https://www.motorsportreg.com/events/florida-driving-club-homestead-track-day-feb-3-miami-speedway-878655",
+   "registerUrl": "https://www.motorsportreg.com/events/florida-driving-club-homestead-track-day-feb-3-miami-speedway-878655",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
-    "url": "https://carve.run/events/media/f5f414bd61020b634be9.jpg",
+    "url": "https://carve.run/events/media/797a57a743c08b13cb71.jpg",
     "credit": "Homestead Driving Club via MotorsportReg",
-    "page": "https://www.motorsportreg.com/events/homestead-driving-club-track-day-miami-speedway-878655"
+    "page": "https://www.motorsportreg.com/events/florida-driving-club-homestead-track-day-feb-3-miami-speedway-878655"
    },
    "logo": null,
    "circuit": null,
@@ -6748,7 +6736,7 @@
    },
    "notes": null,
    "membersOnly": null,
-   "series": "6df0a0ed03"
+   "series": "69c5dcb058"
   },
   {
    "id": "1ccd592e-13ce-582c-9908-0733882a9090",
@@ -6785,7 +6773,7 @@
    "organizer": "Xtreme Xperience",
    "sourceUrl": "https://www.motorsportreg.com/events/xtreme-xperience-firebird-raceway-1-wild-horse-pass-894640",
    "registerUrl": "https://www.motorsportreg.com/events/xtreme-xperience-firebird-raceway-1-wild-horse-pass-894640",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/82a79e584478b8585759.png",
@@ -6830,7 +6818,7 @@
    "organizer": "Wheels of Color",
    "sourceUrl": "https://www.motorsportreg.com/events/996-gathering-2027-sebring-motor-garages-townhomes-wheels-of-color-362080",
    "registerUrl": "https://www.motorsportreg.com/events/996-gathering-2027-sebring-motor-garages-townhomes-wheels-of-color-362080",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/e90931ca32a394a37fc4.jpg",
@@ -6875,7 +6863,7 @@
    "organizer": "SCCA - North Carolina Region",
    "sourceUrl": "https://www.motorsportreg.com/events/2027-nccar-work-day-track-scca-north-carolina-384154",
    "registerUrl": "https://www.motorsportreg.com/events/2027-nccar-work-day-track-scca-north-carolina-384154",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/ffe887baa6ed0361276f.jpg",
@@ -6916,7 +6904,7 @@
    "organizer": "SCCA - Land O' Lakes Region - Road Rally",
    "sourceUrl": "https://www.motorsportreg.com/events/minnesota-valley-winter-rally-mizzys-pizza-scca-land-o-lakes-road-608169",
    "registerUrl": "https://www.motorsportreg.com/events/minnesota-valley-winter-rally-mizzys-pizza-scca-land-o-lakes-road-608169",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/21c8e9ed7a7e351a4d89.jpg",
@@ -6957,7 +6945,7 @@
    "organizer": "SCCA - Houston Region - Solo",
    "sourceUrl": "https://www.motorsportreg.com/events/houscca-2026-regional-practice-1-katy-legacy-stadium-scca-houston-solo-975789",
    "registerUrl": "https://www.motorsportreg.com/events/houscca-2026-regional-practice-1-katy-legacy-stadium-scca-houston-solo-975789",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/d7f83021c307ea54e2b6.jpg",
@@ -6998,7 +6986,7 @@
    "organizer": "SCCA - South Texas Border Region",
    "sourceUrl": "https://www.motorsportreg.com/events/stbr-autocross-2-coastal-bend-aviators-stadium-scca-south-texas-border-806619",
    "registerUrl": "https://www.motorsportreg.com/events/stbr-autocross-2-coastal-bend-aviators-stadium-scca-south-texas-border-806619",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/d3dfc1ddb9b0caad702f.jpg",
@@ -7043,7 +7031,7 @@
    "organizer": "The Driver's Edge",
    "sourceUrl": "https://www.motorsportreg.com/events/drivers-edge-msr-houston-driver-school-391979",
    "registerUrl": "https://www.motorsportreg.com/events/drivers-edge-msr-houston-driver-school-391979",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/521f3934a9ec212d89b8.jpg",
@@ -7084,7 +7072,7 @@
    "organizer": "PCA - Southern Arizona",
    "sourceUrl": "https://www.motorsportreg.com/events/pca-sar-fairbanks-ghost-town-tour-southern-arizona-859871",
    "registerUrl": "https://www.motorsportreg.com/events/pca-sar-fairbanks-ghost-town-tour-southern-arizona-859871",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/53dccf5449559f3be4f7.jpg",
@@ -7103,8 +7091,8 @@
    "series": "71d50885f6"
   },
   {
-   "id": "33201960-f84a-5376-8552-ea5b2fe5fa12",
-   "token": "ACkJdf8",
+   "id": "15f03e71-240a-5f7f-bace-31f4a8d2be2b",
+   "token": "jCu411u",
    "kind": "track",
    "name": "ProAutoSports Platinum Track Days @ Radford",
    "venue": "Radford Racing School",
@@ -7123,21 +7111,21 @@
    "cars": null,
    "cost": null,
    "organizer": "ProAutoSports Track Days",
-   "sourceUrl": "https://www.motorsportreg.com/events/proautosports-track-days-radford-racing-school-open-895870",
-   "registerUrl": "https://www.motorsportreg.com/events/proautosports-track-days-radford-racing-school-open-895870",
-   "lastConfirmed": "2026-12-22",
+   "sourceUrl": "https://www.motorsportreg.com/events/proautosports-platinum-track-days-radford-racing-school-645642",
+   "registerUrl": "https://www.motorsportreg.com/events/proautosports-platinum-track-days-radford-racing-school-645642",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
-    "url": "https://carve.run/events/media/d2abcbc95ef910cf02cf.png",
+    "url": "https://carve.run/events/media/b70ba0d36e8772b27312.png",
     "credit": "ProAutoSports Track Days via MotorsportReg",
-    "page": "https://www.motorsportreg.com/events/proautosports-track-days-radford-racing-school-open-895870"
+    "page": "https://www.motorsportreg.com/events/proautosports-platinum-track-days-radford-racing-school-645642"
    },
    "logo": null,
    "circuit": null,
    "about": {
-    "text": "Come on out and join in on the fun at Platinum Tack Days at the Radford Racing School! Platinum Track Days feature four hours of open track- drivers can enter/exit at their own pace at anytime.\r\n\r\nAll drivers must have gone through a ProAutoSports Orientation class, or have prior HPDE track experience. Our New Member Orientation Class will not be offered at this event.\r\n\r\nOnline Registration will open approximately one month before the event. Hope to see you there!",
+    "text": "Come on out and join in on the fun at Platinum Tack Days at the Radford Racing School! Platinum Track Days feature:\n\n• Four hours of open track- drivers can enter/exit at their own pace at anytime\n\n• Free Lap Timing for all participants\n\n• Catered Lunch\n\nAll drivers must have gone through a ProAutoSports Orientation class, or have prior HPDE track experience. Our New Member Orientation Class will not be offered at this event.\n\nIt is an open passing event, so you must be comfortable running in our Orange or Green Street groups to participate. You don't have to be a current PRO member, but you will need prior open-passing track experience to drive (contact the office for more info).\n\nThe entry fee for the event is $349.99, and the track will be hot from 8:00am until 12:00pm.\n\nFor more information contact us via email: info@proautosports.com or call the office: 480-664-3872.\n\nHope to see you at Platinum!",
     "source": "organizer",
-    "page": "https://www.motorsportreg.com/events/proautosports-track-days-radford-racing-school-open-895870"
+    "page": "https://www.motorsportreg.com/events/proautosports-platinum-track-days-radford-racing-school-645642"
    },
    "notes": null,
    "membersOnly": null,
@@ -7166,7 +7154,7 @@
    "organizer": "High Plains Raceway",
    "sourceUrl": "https://www.motorsportreg.com/events/tentative-motorcycles-lapping-saturday-feb-6-high-plains-raceway-779753",
    "registerUrl": "https://www.motorsportreg.com/events/tentative-motorcycles-lapping-saturday-feb-6-high-plains-raceway-779753",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/c4e303eb2a0bdec7881e.jpg",
@@ -7183,6 +7171,47 @@
    "notes": null,
    "membersOnly": null,
    "series": "50a32e3263"
+  },
+  {
+   "id": "28b68302-0215-5be9-8976-62a90f497648",
+   "token": "XhpyAQi",
+   "kind": "show",
+   "name": "3RD ANNUAL PRESTIGE CLUB CHARITY CAR SHOW, ART & JAZZ EXTRAVAGANZA",
+   "venue": "Charles F. Dodge City Center",
+   "address": null,
+   "locality": "Pembroke Pines, FL",
+   "lat": 26.00284,
+   "lon": -80.28652,
+   "timeZone": "America/New_York",
+   "next": [
+    {
+     "start": "2027-02-07T13:00:00Z",
+     "end": "2027-02-07T22:00:00Z"
+    }
+   ],
+   "repeats": null,
+   "cars": null,
+   "cost": null,
+   "organizer": "Supercar Saturdays Florida",
+   "sourceUrl": "https://www.motorsportreg.com/events/supercar-saturdays-florida-charles-f-dodge-city-center-car-show-concours-022117",
+   "registerUrl": "https://www.motorsportreg.com/events/supercar-saturdays-florida-charles-f-dodge-city-center-car-show-concours-022117",
+   "lastConfirmed": "2026-12-23",
+   "timeUnknown": true,
+   "image": {
+    "url": "https://carve.run/events/media/5946518edfb5af165e9c.png",
+    "credit": "Supercar Saturdays Florida via MotorsportReg",
+    "page": "https://www.motorsportreg.com/events/supercar-saturdays-florida-charles-f-dodge-city-center-car-show-concours-022117"
+   },
+   "logo": null,
+   "circuit": null,
+   "about": {
+    "text": "Supercar Saturdays Florida invites you to join us for an incredible day of Supercars, Hypercars, Exotics, Classics, Custom Builds, live jazz, art, great food and entertainment, all for a great cause!\r\nSUNDAY, FEBRUARY 7, 2027\r\n11:00 AM – 3:00 PM\r\nCHARLES F.",
+    "source": "organizer",
+    "page": "https://www.motorsportreg.com/events/supercar-saturdays-florida-charles-f-dodge-city-center-car-show-concours-022117"
+   },
+   "notes": null,
+   "membersOnly": null,
+   "series": "32eaad4d26"
   },
   {
    "id": "c4653dd7-b77d-5254-a4f5-48c549719890",
@@ -7207,7 +7236,7 @@
    "organizer": "MBCA - Peachtree",
    "sourceUrl": "https://www.motorsportreg.com/events/mbca-stars-coffee-february-2027-rbm-of-alpharetta-peachtree-946057",
    "registerUrl": "https://www.motorsportreg.com/events/mbca-stars-coffee-february-2027-rbm-of-alpharetta-peachtree-946057",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/3a71bd15b06d30ac4700.jpg",
@@ -7248,7 +7277,7 @@
    "organizer": "SCCA - Delta Region",
    "sourceUrl": "https://www.motorsportreg.com/events/delta-solo-february-event-2-nola-motorsports-park-scca-943211",
    "registerUrl": "https://www.motorsportreg.com/events/delta-solo-february-event-2-nola-motorsports-park-scca-943211",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/48bb3afcc7aaf2411849.jpg",
@@ -7289,7 +7318,7 @@
    "organizer": "SCCA - Houston Region - Solo",
    "sourceUrl": "https://www.motorsportreg.com/events/houscca-2027-autocross-2-katy-legacy-stadium-scca-houston-solo-966295",
    "registerUrl": "https://www.motorsportreg.com/events/houscca-2027-autocross-2-katy-legacy-stadium-scca-houston-solo-966295",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/0df3cffb5fa907b3184b.jpg",
@@ -7330,7 +7359,7 @@
    "organizer": "High Plains Raceway",
    "sourceUrl": "https://www.motorsportreg.com/events/tentative-cars-lapping-sunday-feb-7-high-plains-raceway-290489",
    "registerUrl": "https://www.motorsportreg.com/events/tentative-cars-lapping-sunday-feb-7-high-plains-raceway-290489",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/c4e303eb2a0bdec7881e.jpg",
@@ -7371,7 +7400,7 @@
    "organizer": "OnGrid",
    "sourceUrl": "https://www.motorsportreg.com/events/ongrid-buttonwillow-13cw-raceway-classic-683330",
    "registerUrl": "https://www.motorsportreg.com/events/ongrid-buttonwillow-13cw-raceway-classic-683330",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/d371041536127ea1a3ed.jpg",
@@ -7412,7 +7441,7 @@
    "organizer": "ProFormance Racing School",
    "sourceUrl": "https://www.motorsportreg.com/events/proformance-racing-school-pacific-raceways-open-track-827846",
    "registerUrl": "https://www.motorsportreg.com/events/proformance-racing-school-pacific-raceways-open-track-827846",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/27f632064645fb98f928.jpg",
@@ -7434,7 +7463,7 @@
    "id": "964bfa29-1d8b-51d7-b30c-a99275e31150",
    "token": "Cqo520J",
    "kind": "track",
-   "name": "Homestead Driving Club | Sebring GT Track Days",
+   "name": "Florida Driving Club | Sebring GT Track Days",
    "venue": "Sebring Int'l Raceway",
    "address": null,
    "locality": "Sebring, FL",
@@ -7457,7 +7486,7 @@
    "organizer": "Homestead Driving Club",
    "sourceUrl": "https://www.motorsportreg.com/events/homestead-driving-club-sebring-gt-track-days-intl-raceway-266345",
    "registerUrl": "https://www.motorsportreg.com/events/homestead-driving-club-sebring-gt-track-days-intl-raceway-266345",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/559efff3a2f0fd2e2605.jpg",
@@ -7473,13 +7502,13 @@
    },
    "notes": null,
    "membersOnly": null,
-   "series": "2b1e453b91"
+   "series": "4e0c0490fe"
   },
   {
    "id": "176cfc23-5060-5de6-b973-244cebee2c78",
    "token": "459cczA",
    "kind": "track",
-   "name": "HDC GT | Treasure Coast at P1 Motor Club",
+   "name": "Florida Driving Club | Treasure Coast GT at P1",
    "venue": "Treasure Coast at P1 Motor Club",
    "address": null,
    "locality": "Port St. Lucie, FL",
@@ -7502,7 +7531,7 @@
    "organizer": "Homestead Driving Club",
    "sourceUrl": "https://www.motorsportreg.com/events/hdc-gt-treasure-coast-at-p1-motor-club-homestead-driving-792735",
    "registerUrl": "https://www.motorsportreg.com/events/hdc-gt-treasure-coast-at-p1-motor-club-homestead-driving-792735",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/220c8636a69df1c3add2.jpg",
@@ -7518,7 +7547,7 @@
    },
    "notes": null,
    "membersOnly": null,
-   "series": "d06c1c55f8"
+   "series": "62629c2bbb"
   },
   {
    "id": "4652a206-44d7-5109-bcbe-b694102ab2a6",
@@ -7555,7 +7584,7 @@
    "organizer": "Xtreme Xperience",
    "sourceUrl": "https://www.motorsportreg.com/events/xtreme-xperience-homestead-miami-1-speedway-836285",
    "registerUrl": "https://www.motorsportreg.com/events/xtreme-xperience-homestead-miami-1-speedway-836285",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/82a79e584478b8585759.png",
@@ -7596,7 +7625,7 @@
    "organizer": "NCM Motorsports Park",
    "sourceUrl": "https://www.motorsportreg.com/events/ncm-open-track-day-grand-full-motorsports-park-526167",
    "registerUrl": "https://www.motorsportreg.com/events/ncm-open-track-day-grand-full-motorsports-park-526167",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/8430caa56d2b2161ccaa.jpg",
@@ -7637,7 +7666,7 @@
    "organizer": "Talladega Gran Prix Raceway",
    "sourceUrl": "https://www.motorsportreg.com/events/open-car-day-tgpr-february-13-2027-talladega-gran-prix-raceway-main-489238",
    "registerUrl": "https://www.motorsportreg.com/events/open-car-day-tgpr-february-13-2027-talladega-gran-prix-raceway-main-489238",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/7cad252a0f7ef4852ed9.jpg",
@@ -7682,7 +7711,7 @@
    "organizer": "Chin Track Days",
    "sourceUrl": "https://www.motorsportreg.com/events/chin-track-days-barber-motorsports-park-hpde-810550",
    "registerUrl": "https://www.motorsportreg.com/events/chin-track-days-barber-motorsports-park-hpde-810550",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/3fbf9f5caa51e1ad926b.jpg",
@@ -7723,7 +7752,7 @@
    "organizer": "Apex Driving Academy",
    "sourceUrl": "https://www.motorsportreg.com/events/apex-hpde-by-gspeed-hhr-1-8-cw-feb-13-harris-hill-road-driving-academy-662696",
    "registerUrl": "https://www.motorsportreg.com/events/apex-hpde-by-gspeed-hhr-1-8-cw-feb-13-harris-hill-road-driving-academy-662696",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/ee79f5556bb515c0a07a.jpg",
@@ -7764,7 +7793,7 @@
    "organizer": "High Plains Raceway",
    "sourceUrl": "https://www.motorsportreg.com/events/tentative-cars-lapping-saturday-feb-13-high-plains-raceway-127253",
    "registerUrl": "https://www.motorsportreg.com/events/tentative-cars-lapping-saturday-feb-13-high-plains-raceway-127253",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/c4e303eb2a0bdec7881e.jpg",
@@ -7805,7 +7834,7 @@
    "organizer": "Race Pace Track Days",
    "sourceUrl": "https://www.motorsportreg.com/events/february-saturday-chuckwalla-ccw-valley-raceway-race-pace-track-days-388813",
    "registerUrl": "https://www.motorsportreg.com/events/february-saturday-chuckwalla-ccw-valley-raceway-race-pace-track-days-388813",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/8c133f546931eaf6ab3e.jpg",
@@ -7846,7 +7875,7 @@
    "organizer": "SoCal Drivers Club",
    "sourceUrl": "https://www.motorsportreg.com/events/sdc-buttonwillow-cw13-feb-13th-40-car-limit-raceway-classic-socal-drivers-club-107835",
    "registerUrl": "https://www.motorsportreg.com/events/sdc-buttonwillow-cw13-feb-13th-40-car-limit-raceway-classic-socal-drivers-club-107835",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/53d15b24a32d7f7b82b2.png",
@@ -7887,7 +7916,7 @@
    "organizer": "Cascade Sports Car Club - Road Rally",
    "sourceUrl": "https://www.motorsportreg.com/events/cscc-2027-rally-school-cascade-world-headquarters-sports-car-club-road-001712",
    "registerUrl": "https://www.motorsportreg.com/events/cscc-2027-rally-school-cascade-world-headquarters-sports-car-club-road-001712",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/d8b7e6e7a429e93be1b2.jpg",
@@ -7928,7 +7957,7 @@
    "organizer": "ProFormance Racing School",
    "sourceUrl": "https://www.motorsportreg.com/events/proformance-racing-school-pacific-raceways-open-track-854747",
    "registerUrl": "https://www.motorsportreg.com/events/proformance-racing-school-pacific-raceways-open-track-854747",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/27f632064645fb98f928.jpg",
@@ -7989,7 +8018,7 @@
    "organizer": "Classic Motorsports",
    "sourceUrl": "https://www.motorsportreg.com/events/2027-classic-motorsports-orange-blossom-tour-mission-inn-resort-club-450060",
    "registerUrl": "https://www.motorsportreg.com/events/2027-classic-motorsports-orange-blossom-tour-mission-inn-resort-club-450060",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/f05e37df0092bbb4b8d4.png",
@@ -8030,7 +8059,7 @@
    "organizer": "NCM Motorsports Park",
    "sourceUrl": "https://www.motorsportreg.com/events/ncm-autocross-motorsports-park-754541",
    "registerUrl": "https://www.motorsportreg.com/events/ncm-autocross-motorsports-park-754541",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/de6405f10d1c35e7e983.jpg",
@@ -8071,7 +8100,7 @@
    "organizer": "High Plains Raceway",
    "sourceUrl": "https://www.motorsportreg.com/events/tentative-motorcycles-lapping-sunday-feb-14-high-plains-raceway-271692",
    "registerUrl": "https://www.motorsportreg.com/events/tentative-motorcycles-lapping-sunday-feb-14-high-plains-raceway-271692",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/c4e303eb2a0bdec7881e.jpg",
@@ -8112,7 +8141,7 @@
    "organizer": "Race Pace Track Days",
    "sourceUrl": "https://www.motorsportreg.com/events/february-sunday-chuckwalla-ccw-valley-raceway-race-pace-track-days-788526",
    "registerUrl": "https://www.motorsportreg.com/events/february-sunday-chuckwalla-ccw-valley-raceway-race-pace-track-days-788526",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/8c133f546931eaf6ab3e.jpg",
@@ -8153,7 +8182,7 @@
    "organizer": "ProFormance Racing School",
    "sourceUrl": "https://www.motorsportreg.com/events/proformance-racing-school-pacific-raceways-open-track-587151",
    "registerUrl": "https://www.motorsportreg.com/events/proformance-racing-school-pacific-raceways-open-track-587151",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/27f632064645fb98f928.jpg",
@@ -8206,7 +8235,7 @@
    "organizer": "Xtreme Xperience",
    "sourceUrl": "https://www.motorsportreg.com/events/xtreme-xperience-circuit-florida-1-098906",
    "registerUrl": "https://www.motorsportreg.com/events/xtreme-xperience-circuit-florida-1-098906",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/82a79e584478b8585759.png",
@@ -8251,7 +8280,7 @@
    "organizer": "Primal Racing School",
    "sourceUrl": "https://www.motorsportreg.com/events/primal-2-day-advanced-school-atlanta-motorsports-park-racing-375666",
    "registerUrl": "https://www.motorsportreg.com/events/primal-2-day-advanced-school-atlanta-motorsports-park-racing-375666",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/d215b4ab0bc53c78f9fe.png",
@@ -8296,7 +8325,7 @@
    "organizer": "Primal Racing School",
    "sourceUrl": "https://www.motorsportreg.com/events/primal-2-day-performance-school-atlanta-motorsports-park-racing-233599",
    "registerUrl": "https://www.motorsportreg.com/events/primal-2-day-performance-school-atlanta-motorsports-park-racing-233599",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/2810f84b7a1769a58c0a.png",
@@ -8318,7 +8347,7 @@
    "id": "fff21610-ecac-5685-ae46-ca263f168681",
    "token": "jfYr0ao",
    "kind": "track",
-   "name": "Homestead Driving Club Track Day",
+   "name": "Florida Driving Club | Homestead Track Day, Feb 19",
    "venue": "Homestead Miami Speedway",
    "address": null,
    "locality": "Homestead, FL",
@@ -8335,14 +8364,14 @@
    "cars": null,
    "cost": null,
    "organizer": "Homestead Driving Club",
-   "sourceUrl": "https://www.motorsportreg.com/events/homestead-driving-club-track-day-miami-speedway-853815",
-   "registerUrl": "https://www.motorsportreg.com/events/homestead-driving-club-track-day-miami-speedway-853815",
-   "lastConfirmed": "2026-12-22",
+   "sourceUrl": "https://www.motorsportreg.com/events/florida-driving-club-homestead-track-day-feb-19-miami-speedway-853815",
+   "registerUrl": "https://www.motorsportreg.com/events/florida-driving-club-homestead-track-day-feb-19-miami-speedway-853815",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
-    "url": "https://carve.run/events/media/f5f414bd61020b634be9.jpg",
+    "url": "https://carve.run/events/media/797a57a743c08b13cb71.jpg",
     "credit": "Homestead Driving Club via MotorsportReg",
-    "page": "https://www.motorsportreg.com/events/homestead-driving-club-track-day-miami-speedway-853815"
+    "page": "https://www.motorsportreg.com/events/florida-driving-club-homestead-track-day-feb-19-miami-speedway-853815"
    },
    "logo": null,
    "circuit": null,
@@ -8353,7 +8382,7 @@
    },
    "notes": null,
    "membersOnly": null,
-   "series": "6df0a0ed03"
+   "series": "5c4336836b"
   },
   {
    "id": "f4f177c6-40a5-5f75-aa8d-3488ab52fc03",
@@ -8386,7 +8415,7 @@
    "organizer": "SCCA - Buccaneer Region",
    "sourceUrl": "https://www.motorsportreg.com/events/scca-buccaneer-roebling-road-raceway-hpde-397300",
    "registerUrl": "https://www.motorsportreg.com/events/scca-buccaneer-roebling-road-raceway-hpde-397300",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/12f60fa2db0686ec572d.jpg",
@@ -8435,7 +8464,7 @@
    "organizer": "Driving Adventures USA",
    "sourceUrl": "https://www.motorsportreg.com/events/driving-adventures-usa-dallas-texas-fun-run-tour-468198",
    "registerUrl": "https://www.motorsportreg.com/events/driving-adventures-usa-dallas-texas-fun-run-tour-468198",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/13ae6527edcec949e5e4.jpg",
@@ -8484,7 +8513,7 @@
    "organizer": "Driving Adventures USA",
    "sourceUrl": "https://www.motorsportreg.com/events/driving-adventures-usa-austin-texas-fun-run-tour-920551",
    "registerUrl": "https://www.motorsportreg.com/events/driving-adventures-usa-austin-texas-fun-run-tour-920551",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/3b2629fd2a624e140b1e.jpg",
@@ -8533,7 +8562,7 @@
    "organizer": "Driving Adventures USA",
    "sourceUrl": "https://www.motorsportreg.com/events/driving-adventures-usa-houston-texas-fun-run-tour-446678",
    "registerUrl": "https://www.motorsportreg.com/events/driving-adventures-usa-houston-texas-fun-run-tour-446678",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/d4dcffb838672c8bd7bc.jpg",
@@ -8574,7 +8603,7 @@
    "organizer": "PCA - Southern Arizona",
    "sourceUrl": "https://www.motorsportreg.com/events/pca-sar-chinese-new-year-of-goat-potluck-barakat-southern-arizona-512449",
    "registerUrl": "https://www.motorsportreg.com/events/pca-sar-chinese-new-year-of-goat-potluck-barakat-southern-arizona-512449",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/fc2b8e2b86f8bd1f51cc.jpg",
@@ -8615,7 +8644,7 @@
    "organizer": "Golden Gate Lotus Club",
    "sourceUrl": "https://www.motorsportreg.com/events/sonoma-raceway-hpde-october-16-2026-golden-gate-lotus-club-415241",
    "registerUrl": "https://www.motorsportreg.com/events/sonoma-raceway-hpde-october-16-2026-golden-gate-lotus-club-415241",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/cc4bdf9a68728c1709d4.jpg",
@@ -8664,7 +8693,7 @@
    "organizer": "Porsche Owners Club",
    "sourceUrl": "https://www.motorsportreg.com/events/porsche-owners-club-spring-mountain-combined-912153",
    "registerUrl": "https://www.motorsportreg.com/events/porsche-owners-club-spring-mountain-combined-912153",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/22821cc859b1658d3896.jpg",
@@ -8705,7 +8734,7 @@
    "organizer": "Chin Track Days",
    "sourceUrl": "https://www.motorsportreg.com/events/chin-track-days-michelin-raceway-road-atlanta-hpde-246424",
    "registerUrl": "https://www.motorsportreg.com/events/chin-track-days-michelin-raceway-road-atlanta-hpde-246424",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/c68143e9e51257d76a6c.jpg",
@@ -8750,7 +8779,7 @@
    "organizer": "Hooked On Driving - Mid-Atlantic",
    "sourceUrl": "https://www.motorsportreg.com/events/driven-by-you-2-amp-feb-20-21-2027-atlanta-motorsports-park-hooked-on-153819",
    "registerUrl": "https://www.motorsportreg.com/events/driven-by-you-2-amp-feb-20-21-2027-atlanta-motorsports-park-hooked-on-153819",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/5e7e3fc8b407626b9c9c.png",
@@ -8791,7 +8820,7 @@
    "organizer": "SCCA - Detroit Region",
    "sourceUrl": "https://www.motorsportreg.com/events/michigan-winter-rally-iv-ruckles-pier-scca-detroit-016496",
    "registerUrl": "https://www.motorsportreg.com/events/michigan-winter-rally-iv-ruckles-pier-scca-detroit-016496",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/9b7229efe562b7c84eff.png",
@@ -8836,7 +8865,7 @@
    "organizer": "SCCA - New England Region - RoadRally",
    "sourceUrl": "https://www.motorsportreg.com/events/scca-new-england-roadrally-world-inn-road-rally-621855",
    "registerUrl": "https://www.motorsportreg.com/events/scca-new-england-roadrally-world-inn-road-rally-621855",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/242d980fbea0d1591e40.jpg",
@@ -8881,7 +8910,7 @@
    "organizer": "Tarheel Sports Car Club (THSCC)",
    "sourceUrl": "https://www.motorsportreg.com/events/2027-thscc-frozen-frenzy-hpde-full-grand-virginia-international-raceway-554335",
    "registerUrl": "https://www.motorsportreg.com/events/2027-thscc-frozen-frenzy-hpde-full-grand-virginia-international-raceway-554335",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/47dff7590a60a753bc9f.jpg",
@@ -8903,7 +8932,7 @@
    "id": "be2eb86a-8128-56cb-9bde-9680b7607507",
    "token": "uSzdX9G",
    "kind": "track",
-   "name": "Hibernation Hustle 2027",
+   "name": "Jzilla Hibernation Hustle presented by HELLNBACK",
    "venue": "Barber Motorsports Park",
    "address": null,
    "locality": "Birmingham, AL",
@@ -8926,10 +8955,10 @@
    "organizer": "Jzilla Track Days",
    "sourceUrl": "https://www.motorsportreg.com/events/hibernation-hustle-barber-motorsports-park-jzilla-track-days-302389",
    "registerUrl": "https://www.motorsportreg.com/events/hibernation-hustle-barber-motorsports-park-jzilla-track-days-302389",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
-    "url": "https://carve.run/events/media/29022e6c6c18e639f9a9.jpg",
+    "url": "https://carve.run/events/media/c7af681781829633e1ce.jpg",
     "credit": "Jzilla Track Days via MotorsportReg",
     "page": "https://www.motorsportreg.com/events/hibernation-hustle-barber-motorsports-park-jzilla-track-days-302389"
    },
@@ -8942,7 +8971,7 @@
    },
    "notes": null,
    "membersOnly": null,
-   "series": "ad073e15c5"
+   "series": "97b4117686"
   },
   {
    "id": "018ed50f-f1a7-562f-a883-80abc747a627",
@@ -8967,7 +8996,7 @@
    "organizer": "SCCA - Land O' Lakes Region - Road Rally",
    "sourceUrl": "https://www.motorsportreg.com/events/overtake-rally-dugarels-bar-grill-scca-land-o-lakes-road-100122",
    "registerUrl": "https://www.motorsportreg.com/events/overtake-rally-dugarels-bar-grill-scca-land-o-lakes-road-100122",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/193917ec7b5c3be43dbd.jpg",
@@ -9008,7 +9037,7 @@
    "organizer": "The Driver's Edge",
    "sourceUrl": "https://www.motorsportreg.com/events/drivers-edge-motorsport-ranch-cresson-driver-school-028735",
    "registerUrl": "https://www.motorsportreg.com/events/drivers-edge-motorsport-ranch-cresson-driver-school-028735",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/fda3489882ba4c37fec8.jpg",
@@ -9049,7 +9078,7 @@
    "organizer": "High Plains Raceway",
    "sourceUrl": "https://www.motorsportreg.com/events/tentative-motorcycles-lapping-saturday-feb-20-high-plains-raceway-088819",
    "registerUrl": "https://www.motorsportreg.com/events/tentative-motorcycles-lapping-saturday-feb-20-high-plains-raceway-088819",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/c4e303eb2a0bdec7881e.jpg",
@@ -9094,7 +9123,7 @@
    "organizer": "OnGrid",
    "sourceUrl": "https://www.motorsportreg.com/events/ongrid-west-fest-2027-thunderhill-raceway-park-570702",
    "registerUrl": "https://www.motorsportreg.com/events/ongrid-west-fest-2027-thunderhill-raceway-park-570702",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/96b8d2ad09522fb5041a.jpg",
@@ -9139,7 +9168,7 @@
    "organizer": "Speedsf.com",
    "sourceUrl": "https://www.motorsportreg.com/events/speed-sf-thunderhill-east-2-20-21-raceway-park-speedsf-com-698876",
    "registerUrl": "https://www.motorsportreg.com/events/speed-sf-thunderhill-east-2-20-21-raceway-park-speedsf-com-698876",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/96b8d2ad09522fb5041a.jpg",
@@ -9184,7 +9213,7 @@
    "organizer": "SCCA - National - Time Trials",
    "sourceUrl": "https://www.motorsportreg.com/events/scca-national-time-trials-las-vegas-motor-speedway-orc-trial-357326",
    "registerUrl": "https://www.motorsportreg.com/events/scca-national-time-trials-las-vegas-motor-speedway-orc-trial-357326",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/09fb75bac01f0ad19c81.jpg",
@@ -9225,7 +9254,7 @@
    "organizer": "G2 Motorsports Park",
    "sourceUrl": "https://www.motorsportreg.com/events/g2-hpde-track-day-2-21-2027-motorsports-park-856410",
    "registerUrl": "https://www.motorsportreg.com/events/g2-hpde-track-day-2-21-2027-motorsports-park-856410",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/841802204b119b285b63.jpg",
@@ -9266,7 +9295,7 @@
    "organizer": "SCCA - Phoenix AZ Solo Region",
    "sourceUrl": "https://www.motorsportreg.com/events/spring-2027-event-3-pasr-phoenix-raceway-scca-az-solo-211352",
    "registerUrl": "https://www.motorsportreg.com/events/spring-2027-event-3-pasr-phoenix-raceway-scca-az-solo-211352",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/4f25ce0e299f5101edbf.jpg",
@@ -9307,7 +9336,7 @@
    "organizer": "High Plains Raceway",
    "sourceUrl": "https://www.motorsportreg.com/events/tentative-cars-lapping-sunday-feb-21-high-plains-raceway-641726",
    "registerUrl": "https://www.motorsportreg.com/events/tentative-cars-lapping-sunday-feb-21-high-plains-raceway-641726",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/c4e303eb2a0bdec7881e.jpg",
@@ -9348,7 +9377,7 @@
    "organizer": "SCCA - National - Track Night in America",
    "sourceUrl": "https://www.motorsportreg.com/events/scca-national-track-night-in-america-las-vegas-motor-speedway-orc-hpde-462020",
    "registerUrl": "https://www.motorsportreg.com/events/scca-national-track-night-in-america-las-vegas-motor-speedway-orc-hpde-462020",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/397923176726ca50652d.jpg",
@@ -9389,7 +9418,7 @@
    "organizer": "ProFormance Racing School",
    "sourceUrl": "https://www.motorsportreg.com/events/proformance-racing-school-pacific-raceways-open-track-357614",
    "registerUrl": "https://www.motorsportreg.com/events/proformance-racing-school-pacific-raceways-open-track-357614",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/27f632064645fb98f928.jpg",
@@ -9430,7 +9459,7 @@
    "organizer": "Atlanta Motorsports Park - KS",
    "sourceUrl": "https://www.motorsportreg.com/events/kart-racing-school-atlanta-motorsports-park-ks-638696",
    "registerUrl": "https://www.motorsportreg.com/events/kart-racing-school-atlanta-motorsports-park-ks-638696",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/e9161b0608561525d99a.jpg",
@@ -9479,7 +9508,7 @@
    "organizer": "Xtreme Xperience",
    "sourceUrl": "https://www.motorsportreg.com/events/xtreme-xperience-nola-motorsports-park-318591",
    "registerUrl": "https://www.motorsportreg.com/events/xtreme-xperience-nola-motorsports-park-318591",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/48bb3afcc7aaf2411849.jpg",
@@ -9520,7 +9549,7 @@
    "organizer": "PCA - Peachstate",
    "sourceUrl": "https://www.motorsportreg.com/events/pca-peachstate-atlanta-motorsports-park-hpde-355325",
    "registerUrl": "https://www.motorsportreg.com/events/pca-peachstate-atlanta-motorsports-park-hpde-355325",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/bed5f4b4efbd07b43bc2.jpg",
@@ -9561,7 +9590,7 @@
    "organizer": "King of the Heap",
    "sourceUrl": "https://www.motorsportreg.com/events/king-of-heap-ncm-motorsports-park-time-trial-792619",
    "registerUrl": "https://www.motorsportreg.com/events/king-of-heap-ncm-motorsports-park-time-trial-792619",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/57fb6f9872a77f90b631.jpg",
@@ -9606,7 +9635,7 @@
    "organizer": "Chin Track Days",
    "sourceUrl": "https://www.motorsportreg.com/events/chin-track-days-virginia-international-raceway-hpde-085540",
    "registerUrl": "https://www.motorsportreg.com/events/chin-track-days-virginia-international-raceway-hpde-085540",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/7f130de3c5567cad7032.jpg",
@@ -9651,7 +9680,7 @@
    "organizer": "ProAutoSports Track Days",
    "sourceUrl": "https://www.motorsportreg.com/events/proautosports-track-days-podium-club-attesa-combined-009866",
    "registerUrl": "https://www.motorsportreg.com/events/proautosports-track-days-podium-club-attesa-combined-009866",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/44b3f9971fd0e8da6b68.jpg",
@@ -9692,7 +9721,7 @@
    "organizer": "High Plains Raceway",
    "sourceUrl": "https://www.motorsportreg.com/events/tentative-cars-lapping-saturday-feb-27-high-plains-raceway-208524",
    "registerUrl": "https://www.motorsportreg.com/events/tentative-cars-lapping-saturday-feb-27-high-plains-raceway-208524",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/c4e303eb2a0bdec7881e.jpg",
@@ -9733,7 +9762,7 @@
    "organizer": "PCA - Roadrunner",
    "sourceUrl": "https://www.motorsportreg.com/events/rrr-pca-ds1-frostbite-expo-nm-roadrunner-355509",
    "registerUrl": "https://www.motorsportreg.com/events/rrr-pca-ds1-frostbite-expo-nm-roadrunner-355509",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/d3a48b7bc9d64deeb4d1.jpg",
@@ -9774,7 +9803,7 @@
    "organizer": "BMW CCA - Golden Gate Chapter - Autocross",
    "sourceUrl": "https://www.motorsportreg.com/events/ggc-ax-competitive-event-2-27-2027-crows-landing-bmw-cca-golden-gate-autocross-439566",
    "registerUrl": "https://www.motorsportreg.com/events/ggc-ax-competitive-event-2-27-2027-crows-landing-bmw-cca-golden-gate-autocross-439566",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/3cdec2a8cef2a1919c58.jpg",
@@ -9819,7 +9848,7 @@
    "organizer": "Speedsf.com",
    "sourceUrl": "https://www.motorsportreg.com/events/speed-sf-auto-x-drift-2-27-28-sonoma-raceway-speedsf-com-038051",
    "registerUrl": "https://www.motorsportreg.com/events/speed-sf-auto-x-drift-2-27-28-sonoma-raceway-speedsf-com-038051",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/cc4bdf9a68728c1709d4.jpg",
@@ -9864,7 +9893,7 @@
    "organizer": "Speedsf.com",
    "sourceUrl": "https://www.motorsportreg.com/events/speed-sf-sonoma-raceway-full-track-2-27-28-speedsf-com-939282",
    "registerUrl": "https://www.motorsportreg.com/events/speed-sf-sonoma-raceway-full-track-2-27-28-speedsf-com-939282",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/cc4bdf9a68728c1709d4.jpg",
@@ -9909,7 +9938,7 @@
    "organizer": "Speed Ventures",
    "sourceUrl": "https://www.motorsportreg.com/events/speed-ventures-buttonwillow-raceway-classic-hpde-025451",
    "registerUrl": "https://www.motorsportreg.com/events/speed-ventures-buttonwillow-raceway-classic-hpde-025451",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/64903af3947407df6df3.png",
@@ -9950,7 +9979,7 @@
    "organizer": "ProFormance Racing School",
    "sourceUrl": "https://www.motorsportreg.com/events/proformance-racing-school-pacific-raceways-open-track-410633",
    "registerUrl": "https://www.motorsportreg.com/events/proformance-racing-school-pacific-raceways-open-track-410633",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/27f632064645fb98f928.jpg",
@@ -9991,7 +10020,7 @@
    "organizer": "High Plains Raceway",
    "sourceUrl": "https://www.motorsportreg.com/events/tentative-motorcycles-lapping-sunday-feb-28-high-plains-raceway-108390",
    "registerUrl": "https://www.motorsportreg.com/events/tentative-motorcycles-lapping-sunday-feb-28-high-plains-raceway-108390",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/c4e303eb2a0bdec7881e.jpg",
@@ -10032,7 +10061,7 @@
    "organizer": "Sebring Driving Club",
    "sourceUrl": "https://www.motorsportreg.com/events/sebring-driving-club-intl-raceway-open-track-831246",
    "registerUrl": "https://www.motorsportreg.com/events/sebring-driving-club-intl-raceway-open-track-831246",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/559efff3a2f0fd2e2605.jpg",
@@ -10054,7 +10083,7 @@
    "id": "ebbea404-9620-5d03-bf1f-f3d401ff00cb",
    "token": "HeJcQGP",
    "kind": "track",
-   "name": "Homestead Driving Club Track Day",
+   "name": "Florida Driving Club | Homestead Track Day, Mar 4",
    "venue": "Homestead Miami Speedway",
    "address": null,
    "locality": "Homestead, FL",
@@ -10073,10 +10102,10 @@
    "organizer": "Homestead Driving Club",
    "sourceUrl": "https://www.motorsportreg.com/events/homestead-driving-club-track-day-miami-speedway-856350",
    "registerUrl": "https://www.motorsportreg.com/events/homestead-driving-club-track-day-miami-speedway-856350",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
-    "url": "https://carve.run/events/media/f5f414bd61020b634be9.jpg",
+    "url": "https://carve.run/events/media/797a57a743c08b13cb71.jpg",
     "credit": "Homestead Driving Club via MotorsportReg",
     "page": "https://www.motorsportreg.com/events/homestead-driving-club-track-day-miami-speedway-856350"
    },
@@ -10089,7 +10118,7 @@
    },
    "notes": null,
    "membersOnly": null,
-   "series": "6df0a0ed03"
+   "series": "4c6a9a972f"
   },
   {
    "id": "19c3b2ff-c34c-5a1e-99fa-017bd28ed657",
@@ -10126,7 +10155,7 @@
    "organizer": "Xtreme Xperience",
    "sourceUrl": "https://www.motorsportreg.com/events/xtreme-xperience-msr-houston-1-584832",
    "registerUrl": "https://www.motorsportreg.com/events/xtreme-xperience-msr-houston-1-584832",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/521f3934a9ec212d89b8.jpg",
@@ -10167,7 +10196,7 @@
    "organizer": "Track Day Xperience",
    "sourceUrl": "https://www.motorsportreg.com/events/track-day-xperience-homestead-miami-speedway-hpde-867913",
    "registerUrl": "https://www.motorsportreg.com/events/track-day-xperience-homestead-miami-speedway-hpde-867913",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/7f118d8dfb5716a35705.jpg",
@@ -10208,7 +10237,7 @@
    "organizer": "PCA",
    "sourceUrl": "https://www.motorsportreg.com/events/werks-reunion-amelia-island-2027-river-club-pca-074033",
    "registerUrl": "https://www.motorsportreg.com/events/werks-reunion-amelia-island-2027-river-club-pca-074033",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/441d67f12f268cf78785.jpg",
@@ -10249,7 +10278,7 @@
    "organizer": "PCA",
    "sourceUrl": "https://www.motorsportreg.com/events/werks-reunion-amelia-juniors-judging-by-hagerty-river-club-pca-876552",
    "registerUrl": "https://www.motorsportreg.com/events/werks-reunion-amelia-juniors-judging-by-hagerty-river-club-pca-876552",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/9456b1aa2e1645df729f.jpg",
@@ -10290,7 +10319,7 @@
    "organizer": "ProAutoSports Track Days",
    "sourceUrl": "https://www.motorsportreg.com/events/proautosports-track-days-firebird-motorsports-park-hpde-197217",
    "registerUrl": "https://www.motorsportreg.com/events/proautosports-track-days-firebird-motorsports-park-hpde-197217",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/a8c90417d617d85716fa.png",
@@ -10335,7 +10364,7 @@
    "organizer": "Racing America",
    "sourceUrl": "https://www.motorsportreg.com/events/2027-sebring-hagerty-cars-coffee-intl-raceway-racing-america-926129",
    "registerUrl": "https://www.motorsportreg.com/events/2027-sebring-hagerty-cars-coffee-intl-raceway-racing-america-926129",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/6f52d3f5f43d677310d1.jpg",
@@ -10380,7 +10409,7 @@
    "organizer": "BINGE Track Days",
    "sourceUrl": "https://www.motorsportreg.com/events/binge-track-days-spring-sector-zero-ncm-motorsports-park-373709",
    "registerUrl": "https://www.motorsportreg.com/events/binge-track-days-spring-sector-zero-ncm-motorsports-park-373709",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/191c8f77c79ba72dbed3.jpg",
@@ -10421,7 +10450,7 @@
    "organizer": "MassTuning",
    "sourceUrl": "https://www.motorsportreg.com/events/masstuning-trackfest-mar-6-2027-njmp-thunderbolt-760558",
    "registerUrl": "https://www.motorsportreg.com/events/masstuning-trackfest-mar-6-2027-njmp-thunderbolt-760558",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/8033fed1fbb7bd2e7099.jpg",
@@ -10462,7 +10491,7 @@
    "organizer": "Talladega Gran Prix Raceway",
    "sourceUrl": "https://www.motorsportreg.com/events/open-car-day-tgpr-march-6-2027-talladega-gran-prix-raceway-main-057065",
    "registerUrl": "https://www.motorsportreg.com/events/open-car-day-tgpr-march-6-2027-talladega-gran-prix-raceway-main-057065",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/7cad252a0f7ef4852ed9.jpg",
@@ -10503,7 +10532,7 @@
    "organizer": "Apex Driving Academy",
    "sourceUrl": "https://www.motorsportreg.com/events/apex-hpde-by-gspeed-ecr-2-7-cw-mar-6-eagles-canyon-raceway-driving-academy-460359",
    "registerUrl": "https://www.motorsportreg.com/events/apex-hpde-by-gspeed-ecr-2-7-cw-mar-6-eagles-canyon-raceway-driving-academy-460359",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/9b44ef73d27492a470cd.jpg",
@@ -10544,7 +10573,7 @@
    "organizer": "High Plains Raceway",
    "sourceUrl": "https://www.motorsportreg.com/events/tentative-motorcycles-lapping-saturday-mar-6-high-plains-raceway-478355",
    "registerUrl": "https://www.motorsportreg.com/events/tentative-motorcycles-lapping-saturday-mar-6-high-plains-raceway-478355",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/c4e303eb2a0bdec7881e.jpg",
@@ -10589,7 +10618,7 @@
    "organizer": "Porsche Owners Club",
    "sourceUrl": "https://www.motorsportreg.com/events/porsche-owners-club-buttonwillow-raceway-classic-combined-237167",
    "registerUrl": "https://www.motorsportreg.com/events/porsche-owners-club-buttonwillow-raceway-classic-combined-237167",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/8fe8b26bd591e8775a5a.jpg",
@@ -10630,7 +10659,7 @@
    "organizer": "Speedsf.com",
    "sourceUrl": "https://www.motorsportreg.com/events/speed-sf-103db-laguna-seca-3-6-7-weathertech-raceway-speedsf-com-400227",
    "registerUrl": "https://www.motorsportreg.com/events/speed-sf-103db-laguna-seca-3-6-7-weathertech-raceway-speedsf-com-400227",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/4d4ae8b5cff54b7dc2a3.jpg",
@@ -10675,7 +10704,7 @@
    "organizer": "Speed Ventures",
    "sourceUrl": "https://www.motorsportreg.com/events/speed-ventures-chuckwalla-valley-raceway-hpde-093593",
    "registerUrl": "https://www.motorsportreg.com/events/speed-ventures-chuckwalla-valley-raceway-hpde-093593",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/8c133f546931eaf6ab3e.jpg",
@@ -10716,7 +10745,7 @@
    "organizer": "ProFormance Racing School",
    "sourceUrl": "https://www.motorsportreg.com/events/proformance-racing-school-pacific-raceways-open-track-070104",
    "registerUrl": "https://www.motorsportreg.com/events/proformance-racing-school-pacific-raceways-open-track-070104",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/27f632064645fb98f928.jpg",
@@ -10738,7 +10767,7 @@
    "id": "eb078bbc-7e1c-53eb-ab0c-fa4e9d4928da",
    "token": "W8d8njH",
    "kind": "track",
-   "name": "Death of Winter 2027",
+   "name": "Jzilla Death of Winter 2027 presented by TEQSPORT",
    "venue": "Atlanta Motorsports Park",
    "address": null,
    "locality": "Dawsonville, GA",
@@ -10757,10 +10786,10 @@
    "organizer": "Jzilla Track Days",
    "sourceUrl": "https://www.motorsportreg.com/events/death-of-winter-2027-atlanta-motorsports-park-jzilla-track-days-622276",
    "registerUrl": "https://www.motorsportreg.com/events/death-of-winter-2027-atlanta-motorsports-park-jzilla-track-days-622276",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
-    "url": "https://carve.run/events/media/e4644e3f973bb8022ca0.jpg",
+    "url": "https://carve.run/events/media/6a1021096ecd21a92633.jpg",
     "credit": "Jzilla Track Days via MotorsportReg",
     "page": "https://www.motorsportreg.com/events/death-of-winter-2027-atlanta-motorsports-park-jzilla-track-days-622276"
    },
@@ -10773,7 +10802,7 @@
    },
    "notes": null,
    "membersOnly": null,
-   "series": "2398964860"
+   "series": "52e22cb67c"
   },
   {
    "id": "ecaa4ee5-d31e-5155-bacd-00f6903a3534",
@@ -10798,7 +10827,7 @@
    "organizer": "MBCA - Peachtree",
    "sourceUrl": "https://www.motorsportreg.com/events/mbca-stars-coffee-march-2027-rbm-of-alpharetta-peachtree-824304",
    "registerUrl": "https://www.motorsportreg.com/events/mbca-stars-coffee-march-2027-rbm-of-alpharetta-peachtree-824304",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/9ea36c436cae2a23038d.jpg",
@@ -10839,7 +10868,7 @@
    "organizer": "MassTuning",
    "sourceUrl": "https://www.motorsportreg.com/events/masstuning-trackfest-mar-7-2027-njmp-lightning-009681",
    "registerUrl": "https://www.motorsportreg.com/events/masstuning-trackfest-mar-7-2027-njmp-lightning-009681",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/8033fed1fbb7bd2e7099.jpg",
@@ -10880,7 +10909,7 @@
    "organizer": "High Plains Raceway",
    "sourceUrl": "https://www.motorsportreg.com/events/tentative-cars-lapping-sunday-mar-7-high-plains-raceway-103514",
    "registerUrl": "https://www.motorsportreg.com/events/tentative-cars-lapping-sunday-mar-7-high-plains-raceway-103514",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/c4e303eb2a0bdec7881e.jpg",
@@ -10921,7 +10950,7 @@
    "organizer": "VARA",
    "sourceUrl": "https://www.motorsportreg.com/events/street-car-track-day-2027-willow-springs-intl-raceway-vara-109662",
    "registerUrl": "https://www.motorsportreg.com/events/street-car-track-day-2027-willow-springs-intl-raceway-vara-109662",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": null,
    "logo": null,
@@ -10958,7 +10987,7 @@
    "organizer": "ProFormance Racing School",
    "sourceUrl": "https://www.motorsportreg.com/events/proformance-racing-school-pacific-raceways-open-track-333012",
    "registerUrl": "https://www.motorsportreg.com/events/proformance-racing-school-pacific-raceways-open-track-333012",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/27f632064645fb98f928.jpg",
@@ -11011,7 +11040,7 @@
    "organizer": "Xtreme Xperience",
    "sourceUrl": "https://www.motorsportreg.com/events/xtreme-xperience-atlanta-motorsports-park-1-335194",
    "registerUrl": "https://www.motorsportreg.com/events/xtreme-xperience-atlanta-motorsports-park-1-335194",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/82a79e584478b8585759.png",
@@ -11064,7 +11093,7 @@
    "organizer": "Xtreme Xperience",
    "sourceUrl": "https://www.motorsportreg.com/events/xtreme-xperience-g2-motorsports-park-1-803013",
    "registerUrl": "https://www.motorsportreg.com/events/xtreme-xperience-g2-motorsports-park-1-803013",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/1166a59f8bff13fc7852.jpg",
@@ -11105,7 +11134,7 @@
    "organizer": "Performance Driving Group",
    "sourceUrl": "https://www.motorsportreg.com/events/performance-driving-group-sebring-intl-raceway-hpde-449412",
    "registerUrl": "https://www.motorsportreg.com/events/performance-driving-group-sebring-intl-raceway-hpde-449412",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/559efff3a2f0fd2e2605.jpg",
@@ -11146,7 +11175,7 @@
    "organizer": "Sports Car Driving Experience",
    "sourceUrl": "https://www.motorsportreg.com/events/sports-car-driving-experience-sebring-intl-raceway-hpde-687107",
    "registerUrl": "https://www.motorsportreg.com/events/sports-car-driving-experience-sebring-intl-raceway-hpde-687107",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/559efff3a2f0fd2e2605.jpg",
@@ -11191,7 +11220,7 @@
    "organizer": "Sports Car Driving Association-SCDA",
    "sourceUrl": "https://www.motorsportreg.com/events/scda-njmp-3-12-lightning-13-thunderbolt-at-sports-car-driving-association-730604",
    "registerUrl": "https://www.motorsportreg.com/events/scda-njmp-3-12-lightning-13-thunderbolt-at-sports-car-driving-association-730604",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/0da75ad721fd25d37e36.jpg",
@@ -11240,7 +11269,7 @@
    "organizer": "Hooked On Driving - Midwest",
    "sourceUrl": "https://www.motorsportreg.com/events/ozarks-unleashed-international-raceway-hooked-on-driving-midwest-358115",
    "registerUrl": "https://www.motorsportreg.com/events/ozarks-unleashed-international-raceway-hooked-on-driving-midwest-358115",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/2d7987f5b0485da60a64.png",
@@ -11285,7 +11314,7 @@
    "organizer": "Chin Track Days",
    "sourceUrl": "https://www.motorsportreg.com/events/chin-track-days-homestead-miami-speedway-hpde-180563",
    "registerUrl": "https://www.motorsportreg.com/events/chin-track-days-homestead-miami-speedway-hpde-180563",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/2a814fbae5b7b14d8b64.jpg",
@@ -11330,7 +11359,7 @@
    "organizer": "PCA - Suncoast Florida",
    "sourceUrl": "https://www.motorsportreg.com/events/pca-suncoast-florida-sebring-intl-raceway-hpde-332050",
    "registerUrl": "https://www.motorsportreg.com/events/pca-suncoast-florida-sebring-intl-raceway-hpde-332050",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/559efff3a2f0fd2e2605.jpg",
@@ -11375,7 +11404,7 @@
    "organizer": "Chin Track Days",
    "sourceUrl": "https://www.motorsportreg.com/events/chin-track-days-michelin-raceway-road-atlanta-hpde-748500",
    "registerUrl": "https://www.motorsportreg.com/events/chin-track-days-michelin-raceway-road-atlanta-hpde-748500",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/c68143e9e51257d76a6c.jpg",
@@ -11420,7 +11449,7 @@
    "organizer": "Chin Track Days",
    "sourceUrl": "https://www.motorsportreg.com/events/chin-track-days-barber-motorsports-park-hpde-646231",
    "registerUrl": "https://www.motorsportreg.com/events/chin-track-days-barber-motorsports-park-hpde-646231",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/3fbf9f5caa51e1ad926b.jpg",
@@ -11461,7 +11490,7 @@
    "organizer": "SCCA - Arkansas Region  (ARSCCA)",
    "sourceUrl": "https://www.motorsportreg.com/events/scca-arkansas-arscca-hope-municipal-airport-autocross-solo-614073",
    "registerUrl": "https://www.motorsportreg.com/events/scca-arkansas-arscca-hope-municipal-airport-autocross-solo-614073",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": null,
    "logo": {
@@ -11508,7 +11537,7 @@
    "organizer": "NASA MidAmerica",
    "sourceUrl": "https://www.motorsportreg.com/events/nasa-midamerica-hedge-hollow-raceway-hpde-577801",
    "registerUrl": "https://www.motorsportreg.com/events/nasa-midamerica-hedge-hollow-raceway-hpde-577801",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/5ac84d09899e4cef471f.jpg",
@@ -11549,7 +11578,7 @@
    "organizer": "SCCA - South Texas Border Region",
    "sourceUrl": "https://www.motorsportreg.com/events/stbr-autocross-3-coastal-bend-aviators-stadium-scca-south-texas-border-900190",
    "registerUrl": "https://www.motorsportreg.com/events/stbr-autocross-3-coastal-bend-aviators-stadium-scca-south-texas-border-900190",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/1a3759ce52801487b5af.jpg",
@@ -11590,7 +11619,7 @@
    "organizer": "Red Rock Racers",
    "sourceUrl": "https://www.motorsportreg.com/events/rrr-test-tune-grand-junction-motor-speedway-red-rock-racers-757677",
    "registerUrl": "https://www.motorsportreg.com/events/rrr-test-tune-grand-junction-motor-speedway-red-rock-racers-757677",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/05cb6a6e5bec381056e6.jpg",
@@ -11631,7 +11660,7 @@
    "organizer": "High Plains Raceway",
    "sourceUrl": "https://www.motorsportreg.com/events/tentative-cars-lapping-saturday-mar-13-high-plains-raceway-134869",
    "registerUrl": "https://www.motorsportreg.com/events/tentative-cars-lapping-saturday-mar-13-high-plains-raceway-134869",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/c4e303eb2a0bdec7881e.jpg",
@@ -11672,7 +11701,7 @@
    "organizer": "Race Pace Track Days",
    "sourceUrl": "https://www.motorsportreg.com/events/march-saturday-chuckwalla-cw-valley-raceway-race-pace-track-days-349612",
    "registerUrl": "https://www.motorsportreg.com/events/march-saturday-chuckwalla-cw-valley-raceway-race-pace-track-days-349612",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/8c133f546931eaf6ab3e.jpg",
@@ -11717,7 +11746,7 @@
    "organizer": "SCCA - Reno Region",
    "sourceUrl": "https://www.motorsportreg.com/events/scca-reno-thunderhill-raceway-park-time-trial-806569",
    "registerUrl": "https://www.motorsportreg.com/events/scca-reno-thunderhill-raceway-park-time-trial-806569",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/96b8d2ad09522fb5041a.jpg",
@@ -11758,7 +11787,7 @@
    "organizer": "SCCA - Arkansas Region  (ARSCCA)",
    "sourceUrl": "https://www.motorsportreg.com/events/scca-arkansas-arscca-hope-municipal-airport-autocross-solo-359691",
    "registerUrl": "https://www.motorsportreg.com/events/scca-arkansas-arscca-hope-municipal-airport-autocross-solo-359691",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": null,
    "logo": {
@@ -11805,7 +11834,7 @@
    "organizer": "High Plains Raceway",
    "sourceUrl": "https://www.motorsportreg.com/events/tentative-motorcycles-lapping-sunday-mar-14-high-plains-raceway-546597",
    "registerUrl": "https://www.motorsportreg.com/events/tentative-motorcycles-lapping-sunday-mar-14-high-plains-raceway-546597",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/c4e303eb2a0bdec7881e.jpg",
@@ -11846,7 +11875,7 @@
    "organizer": "Race Pace Track Days",
    "sourceUrl": "https://www.motorsportreg.com/events/march-sunday-chuckwalla-cw-valley-raceway-race-pace-track-days-120613",
    "registerUrl": "https://www.motorsportreg.com/events/march-sunday-chuckwalla-cw-valley-raceway-race-pace-track-days-120613",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/8c133f546931eaf6ab3e.jpg",
@@ -11887,7 +11916,7 @@
    "organizer": "ProFormance Racing School",
    "sourceUrl": "https://www.motorsportreg.com/events/proformance-racing-school-pacific-raceways-hpde-857013",
    "registerUrl": "https://www.motorsportreg.com/events/proformance-racing-school-pacific-raceways-hpde-857013",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/27f632064645fb98f928.jpg",
@@ -11909,7 +11938,7 @@
    "id": "0a0b02ab-cf90-5eeb-a750-6ac306ee6bb5",
    "token": "HTPcPKi",
    "kind": "track",
-   "name": "Homestead Driving Club Track Day",
+   "name": "Florida Driving Club | Homestead Track Day, Mar 18",
    "venue": "Homestead Miami Speedway",
    "address": null,
    "locality": "Homestead, FL",
@@ -11928,10 +11957,10 @@
    "organizer": "Homestead Driving Club",
    "sourceUrl": "https://www.motorsportreg.com/events/homestead-driving-club-track-day-miami-speedway-746234",
    "registerUrl": "https://www.motorsportreg.com/events/homestead-driving-club-track-day-miami-speedway-746234",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
-    "url": "https://carve.run/events/media/f5f414bd61020b634be9.jpg",
+    "url": "https://carve.run/events/media/797a57a743c08b13cb71.jpg",
     "credit": "Homestead Driving Club via MotorsportReg",
     "page": "https://www.motorsportreg.com/events/homestead-driving-club-track-day-miami-speedway-746234"
    },
@@ -11944,7 +11973,7 @@
    },
    "notes": null,
    "membersOnly": null,
-   "series": "6df0a0ed03"
+   "series": "41d13d69aa"
   },
   {
    "id": "16694329-3439-5c07-8eea-98b1dc462de5",
@@ -11973,7 +12002,7 @@
    "organizer": "Primal Racing School",
    "sourceUrl": "https://www.motorsportreg.com/events/primal-2-day-advanced-school-atlanta-motorsports-park-racing-658637",
    "registerUrl": "https://www.motorsportreg.com/events/primal-2-day-advanced-school-atlanta-motorsports-park-racing-658637",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/d215b4ab0bc53c78f9fe.png",
@@ -12018,7 +12047,7 @@
    "organizer": "Primal Racing School",
    "sourceUrl": "https://www.motorsportreg.com/events/primal-2-day-performance-school-atlanta-motorsports-park-racing-514117",
    "registerUrl": "https://www.motorsportreg.com/events/primal-2-day-performance-school-atlanta-motorsports-park-racing-514117",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/2810f84b7a1769a58c0a.png",
@@ -12071,7 +12100,7 @@
    "organizer": "Xtreme Xperience",
    "sourceUrl": "https://www.motorsportreg.com/events/xtreme-xperience-charlotte-motor-speedway-1-234920",
    "registerUrl": "https://www.motorsportreg.com/events/xtreme-xperience-charlotte-motor-speedway-1-234920",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/379c1b12869bce5f7e64.jpg",
@@ -12112,10 +12141,6 @@
     {
      "start": "2027-03-20T14:00:00Z",
      "end": "2027-03-20T23:00:00Z"
-    },
-    {
-     "start": "2027-03-21T14:00:00Z",
-     "end": "2027-03-21T23:00:00Z"
     }
    ],
    "repeats": null,
@@ -12124,7 +12149,7 @@
    "organizer": "Xtreme Xperience",
    "sourceUrl": "https://www.motorsportreg.com/events/xtreme-xperience-suika-circuit-sandia-speedway-albuquerque-area-357599",
    "registerUrl": "https://www.motorsportreg.com/events/xtreme-xperience-suika-circuit-sandia-speedway-albuquerque-area-357599",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/82a79e584478b8585759.png",
@@ -12165,7 +12190,7 @@
    "organizer": "MassTuning",
    "sourceUrl": "https://www.motorsportreg.com/events/masstuning-trackfest-mar-20-2027-thompson-speedway-motorsports-park-116016",
    "registerUrl": "https://www.motorsportreg.com/events/masstuning-trackfest-mar-20-2027-thompson-speedway-motorsports-park-116016",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://upload.wikimedia.org/wikipedia/commons/8/83/Thompson_speedway.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
@@ -12206,7 +12231,7 @@
    "organizer": "Sports Car Driving Association-SCDA",
    "sourceUrl": "https://www.motorsportreg.com/events/scda-lime-rock-park-march-20-2027-1-5pm-sports-car-driving-association-396473",
    "registerUrl": "https://www.motorsportreg.com/events/scda-lime-rock-park-march-20-2027-1-5pm-sports-car-driving-association-396473",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/1954_Siata_200CS_rear_left%2C_Lime_Rock.jpg/1920px-1954_Siata_200CS_rear_left%2C_Lime_Rock.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -12247,7 +12272,7 @@
    "organizer": "Racing America",
    "sourceUrl": "https://www.motorsportreg.com/events/2027-atlanta-hagerty-cars-coffee-michelin-raceway-road-racing-america-232564",
    "registerUrl": "https://www.motorsportreg.com/events/2027-atlanta-hagerty-cars-coffee-michelin-raceway-road-racing-america-232564",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/6f52d3f5f43d677310d1.jpg",
@@ -12288,7 +12313,7 @@
    "organizer": "High Plains Raceway",
    "sourceUrl": "https://www.motorsportreg.com/events/tentative-motorcycles-lapping-saturday-mar-20-high-plains-raceway-578734",
    "registerUrl": "https://www.motorsportreg.com/events/tentative-motorcycles-lapping-saturday-mar-20-high-plains-raceway-578734",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/c4e303eb2a0bdec7881e.jpg",
@@ -12333,7 +12358,7 @@
    "organizer": "Valley British Auto Club",
    "sourceUrl": "https://www.motorsportreg.com/events/clovis-british-auto-roundup-2027-old-town-ca-valley-club-950434",
    "registerUrl": "https://www.motorsportreg.com/events/clovis-british-auto-roundup-2027-old-town-ca-valley-club-950434",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/b9eaefb5ed92491725f2.jpg",
@@ -12378,7 +12403,7 @@
    "organizer": "LightSpeed Track Events",
    "sourceUrl": "https://www.motorsportreg.com/events/lightspeed-thunderhill-3-20-21-raceway-park-track-events-501901",
    "registerUrl": "https://www.motorsportreg.com/events/lightspeed-thunderhill-3-20-21-raceway-park-track-events-501901",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/96b8d2ad09522fb5041a.jpg",
@@ -12423,7 +12448,7 @@
    "organizer": "Speedsf.com",
    "sourceUrl": "https://www.motorsportreg.com/events/speed-sf-92db-laguna-seca-3-20-21-weathertech-raceway-speedsf-com-521360",
    "registerUrl": "https://www.motorsportreg.com/events/speed-sf-92db-laguna-seca-3-20-21-weathertech-raceway-speedsf-com-521360",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/4d4ae8b5cff54b7dc2a3.jpg",
@@ -12468,7 +12493,7 @@
    "organizer": "ProFormance Racing School",
    "sourceUrl": "https://www.motorsportreg.com/events/proformance-racing-school-pacific-raceways-open-track-601693",
    "registerUrl": "https://www.motorsportreg.com/events/proformance-racing-school-pacific-raceways-open-track-601693",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/27f632064645fb98f928.jpg",
@@ -12509,7 +12534,7 @@
    "organizer": "MassTuning",
    "sourceUrl": "https://www.motorsportreg.com/events/masstuning-trackfest-mar-21-2027-thompson-speedway-motorsports-park-705145",
    "registerUrl": "https://www.motorsportreg.com/events/masstuning-trackfest-mar-21-2027-thompson-speedway-motorsports-park-705145",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://upload.wikimedia.org/wikipedia/commons/8/83/Thompson_speedway.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
@@ -12550,7 +12575,7 @@
    "organizer": "High Plains Raceway",
    "sourceUrl": "https://www.motorsportreg.com/events/tentative-cars-lapping-sunday-mar-21-high-plains-raceway-913125",
    "registerUrl": "https://www.motorsportreg.com/events/tentative-cars-lapping-sunday-mar-21-high-plains-raceway-913125",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/c4e303eb2a0bdec7881e.jpg",
@@ -12591,7 +12616,7 @@
    "organizer": "ProAutoSports Track Days",
    "sourceUrl": "https://www.motorsportreg.com/events/proautosports-track-days-firebird-motorsports-park-hpde-538669",
    "registerUrl": "https://www.motorsportreg.com/events/proautosports-track-days-firebird-motorsports-park-hpde-538669",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/29e5cb7e9fe357563b52.jpg",
@@ -12632,7 +12657,7 @@
    "organizer": "Atlanta Motorsports Park - KS",
    "sourceUrl": "https://www.motorsportreg.com/events/kart-racing-school-atlanta-motorsports-park-ks-774610",
    "registerUrl": "https://www.motorsportreg.com/events/kart-racing-school-atlanta-motorsports-park-ks-774610",
-   "lastConfirmed": "2026-12-22",
+   "lastConfirmed": "2026-12-23",
    "timeUnknown": true,
    "image": {
     "url": "https://carve.run/events/media/e9161b0608561525d99a.jpg",
