@@ -2197,14 +2197,15 @@ function onMapClick(event, { press = false } = {}) {
   const { lng, lat } = event.lngLat;
   menuAt = { lat: round(lat), lon: round(lng) };
   // The marks the rows use: flags for the ends, the next letter or number.
-  const stops = stopCount();
-  const nextStop = markerLabels([...plan.waypoints.filter((w) => w.type === "stop"), { type: "stop" }]).pop();
-  const nextWaypoint = String(plan.waypoints.length - stops + 1);
+  // Theirs is the one the new point will have: between 3 and 4 it's the new 4,
+  // not one past the last (Chris, 12/23).
+  const slot = slotFor(menuAt);
+  const markOf = (type) => markerLabels([...plan.waypoints.slice(0, slot.index), { type }])[slot.index];
   // Always in this order; the likeliest lit (the user, 2026-10-29).
   const choices = [
     { key: "start", label: "Start here", icon: `<span class="badge start">${MARKS.start}</span>` },
-    { key: "wp", label: "Add a waypoint", icon: `<span class="badge wp">${nextWaypoint}</span>` },
-    { key: "stop", label: "Add a stop", icon: `<span class="badge stop">${nextStop}</span>` },
+    { key: "wp", label: "Add a waypoint", icon: `<span class="badge wp">${markOf("marker")}</span>` },
+    { key: "stop", label: "Add a stop", icon: `<span class="badge stop">${markOf("stop")}</span>` },
   ];
   if (!loops()) choices.push({ key: "end", label: "End here", icon: `<span class="badge dest">${MARKS.dest}</span>` });
   const likeliest = !plan.start ? "start" : !plan.end && !loops() ? "end" : "wp";
@@ -2230,7 +2231,7 @@ function onMapClick(event, { press = false } = {}) {
   if (road) menu.append(roadHeader(road));
   let lit = null;
   for (const choice of choices) {
-    const button = item(`${choice.icon}<span>${choice.label}</span>`, () => placeAt(choice.key, menuAt));
+    const button = item(`${choice.icon}<span>${choice.label}</span>`, () => placeAt(choice.key, menuAt, slot));
     if (choice.key === likeliest) (lit = button).classList.add("on");
   }
   for (const choice of group?.menuChoices() || []) {
@@ -2269,7 +2270,7 @@ function closeClickMenu() {
   tempPin = null;
 }
 
-function placeAt(kind, at) {
+function placeAt(kind, at, slot = null) {
   const spot = { id: newUUID(() => crypto.randomUUID()), lat: at.lat, lon: at.lon, label: null };
   if (kind === "start") edit(() => (plan.start = spot));
   else if (kind === "end") edit(() => (plan.end = spot));
@@ -2280,7 +2281,7 @@ function placeAt(kind, at) {
       type = "marker";
       toast(`A route has up to ${MAX_STOPS} stops, so this is a waypoint.`);
     }
-    edit(() => plan.waypoints.splice(bestSlot(spot), 0, { ...spot, type }));
+    edit(() => plan.waypoints.splice(bestSlot(spot, slot), 0, { ...spot, type }));
   }
   if (kind !== "wp") nameSpot(spot);
 }
@@ -2293,8 +2294,14 @@ let slotGuess = null;
 let flashId = null;
 /// A leg's Add a stop (E3-7): its place goes in that leg, between its two points.
 let legSlot = null;
-function bestSlot(p) {
-  let { index, guess } = insertionIndex({ start: plan.start, waypoints: plan.waypoints, end: loops() ? plan.start : plan.end, line: plan.path?.geometry }, p);
+function slotFor(p) {
+  const at = insertionIndex({ start: plan.start, waypoints: plan.waypoints, end: loops() ? plan.start : plan.end, line: plan.path?.geometry }, p);
+  return { ...at, order: orderNow() };
+}
+const orderNow = () => [plan.start, ...plan.waypoints, plan.end].map((w) => (w ? `${w.id}@${w.lat},${w.lon}` : "")).join("|");
+/// `said`: the place the map's menu showed; kept unless the order changed since.
+function bestSlot(p, said = null) {
+  let { index, guess } = said?.order === orderNow() ? said : slotFor(p);
   if (legSlot) {
     index = Math.min(legSlot.hi, Math.max(legSlot.lo, index));
     guess = false;
