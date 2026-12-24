@@ -1,0 +1,283 @@
+/* The 2.0 planner (Chris 12/21): the Planner board of "Carve web 2.0", on
+   /plan/ for your own route (html.plan2; plan.js OWN). plan.css is under it
+   and unchanged: guide pages, /r/ and Saved use it too. A club drive's day
+   and the old group flow aren't on a board and keep plan.css's look.
+   Computers and tablets; a phone keeps its sheet, with the exact places. */
+
+/* Signed in: no bar and no menu, the planner's own ‹ instead. */
+html.no-bar { --bar: 0px; }
+html.no-bar :is(.bar, #sheet) { display: none !important; }
+
+/* What only the board's planner has. */
+.p-head, .p-back-map, .row-ph, .trip-chev2, .add-ic, .opt-name, .opt-leave, .opt-over { display: none; }
+/* The line under a place's name (Chris 12/21): its address or its town. */
+.row-under { display: block; min-width: 0; font-size: 14px; line-height: 1.4; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* New Drive's Plan a New Route: named after its drive, so no name to type. */
+html.newdrive:is(.plan2, .phone) :is(.opt-name, .phone-name, .pd-group) { display: none; }
+
+@media (max-width: 699px) {
+  html.phone.plan2.no-bar:not(.phone-choice) .p-back-map { display: flex; position: fixed; z-index: 6; left: 12px; top: 12px; width: 40px; height: 40px; box-shadow: 0 1px 5px rgba(0,0,0,.18); }
+  html.phone.plan2.no-bar .legend { left: 62px !important; top: 15px; }
+  html.phone.keyboard .p-back-map, html.phone.adding-stop[data-sheet="full"] .p-back-map { display: none !important; }
+  html.phone .rows .row .row-under { margin-top: -5px; }
+  html.phone.plan2 .rows .row .row-sub { margin-left: 0; }
+  html.phone .rows .row.editing .row-under { margin-top: 4px; }
+}
+/* A note with no address beside it: "Waypoint · “…”" in one line, or as many as
+   it takes (the Preview Turns boards, 12/23). A button can't wrap from the
+   middle of a line, so it says what the place is as well. */
+html.plan2 .rows .cell.bare:has(.row-note.has) :is(.row-under, .row-mile) { display: none; }
+html.plan2 .rows .cell.bare .row-sub:has(.row-note.has) { margin-top: 0; }
+html.plan2 .rows .cell.bare .row-note.has { font-size: 14px; font-weight: 400; line-height: 1.4; color: var(--p-sec); }
+html.plan2 .rows .cell.bare .row-note.has::before { content: attr(data-what) " · “"; }
+html.plan2 .rows .cell.bare .row-note.has::after { content: "”"; }
+/* The board's order: Drive Time, Miles, Climb. */
+html.plan2 .foot .figures > div { order: 2; }
+html.plan2 .foot .figures > div:has(#fig-time) { order: 1; }
+html.plan2 .foot .figures > div:has(#fig-stops) { order: 3; }
+.p-back { align-items: center; justify-content: center; flex: none; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 20px; background: #161C19; color: #EEF2EF; cursor: pointer; }
+.p-back svg { width: 19px; height: 19px; }
+@media not all and (prefers-color-scheme: dark) { .p-back { background: #fff; color: #1C1C1E; } }
+
+/* The 2.0 colors, light and dark. */
+html.plan2 {
+  --p-card: #161C19; --p-line: #26302B; --p-soft: #1C2420; --p-ink: #EEF2EF; --p-sec: #A3ACA6;
+  --p-acc: #6FD39A; --p-onacc: #0E1210; --p-tint: #1B3125; --p-wp: #8F86F2;
+}
+@media (min-width: 700px) {
+  /* …under plan.css's own names too. */
+  html.plan2 {
+    --ink: var(--p-ink); --ink-2: var(--p-sec); --ink-3: var(--p-sec); --line: var(--p-line); --fill: var(--p-soft); --fill-2: var(--p-card);
+    --field: var(--p-card); --field-ring: 0 0 0 2px var(--p-acc); --field-hint: var(--p-sec); --green-ink: var(--p-acc); --green-tint: var(--p-tint); --mint: var(--p-tint); --knob: var(--p-soft);
+    --start: #2E9E57; --stop: #C2571A;
+  }
+  /* The menu's own width for the panel and what stands beside it. */
+  html.plan2 { --p-w: 460px; --p-beside: calc(var(--p-w) + 40px); }
+}
+@media not all and (prefers-color-scheme: dark) {
+  html.plan2 {
+    --p-card: #fff; --p-line: #E4E2DB; --p-soft: #EFEEE9; --p-ink: #1C1C1E; --p-sec: #5F5F64;
+    --p-acc: #1D5B3A; --p-onacc: #fff; --p-tint: #E4F0E8; --p-wp: #6A5FE8;
+  }
+}
+/* Your own route on a phone (the Preview Turns boards, 12/23): the board's
+   header, and its rows as a computer has them; what a computer shows by
+   pointing is under the row's ⋯. */
+@media (max-width: 699px) {
+  html.phone.plan2 .sheet-grab i { margin-top: 10px; background: var(--p-line); }
+  html.phone.plan2 #plan-view > .scroll { padding-top: 7px; gap: 12px; }
+  html.phone.plan2 .list-head .eyebrow { letter-spacing: .06em; color: var(--p-sec); }
+  html.phone.plan2 #start-over { height: 36px; padding: 0 14px; background: var(--p-soft); color: var(--p-ink); font-size: 14px; }
+  html.phone.plan2 #undo { width: 36px; height: 36px; }
+  html.phone.plan2 #undo:disabled { display: none; }
+  html.phone.plan2 .ctls .select, html.phone.plan2 .ctls .ctl { box-sizing: border-box; display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border-radius: 18px; background: var(--p-soft); color: var(--p-ink); font-size: 14px; font-weight: 700; line-height: normal; }
+  html.phone.plan2 .ctls .select select { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; opacity: 0; font-size: 16px; }
+  html.phone.plan2 .ctls .trip-chev { display: none; }
+  html.phone.plan2 .ctls :is(.trip-chev2, .ctl svg) { display: block; position: relative; z-index: 1; right: auto; width: 14px; height: 14px; color: inherit; pointer-events: auto; }
+
+  html.phone.plan2 #rows { --fill-2: var(--p-card); flex: none; border: 1px solid var(--p-line); border-radius: 16px; background: var(--p-card); }
+  html.phone.plan2 #rows .row { grid-template-columns: 14px minmax(0, 1fr) 32px; column-gap: 14px; padding: 14px 16px; border: 0; border-radius: 0; align-items: center; }
+  html.phone.plan2 #rows > .row + .row { border-top: 1px solid var(--p-line); }
+  html.phone.plan2 #rows > .row:first-child { border-radius: 15px 15px 0 0; }
+  html.phone.plan2 #rows > .row:last-child { border-radius: 0 0 15px 15px; }
+  html.phone.plan2 #rows .row > .badge { width: 14px; height: 14px; margin: 0; font-size: 0; }
+  html.phone.plan2 #rows .row > .badge > svg:not(.add-ic) { display: none; }
+  html.phone.plan2 #rows .badge.start { background: #2E9E57; }
+  html.phone.plan2 #rows .badge.stop { background: #C2571A; }
+  html.phone.plan2 #rows .badge.wp { background: var(--p-wp); }
+  html.phone.plan2 #rows .badge.dest { background: var(--p-ink); }
+  html.phone.plan2 #rows .badge.new { width: 16px; height: 16px; margin: 0 -1px; background: none; box-shadow: none; color: var(--p-sec); }
+  html.phone.plan2 #rows .badge .add-ic { display: block; width: 16px; height: 16px; }
+  html.phone.plan2 #rows .cell { gap: 0; }
+  html.phone.plan2 #rows .row:not(.editing) .row-name { min-height: 0; padding: 0; color: var(--p-ink); font-weight: 700; font-size: 16px; line-height: 1.3; }
+  html.phone.plan2 #rows .row:not(.editing) .row-under { margin-top: 0; color: var(--p-sec); }
+  html.phone.plan2 #rows .row-sub:not(:has(.row-note.has)) { display: none; }
+  html.phone.plan2 #rows .row-sub .row-note { min-height: 0; padding: 0; }
+  html.phone.plan2 #rows .row > .row-more { margin: 0; background: none; color: var(--p-sec); }
+  html.phone.plan2 #rows .row > .row-more.timer.set { background: #C2571A; color: #fff; }
+  html.phone.plan2 #rows .row-input.empty { background: var(--p-soft); box-shadow: none; }
+  /* Smaller than they were: a finger still finds them. */
+  html.phone.plan2 .pin-wrap::before { content: ""; position: absolute; inset: -8px; border-radius: 50%; }
+}
+/* The pins as the board's dots: no flags or letters. */
+html.plan2 .pin-wrap .pin { font-size: 0; box-shadow: none; }
+html.plan2 .pin-wrap .pin svg { display: none; }
+html.plan2 .pin-wrap .pin.start, html.plan2 .pin-wrap .pin.dest { box-sizing: border-box; width: 22px; height: 22px; border: 3px solid #fff; }
+html.plan2 .pin-wrap .pin.start { background: #2E9E57; }
+html.plan2 .pin-wrap .pin.dest { background: #1C1C1E; }
+html.plan2 .pin-wrap .pin.stop { box-sizing: border-box; width: 24px; height: 24px; border: 2px solid #fff; background: #C2571A; box-shadow: 0 1px 4px rgba(0,0,0,.35); }
+html.plan2 .pin-wrap .pin.wp { box-sizing: border-box; width: 18px; height: 18px; border: 2px solid #fff; background: #6A5FE8; box-shadow: 0 1px 4px rgba(0,0,0,.35); }
+/* A club day's rows are fields still: the line stands under the name in it. */
+@media (min-width: 700px) { html:not(.plan2) .row-under { margin: -2px 0 0 12px; } }
+/* A narrow window: the panel gives the map some room. */
+@media (min-width: 700px) and (max-width: 899px) { html.plan2 { --p-w: 380px; } }
+
+@media (min-width: 700px) {
+  html.plan2 :focus-visible { outline: 2px solid var(--p-acc); outline-offset: 2px; }
+
+  html.plan2 body { -webkit-font-smoothing: auto; }
+
+  /* ── the panel: as tall as what's in it, and then it scrolls ── */
+  html.plan2 .panel { display: flex; flex-direction: column; left: 16px; top: 16px; bottom: auto; width: var(--p-w); max-height: calc(100% - 32px); border-radius: 20px; background: var(--p-card); box-shadow: 0 6px 30px rgba(0,0,0,.18); color: var(--p-ink); }
+  html.plan2 .p-head { flex: none; display: flex; align-items: center; gap: 12px; padding: 18px 20px 0; }
+  html.plan2 .p-back { display: flex; background: var(--p-soft); color: var(--p-ink); }
+  html.plan2 .p-back:hover { background: var(--p-line); }
+  html.plan2 .p-back-map { display: none; }
+  html.plan2 .p-head h1 { flex: 1; min-width: 0; margin: 0; font-size: 22px; font-weight: 800; line-height: 1.2; letter-spacing: -.01em; overflow-wrap: anywhere; }
+  html.plan2 .view { position: static; inset: auto; flex: 0 1 auto; min-height: 0; }
+  html.plan2 .scroll { gap: 14px; padding: 16px 20px 0; }
+  /* The head already says it. */
+  html.plan2 .intro h1 { display: none; }
+  html.plan2 .intro .seg { margin-top: 0; }
+  html.plan2 .seg button { height: 32px; font-size: 15px; }
+  html.plan2 .seg button[aria-selected="true"] { background: var(--p-card); }
+  html.plan2 .mode-note { margin-top: 12px; font-size: 15px; line-height: 1.4; color: var(--p-sec); }
+  html.plan2 .pd-group { margin-top: 6px; }
+  html.plan2 .list-head { display: none; }
+
+  /* ── One way ▾ · Options · Undo, Redo ── */
+  html.plan2 .ctls { flex: none; gap: 8px; padding: 0; }
+  html.plan2 .ctls .select, html.plan2 .ctls .ctl { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 38px; padding: 0 14px; border: 1px solid var(--p-line); border-radius: 22px; background: var(--p-card); color: var(--p-ink); font-size: 15px; font-weight: 700; line-height: normal; white-space: nowrap; }
+  html.plan2 .ctls .select:hover, html.plan2 .ctls .ctl:hover { background: var(--p-soft); }
+  html.plan2 .ctls .ctl.on, html.plan2 .ctls .ctl[aria-expanded="true"] { border-color: var(--p-acc); box-shadow: none; color: var(--p-acc); }
+  html.plan2 .ctls .select select { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; opacity: 0; cursor: pointer; font-size: 15px; }
+  html.plan2 .ctls .select:has(select:focus-visible) { outline: 2px solid var(--p-acc); outline-offset: 2px; }
+  html.plan2 .trip-chev { display: none; }
+  html.plan2 .ctls .select .trip-chev2 { display: block; width: 15px; height: 15px; color: inherit; flex: none; pointer-events: auto; cursor: pointer; position: relative; right: auto; z-index: 1; }
+  html.plan2 .ctls.no-start .select, html.plan2 .ctls.no-place #options-btn { display: none; }
+  html.plan2 .ctls .round { display: none; width: 38px; height: 38px; background: var(--p-soft); color: var(--p-ink); }
+  html.plan2 .ctls .round svg { width: 17px; height: 17px; }
+  html.plan2 .ctls.undoable .round { display: inline-flex; }
+  html.plan2 .ctls.undoable #undo { margin-left: auto; }
+
+  /* ── the list: a dot, the place, its address or town ── */
+  html.plan2 .rows { flex: none; border: 1px solid var(--p-line); border-radius: 16px; background: var(--p-card); overflow: hidden; }
+  html.plan2 .rows .row { align-items: center; gap: 14px; padding: 14px 16px; border-bottom: 0; background: var(--p-card); }
+  html.plan2 .row, html.plan2 .row:first-child, html.plan2 .row.dest { border-radius: 0; }
+  html.plan2 .rows > .row + .row { border-top: 1px solid var(--p-line); }
+  html.plan2 .row.drop-before { box-shadow: inset 0 3px 0 var(--p-acc); }
+  html.plan2 .row.drop-after { box-shadow: inset 0 -3px 0 var(--p-acc); }
+  html.plan2 .rows .row > .badge { margin: 0; }
+  html.plan2 .rows .badge { width: 14px; height: 14px; border-radius: 7px; font-size: 0; }
+  html.plan2 .rows .badge svg { display: none; }
+  html.plan2 .rows .badge.start { background: #2E9E57; }
+  html.plan2 .rows .badge.stop { background: #C2571A; }
+  html.plan2 .rows .badge.wp { background: var(--p-wp); }
+  html.plan2 .rows .badge.dest { background: var(--p-ink); }
+  html.plan2 .rows .badge.new { width: 16px; height: 16px; margin: 0; border-radius: 0; background: none; box-shadow: none; color: var(--p-sec); }
+  html.plan2 .rows .badge.new::before { content: none; }
+  html.plan2 .rows .badge .add-ic { display: block; width: 16px; height: 16px; }
+  html.plan2 .cell { gap: 0; }
+  html.plan2 .cell > .dim { color: var(--p-ink); font-size: 16px; font-weight: 700; line-height: 1.3; }
+  html.plan2 .row > .cell:has(> .dim) { min-height: 0 !important; }
+  html.plan2 .field-line, html.plan2 .input-wrap { position: static; display: block; min-width: 0; }
+  html.plan2 .row-name, html.plan2 .row-ph b { display: block; width: 100%; margin: 0; padding: 0; border: 0; background: none; color: var(--p-ink); font: inherit; font-size: 16px; font-weight: 700; line-height: 1.3; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: text; }
+  html.plan2 .row-under, html.plan2 .row-ph span { display: block; font-size: 14px; line-height: 1.4; color: var(--p-sec); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: text; }
+  html.plan2 .row-ph { display: block; cursor: text; }
+  /* The field itself: see-through under the words until it's in use. */
+  html.plan2 .rows .row-input { position: absolute; z-index: 2; left: 38px; top: 11px; width: calc(100% - 50px); height: 46px; padding: 0 12px; border-radius: 12px; background: var(--p-card); color: var(--p-ink); font-size: 16px; font-weight: 600; box-shadow: var(--field-ring); opacity: 0; pointer-events: none; }
+  html.plan2 .rows .row-input:focus { opacity: 1; pointer-events: auto; box-shadow: var(--field-ring); }
+
+  /* Pointed at, or reached with Tab: Stop or Waypoint, the stay, the handle
+     and × on the name's line, Add note and its mile on the line under. */
+  html.plan2 .rows :is(.kind, .stay, .grip:not(.off), .clear:not(.off)) { position: absolute; top: 11px; height: 26px; opacity: 0; visibility: visible; }
+  html.plan2 .rows :is(.grip, .clear).off { display: none; }
+  html.plan2 .rows .clear:not(.off) { right: 10px; width: 26px; margin: 0; background: var(--p-soft); color: var(--p-sec); }
+  html.plan2 .rows .grip:not(.off) { right: 40px; width: 26px; color: var(--p-sec); }
+  html.plan2 .rows .grip svg { width: 17px; height: 17px; }
+  html.plan2 .rows .kind { right: 70px; }
+  html.plan2 .rows .kind select { width: auto; height: 26px; padding: 0 24px 0 10px; border-radius: 13px; background: var(--p-soft); box-shadow: none; color: var(--p-ink); font-size: 13px; }
+  html.plan2 .rows .kind svg { right: 9px; width: 10px; height: 10px; }
+  html.plan2 .rows .stay { right: 168px; transform: none; width: 26px; background: var(--p-soft); color: var(--p-sec); }
+  html.plan2 .rows .stay.set { background: var(--stop); color: #fff; }
+  html.plan2 .rows .stay svg { width: 15px; height: 15px; }
+  html.plan2 .rows .row-sub { position: absolute; right: 12px; top: 36px; max-width: 60%; height: 20px; display: flex; align-items: center; gap: 5px; margin: 0; padding: 0; opacity: 0; }
+  html.plan2 .rows .row-sub .row-note { min-height: 0; height: 20px; max-width: none; padding: 0; font-size: 13px; line-height: 20px; color: var(--p-acc); white-space: nowrap; }
+  html.plan2 .rows .row-sub .row-mile { margin: 0; padding: 0; font-size: 13px; line-height: 20px; color: var(--p-sec); white-space: nowrap; }
+  /* A note that's written is on its row for good, on a line of its own. */
+  html.plan2 .rows .row-sub:has(.row-note.has) { position: static; max-width: none; height: auto; margin-top: 3px; opacity: 1; align-items: baseline; flex-wrap: nowrap; }
+  html.plan2 .rows .row-sub .row-note.has { display: block; flex: 0 1 auto; min-width: 0; height: auto; white-space: normal; text-align: left; overflow-wrap: anywhere; font-weight: 600; }
+  @media (hover: hover) {
+    html.plan2 .rows .row:is(:hover, :focus-within):not(:has(.row-input:focus)) :is(.kind, .stay, .grip:not(.off), .clear:not(.off), .row-sub) { opacity: 1; }
+    html.plan2 .rows .row:is(:hover, :focus-within):not(:has(.row-input:focus)) .row-name { padding-right: 32px; }
+    html.plan2 .rows .row[data-role="waypoint"]:is(:hover, :focus-within):not(:has(.row-input:focus)) .row-name { padding-right: 160px; }
+    html.plan2 .rows .row[data-role="waypoint"]:has(.stay):is(:hover, :focus-within):not(:has(.row-input:focus)) .row-name { padding-right: 190px; }
+    html.plan2 .rows .row:is(:hover, :focus-within):not(:has(.row-input:focus)):not(:has(.row-note.has)) .row-under { padding-right: 140px; }
+  }
+  /* The field in use has the row to itself. */
+  html.plan2 .rows .row:has(.row-input:focus) :is(.kind, .stay, .grip, .clear, .row-sub:not(:has(.has))) { opacity: 0; pointer-events: none; }
+  html.plan2 .rows .row:has(.row-input:focus) :is(.row-name, .row-under, .row-ph) { opacity: 0; }
+  /* A tablet can't point: one ⋯ has the rest (plan.js rowSheet). */
+  @media (hover: none) {
+    html.plan2 .rows :is(.kind, .stay, .grip:not(.off), .clear:not(.off)), html.plan2 .rows .row-sub:not(:has(.has)) { display: none; }
+    html.plan2 .rows .row-more { display: flex; align-items: center; justify-content: center; flex: none; width: 36px; height: 36px; margin: 0 -6px 0 0; padding: 0; border: 0; border-radius: 18px; background: var(--p-soft); color: var(--p-ink); font: inherit; font-size: 18px; font-weight: 800; line-height: 1; }
+    html.plan2 .rows .row-more svg { width: 17px; height: 17px; }
+    html.plan2 .rows .row-more.timer.set { background: var(--stop); color: #fff; }
+  }
+
+  /* What a search finds: in the list under its field. */
+  html.plan2 .rows .row.searching { flex-wrap: wrap; background: var(--p-card); }
+  html.plan2 .rows .row.searching .cell { flex: 1 1 0; }
+  html.plan2 .rows .suggest { position: static; flex: 0 0 100%; box-sizing: border-box; margin: 6px 0 0; padding: 0; border-radius: 0; background: none; box-shadow: none; }
+  html.plan2 .rows .suggest li[aria-selected="true"], html.plan2 .rows .suggest li:hover { background: var(--p-tint); }
+  html.plan2 .rows .suggest li { min-width: 0; }
+  html.plan2 .rows .suggest li > span:last-child { min-width: 0; }
+  html.plan2 .rows .suggest :is(.n, .a) { overflow-wrap: anywhere; }
+
+  /* The phone sheet's name field, empty here. */
+  html.plan2 .phone-name { display: none; }
+  /* Not on the boards: the row's handle shows when it's pointed at. */
+  html.plan2 #rows-hint { display: none; }
+  html.plan2 .hint { margin-top: -6px; padding: 0; font-size: 14px; color: var(--p-sec); }
+  html.plan2 .bring { gap: 16px; padding-top: 0; }
+  html.plan2 .bring .paste input { background: var(--p-card); border: 1px solid var(--p-line); box-shadow: none; }
+  html.plan2 .bring .paste input:focus { outline: none; box-shadow: var(--field-ring); }
+  html.plan2 .bring { padding-bottom: 20px; }
+  html.plan2 .notice { flex: none; border-radius: 16px; }
+
+  /* ── Drive Time, Miles, Climb, and Save Route ── */
+  html.plan2 .foot { gap: 0; padding: 0; border-top: 0; }
+  html.plan2 .foot .figures { gap: 8px; padding: 20px; border-bottom: 1px solid var(--p-line); }
+  html.plan2 .foot .figures > div { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0; }
+  html.plan2 .foot .figures b { font-family: var(--num); font-size: 24px; font-weight: 600; line-height: 1.2; white-space: nowrap; }
+  html.plan2 .foot .figures > div > span { font-size: 13px; font-weight: 600; line-height: normal; color: var(--p-sec); }
+  /* A figure rolling to its value is set as it stands: its unit in the figure's own size. */
+  html.plan2 .foot .figures .slot { height: 1.2em; }
+  html.plan2 .foot .figures .reel span { height: 1.2em; line-height: 1.2; }
+  html.plan2 .foot .figures b .slot.unit { display: inline-block; height: 1.2em; padding: 0; font-family: inherit; font-size: inherit; font-weight: inherit; color: inherit; }
+  html.plan2 #save { box-sizing: border-box; width: calc(100% - 40px); height: 50px; margin: 14px 20px; border: 1px solid var(--p-acc); border-radius: 25px; background: var(--p-acc); color: var(--p-onacc); font-size: 15px; font-weight: 700; line-height: normal; }
+  html.plan2 #save:disabled { border-color: var(--p-soft); background: var(--p-soft); color: var(--p-sec); }
+  html.plan2 .pill.green { background: var(--p-acc); color: var(--p-onacc); }
+  html.plan2 .pill.green:disabled { background: var(--p-soft); color: var(--p-sec); }
+  html.plan2 .foot.join { padding: 0 20px 14px; }
+  html.plan2 .foot:not([hidden]) + .foot.join { margin-top: -2px; }
+  html.plan2 .foot.quiet { padding: 10px 16px 12px; border-top: 1px solid var(--p-line); }
+  html.plan2 #saved-view .scroll { padding-bottom: 16px; }
+  html.plan2 .scan, html.plan2 #link-out { background: var(--p-soft); }
+
+  /* ── Options: also its name, when you'll leave, and Start over ── */
+  html.plan2 .pop { z-index: 9; border-radius: 16px; background: var(--p-card); box-shadow: 0 6px 30px rgba(0,0,0,.18), inset 0 0 0 1px var(--p-line); color: var(--p-ink); overflow-y: auto; max-height: calc(100vh - 32px); }
+  html.plan2 .opt-name { display: block; }
+  html.plan2 .opt-name .field { height: 44px; padding: 0 12px; border: 1px solid var(--p-line); border-radius: 12px; background: var(--p-card); box-shadow: none; font-size: 15px; }
+  html.plan2 .opt-name .field:focus { border-color: var(--p-acc); box-shadow: 0 0 0 1px var(--p-acc); }
+  html.plan2 .opt-name label { position: static; display: block; width: auto; height: auto; margin: 0 0 6px; clip: auto; font-size: 14px; font-weight: 600; color: var(--p-sec); overflow: visible; }
+  html.plan2 .opt-leave { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 34px; font-weight: 600; }
+  html.plan2 .opt-leave .ctl { height: 34px; background: var(--p-soft); }
+  html.plan2 .opt-over { display: block; }
+  html.plan2 .opt-over .pill { width: 100%; height: 44px; font-size: 15px; }
+
+  /* ── over the map ── */
+  html.plan2 .no-map { left: var(--p-beside); }
+  html.plan2 .place-bar { top: 24px; left: var(--p-beside); right: 76px; }
+  html.plan2 .place-pills { padding: 6px; margin: -6px; }
+  html.plan2 .place-pill, html.plan2 .place-chip { height: 40px; padding: 0 16px; border-radius: 20px; background: var(--p-card); color: var(--p-ink); font-size: 14px; font-weight: 700; line-height: normal; box-shadow: 0 1px 5px rgba(0,0,0,.18); }
+  html.plan2 .place-pill:hover, html.plan2 .place-chip:hover { background: var(--p-soft); }
+  html.plan2 .place-pill[aria-pressed="true"] { background: var(--p-acc); color: var(--p-onacc); }
+  html.plan2 .place-chip { color: var(--p-acc); }
+  html.plan2 .place-said { background: var(--p-card); color: var(--p-sec); box-shadow: 0 1px 5px rgba(0,0,0,.18); }
+  html.plan2 .layers { left: var(--p-beside); }
+  html.plan2 .legend { left: var(--p-beside); background: var(--p-card); color: var(--p-ink); box-shadow: 0 1px 5px rgba(0,0,0,.18); }
+  html.plan2 .layers:not([hidden]) ~ .legend { left: var(--p-beside); }
+  @media (min-width: 1024px) { html.plan2 .layers:not([hidden]) ~ .legend { left: calc(var(--p-beside) + 100px); } }
+}

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="app">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -9,11 +9,13 @@
 <link rel="icon" href="/assets/favicon-64.png?v=aabafaa3c5" type="image/png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=7ff55aa7d9">
 <link rel="preload" href="/assets/fonts/figtree.woff2?v=eddba2ef40" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/plan/vendor/maplibre-gl.css?v=471" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="/plan/plan.css?v=86">
-<link rel="stylesheet" href="/assets/route-view.css?v=97030edddd">
-<link rel="stylesheet" href="/assets/explore.css?v=a34a32d6e4">
-<link rel="stylesheet" href="/assets/events.css?v=fa1fbe7f62">
+<!-- Signed in, the menu's space is there from the first draw. -->
+<script>try{var k=JSON.parse(localStorage.getItem("carve.plan.session")||"null");if(k&&k.refresh_token)document.documentElement.classList.add("shell")}catch(e){}</script>
+<link rel="stylesheet" href="/assets/site-bar.css?v=3b7c6ea404">
+<link rel="stylesheet" href="/assets/app-shell.css?v=5ba31954a6">
+<link rel="stylesheet" href="/assets/app.css?v=a251de37fe">
+<link rel="stylesheet" href="/assets/app-saved-in.css?v=74eb4f4df4">
+<link rel="stylesheet" href="/assets/app-saved.css?v=acbc46e610">
 <meta name="apple-itunes-app" content="app-id=6808087716">
 </head>
 <body>
@@ -62,40 +64,11 @@
   <a href="/plan/#sign-in" id="sheet-sign-in">Sign in</a>
 </nav>
 
+<!-- Saved (2.0, board Saved; app-saved.js). -->
+<main class="pg" id="saved"><div class="pg-in"><h1 class="h1">Saved</h1></div></main>
+<noscript><p style="padding: 0 16px; text-align: center">This page needs JavaScript. Turn it on, or open the Carve app.</p></noscript>
 
-<div class="ex sx" id="ex">
-<main class="panel ex-panel" aria-label="Saved">
-  <div class="ex-top">
-    <div class="sx-title"><h1>Saved</h1><a class="pill green small" id="s-new" href="/plan/">Plan a route</a></div>
-    <p class="dim sx-sub">Routes you made or saved, and events you set reminders for.</p>
-    <label class="ex-search" id="sx-search"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="visually-hidden">Search your routes</span><input id="sx-q" type="search" placeholder="Search your routes" autocomplete="off"></label>
-  </div>
-  <div class="scroll ex-scroll" id="ex-scroll">
-    <p class="dim" id="s-status" role="status">Loading…</p>
-    <section class="sx-state" id="s-signin" hidden>
-      <h2>Sign in to see what you saved</h2>
-      <p class="dim">Your routes, your club's routes, the Carve routes you saved, and events you set reminders for.</p>
-      <button type="button" class="pill green small" id="s-signin-go">Sign in</button>
-    </section>
-    <section class="sx-state" id="s-empty" hidden>
-      <h2>Nothing saved yet</h2>
-      <p class="dim">Routes you make or save in the Carve app or the planner show up here, and events you set reminders for.</p>
-      <a class="pill green small" href="/plan/">Plan a route</a>
-    </section>
-    <p class="ex-empty" id="sx-none" hidden>No routes by that name.</p>
-    <div class="sx-routes" id="s-routes"></div>
-    <section class="ex-events" id="s-events" aria-labelledby="s-events-h" hidden><h2 id="s-events-h">Events with reminders</h2><ol class="ev-rail" id="s-ev"></ol></section>
-<nav class="rv-links" aria-label="More">
-  <a href="/drives/">Drives</a><a href="/car-clubs/">For Clubs</a><a href="/events/">Events</a><a href="/pricing/">Pricing</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/support/">Support</a>
-</nav>
-  </div>
-</main>
-<div class="ex-map" id="ex-map" role="region" aria-label="Map of your saved routes"></div>
-<button type="button" class="ex-toggle" id="ex-toggle" aria-controls="ex-map" aria-expanded="false">Map</button>
-</div>
-
-<script src="/assets/carve-site.js?v=0801f4438b" defer></script>
-<script type="module" src="/assets/saved.js?v=c226fd33d1"></script>
-<script src="/plan/vendor/maplibre-gl.js?v=471" defer></script>
+<script src="/assets/carve-site.js?v=a6e69b647c" defer></script>
+<script type="module" src="/assets/app-saved.js?v=1895f40be5"></script>
 </body>
 </html>

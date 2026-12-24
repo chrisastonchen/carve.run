@@ -1,0 +1,77 @@
+/* Search (app-search.js, app-search-page.js; boards Search, SearchRecent,
+   SearchSuggest and their phones). */
+/* ── The field and the box under it ── */
+.se { position: relative; }
+html.app .se > .circ { display: none; }
+/* Open, the field's words stand where the board has them. */
+.se.open .srch { border: 2px solid var(--a-acc); padding: 0 18px; }
+.se-box { position: absolute; z-index: 30; top: 60px; left: 0; right: 0; padding: 10px 0; background: var(--a-card); border: 1px solid var(--a-line); border-radius: 20px; overflow: hidden auto; max-height: calc(100vh - 140px); box-sizing: border-box; box-shadow: 0 16px 44px rgba(0,0,0,.2); }
+.se-box a, .se-box button { -webkit-tap-highlight-color: transparent; }
+html.app .se-box a:focus-visible, html.app .se-box button:focus-visible { outline-offset: -3px; }
+@media (hover: hover) { .se-r:hover, .se-all:hover, .se-q:hover { background: var(--a-soft); } }
+
+.se-h { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 18px 0; }
+.se-h h2 { margin: 0; font-size: 18px; font-weight: 800; line-height: 1.25; }
+.se-q { display: flex; align-items: center; padding: 0 8px 0 18px; }
+.se-q a { flex: 1; min-width: 0; display: flex; align-items: center; gap: 14px; min-height: 48px; font-size: 16px; }
+.se-q a span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.se-q .ic { color: var(--a-sec); }
+.se-q button { flex: none; width: 44px; height: 44px; padding: 0; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+
+.se-r { min-height: 60px; padding: 0 18px; }
+.se-w { font-size: 16px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.se-w b { font-weight: 800; }
+.se-r .rw-s { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.se-k { flex: none; font-size: 13px; font-weight: 600; line-height: 1.4; color: var(--a-sec); }
+.se-p { border-radius: 10px; overflow: hidden; }
+.se-p img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.se-n { background: #2E7D4F; color: #fff; font-size: 17px; font-weight: 800; }
+.se-n.long { font-size: 14px; }
+html.app a.se-all.se-all { display: flex; align-items: center; gap: 14px; min-height: 56px; margin-top: 6px; padding: 0 18px; border-top: 1px solid var(--a-line); font-size: 16px; font-weight: 700; color: var(--a-acc); overflow-wrap: anywhere; }
+.se-all:first-child { margin-top: 0; border-top: 0; }
+.se-all > span { flex: none; width: 44px; display: flex; justify-content: center; }
+
+/* On a phone, the whole screen. */
+@media (max-width: 767px) {
+  html.se-on, html.se-on body { overflow: hidden; }
+  .se.open { position: fixed; z-index: 50; inset: 0; margin: 0; max-width: none; box-sizing: border-box; padding: 16px 16px 0; background: var(--a-page); display: flex; flex-wrap: wrap; align-content: flex-start; align-items: center; column-gap: 4px; overflow-y: auto; overscroll-behavior: contain; }
+  html.app .se.open > .circ { display: flex; flex: none; margin-left: -8px; background: transparent; color: var(--a-ink); box-shadow: none; }
+  .se.open .srch { flex: 1; min-width: 0; }
+  .se.open .se-box { position: static; flex: none; width: calc(100% + 32px); max-height: none; margin: 14px -16px 0; padding: 0 0 40px; border: 0; border-radius: 0; background: none; box-shadow: none; overflow: visible; }
+}
+
+/* ── The results page ── */
+/* Signed out, the green bar's Sign in keeps its color (app.css's links take the page's). */
+.pg-in.se-in { max-width: 760px; display: flex; flex-direction: column; gap: 20px; }
+.se-t { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+#se-out { display: flex; flex-direction: column; gap: 32px; }
+#se-top + #se-out { margin-top: 12px; }
+#se-top:empty + #se-out { margin-top: 0; }
+#se-out:empty, #se-top:empty { display: none; }
+#se-top { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.se-in .pills { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+.se-in .pills::-webkit-scrollbar { display: none; }
+html.app .se-in .pil[aria-pressed="true"] { border-color: var(--a-ink); background: var(--a-ink); color: var(--a-page); }
+.se-part { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.se-part .part-h h2 { margin: 0; font-size: 20px; font-weight: 800; line-height: 1.25; }
+.se-part .part-h h2 span { font-size: 16px; font-weight: 500; color: var(--a-sec); }
+.se-part.cards { gap: 12px; }
+.se-in .rw-n, .se-in .rw-s { overflow-wrap: anywhere; }
+.se-cards { gap: 20px; }
+.se-cards.all { row-gap: 28px; }
+.se-cards .dc-pic { height: 180px; }
+.se-said { margin: 0; font-size: 16px; line-height: 1.4; color: var(--a-sec); overflow-wrap: anywhere; }
+html.app .se-said button.more { font-size: 16px; }
+.se-none { padding: 24px 20px; text-align: center; font-size: 15px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; box-sizing: content-box; }
+html.app .se-on-road { align-self: flex-start; max-width: 100%; display: flex; align-items: center; gap: 8px; }
+.se-on-road .ic { color: var(--a-sec); }
+@media (max-width: 767px) {
+  .pg-in.se-in { gap: 16px; }
+  #se-out { gap: 26px; }
+  #se-top + #se-out { margin-top: 10px; }
+  .se-in .pills { margin: 0 -16px; padding: 0 16px; }
+  .se-cards.swipe { --w: 230px; gap: 14px; }
+  .se-cards.all { grid-template-columns: minmax(0, 1fr); }
+  .se-cards.swipe .dc-pic { height: 150px; }
+  .se-cards.all .dc-pic { height: 200px; }
+}

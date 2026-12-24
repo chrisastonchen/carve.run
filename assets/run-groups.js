@@ -5,16 +5,18 @@
 // Carve links names to accounts by itself: nothing here picks an account.
 // Every change is a click, never a page load.
 
-import { $, el, rpc } from "/assets/club-api.js?v=ed05725443";
+import { $, el, rpc } from "/assets/club-api.js?v=7bd1db9778";
 import { SUPABASE_URL, SUPABASE_KEY, accessToken } from "/assets/carve-session.js?v=9a2cb34985";
 import { rowsOfFile } from "/plan/xlsx.js";
 import { parseTable } from "/plan/attendees.js";
 import {
   COLUMNS, MOST_GROUPS, REFUSAL, ROLE_WORD, STATUS, applyPatch, boardLine, findPeople, guessColumns, importRows, initials, linkWords,
   lastWordKey, looksLikeHeader, nameKey, notSavedLine, peopleLine, printGroups, removingLine, repeatLine, summaryParts, whereText,
-} from "/assets/run-groups-words.js?v=97350e9980";
-import { dayText, meetLeave } from "/assets/club-words.js?v=faa9a64a58";
+} from "/assets/run-groups-words.js?v=e73409786f";
+import { dayText, meetLeave } from "/assets/club-words.js?v=1a3ce6bfeb";
 
+/// Someone else took them off the list meanwhile.
+const gone = (failure) => (failure?.code === "not_found" ? "That name isn't on the list any more." : undefined);
 const said = (failure) => REFUSAL[failure?.code] || failure?.message || "Something went wrong. Try again.";
 
 /// A modal over the page (a <dialog>): its box, and close().
@@ -254,15 +256,17 @@ export function openImport({ driveId, update = false, paste = false, onDone }) {
 // A change shows at once (Chris 11/23: a move took seconds); its save goes
 // to Carve one at a time, in the order made; a refusal puts it back.
 const boards = new WeakMap();
-const shownBoard = (s) => s.pending.reduce((b, p) => applyPatch(b, p.id, p.patch), s.confirmed);
+const shownBoard = (s) => s.pending.flatMap((p) => p.moves || [p]).reduce((b, p) => applyPatch(b, p.id, p.patch), s.confirmed);
+const quiet = () => { const p = $("rg-said"); if (p) p.textContent = ""; };
 let panel = null; // the one person panel: { id, refresh(board), close() }
 
 /// One column per group, Lead and Sweep slots, names to drag; names with no
 /// group in their own column. `board`: run_group_board's, as Carve answered.
 /// `set(board)`: the page's, for a new one from Carve (it draws it again
 /// here). `show(board)`: the page's header, for what's drawn. `print`:
-/// { drive, club } for the printed sheet.
-export function renderBoard(box, board, { driveId, set, show, print }) {
+/// { drive, club } for the printed sheet. `tell(words)`: a save refused after
+/// the board was shut, for the page to say.
+export function renderBoard(box, board, { driveId, set, show, print, select = false, onSelect = null, onMove = null, tell = null }) {
   let s = boards.get(box);
   if (!s) {
     s = { box, driveId, pending: [], chain: Promise.resolve(), drawn: "", dragging: false, pressing: false, later: false };
@@ -270,14 +274,119 @@ export function renderBoard(box, board, { driveId, set, show, print }) {
     // A press held on the board (a name being clicked): its cards stay until
     // it's let go, so the click lands (QA 11/23).
     box.addEventListener("pointerdown", () => { s.pressing = true; });
+    if (window.ResizeObserver) new ResizeObserver(() => fitSlots(box)).observe(box);
     const letGo = () => { if (!s.pressing) return; s.pressing = false; if (s.later && !s.dragging) { s.later = false; draw(s); } };
     window.addEventListener("pointerup", letGo, true);
     window.addEventListener("pointercancel", letGo, true);
     findBox(s);
     if (print) printSetup(s);
   }
-  Object.assign(s, { confirmed: board, set, show, print: print || s.print });
+  Object.assign(s, { confirmed: board, set, show, print: print || s.print, select, onSelect, onMove, tell });
+  s.selected ||= new Set();
+  // Ticked names that have gone from the board aren't ticked any more.
+  for (const id of [...s.selected]) if (!board.entries.some((e) => e.id === id)) s.selected.delete(id);
   draw(s);
+}
+
+/// The route page's Groups (1.7.10; Chris 12/07: "it wasn't clear how"):
+/// ticked names, moved together to a group (or none), or one onto a group's
+/// Lead or Sweep. → the moves' saves.
+export function moveTo(box, ids, group, role = null) {
+  const s = boards.get(box);
+  if (!s || !ids.length) return Promise.resolve();
+  const patch = group ? { group, role: role || null } : { group: null };
+  const last = ids.length > 1 ? saveMany(s, ids.map((id) => ({ id, patch }))) : save(s, ids[0], patch);
+  s.selected.clear();
+  s.drawn = "";
+  draw(s);
+  s.onSelect?.([]);
+  return last;
+}
+export const ticked = (box) => [...(boards.get(box)?.selected || [])];
+export function clearTicks(box) {
+  const s = boards.get(box);
+  if (!s) return;
+  s.selected.clear();
+  s.drawn = "";
+  draw(s);
+  s.onSelect?.([]);
+}
+
+/// Auto-arrange (Product 12/07): everyone in no group goes to the group with
+/// the fewest people at that moment (ties: the lowest number), in the
+/// sign-up list's order; leads, sweeps and anyone in a group stay put.
+/// → { moves: [{ id, group }], reason: null | "no_groups" | "none", groups }.
+export function arrangePlan(board) {
+  const count = Number(board?.group_count) || 0;
+  if (!count) return { moves: [], reason: "no_groups", groups: 0 };
+  const entries = board.entries || [];
+  const loose = entries.filter((e) => e.group == null).slice().sort((a, b) => (a.position ?? 0) - (b.position ?? 0));
+  if (!loose.length) return { moves: [], reason: "none", groups: count };
+  const sizes = Array.from({ length: count }, (_, i) => entries.filter((e) => e.group === i + 1).length);
+  const moves = loose.map((e) => {
+    let g = 0;
+    for (let i = 1; i < count; i++) if (sizes[i] < sizes[g]) g = i;
+    sizes[g] += 1;
+    return { id: e.id, group: g + 1 };
+  });
+  return { moves, reason: null, groups: count };
+}
+
+/// "Placed 12 drivers in 3 groups." ("1 driver", "1 group").
+export const placedLine = (drivers, groups) =>
+  `Placed ${drivers} ${drivers === 1 ? "driver" : "drivers"} in ${groups} ${groups === 1 ? "group" : "groups"}.`;
+
+/// Auto-arrange on the board in `box`: the plan's moves, shown at once and
+/// saved in the background. → the plan.
+export function autoArrange(box) {
+  const s = boards.get(box);
+  if (!s) return { moves: [], reason: "no_groups", groups: 0 };
+  const plan = arrangePlan(shownBoard(s));
+  saveMany(s, plan.moves.map((m) => ({ id: m.id, patch: { group: m.group, role: null } })));
+  return plan;
+}
+
+/// A change that waits its turn, and that later saves wait for.
+const inTurn = (s, work) => { s.chain = s.chain.then(work); late.set(s.driveId, s.chain); return s.chain; };
+/// A drive's saves from a Groups window shut meanwhile: the next one opens on what they left.
+const late = new Map();
+export const settled = (driveId) => Promise.resolve(late.get(driveId)).catch(() => {});
+
+const NOT_REMOVED = "Couldn't remove the groups. Try again.";
+const EMPTIED = "Everyone is out of their groups, but the groups are still there.";
+/// Remove groups. Carve takes away only an empty group (0130), so everyone is
+/// moved out first; if the groups then stay, everyone goes back.
+export function removeGroups(box) {
+  const s = boards.get(box);
+  return inTurn(s, async () => {
+    const inside = s.confirmed.entries.filter((e) => e.group != null);
+    let emptied = null;
+    try {
+      if (inside.length) emptied = await move(s, inside.map((e) => ({ id: e.id, patch: { group: null } })));
+      s.set(await rpc("run_group_count_set", { p_drive_id: s.driveId, p_count: 0 }));
+    } catch (failure) {
+      // Its answer may be all that was lost: Carve's board says whether everyone is out.
+      if (!emptied && inside.length) {
+        const b = await rpc("run_group_board", { p_drive_id: s.driveId }).catch(() => null);
+        if (b && !b.entries.some((e) => e.group != null)) emptied = b;
+      }
+      if (!emptied) return refused(s, failure, NOT_REMOVED);
+      let now = null;
+      try { now = await move(s, inside.map((e) => ({ id: e.id, patch: { group: e.group, role: e.role || null } }))); }
+      catch { now = await rpc("run_group_board", { p_drive_id: s.driveId }).catch(() => null); }
+      s.set(now || emptied);
+      if (!s.confirmed.group_count) return; // removed after all: only the answer was lost
+      if (s.confirmed.entries.some((e) => e.group != null)) return refused(s, failure, NOT_REMOVED);
+      await refused(s, failure, `${EMPTIED} Try again.`, undefined, `Your sign-in has ended. ${EMPTIED} `);
+    }
+  });
+}
+/// How many groups there are. → whether Carve took it.
+export function setGroups(box, count) {
+  const s = boards.get(box);
+  return inTurn(s, async () => {
+    try { s.set(await rpc("run_group_count_set", { p_drive_id: s.driveId, p_count: count })); return true; } catch (failure) { await refused(s, failure, "Couldn't add a group. Try again."); return false; }
+  });
 }
 
 /// What's drawn now (Carve's board and the changes on their way).
@@ -304,7 +413,7 @@ function save(s, id, patch) {
   const same = (c) => !c.sent && c.id === id && Object.keys(c.patch).sort().join() === Object.keys(patch).sort().join();
   s.pending = s.pending.filter((c) => !same(c));
   s.pending.push(change);
-  $("rg-said").textContent = "";
+  quiet();
   draw(s);
   s.chain = s.chain.then(async () => {
     if (!s.pending.includes(change)) return;
@@ -314,23 +423,56 @@ function save(s, id, patch) {
       const b = await rpc("run_group_entry_update", { p_entry_id: id, p_patch: patch });
       s.pending.splice(s.pending.indexOf(change), 1);
       // A refusal this one has put right isn't news any more.
-      if (s.refused && same({ ...s.refused, sent: false })) { s.refused = null; $("rg-said").textContent = ""; }
+      if (s.refused && same({ ...s.refused, sent: false })) { s.refused = null; quiet(); }
       s.set(b);
     } catch (failure) {
       s.pending.splice(s.pending.indexOf(change), 1);
       draw(s);
       s.refused = change;
-      sayRefused($("rg-said"), failure, notSavedLine(name, patch, REFUSAL[failure?.code]));
+      await refused(s, failure, notSavedLine(name, patch, gone(failure) || REFUSAL[failure?.code]));
     }
   });
   return s.chain;
 }
 
+/// Several names at once (Move to…, Auto-arrange), as the apps save them: in
+/// one go, all of them or none (0215).
+function saveMany(s, moves) {
+  const change = { moves, sent: true };
+  s.pending.push(change);
+  quiet();
+  draw(s);
+  s.chain = s.chain.then(async () => {
+    let b = null, failure = null;
+    try { b = await move(s, moves); } catch (e) { failure = e; }
+    s.pending.splice(s.pending.indexOf(change), 1);
+    if (b) return s.set(b);
+    draw(s);
+    s.refused = null;
+    await refused(s, failure, "That change didn't save. Try again.");
+  });
+  return s.chain;
+}
+/// At most 500 a call.
+async function move(s, moves) {
+  let b = null;
+  for (let i = 0; i < moves.length; i += 500) b = await rpc("run_group_entries_move", { p_drive_id: s.driveId, p_moves: moves.slice(i, i + 500).map((m) => ({ id: m.id, ...m.patch })) });
+  return b;
+}
+
+/// A refusal, said at `p`, or where there's still a place for it. Someone else
+/// took the name or the group away meanwhile: the board as it is now.
+async function refused(s, failure, line, p = $("rg-said"), ended = undefined) {
+  if (["not_found", "no_such_group", "group_not_empty"].includes(failure?.code)) { try { s.set(await rpc("run_group_board", { p_drive_id: s.driveId })); } catch {} }
+  const at = p?.isConnected ? p : $("rg-said");
+  if (at) sayRefused(at, failure, line, ended); else s.tell?.(line);
+}
+
 /// A save that didn't land, said where `p` is. The sign-in ended (QA
-/// 11/23): said so, with Sign in; the board stays as it is.
-function sayRefused(p, failure, line) {
+/// 11/23): said so (`ended`), with Sign in; the board stays as it is.
+function sayRefused(p, failure, line, ended = "Your sign-in has ended, so that change didn't save. ") {
   if (failure?.code !== "sign_in") { p.textContent = line; return; }
-  p.replaceChildren("Your sign-in has ended, so that change didn't save. ",
+  p.replaceChildren(ended,
     button("Sign in", "textlink rg-signin", () => window.carveSignIn?.({ returnTo: location.pathname + location.search })));
 }
 
@@ -343,24 +485,45 @@ function drawBoard(s, board) {
   }
   const cols = el("div", "rg-cols-board");
   const groups = [...Array(board.group_count).keys()].map((i) => i + 1);
-  if (byGroup.has(0)) groups.push(0);
+  // The route page's Groups: "Not in a group" first, always there (Route-First 12/07).
+  if (s.select) groups.unshift(0);
+  else if (byGroup.has(0)) groups.push(0);
   for (const n of groups) {
     const people = byGroup.get(n) || [];
     const col = el("section", "rg-group");
     col.dataset.group = String(n);
     const h = el("div", "rg-gh");
-    h.append(el("span", "rg-gn", n ? String(n) : "No group"), el("span", "rg-gc", `${people.length} ${people.length === 1 ? "person" : "people"}`));
+    if (s.select) h.append(el("span", "rg-gn", n ? String(n) : ""), el("span", "rg-gt", n ? `Group ${n}` : "Not in a group"), el("span", "rg-gc", String(people.length)));
+    else h.append(el("span", "rg-gn", n ? String(n) : "No group"), el("span", "rg-gc", `${people.length} ${people.length === 1 ? "person" : "people"}`));
     col.append(h);
     if (n) for (const role of ["lead", "sweep"]) {
       const who = people.find((e) => e.role === role);
+      // A Lead or Sweep reads like every person row, its name where names start,
+      // "Lead" / "Sweep" on the right; an empty slot's Add a Lead starts there too
+      // (Chris 12/09, the apps' 02902034d6): the tick's and grip's places, kept empty.
       const slot = el("div", "rg-slot");
-      slot.append(el("span", "rg-sr", ROLE_WORD[role]));
+      if (s.select) slot.append(el("span", "rg-pick-sp"));
+      slot.append(el("span", "rg-grip", ""));
       if (who) {
         slot.dataset.id = who.id;
         slot.append(button(who.name, "rg-name", () => openPerson({ entry: who, box: s.box })));
         if (who.passenger) slot.append(el("span", "rg-tag", "Passenger"));
-        slot.append(status(who));
+        slot.append(status(who), el("span", `rg-role ${role}`, ROLE_WORD[role]));
       } else slot.append(button(`Add a ${ROLE_WORD[role]}`, "textlink rg-add", () => openPicker({ group: n, role, box: s.box })));
+      // The route page's Groups: drop a name onto a Lead or Sweep (Route-First 12/07).
+      if (s.select) {
+        slot.addEventListener("dragover", (ev) => { ev.preventDefault(); ev.stopPropagation(); ev.dataTransfer.dropEffect = "move"; slot.classList.add("over"); });
+        slot.addEventListener("dragleave", () => slot.classList.remove("over"));
+        slot.addEventListener("drop", (ev) => {
+          ev.preventDefault();
+          ev.stopPropagation();
+          slot.classList.remove("over");
+          s.dragging = false; s.pressing = false; s.later = false;
+          const id = ev.dataTransfer.getData("text/plain");
+          if (!shownBoard(s).entries.some((x) => x.id === id)) return draw(s);
+          moveTo(s.box, [id], n, role);
+        });
+      }
       col.append(slot);
     }
     const list = el("ul", "rg-people");
@@ -368,9 +531,28 @@ function drawBoard(s, board) {
       const li = el("li", "rg-p");
       li.draggable = true;
       li.dataset.id = e.id;
+      if (s.select) {
+        const tick = el("input", "rg-pick");
+        tick.type = "checkbox";
+        tick.checked = s.selected.has(e.id);
+        tick.setAttribute("aria-label", `Select ${e.name}`);
+        if (tick.checked) li.classList.add("picked");
+        tick.addEventListener("change", () => {
+          if (tick.checked) s.selected.add(e.id); else s.selected.delete(e.id);
+          li.classList.toggle("picked", tick.checked);
+          s.onSelect?.([...s.selected]);
+        });
+        li.append(tick);
+      }
       li.append(el("span", "rg-grip", "⋮⋮"), button(e.name, "rg-name", () => openPerson({ entry: e, box: s.box })));
       if (e.passenger) li.append(el("span", "rg-tag", "Passenger"));
       li.append(status(e));
+      // A phone's way to move (Route-First 12/07: the Move sheet; dragging is for a mouse).
+      if (s.select && s.onMove) {
+        const mv = button("Move", "rg-move", () => s.onMove(e));
+        mv.setAttribute("aria-label", `Move ${e.name}`);
+        li.append(mv);
+      }
       li.addEventListener("dragstart", (ev) => { ev.dataTransfer.setData("text/plain", e.id); ev.dataTransfer.effectAllowed = "move"; li.classList.add("dragging"); s.dragging = true; });
       li.addEventListener("dragend", () => {
         li.classList.remove("dragging");
@@ -391,12 +573,27 @@ function drawBoard(s, board) {
       s.later = false;
       const id = ev.dataTransfer.getData("text/plain");
       const e = shownBoard(s).entries.find((x) => x.id === id);
+      // A ticked name dragged: every ticked name goes (Route-First 12/07).
+      if (s.select && e && s.selected.has(id) && s.selected.size > 1) return moveTo(s.box, [...s.selected], n || null);
       if (!e || (e.group ?? 0) === n) return draw(s);
       save(s, id, n ? { group: n, role: null } : { group: null });
     });
     cols.append(col);
   }
   s.box.replaceChildren(cols);
+  fitSlots(s.box);
+}
+
+/// A Lead or Sweep row with a Passenger tag: its status shows when there's room,
+/// and gives way only when the name would be cut short (DevOps 12/09: measured,
+/// not guessed from the column's width). Again on every draw and resize.
+function fitSlots(box) {
+  for (const slot of box.querySelectorAll(".rg-slot")) {
+    const st = slot.querySelector(".rg-st"), name = slot.querySelector(".rg-name");
+    if (!st || !name) continue;
+    st.hidden = false;
+    if (slot.querySelector(".rg-tag") && name.scrollWidth > name.clientWidth + 1) st.hidden = true;
+  }
 }
 
 function status(e) {
@@ -495,12 +692,40 @@ function findBox(s) {
 
 /// The groups on paper: a sheet built from what's drawn, shown only to the
 /// printer (run-groups.css's @media print). No emails, links or waivers.
+// The board drawn last, for Print (wired once a button, however often the
+// board is drawn again; the Groups sheet draws it on every change).
+let printing = null;
+let printWired = false;
 function printSetup(s) {
   const go = document.getElementById("g-print");
   if (!go) return;
   go.hidden = false;
-  go.addEventListener("click", () => { printSheet(s); window.print(); });
-  window.addEventListener("beforeprint", () => printSheet(s));
+  printing = s;
+  if (!go.dataset.wired) {
+    go.dataset.wired = "1";
+    go.addEventListener("click", () => { startPrint(); window.print(); });
+  }
+  if (printWired) return;
+  printWired = true;
+  // The browser's own Print while the groups are up (their page, or the
+  // route page's Groups sheet): the groups. Otherwise the page prints as
+  // it is (the route page's Print directions, 12/09: run-groups.css hid it).
+  window.addEventListener("beforeprint", () => {
+    const g = document.getElementById("g-print");
+    if (printing && g?.isConnected && g.getClientRects().length) startPrint();
+  });
+  window.addEventListener("afterprint", endPrint);
+}
+
+function startPrint() {
+  printSheet(printing);
+  document.documentElement.classList.add("rg-printing");
+}
+
+function endPrint() {
+  document.documentElement.classList.remove("rg-printing");
+  const page = document.getElementById("rg-print-page");
+  if (page) page.textContent = "";
 }
 
 function printSheet(s) {
@@ -554,6 +779,88 @@ function printSheet(s) {
   sheet.replaceChildren(top, flow);
 }
 
+// ── + Add a person (Chris 12/09; Native-Group-Management §5.1: the apps' rows and words) ──
+
+/// The person sheet, empty: Name (required), Group (No group), Role (None),
+/// Driver / Passenger (Driver), Email (optional); Add, faded until the name has
+/// a letter. A name already on the list: Carve says so, and Add another <name>.
+export function openAddPerson({ box }) {
+  const s = boards.get(box);
+  const b = shownBoard(s);
+  const m = modal("Add a person", "rg-person rg-add-person");
+  const note = el("p", "rg-said");
+  note.setAttribute("role", "status");
+  const content = el("div", "rg-pbody");
+  const pick = { group: null, role: null, passenger: false };
+  const name = el("input");
+  name.type = "text";
+  name.id = "rg-add-name";
+  name.maxLength = 200;
+  name.placeholder = "Name";
+  name.setAttribute("aria-label", "Name");
+  name.autocomplete = "off";
+  const email = el("input");
+  email.type = "email";
+  email.id = "rg-add-email";
+  email.placeholder = "Email (optional)";
+  email.setAttribute("aria-label", "Email (optional)");
+  const chips = (row, options, key, after) => options.map(([v, word, cls = "rg-chip"]) => {
+    const c = button(word, cls, () => { pick[key] = v; if (key === "group" && v == null) pick.role = null; after(); draw(); });
+    row.append(c);
+    return [v, c];
+  });
+  const gs = el("div", "rg-chips");
+  const groups = chips(gs, [...Array.from({ length: b.group_count || 0 }, (_, i) => [i + 1, String(i + 1), "rg-chip rg-num"]), [null, "No group"]], "group", () => {});
+  const rs = el("div", "rg-chips");
+  const roles = chips(rs, [[null, "None"], ["lead", "Lead"], ["sweep", "Sweep"]], "role", () => {});
+  const ps = el("div", "rg-chips");
+  const kinds = chips(ps, [[false, "Driver"], [true, "Passenger"]], "passenger", () => {});
+  const roleWhy = el("p", "rg-note", "Put them in a group first.");
+  const add = button("Add", "go", () => send(false));
+  add.id = "rg-add-go";
+  const again = el("div", "rg-after");
+  content.append(el("small", "rg-lbl", "Name"), name, el("small", "rg-lbl", "Group"), gs, el("small", "rg-lbl", "Role"), rs, roleWhy,
+    el("small", "rg-lbl", "Driver / Passenger"), ps, el("small", "rg-lbl", "Email (optional)"), email, add, again);
+  m.body.append(content, note);
+  function draw() {
+    for (const [v, c] of groups) c.setAttribute("aria-pressed", String(pick.group === v));
+    for (const [v, c] of roles) { c.setAttribute("aria-pressed", String(pick.role === v)); c.disabled = !!v && pick.group == null; }
+    for (const [v, c] of kinds) c.setAttribute("aria-pressed", String(pick.passenger === v));
+    roleWhy.hidden = pick.group != null;
+    add.disabled = !/\p{L}/u.test(name.value);
+  }
+  async function send(another) {
+    const typed = name.value.trim();
+    if (!/\p{L}/u.test(typed)) return;
+    note.textContent = "";
+    again.replaceChildren();
+    add.disabled = true;
+    const entry = { name: typed, group: pick.group, role: pick.role, passenger: pick.passenger, ...(email.value.trim() ? { email: email.value.trim() } : {}), ...(another ? { another: true } : {}) };
+    try {
+      await s.chain;
+      s.set(await rpc("run_group_entry_add", { p_drive_id: s.driveId, p_entry: entry }));
+      m.close();
+    } catch (failure) {
+      draw();
+      if (failure?.code === "same_name") {
+        // The same name (as Carve compares names): only "Add another <the name as the list has it>"
+        // (Product 12/09); Carve's line without "Pick them, or add another.", there's no picking here.
+        const listed = shownBoard(s).entries.find((x) => nameKey(x.name) === nameKey(typed))?.name || typed;
+        note.textContent = "That name is on the list already.";
+        add.hidden = true;
+        again.append(button(`Add another ${listed}`, "rg-cand rg-new", () => send(true)));
+        return;
+      }
+      sayRefused(note, failure, said(failure));
+    }
+  }
+  name.addEventListener("input", () => { again.replaceChildren(); note.textContent = ""; add.hidden = false; draw(); });
+  name.addEventListener("keydown", (e) => { if (e.key === "Enter" && !add.disabled) { e.preventDefault(); send(false); } });
+  draw();
+  setTimeout(() => name.focus(), 0);
+  return m;
+}
+
 // ── The person panel (§1.5) ──
 
 /// One panel at a time, kept on its person while the board changes. Group,
@@ -577,7 +884,7 @@ export function openPerson({ entry, box }) {
       const b = await fn();
       s.set(b);
       if (closeAfter) me.close();
-    } catch (failure) { sayRefused(note, failure, said(failure)); }
+    } catch (failure) { await refused(s, failure, gone(failure) || said(failure), note); }
   };
   const quick = (patch) => {
     note.textContent = "";
@@ -620,7 +927,7 @@ export function openPerson({ entry, box }) {
     const askLine = el("p", "o-strong");
     const row = el("div", "o-row");
     row.append(button("Remove", "go danger", () => call(() => rpc("run_group_entry_remove", { p_entry_id: cur.id }), true)),
-      button("Keep", "textlink", () => { removing = false; update(); }));
+      button("Keep", "go ghost", () => { removing = false; update(); }));
     ask.append(askLine, row);
     content.replaceChildren(el("small", "rg-lbl", "Carve account"), acc, el("small", "rg-lbl", "Email (optional)"), mail,
       el("small", "rg-lbl", "Group"), gs, el("small", "rg-lbl", "Role"), rs, el("small", "rg-lbl", "Driver / Passenger"), ps, remove, ask);

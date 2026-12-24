@@ -1,0 +1,22 @@
+/* The club pages' confirm dialog (drive-delete.js ask, club-v2.css's .cd-dlg)
+   on a page without club-v2.css: the club route page's Leave Carve? before a
+   registration link (route-lock.js). The same look, on the page's tokens. */
+.cd-dlg { width: min(440px, calc(100% - 32px)); background: #161B18; color: #EEF1EE; border: 1px solid var(--rule, var(--line)); border-radius: 22px; padding: 24px; box-shadow: 0 30px 60px rgba(0, 0, 0, .5); }
+.cd-dlg[open] { display: flex; flex-direction: column; gap: 16px; }
+.cd-dlg::backdrop { background: rgba(14, 18, 16, .7); }
+.cd-dlg:focus { outline: none; }
+.cd-dlg h2 { margin: 0; font-size: 24px; font-weight: 900; }
+.cd-dlg p { margin: 0; color: #D3D9D5; line-height: 1.45; }
+.cd-del-row { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.cd-del-said:empty { display: none; }
+.cd-dlg .go { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border-radius: 999px; border: 0; background: var(--green); color: #fff; font: inherit; font-weight: 800; font-size: 16px; cursor: pointer; }
+/* A report or a deletion: red, as the club pages' (club-refresh.css). */
+.cd-dlg .go.danger { background: #B3261E; color: #fff; }
+.cd-dlg .go:focus-visible, .cd-dlg .textlink:focus-visible { outline: 2px solid var(--green-ink); outline-offset: 2px; }
+.cd-dlg .textlink { align-self: center; background: none; border: 0; padding: 0; font: inherit; font-weight: 800; color: var(--green-ink); cursor: pointer; }
+.cd-dlg .textlink:hover { text-decoration: underline; }
+/* On a light page, light, as the card it opened from (.cg-card). */
+@media not all and (prefers-color-scheme: dark) {
+  :where(html:not(.night)) .cd-dlg { background: #fff; color: var(--ink); border-color: transparent; }
+  :where(html:not(.night)) .cd-dlg p { color: var(--ink-2); }
+}

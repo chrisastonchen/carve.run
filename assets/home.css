@@ -199,18 +199,7 @@ body { background: var(--cream); color: var(--ink); font-family: "Figtree", -app
 .hero-acts p { flex-basis: 100%; margin: 0; font-size: 15px; font-weight: 600; color: var(--ink-2); }
 .hero-acts p a { color: var(--green-ink); font-weight: 700; text-decoration: underline; }
 .hero-acts p[hidden] { display: none; }
-/* A Club organizer's menu under Plan a drive (board N2). */
 .hero-plan { position: relative; }
-.hero-plan .chev { width: 14px; height: 14px; margin-left: 8px; }
-.hero-menu { position: absolute; z-index: 20; left: 0; top: calc(100% + 8px); min-width: 340px; padding: 6px; border-radius: 16px; background: #161B18; border: 1px solid var(--rule); box-shadow: 0 14px 36px rgba(0,0,0,.4); display: flex; flex-direction: column; }
-.hero-menu[hidden] { display: none; }
-.hero-menu a { padding: 11px 12px; border-radius: 10px; color: var(--ink); font-size: 15.5px; font-weight: 700; text-decoration: none; }
-.hero-menu a:hover, .hero-menu a:focus-visible { background: var(--green-tint, #14301F); outline: none; }
-.hero-menu hr { border: 0; height: 1px; background: var(--rule); margin: 4px 6px; }
-@media not all and (prefers-color-scheme: dark) {
-  .hero-menu { background: #fff; box-shadow: 0 14px 36px rgba(0,0,0,.18); }
-  .hero-menu a:hover, .hero-menu a:focus-visible { background: #EEF5F0; }
-}
 .door-label { margin: -8px 0 0; font-size: 15px; font-weight: 700; }
 .door-label a { color: var(--green-ink); }
 .door[hidden] { display: none !important; }
@@ -379,6 +368,7 @@ body { background: var(--cream); color: var(--ink); font-family: "Figtree", -app
 }
 
 /* On a phone, the first time: app or browser (home.js offerApp). */
+html:has(.app-sheet.on) body { overflow: hidden; }
 .app-sheet { position: fixed; inset: 0; z-index: 50; pointer-events: none; }
 .app-sheet .veil { position: absolute; inset: 0; background: rgba(10,14,12,.45); opacity: 0; transition: opacity .3s; }
 .app-sheet .sheet-card { position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 18px calc(22px + env(safe-area-inset-bottom)); border-radius: 26px 26px 0 0; background: #161B18; transform: translateY(100%); transition: transform .35s cubic-bezier(.2,.9,.3,1); display: flex; flex-direction: column; }

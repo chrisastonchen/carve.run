@@ -63,9 +63,9 @@ export function foldCopies(routes = [], onDrives = [], today = dayOf()) {
 }
 
 /// "Part of PCH Fun Run · Dec 12" (Chris, 11/30: these words); the year
-/// when it isn't this one.
-export function partOf(drive, today = dayOf()) {
-  const [y, m, d] = String(drive?.first_day || "").split("-").map(Number);
+/// when it isn't this one. `day`: the drive's day this route is (day_date).
+export function partOf(drive, today = dayOf(), day = null) {
+  const [y, m, d] = String(day || drive?.first_day || "").split("-").map(Number);
   if (!drive?.name) return "";
   if (!y) return `Part of ${drive.name}`;
   const date = new Date(y, m - 1, d).toLocaleDateString("en-US", { month: "short", day: "numeric", ...(String(y) === today.slice(0, 4) ? {} : { year: "numeric" }) });

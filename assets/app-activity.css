@@ -1,0 +1,9 @@
+/* Activity (board Activity). */
+#ac-picks { margin-top: 16px; }
+#ac-list { margin-top: 20px; display: flex; flex-direction: column; gap: 20px; }
+#ac-list .lst-none { margin-top: 0; }
+#ac-list > .btn { align-self: center; }
+.ac-p { flex: none; width: 60px; height: 44px; border-radius: 10px; overflow: hidden; background: var(--a-soft); color: var(--a-sec); display: flex; align-items: center; justify-content: center; }
+.ac-p img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ac-p.dislike .ic { transform: rotate(180deg); }
+#activity .rw-m { overflow-wrap: anywhere; }

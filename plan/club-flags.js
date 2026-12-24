@@ -14,13 +14,23 @@ export const CLUB_V2 = true;
 export const DRIVE_PASS_UI = false;
 /// Apex on club routes, the link page's "Free from your club" card (board
 /// A1; Product, 11/11). Off: a day's link is the route page as it is today,
-/// no Apex words. On only when both store apps with route Apex are live, on
-/// Chris's yes that day.
-export const ROUTE_APEX_UI = true;
+/// no Apex words. Off again for 1.7.10 (Chris 12/11, Link-Open-Popups §3: club
+/// route pages don't announce the route's free Apex; Apex itself unchanged).
+/// The code stays.
+export const ROUTE_APEX_UI = false;
 /// The drive album on the drive page and day links (0141/0142). Off for
 /// phase 1 (Chris, 11/26): the privacy text doesn't cover albums yet, and
 /// 0144 takes the album's writes away from the API. About this drive stays.
 export const ALBUM_UI = true;
+/// The 2.0 apps are in the stores. Off while the stores still have 1.7.8; true
+/// the day 2.0 is out in both. Until then it holds back:
+/// - other people's reviews, everywhere but for a club's own organizers (1.7.8
+///   tells reviewers "Reviews aren't shown to anyone yet"), and the review
+///   form says who sees one meanwhile: othersShown, app-review-words.js;
+/// - Settings' line about push notifications, which 1.7.8 doesn't set.
+/// And it says meanwhile what today's app does, under Route Visibility and in
+/// a note's box, and that reviews become public, in the Terms notice.
+export const APPS_2_0 = false;
 export const CUT = Object.freeze({
   attendees: CLUB_V2,
   invites: CLUB_V2,

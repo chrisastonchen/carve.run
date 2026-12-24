@@ -1,0 +1,13 @@
+/* Join a Club (boards JoinClub, PhoneJoinClub). */
+.jn { max-width: 760px; }
+.jn .srch { margin-top: 18px; }
+#jn-makes { margin-top: 16px; }
+#jn-list { margin-top: 28px; display: flex; flex-direction: column; gap: 28px; }
+.jn-part { display: flex; flex-direction: column; gap: 12px; }
+.jn .h2 { font-size: 20px; }
+.jn .rw-n { overflow-wrap: anywhere; }
+.jn .rw-n .ic { vertical-align: -3px; }
+.jn-said, .jn-cant { margin: 0; font-size: 16px; line-height: 1.4; }
+.jn-said + .jn-cant { margin-top: -20px; }
+.jn-cant { font-size: 15px; color: var(--a-sec); }
+/* Signed out: the bar keeps its own link colors (app.css gives every link the page's). */

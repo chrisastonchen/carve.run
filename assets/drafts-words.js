@@ -9,7 +9,7 @@ const DAY = 86_400_000;
 
 export const WORDS = {
   title: "Drafts",
-  sub: "Routes you haven't saved yet. A draft is deleted 90 days after you last change it.",
+  sub: "Routes and club drives you haven't finished yet. A draft is deleted 90 days after you last change it.",
   empty: "No drafts. A route you plan here is kept as a draft until you save it.",
   signedOut: "Sign in to keep the routes you plan as drafts.",
   open: "Open",

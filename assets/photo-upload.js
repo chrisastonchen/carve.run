@@ -64,12 +64,12 @@ export async function uploadPhoto(file, accountId, { album = false } = {}) {
 
 /// Short-lived links to album photos (0160: album-photos is private), signed
 /// by Storage with this session, which signs only what it may see: the
-/// club's members and organizers. `paths`: names inside album-photos.
+/// club's members and organizers, and a drive's cover for anyone who sees
+/// the drive, signed out too (0235). `paths`: names inside album-photos.
 /// → { path: url }, missing for any it wouldn't sign.
 export async function signAlbum(paths, seconds = 3600) {
   if (!paths.length) return {};
-  const token = await accessToken().catch(() => null);
-  if (!token) return {};
+  const token = (await accessToken().catch(() => null)) || SUPABASE_KEY;
   const r = await fetch(`${SUPABASE_URL}/storage/v1/object/sign/album-photos`, {
     method: "POST",
     headers: { apikey: SUPABASE_KEY, authorization: `Bearer ${token}`, "content-type": "application/json" },

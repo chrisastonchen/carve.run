@@ -18,30 +18,40 @@ import {
   MAX_WAYPOINTS, MAX_STOPS, MOST_NAME_CHARACTERS, MOST_LABEL_CHARACTERS,
   appleDate, newShareToken, newUUID, routePayload, routeRow, markerLabels,
   usesMiles, formatDistance, formatDuration, stayDuration, linkKind, readGPX, turnKind, clip,
-} from "./route-wire.js?v=9";
+} from "./route-wire.js?v=11";
 import { fitRoad, isOnRoute, level, lineOf, roadPoints, routedVerdict, wholeRoad } from "./good-roads.js?v=11";
-import { addPins } from "/assets/events.js?v=b133592880";
+import { addPins } from "/assets/events.js?v=ff25c2786f";
 import { closures, closureTitle, closureWords } from "./closures.js?v=6";
-import { initGroup } from "./group.js?v=15";
+import { initGroup } from "./group.js?v=17";
 import { initDraftsEntry } from "./drives-list.js?v=2";
-import { initDriveDay } from "./drive-day.js?v=14";
+import { initDriveDay } from "./drive-day.js?v=20";
+import { mountDayPick } from "./day-pick.js?v=1";
+import { blankDetails, detailsCard, detailsOf, lockAt, openDetails, unlockAt } from "./drive-details.js?v=13";
+import { ACCESS_WORDS, bannerText } from "/assets/route-access-words.js?v=31b567a799";
+import { FREE_DRIVE_WORDS } from "/assets/club-words.js?v=1a3ce6bfeb";
 import { breakLine, clock, legLine, scheduleOf, stayChoices } from "./schedule.js?v=5";
 import { figureNodes } from "./figures.js?v=1";
-import { CLUB_V2 } from "./club-flags.js?v=6";
+import { CLUB_V2 } from "./club-flags.js?v=8";
 import { ALONG_TABS, alongCard } from "./stops.js?v=3";
-import { initSuggest } from "./suggest.js?v=20";
+import { initSuggest } from "./suggest.js?v=21";
 import { WORDS as NOTE_WORDS, editNote, markerKey, markerNotesOf, mergeNotes, notesToSend, presentKeys, reversedNotes } from "./marker-notes.js?v=4";
 import { fitTo } from "./fit.js?v=1";
-import { drawRoadNames, stretches } from "/assets/road-names.js?v=45fdbd4cb0";
-import { foldCopies, partOf } from "/assets/saved-words.js?v=5184469614";
-import { drivePath } from "/assets/drive-words.js?v=449171fdf9";
-import { initPills } from "./place-pills.js?v=17";
+import { drawRoadNames, stretches } from "/assets/road-names.js?v=40bfb5a67b";
+import { foldCopies, partOf } from "/assets/saved-words.js?v=051c975fdd";
+import { driveOfPlan as driveInDraft, newDriveHref, routeNameFor, visibilityOf, visibilityOfDrive } from "/assets/new-drive-words.js?v=af1bb2bad8";
+import { dayLinkOf } from "/assets/day-one-link.js?v=a104e5f826";
+import { initPills } from "./place-pills.js?v=19";
 import { initLayers } from "./layers.js?v=2";
-import { initDraftsSync } from "./drafts-sync.js?v=3";
-import { alongLine, insertionIndex, meters } from "./slots.js?v=2";
+import { addArrows, asideAt, drawLine, sideBy } from "./route-direction.js?v=1";
+import { lookedAt, spokenTurns } from "/assets/spoken-turns.js?v=1250fdb9f3";
+import { printRows } from "/assets/print-rows.js?v=7d27d9a249";
+import { initDraftsSync } from "./drafts-sync.js?v=8";
+import { addedWords, gapWords, inOrder, likeliest, meters, placeWords, shortName, slotsFor, waysToAdd, waysWords } from "./slots.js?v=5";
+import { gapNow, icon, initGapPlus, initLineDot, metresPerPixel, wayChoice } from "./add-points.js?v=2";
 import { climbText } from "/assets/time-words.js?v=051422b3e1";
-import { PHONE, actionSheet, initPhoneChoice, initPhoneSheet, initRowDrag } from "./phone.js?v=5";
-import { CLUB_STEPS, STEPS, TOUR_KEY, showTips, tipKey, unseen } from "./tour.js?v=5";
+import { PHONE, actionSheet, initPhoneChoice, initPhoneSheet, initRowDrag } from "./phone.js?v=8";
+import { CLUB_STEPS, STEPS, TOUR_KEY, showTips, tipKey, unseen } from "./tour.js?v=6";
+import { climbOf, isHouse, isOnlyTown, movedOnto, placed, shortAddress, townOf, underLine, wantsLookup } from "./exact-places.js?v=3";
 
 // The route, impossible to miss (Chris, 11/15: thin white and blue melted
 // into the tan roads near Saratoga): a vivid blue core in a dark casing,
@@ -50,6 +60,16 @@ const ROUTE_BLUE = "#2F8CFF";
 const ROUTE_CASING = "#0A2B5C";
 const ROUTE_WIDTH = ["interpolate", ["exponential", 1.4], ["zoom"], 5, 3.5, 10, 5.5, 13, 7.5, 16, 11, 19, 16];
 const ROUTE_CASING_WIDTH = ["interpolate", ["exponential", 1.4], ["zoom"], 5, 6.5, 10, 9, 13, 12, 16, 16.5, 19, 23];
+
+// Your own route's, as the 2.0 board draws it: a white edge, and a little
+// wider close in, where the arrows are (Preview Turns' board, 12/23).
+const OWN_WIDTH = (far, near) => ["interpolate", ["linear"], ["zoom"], 11, far, 14, near];
+const OWN_LINE = { color: "#2F6FE0", width: OWN_WIDTH(6, 8), casing: "#fff", casingWidth: OWN_WIDTH(9.5, 11.5) };
+
+// The arrows along each, and how far apart a road driven both ways is drawn:
+// the club day's line is wider, and widens as the map zooms in.
+const OWN_DIRECTION = { factor: 1, sizes: [[10, 0.75], [14, 1]] };
+const DAY_DIRECTION = { factor: 1.35, sizes: [[5, 0.6], [10, 0.85], [13, 1.15], [16, 1.6], [19, 2.2]] };
 
 /// Where the route goes in a map style: over every road, bridge, rail and
 /// building, under the first label after them (our dark style starts its
@@ -83,8 +103,8 @@ const LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 const FUNCTIONS = LOCAL && !DEV_BACKEND ? `${location.origin}/functions/v1` : `${SUPABASE_URL}/functions/v1`;
 // The map follows the device's theme, light unless it's set to dark (the
 // user, 2026-11-02); map-dark.json is scripts/map_dark_style.py's.
-// A club drive's day is dark either way, its map too (index.html's html.night; club flow mock v11).
-const LIGHT_DEVICE = !document.documentElement.classList.contains("night") && !window.matchMedia("(prefers-color-scheme: dark)").matches;
+// A club drive's day too (Chris 12/11: one theme with the route page it opens; it was dark either way).
+const LIGHT_DEVICE = !window.matchMedia("(prefers-color-scheme: dark)").matches;
 const MAP_STYLE = LIGHT_DEVICE ? "https://tiles.openfreemap.org/styles/liberty" : "/assets/map-dark.json?v=a36458fffd";
 const SITE = "https://carve.run";
 const APP_STORE = "https://apps.apple.com/app/carve-route-planner/id6808087716";
@@ -139,9 +159,14 @@ const store = {
 const GROUP = new URLSearchParams(location.search).has("group");
 /// A club drive's day (club v2's O5, /plan/?drive=<id>&day=<n>; drive-day.js):
 /// its own draft per day, Done in place of Save and get the link.
+/// A new club drive (1.7.10; Chris 12/07; /plan/?club=<org>&new): the
+/// details dialog over the map, then Day 1 (drive-details.js); nothing is made
+/// until Day 1's route is saved (App-Club-Planning 12/07).
 const DRIVE = (() => {
   const q = new URLSearchParams(location.search);
   const id = q.get("drive");
+  const club = q.get("club");
+  if (!GROUP && !id && q.has("new") && club && /^[0-9a-f-]{36}$/i.test(club)) return { id: null, org: club.toLowerCase(), day: 1, fresh: true };
   return !GROUP && id && /^[0-9a-f-]{36}$/i.test(id) ? { id, day: Math.max(1, parseInt(q.get("day"), 10) || 1) } : null;
 })();
 /// An older route for a club's library (0146, phase 2): /plan/?library=<club>
@@ -150,11 +175,34 @@ const LIBRARY = (() => {
   const id = new URLSearchParams(location.search).get("library");
   return !GROUP && !DRIVE && id && /^[0-9a-f-]{36}$/i.test(id) ? id.toLowerCase() : null;
 })();
-const DRAFT_KEY = GROUP ? "carve.group.plan" : DRIVE ? `carve.drive.${DRIVE.id}.${DRIVE.day}` : LIBRARY ? `carve.library.${LIBRARY}` : "carve.plan.draft";
+/// New Drive's Plan a New Route (ND-2, ND-3; /plan/?newdrive=<draft>&org=<club>
+/// &day=<n>[&copy=<drive>]): the same planner on a fresh route for that day of
+/// a drive not made yet. Continue saves the route and takes it back to New
+/// Drive (Duplicate Drive, with `copy`).
+const NEWDRIVE = (() => {
+  const q = new URLSearchParams(location.search);
+  const uuid = (k) => (/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(q.get(k) || "") ? q.get(k).toLowerCase() : null);
+  const draft = uuid("newdrive"), org = uuid("org");
+  return !GROUP && !DRIVE && !LIBRARY && draft && org ? { draft, org, copy: uuid("copy"), day: Math.max(1, parseInt(q.get("day"), 10) || 1) } : null;
+})();
+const newDriveBack = () => newDriveHref(NEWDRIVE.org, NEWDRIVE.draft, NEWDRIVE.copy);
+/// A new route was pressed for (New Drive's; a club day's &new and &import):
+/// it starts empty. What's kept in the browser is for this same visit: a
+/// reload, the browser's Back or Forward to it, a sign-in.
+const ASKED_NEW = !!NEWDRIVE || (!!DRIVE && !DRIVE.fresh && ["new", "import"].some((k) => new URLSearchParams(location.search).has(k)));
+/// Your own route (Save Route, a library's too): the 2.0 Planner board (Chris
+/// 12/21; plan-app.css). A club drive's day keeps its bar and its schedule.
+const OWN = !GROUP && !DRIVE;
+document.documentElement.classList.toggle("plan2", OWN);
+document.documentElement.classList.toggle("newdrive", !!NEWDRIVE);
+const DRAFT_KEY = GROUP ? "carve.group.plan" : DRIVE?.fresh ? `carve.newdrive.${DRIVE.org}` : DRIVE ? `carve.drive.${DRIVE.id}.${DRIVE.day}` : LIBRARY ? `carve.library.${LIBRARY}` : NEWDRIVE ? `carve.plan.newdrive.${NEWDRIVE.draft}.${NEWDRIVE.day}` : "carve.plan.draft";
 const SESSION_KEY = "carve.plan.session";
 const PENDING_SAVE_KEY = "carve.plan.pending-save";
 const PENDING_EDIT_KEY = "carve.plan.pending-edit";
 const OAUTH_STATE_KEY = "carve.plan.oauth-state";
+/// Apple and Google come back to /plan/ itself: the address they left from,
+/// when it was a club drive's day, a club's library or New Drive's.
+const MODE_RETURN_KEY = "carve.plan.mode-return";
 const VIEW_KEY = "carve.plan.view";
 /// Where a drive's day opens with nothing nearer: the US West, where the
 /// clubs are so far.
@@ -176,6 +224,8 @@ function blankPlan() {
     elevationProfile: null, blurb: null, profile: null,
     // Each marker's note by its key (marker-notes.js), sent after a save.
     markerNotes: {},
+    // Preview Turns: the possible issues someone said Looks Good to, by key.
+    turnsOk: [],
   };
 }
 let plan = blankPlan();
@@ -199,6 +249,8 @@ function settle() {
   clearTimeout(routeTimer);
   routeAsk++;
   routing = null;
+  closeClickMenu();
+  closeGap();
 }
 
 /// One way, round trip or out and back, as the app does it
@@ -263,6 +315,8 @@ function remember() {
 }
 function restore(json) {
   settle();
+  if (saidWords && $("toast").textContent === saidWords) $("toast").hidden = true;
+  doneFixing();
   Object.assign(plan, JSON.parse(json));
   plan.elevationProfile = null;
   plan.profile = null;
@@ -291,6 +345,8 @@ const routable = () => plan.start && (plan.waypoints.length > 0 || (!loops() && 
 /// Every edit goes through here: remembered for undo, the frozen road let
 /// go when the geometry moved (FR-7: an edit re-routes), the draft kept.
 function edit(fn, { geometry = true } = {}) {
+  // What the menu says is for the route as it was.
+  closeClickMenu();
   remember();
   const before = plan.waypoints.length;
   slotGuess = null;
@@ -331,7 +387,8 @@ function orderTip(before) {
 /// waits to redraw the rows until they leave it, or the field, its text and
 /// its suggestions would vanish under them (the QA pass, 2026-10-29).
 let rowsWaiting = false;
-const typingInRows = () => document.activeElement?.tagName === "INPUT" && !!document.activeElement.closest("#rows");
+/// (Not in a gap's field: that one stays as it is through a redraw.)
+const typingInRows = () => document.activeElement?.tagName === "INPUT" && !!document.activeElement.closest("#rows") && !document.activeElement.closest(".between");
 function rowsAfterTyping() {
   if (!rowsWaiting || typingInRows()) return;
   rowsWaiting = false;
@@ -339,12 +396,12 @@ function rowsAfterTyping() {
 }
 
 let draftTimer = 0;
-/// A club day left without its changes: nothing kept after that.
-let dayLeft = false;
+/// New Drive's route saved or let go (or a day's, for Edit Details): nothing more is kept for it.
+let newDriveLeft = false;
 function saveDraft() {
   clearTimeout(draftTimer);
-  if (dayLeft) return;
-  draftTimer = setTimeout(() => store.set(DRAFT_KEY, { plan, saved, draftId }), 250);
+  if (newDriveLeft) return;
+  draftTimer = setTimeout(() => store.set(DRAFT_KEY, { plan, saved, draftId, changed: ownChanged() }), 250);
   routeDrafts?.changed();
 }
 
@@ -364,9 +421,47 @@ function startRouteDrafts() {
     id: () => draftId,
     setId: (id) => {
       draftId = id;
-      store.set(DRAFT_KEY, { plan, saved, draftId });
+      store.set(DRAFT_KEY, { plan, saved, draftId, changed: ownChanged() });
     },
+    // A draft needs the account's profile, as a route does (route_drafts.owner_id → profiles; prod 12/12): made
+    // as Save makes it, no question asked (ensureProfile, E3-0; Product 12/12); the name form only if that
+    // couldn't be done, as "Keep planning" (askName); once named, the draft goes (draftAfterName).
+    ensureProfile: async () => profile || (await ensureProfile().catch(() => null)),
+    askName: () => askNameWhenReady(),
+    failed: (failure) => toast(saveFailureText(failure), true),
   });
+}
+/// The name step opened by a draft (drafts-sync.js): once named, the draft is kept, nothing saved.
+let draftAfterName = false;
+/// When a draft's name form may open, if naming the account itself couldn't be done (Product's gate 2 on
+/// 2d39c0f42b, S2: it opened as the start was picked and a
+/// destination typed behind it was lost): only with a drawn route (start and destination), never while a planner
+/// field has focus, its suggestions are open, or it holds text not yet picked (then when the field's done); once a
+/// page (closed with ×, it's asked again only by Save Route). Nothing on the planner is touched.
+let draftNameAsked = false;
+let draftNameWaiting = false;
+function plannerBusy() {
+  const a = document.activeElement;
+  if (a && a !== document.body && !a.closest("dialog") && a.matches("input, textarea, select, [contenteditable='true']")) return true;
+  if (document.querySelector(".searching")) return true;
+  return [...document.querySelectorAll("input[data-committed]")].some((i) => i.value !== i.dataset.committed);
+}
+function askNameWhenReady() {
+  if (draftNameAsked || profile || !session) return;
+  if (!plan.path?.geometry?.length || !plan.start || !plan.end || plannerBusy()) {
+    if (!draftNameWaiting) {
+      draftNameWaiting = true;
+      // A field done (blur, or a place chosen and the row redrawn): look again.
+      document.addEventListener("focusout", () => {
+        draftNameWaiting = false;
+        setTimeout(askNameWhenReady, 400);
+      }, { once: true });
+    }
+    return;
+  }
+  draftNameAsked = true;
+  draftAfterName = true;
+  openAccount(nameStep(), { saving: false });
 }
 
 // ── network ──────────────────────────────────────────────────────────
@@ -375,7 +470,8 @@ class Failure extends Error {}
 
 /// The planner, as this planner: their account when signed in, otherwise
 /// a guest with this hour's pass (fetched again once if it's turned down).
-async function planner(action, body = {}, retried = false) {
+/// `quiet`: asked for on the side: it only fails, and never asks them to sign in.
+async function planner(action, body = {}, { retried = false, quiet = false } = {}) {
   const token = await accessToken().catch(() => null);
   const pass = token ? null : currentPass();
   let response;
@@ -390,17 +486,18 @@ async function planner(action, body = {}, retried = false) {
   }
   const data = await response.json().catch(() => ({}));
   if (response.ok) return data;
+  if (quiet) throw new Failure(data.error || "");
   if (data.needsPass && !retried) {
     guestPass = null;
     store.remove(PASS_KEY);
-    if (await fetchPass()) return planner(action, body, true);
+    if (await fetchPass()) return planner(action, body, { retried: true });
     openAccount("choose", { saving: false });
     throw new Failure("Couldn't check this browser. Sign in to keep planning. It's free.");
   }
   // Turned away while signed in: refresh once and ask again before asking
   // them to sign in.
   if (data.signIn && token && response.status === 401 && !retried) {
-    if (await accessToken({ force: true })) return planner(action, body, true);
+    if (await accessToken({ force: true })) return planner(action, body, { retried: true });
   }
   if (data.signIn && !data.upgrade) openAccount("choose", { saving: false });
   // `upgrade`: on Individual (the planner's smart actions, gate.ts).
@@ -490,7 +587,7 @@ async function turnstileToken() {
 async function rest(path, { method = "GET", body, headers = {} } = {}, retried = false) {
   const token = await accessToken({ force: retried });
   const response = await fetch(`${SUPABASE_URL}${path}`, {
-    method,
+    method, cache: "no-store", // as club-api.js
     headers: {
       apikey: SUPABASE_KEY,
       Authorization: `Bearer ${token || SUPABASE_KEY}`,
@@ -508,6 +605,8 @@ async function rest(path, { method = "GET", body, headers = {} } = {}, retried =
     failure.data = data;
     throw failure;
   }
+  // Saved: the pages behind this one, kept by the browser, are read again on Back (app-shell.js).
+  if (method !== "GET" && !/_(mine|get|routes|list|drives?|versions|timings|waitlists|ok|hidden|token|book)$/.test(path)) try { localStorage.setItem("carve.saved", String(Math.random())); } catch { /* not kept: as it was */ }
   return data;
 }
 
@@ -701,7 +800,7 @@ function startPhone(narrow) {
   // A long press on a stop or waypoint picks it up; it drops before the row it's over.
   initRowDrag($("rows"), {
     canDrag: (li) => (li.dataset.role === "waypoint" ? Number(li.dataset.index) : null),
-    slots: () => [...$("rows").querySelectorAll('li[data-role="waypoint"], li[data-role="end"]')].map((li) => [li, li.dataset.role === "end" ? plan.waypoints.length : Number(li.dataset.index)]),
+    slots: () => [...$("rows").querySelectorAll('li[data-role="waypoint"], li[data-role="add"], li.dest')].map((li) => [li, li.dataset.role === "waypoint" ? Number(li.dataset.index) : plan.waypoints.length]),
     drop: (from, to) => move(from, to),
   });
   const nameBox = document.createElement("div");
@@ -714,9 +813,13 @@ function startPhone(narrow) {
   const desktopWords = "Plan a route by searching or clicking on the map.";
   const phoneWords = "Plan a route by searching, or press and hold on the map.";
   const apply = (phone) => {
+    // Add a stop stays open through a turn of the phone, and so does the gap it's for.
+    if (gap?.row) closeGap();
     root.classList.toggle("phone", phone);
     if (phone) nameBox.append(...named);
+    else if (OWN) $("opt-name").append(...named);
     else $("save").before(...named);
+    if (OWN) placeControls(phone);
     if (phone) savedScroll.append(another);
     else $("saved-view").append(another);
     if ($("mode-note").textContent === (phone ? desktopWords : phoneWords)) $("mode-note").textContent = phone ? phoneWords : desktopWords;
@@ -737,8 +840,60 @@ function startPhone(narrow) {
       else if (r.top < top) map.panBy([0, r.top - top - 12]);
     });
   }).observe($("map"), { childList: true, subtree: true });
-  if (narrow.matches && !DRIVE && !GROUP) initPhoneChoice({ gate: document.querySelector(".phone-gate"), store, onBrowser: () => sheet.set("half") });
+  if (narrow.matches && !DRIVE && !GROUP && !NEWDRIVE) initPhoneChoice({ gate: document.querySelector(".phone-gate"), store, onBrowser: () => sheet.set("half") });
 }
+
+/// The board's controls on a computer: One way and Options, then Undo and Redo
+/// once there's something to undo. What the board leaves off (the drive's name,
+/// when you'll leave, Start over) is in Options. A phone's sheet keeps its own.
+function placeControls(phone) {
+  closeOptions();
+  closeLeave();
+  if (phone) {
+    $("trip").closest(".select").after($("leave-btn"));
+    $("history-buttons").append($("start-over"), $("undo"), $("redo"));
+  } else {
+    $("opt-leave").append($("leave-btn"));
+    $("opt-over").append($("start-over"));
+    $("ctls").append($("undo"), $("redo"));
+  }
+  syncTrip();
+}
+
+/// The trip's name beside its chevron, the select itself see-through over it
+/// (a select is as wide as its longest choice, the board's pill as its own).
+/// A club day has the select as it is.
+const tripWord = document.createTextNode("");
+function syncTrip() {
+  if (!OWN) return;
+  if (!tripWord.isConnected) {
+    $("trip-pill").prepend(tripWord);
+    $("trip-pill").querySelector(".trip-chev2").addEventListener("click", () => {
+      try { $("trip").showPicker(); } catch { $("trip").focus(); }
+    });
+  }
+  tripWord.data = $("trip").selectedOptions[0]?.textContent || "";
+}
+
+/// ‹ in the panel's head: back to the page they came from on Carve, else home.
+/// A new route being planned is kept in this browser either way; a saved one
+/// of theirs changed and not saved is asked about, as New Drive's is.
+function goBack() {
+  let from = null;
+  try { from = new URL(document.referrer); } catch {}
+  if (from?.origin === location.origin && from.pathname !== location.pathname && window.history.length > 1) window.history.back();
+  else location.href = "/";
+}
+function wireBack() {
+  const back = () => {
+    if (NEWDRIVE) return askLeaveNewDrive();
+    if (!ownChanged()) return goBack();
+    askExit();
+  };
+  for (const id of ["p-back", "p-back-map"]) $(id).addEventListener("click", back);
+}
+const ownChanged = () => OWN && !saved && !!plan.id && driveBaseline !== null
+  && (driveKey() !== driveBaseline || notesToSend(plan.markerNotes || {}, notesSent.notes, presentKeys(plan, loops())).length > 0);
 
 function panelRight() {
   const box = $("panel").getBoundingClientRect();
@@ -750,6 +905,8 @@ function fitPadding() {
     const sheetTop = $("panel").getBoundingClientRect().top - $("map").getBoundingClientRect().top;
     return { top: 64, left: 24, right: 24, bottom: Math.max(40, Math.round($("map").clientHeight - sheetTop) + 24) };
   }
+  // The board's: 80 around, and 24 past the panel.
+  if (OWN) return { top: 80, bottom: 80, right: 80, left: Math.round(panelRight()) + 8 };
   return { top: 70, bottom: 70, right: 80, left: Math.round(panelRight()) + 30 };
 }
 
@@ -789,9 +946,13 @@ function setUpMap() {
     // dashed, under the route, when the organizer asks to see it.
     map.addSource("ghost", { type: "geojson", data: emptyLine() });
     map.addLayer({ id: "ghost-line", type: "line", source: "ghost", layout: { "line-join": "round", "line-cap": "round" }, paint: { "line-color": "#8B9098", "line-width": 5, "line-dasharray": ["literal", [1.2, 1.2]] } }, firstLabel);
-    map.addSource("route", { type: "geojson", data: emptyLine() });
-    map.addLayer({ id: "route-casing", type: "line", source: "route", layout: { "line-join": "round", "line-cap": "round" }, paint: { "line-color": ROUTE_CASING, "line-width": ROUTE_CASING_WIDTH } }, firstLabel);
-    map.addLayer({ id: "route-line", type: "line", source: "route", layout: { "line-join": "round", "line-cap": "round" }, paint: { "line-color": ROUTE_BLUE, "line-width": ROUTE_WIDTH } }, firstLabel);
+    // Barely simplified: the little curve at a U-turn would go (route-direction.js).
+    map.addSource("route", { type: "geojson", data: emptyLine(), tolerance: 0.05 });
+    const direction = OWN ? OWN_DIRECTION : DAY_DIRECTION;
+    const aside = { "line-offset": sideBy(direction.factor) };
+    map.addLayer({ id: "route-casing", type: "line", source: "route", layout: { "line-join": "round", "line-cap": "round" }, paint: OWN ? { "line-color": OWN_LINE.casing, "line-width": OWN_LINE.casingWidth, ...aside } : { "line-color": ROUTE_CASING, "line-width": ROUTE_CASING_WIDTH, ...aside } }, firstLabel);
+    map.addLayer({ id: "route-line", type: "line", source: "route", layout: { "line-join": "round", "line-cap": "round" }, paint: OWN ? { "line-color": OWN_LINE.color, "line-width": OWN_LINE.width, ...aside } : { "line-color": ROUTE_BLUE, "line-width": ROUTE_WIDTH, ...aside } }, firstLabel);
+    addArrows(map, { source: "route", before: firstLabel, ...direction });
     // Carve's drives: dashed violet (the app's colour for a drive that
     // isn't yours), under the route's own line; from about a state's width
     // in, where they're roads and not a tangle. Quiet beside the route —
@@ -805,6 +966,8 @@ function setUpMap() {
     map.addLayer({ id: "good-roads-line", type: "line", source: "good-roads", minzoom: GOOD_ROADS_ZOOM, layout: { "line-join": "round" }, paint: { "line-color": "#6A4CFF", "line-width": pointedAt(3.5, 2.6), "line-opacity": pointedAt(1, 0.62), "line-dasharray": ["literal", [2, 1.6]] } }, "route-casing");
     // A wide, invisible line to point at: a 3.5 px one is hard to hit.
     map.addLayer({ id: "good-roads-hit", type: "line", source: "good-roads", minzoom: GOOD_ROADS_ZOOM, paint: { "line-color": "#000000", "line-width": 18, "line-opacity": 0.01 } }, "route-casing");
+    // Before the great roads' own: over the route's line, the dot wins.
+    startLineDot();
     map.on("mousemove", "good-roads-hit", (event) => hoverRoad(event));
     map.on("mouseleave", "good-roads-hit", () => hoverRoad(null));
     showGoodRoads();
@@ -822,6 +985,7 @@ function setUpMap() {
     if (routable() && fitRoute() && plan.path) fitOnRoute = false;
   });
   map.on("click", onMapClick);
+  map.on("dblclick", onMapDouble);
   // A phone: a long press opens the menu (a tap only pans and picks out).
   let pressing = null;
   const unpress = () => { clearTimeout(pressing?.timer); pressing = null; };
@@ -840,6 +1004,8 @@ function setUpMap() {
   map.on("moveend", placeChips);
   map.on("zoomend", syncRoadsKey);
   map.on("moveend", () => {
+    // Preview Turns' close looks aren't where they left the map.
+    if (turns?.open) return;
     const center = map.getCenter();
     store.set(VIEW_KEY, { center: [Number(center.lng.toFixed(4)), Number(center.lat.toFixed(4))], zoom: Number(map.getZoom().toFixed(2)) });
   });
@@ -867,9 +1033,7 @@ const emptyLine = () => ({ type: "FeatureCollection", features: [] });
 function drawRoute() {
   if (!mapReady) return;
   const line = plan.path?.geometry?.length ? plan.path.geometry : chainLine();
-  map.getSource("route").setData(line.length >= 2
-    ? { type: "Feature", geometry: { type: "LineString", coordinates: line }, properties: {} }
-    : emptyLine());
+  drawLine(map.getSource("route"), line, line === plan.path?.geometry);
   map.setPaintProperty("route-line", "line-dasharray", plan.path ? null : ["literal", [1.5, 1.5]]);
   // A routed line's main roads named, zoomed in, as the apps do (Chris, 11/29).
   drawRoadNames(map, plan.path?.geometry?.length ? stretches(plan.path.geometry.map(([lon, lat]) => ({ lat, lon })), plan.path.instructions || []) : []).catch(() => {});
@@ -931,7 +1095,7 @@ function syncOptions() {
   for (const input of document.querySelectorAll("#options [data-avoid]")) input.checked = (plan.avoids || []).includes(input.dataset.avoid);
   $("reverse").disabled = !canReverse();
   // Something other than the defaults: the pill says so.
-  $("options-btn").classList.toggle("on", (plan.style || "balanced") !== "balanced" || (plan.avoids || []).length > 0);
+  $("options-btn").classList.toggle("on", (plan.style || "balanced") !== "balanced" || (plan.avoids || []).length > 0 || (OWN && !!$("leave-btn").closest("#options") && upcoming(plan.leaveAt)));
 }
 
 function placePop(pop, button) {
@@ -964,7 +1128,7 @@ function wireOptions() {
     if ($("options").hidden || $("options").contains(event.target) || $("options-btn").contains(event.target)) return;
     closeOptions();
   });
-  document.addEventListener("keydown", (event) => { if (event.key === "Escape") closeOptions({ focus: true }); });
+  document.addEventListener("keydown", (event) => { if (event.key === "Escape" && !$("options").hidden) { closeOptions({ focus: true }); event.preventDefault(); } });
   addEventListener("resize", () => closeOptions());
 }
 
@@ -988,6 +1152,10 @@ function startGroup() {
   $("panel").classList.add("group-mode");
   $("group").hidden = false;
   document.title = "Plan a Group Drive | Carve";
+  // The email preview's frame: only this flow has one.
+  const frame = Object.assign(el("iframe", "sd-preview-frame"), { id: "sd-preview-frame", title: "Email preview" });
+  frame.setAttribute("sandbox", "");
+  $("sd-preview-frame").replaceWith(frame);
   group = initGroup({
     $, el, store,
     plan: () => plan,
@@ -1053,10 +1221,18 @@ function startGroup() {
 // ── a club drive's day (club v2's O5): the bar, its route, Done ──────
 
 let driveDay = null;
+// A club day with no route yet (Club-Drive-Drafts-Web §2): Your routes under the rows (day-pick.js); `dayPicked`
+// the picked route's line once one is on the map ("" when it's linked as it is), null with none picked.
+let dayPick = null;
+let dayNoRoute = false;
+let dayPicked = null;
+let dayBlank = null;
+let loadDayPlanNow = () => {};
 let driveSaving = false;
 // The day's route as it opened (its payload, less what saving stamps or the
 // planner fills in by itself): Done saves only when it's different. Null:
-// changes kept from before, so there's something to save.
+// changes kept from before, so there's something to save. A saved route of
+// theirs has one too, for ‹ (ownChanged).
 let driveBaseline = null;
 const driveKey = () => {
   if (!plan.path) return "";
@@ -1075,15 +1251,21 @@ async function startDriveDay() {
   $("route-name").hidden = true;
   document.querySelector('label[for="route-name"]').hidden = true;
   if (!session) return openAccount("choose", { saving: false, title: "Sign in to plan your drive" });
+  const fresh = DRIVE.fresh ? await newDriveDetails() : null;
+  if (DRIVE.fresh && !fresh) return;
   const day = initDriveDay({
-    ids: DRIVE, $, el, rpc,
+    ids: DRIVE, $, el, rpc, fresh,
     userId: () => session?.user?.id || null,
     // What the planner doesn't make but the day's route has (its photo, its
     // maker, an app's leave time) kept through a save: a route moved onto
     // the day from someone's saved routes is still theirs (Chris, 11/25).
     planFromPayload: (payload) => ({ ...planFromPayload(payload, "your drive"), kept: keptFrom(payload) }),
     hasDraft: () => !!store.get(DRAFT_KEY)?.plan,
-    loadPlan: (next) => {
+    loadPlan: (next) => loadDayPlan(next),
+    done: (href) => driveDone(href, true),
+  });
+  function loadDayPlan(next) {
+    {
       settle();
       // The day's own saved route: not an import to tell them about.
       plan = { ...blankPlan(), ...JSON.parse(JSON.stringify(next)), imported: null };
@@ -1097,38 +1279,185 @@ async function startDriveDay() {
       render();
       if (routable() && !plan.path) scheduleRoute();
       else if (plan.start && fitRoute()) fitOnRoute = !plan.path;
-      for (const spot of [plan.start, plan.end]) if (spot && !spot.label) nameSpot(spot);
-    },
-    done: (href) => driveDone(href, true),
-  });
+    }
+  }
   try {
     const got = await day.load();
     driveDay = day;
-    // The day's route's marker notes (yours, or another organizer's).
-    loadMarkerNotes(plan.token || plan.driveRoute?.token);
+    // No route on this day yet, and no changes kept: the organizer's routes to start from.
+    dayNoRoute = !got.route && !got.kept;
+    loadDayPlanNow = loadDayPlan;
+    if (dayNoRoute) {
+      dayBlank = JSON.parse(JSON.stringify(plan));
+      dayPick = mountDayPick($("day-pick"), { el, miles: () => miles, load: loadYourRoutes, pick: (row, why, link) => pickDayRoute(row, why, link) });
+    }
+    if (!DRIVE.fresh) savedDriveDetails();
     // The drive page's Import a route (Chris, 11/25; &import) and a day's
     // Replace route ▾ Plan a new route (&new): the day opens empty, on Import
     // or on Plan, whatever route or start it would have had. Done with
     // nothing made changes nothing; one made is a new route on the day.
     // Changes kept from before stay as they are.
     // They win over changes kept from before (Chris, 11/25 night: Import
-    // opened on Plan, a visit's draft kept in its place).
-    const fresh = new URLSearchParams(location.search);
-    const empty = fresh.has("import") || fresh.has("new");
+    // opened on Plan, a visit's draft kept in its place; startOver), not over
+    // this visit's own. &new on a day with no route keeps its start.
+    const asked = new URLSearchParams(location.search);
+    const empty = !got.kept && (asked.has("import") || (asked.has("new") && got.route));
     if (empty) {
       settle();
       plan = { ...blankPlan(), name: "", leaveAt: plan.leaveAt };
-      if (fresh.has("import")) startMode = "import";
+      if (asked.has("import")) startMode = "import";
     }
+    // The day's route's marker notes (yours, or another organizer's); never an emptied day's, they're the old route's.
+    if (!empty) loadMarkerNotes(plan.token || plan.driveRoute?.token || plan.notesFrom);
     // Nothing to show yet: the club's area, else this browser's, else US West.
     if (!plan.start && !plan.end && !plan.path) openNear(got.near || (await browserSpot()));
-    driveBaseline = got.kept && !empty ? null : driveKey();
-    if (got.kept && !empty) toast("Your changes to this day are back. Save route saves them.");
+    // A new drive: its first Save always saves (there's nothing yet).
+    driveBaseline = got.kept || DRIVE.fresh ? null : driveKey();
+    if (got.kept) toast("Your changes to this day are back. Save route saves them.");
   } catch (failure) {
+    // Not theirs to plan: the drive's page, which says what there is for them.
+    if (["not_organizer", "not_found"].includes(failure.data?.message)) return location.replace(`/club/drive/?id=${encodeURIComponent(DRIVE.id)}&day=${DRIVE.day}`);
     toast(failure.message || "Couldn't open this drive.", true);
   }
   render();
   if (startMode === "import") setStartMode("import");
+}
+
+/// A new drive's details (drive-details.js): kept in the browser until Day 1
+/// is saved, so a reload is back where it was; asked first, and again from
+/// ‹ Details or Edit Details. → { org, details(), onBack() }, or null when
+/// it's left (back to Club home, nothing made).
+const DETAILS_KEY = DRIVE?.fresh ? `carve.newdrive.${DRIVE.org}.details` : null;
+async function newDriveDetails() {
+  const org = DRIVE.org;
+  const home = `/club/?org=${encodeURIComponent(org)}`;
+  let club;
+  try { club = ((await rpc("orgs_mine", {})) || []).find((o) => o.id === org && o.role !== "member"); } catch {}
+  if (!club) { location.replace(home); return null; }
+  const onPlan = ["club", "group"].includes(club.tier);
+  // Its free drive made and no plan: Keep planning drives first, as before
+  // (App-Club-Planning §1: the free-drive check runs first, unchanged).
+  if (!onPlan && club.free_drive_state !== "open") { location.replace(`${home}&startclub`); return null; }
+  // Route Visibility: a new drive's (0251: nothing from the club).
+  const info = { id: club.id, name: club.name, color: club.color || null, vis: visibilityOf(), join_mode: club.join_mode || null, free: !onPlan };
+  // A club that needs a plan sees Keep planning drives first (App-Club-Planning
+  // 12/07, Web Dev: before a route is planned, not after).
+  const check = async (v) => {
+    const ok = await rpc("drive_create_ok", { p_org_id: org, p_days: v.days.map((d) => ({ date: d.date })) });
+    if (ok?.ok) return null;
+    if (ok?.reason === "needs_plan") { location.replace(`${home}&startclub`); return "…"; }
+    if (String(ok?.reason || "").startsWith("free_drive_limit")) return FREE_DRIVE_WORDS.limits;
+    if (ok?.reason === "not_organizer") return "Only the club's organizers can plan its drives.";
+    return "Couldn't check the drive. Try again.";
+  };
+  const kept = store.get(DETAILS_KEY);
+  let values = kept?.values || blankDetails();
+  const ask = (mode) => openDetails({ club: info, values, mode, check, userId: () => session?.user?.id || null });
+  if (!kept?.started) {
+    const got = await ask("new");
+    if (!got) { store.remove(DETAILS_KEY); store.remove(DRAFT_KEY); location.href = home; return null; }
+    values = got;
+    store.set(DETAILS_KEY, { values, started: true });
+  }
+  const edit = async () => {
+    const got = await ask("edit");
+    if (!got) return;
+    values = got;
+    store.set(DETAILS_KEY, { values, started: true });
+    driveDay?.refresh();
+    drawCard();
+    toast("Drive details saved.");
+  };
+  // The Drive details card at the top of the panel (board 13b).
+  const drawCard = () => {
+    placeCard(detailsCard(values, edit));
+  };
+  drawCard();
+  return { org, details: () => values, onBack: edit };
+}
+
+/// The Drive details card at the top of the panel, above the day switch (board 13b).
+function placeCard(card) {
+  document.getElementById("dd-card")?.remove();
+  const pills = $("db-days");
+  (pills.classList.contains("in-panel") ? pills : $("intro")).before(card);
+}
+
+/// A saved drive's card. Edit Details is the drive's own page (Chris 12/21),
+/// gone to at once by ?details. Organizers only (the planner on a drive's day
+/// is theirs).
+const detailsHref = () => `/club/new/?drive=${encodeURIComponent(DRIVE.id)}&day=${DRIVE.day}`;
+async function savedDriveDetails() {
+  const drive = driveDay.drive();
+  let club = null;
+  try { club = ((await rpc("orgs_mine", {})) || []).find((o) => o.id === drive?.org_id && o.role !== "member") || null; } catch {}
+  if (!club) return;
+  if (new URLSearchParams(location.search).has("details")) return location.replace(detailsHref());
+  placeCard(detailsCard(detailsOf(drive), editDetails));
+  drawAccess(drive);
+}
+
+/// Edit Details: a route changed here and not saved is asked about first (one
+/// with no road yet can't be saved, only left).
+function editDetails() {
+  if (driveSaving) return;
+  const changed = driveBaseline === null || history.back.length > 0 || driveKey() !== driveBaseline;
+  if (!changed || !(plan.start || plan.end || plan.waypoints.length)) return exitDay();
+  if (!plan.path) return askExit(detailsHref());
+  $("details-dialog").returnValue = "";
+  $("details-dialog").showModal();
+}
+/// Exit without saving? Yes goes to `to` (a drive's day). → false: not saved.
+let exitTo = null;
+function askExit(to) {
+  exitTo = to;
+  $("exit-dialog").returnValue = "";
+  $("exit-dialog").showModal();
+  return false;
+}
+/// A saved route of theirs left without its changes.
+function leaveOwn() {
+  newDriveLeft = true;
+  clearTimeout(draftTimer);
+  store.remove(DRAFT_KEY);
+  goBack();
+}
+function exitDay(to = detailsHref()) {
+  newDriveLeft = true;
+  clearTimeout(draftTimer);
+  store.remove(DRAFT_KEY);
+  location.href = to;
+}
+
+/// The map's "Hidden from drivers · Unlocks in 2d 14h" while the route is
+/// still hidden (board 13b), and "Hidden from drivers" once it's locked again,
+/// with the switch on (app_flags' route_access, anyone may read it); Organizers
+/// only says so whatever the switch, as the drive's page. None when drivers see it.
+let accessOn = null;
+let accessTimer = null;
+async function drawAccess(drive) {
+  const vis = visibilityOfDrive(drive.route_visibility), never = vis.who === "organizers";
+  clearInterval(accessTimer);
+  accessOn ||= rest("/rest/v1/app_flags?key=eq.route_access&select=value").then((rows) => rows?.[0]?.value === true).catch(() => false);
+  const iso = (at) => (at ? new Date(at).toISOString() : null);
+  const access = !never && (await accessOn) ? { unlocks_at: iso(unlockAt(vis, drive.days?.[0], drive.time_zone)), locks_at: iso(lockAt(vis, drive.days, drive.time_zone)) } : null;
+  const words = () => (never ? ACCESS_WORDS.hidden : bannerText(access));
+  let box = document.getElementById("pl-access");
+  if (!words()) return box?.remove();
+  if (!box) {
+    box = el("div", "pl-access");
+    box.id = "pl-access";
+    box.setAttribute("role", "status");
+    $("map").append(box);
+  }
+  const paint = () => {
+    const t = words();
+    if (!t) { clearInterval(accessTimer); return box.remove(); }
+    box.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>';
+    box.append(el("span", "", t));
+  };
+  paint();
+  accessTimer = setInterval(paint, 60_000);
 }
 
 /// Where the browser is, when it has already said it may tell (never a
@@ -1160,21 +1489,14 @@ function openNear(spot) {
 /// Done (and the bar's back and day switch): the day's route saved when it
 /// changed, set on the drive, then on to `href` (the drive page).
 /// A club day's Save waiting on the account's name (E3-0, Chris's E2E 11/30):
-/// where it goes once the username is claimed.
+/// where it goes once the username is claimed. Or on signing in again.
 let driveAfterName = null;
-/// Exit without saving? Yes goes to `to`. → false: not saved.
-let exitTo = null;
-function askExit(to) {
-  exitTo = to;
-  $("exit-dialog").returnValue = "";
-  $("exit-dialog").showModal();
-  return false;
-}
-function exitDay(to) {
-  dayLeft = true;
+/// The sign-in ran out while they planned: asked for, the route kept, then this same Save.
+function signInForDay(href) {
   clearTimeout(draftTimer);
-  store.remove(DRAFT_KEY);
-  location.href = to;
+  store.set(DRAFT_KEY, { plan, saved: false, draftId: null });
+  driveAfterName = href;
+  openAccount("choose", { title: "Sign in to plan your drive" });
 }
 /// `leaving`: ‹ or a day pill, which may go without saving when there's no line to save (asked).
 async function driveDone(href = driveDay?.back(), leaving = false) {
@@ -1183,11 +1505,15 @@ async function driveDone(href = driveDay?.back(), leaving = false) {
   // it was) are a change like any other: the line first. One place alone, on
   // a day with no route, can't have one: nothing to save.
   const unlined = !plan.path && !!(plan.start || plan.end || plan.waypoints.length) && (driveBaseline !== "" || history.back.length > 0);
-  const hadRoute = driveBaseline || plan.id || plan.driveRoute;
+  const hadRoute = driveBaseline || plan.id || plan.driveRoute || plan.notesFrom;
   if (unlined && (routable() || hadRoute)) {
+    if (!session || !(await accessToken())) return signInForDay(href);
     if (!(await lineReady(leaving && href)) || driveSaving) return;
   }
-  const unchanged = driveBaseline !== null && driveKey() === driveBaseline;
+  // A day on another day's route: its notes alone changed still make it one of its own.
+  const own = !!plan.notesFrom && !plan.id && notesToSend(plan.markerNotes || {}, plan.notesBase || {}, presentKeys(plan, loops())).length > 0;
+  const unchanged = !own && driveBaseline !== null && driveKey() === driveBaseline;
+  const toDay = href === driveDay.saved();
   if (!plan.path || (unchanged && plan.elevationProfile)) {
     // Nothing to save: no draft left behind either. A day left empty (Start
     // over, then back) keeps its route, and opens on it next time (Chris,
@@ -1197,6 +1523,7 @@ async function driveDone(href = driveDay?.back(), leaving = false) {
     if (plan.path && id && !(await syncMarkerNotes(id))) return;
     return exitDay(href);
   }
+  if (!session || !(await accessToken())) return signInForDay(href);
   // A route needs its owner's profile (routes.owner_id → profiles): an
   // account that never claimed a username (signed in some way that skipped
   // it) gets one made, no question asked (Chris's E2E 11/30, E3-0: it failed
@@ -1207,7 +1534,7 @@ async function driveDone(href = driveDay?.back(), leaving = false) {
     return;
   }
   $("save").disabled = true;
-  busy(true, "Saving…");
+  busy(true, DRIVE.fresh ? "Making the drive…" : "Saving…");
   driveSaving = true;
   try {
     // The day's link shows the climb and the elevation line from the
@@ -1227,15 +1554,33 @@ async function driveDone(href = driveDay?.back(), leaving = false) {
       return;
     }
     readyToSave();
+    await driveDay.apart();
     const out = await saveGroupRoute(plan);
+    // The route is the organizer's now, so Try again saves the same one (and
+    // its link) rather than another.
+    if (out.plan?.ownerId === session.user.id) Object.assign(plan, { id: out.plan.id, token: out.share_token, ownerId: out.plan.ownerId, createdAt: out.plan.createdAt });
     await driveDay.setRoute(out);
+    // Off a route it shared with another day: the spoken notes come too, once.
+    if (plan.notesRoute) {
+      await rpc("route_notes_copy", { p_from: plan.notesRoute, p_to: out.route_id, p_sources: ["voice"] }).catch(() => null);
+      plan.notesRoute = null;
+    }
     if (!(await syncMarkerNotes(out.route_id))) return;
     clearTimeout(draftTimer);
     store.remove(DRAFT_KEY);
+    if (DRIVE.fresh) store.remove(DETAILS_KEY);
+    if (DRIVE.fresh || toDay) href = driveDay.saved();
     location.href = href;
   } catch (failure) {
-    toast(saveFailureText(failure), true, { stay: true });
+    const code = failure?.data?.message || failure?.code || "";
+    if (DRIVE.fresh && code === "needs_plan") return location.replace(`/club/?org=${encodeURIComponent(DRIVE.org)}&startclub`);
+    const text = !DRIVE.fresh ? saveFailureText(failure)
+      : code === "free_drive_limit" ? FREE_DRIVE_WORDS.limits
+      // (0205) The registration link refused by the Web Risk check, or one Carve took down.
+      : code === "link_unsafe" ? "This link can't be used." : "Couldn't make the drive. Try again.";
     $("save").disabled = false;
+    if (!session) return signInForDay(href);
+    toast(text, true, { stay: true });
   } finally {
     busy(false);
     driveSaving = false;
@@ -1381,7 +1726,8 @@ async function applyLeave(ms) {
 }
 
 function wireLeave() {
-  $("leave-btn").addEventListener("click", () => ($("leave").hidden ? openLeave($("leave-btn")) : closeLeave()));
+  // In Options (your own route, on a computer) it opens where Options was.
+  $("leave-btn").addEventListener("click", () => ($("leave").hidden ? openLeave($("leave-btn").closest("#options") ? $("options-btn") : $("leave-btn")) : closeLeave()));
   $("cal-prev").addEventListener("click", () => { leaveMonth = new Date(leaveMonth.getFullYear(), leaveMonth.getMonth() - 1, 1); renderCal(); });
   $("cal-next").addEventListener("click", () => { leaveMonth = new Date(leaveMonth.getFullYear(), leaveMonth.getMonth() + 1, 1); renderCal(); });
   // Arrows move the day, a week up or down, across months.
@@ -1410,7 +1756,7 @@ function wireLeave() {
     if ($("leave").hidden || $("leave").contains(event.target) || leaveAnchor?.contains(event.target)) return;
     closeLeave();
   });
-  document.addEventListener("keydown", (event) => { if (event.key === "Escape") closeLeave({ focus: true }); });
+  document.addEventListener("keydown", (event) => { if (event.key === "Escape" && !$("leave").hidden) { closeLeave({ focus: true }); event.preventDefault(); } });
   addEventListener("resize", () => closeLeave());
 }
 
@@ -1635,6 +1981,8 @@ let layers = null;
 function startPills() {
   pills = initPills({
     el, planner, miles,
+    // The board's five, words only.
+    ...(OWN ? { kinds: ["gas", "coffee", "food", "rest_area", "viewpoint"], plain: true } : {}),
     plan: () => plan,
     map: () => map,
     mapReady: () => mapReady,
@@ -1648,9 +1996,12 @@ function addSuggestedStop(place) {
   if (plan.waypoints.length >= MAX_WAYPOINTS) return toast(`A route holds up to ${MAX_WAYPOINTS} stops and waypoints.`, true);
   const type = stopCount() < MAX_STOPS ? "stop" : "marker";
   if (type !== "stop") toast(`A route has up to ${MAX_STOPS} stops, so this one is a waypoint.`);
-  const spot = { id: newUUID(() => crypto.randomUUID()), lat: place.lat, lon: place.lon, label: clip(place.name, MOST_LABEL_CHARACTERS), type };
+  const spot = { id: newUUID(() => crypto.randomUUID()), lat: place.lat, lon: place.lon, label: clip(place.name, MOST_LABEL_CHARACTERS), type, ...lineOfPlace(place) };
+  const inGap = !!gap, road = !!lineNow();
   edit(() => plan.waypoints.splice(bestSlot(spot), 0, spot));
-  toast(`${spot.label} is a stop now.`);
+  findPlaces();
+  if (inGap && type === "stop") sayAdded(spot.id, road);
+  else if (!inGap) toast(`${spot.label} is a stop now.`);
   // Picked in Add a stop on a phone: back to the route.
   if (document.documentElement.classList.contains("adding-stop")) phoneAddStop(false);
 }
@@ -1693,6 +2044,7 @@ function phoneAddStop(open) {
     sheet.set(plan.path ? "half" : "full");
     $("phone-add-h").focus({ preventScroll: true });
   } else {
+    closeGap();
     pillsHome[0].insertBefore($("place-bar"), pillsHome[1]);
     suggest?.close();
     pills?.hide();
@@ -1850,7 +2202,8 @@ const TOUCH_SLOP = 14;
 const roadAt = (point) => {
   if (!map.getLayer("good-roads-hit")) return null;
   const s = document.documentElement.classList.contains("phone") ? TOUCH_SLOP : 0;
-  const where = s ? [[point.x - s, point.y - s], [point.x + s, point.y + s]] : point;
+  // As numbers: a plain { x, y } the map takes for options, and searches all of it.
+  const where = s ? [[point.x - s, point.y - s], [point.x + s, point.y + s]] : [point.x, point.y];
   const token = map.queryRenderedFeatures(where, { layers: ["good-roads-hit"] })[0]?.properties?.t;
   return token ? roadsByToken.get(token) : null;
 };
@@ -1866,7 +2219,7 @@ function twistMark(road, size = 14) {
 let pointedRoad = null;
 function hoverRoad(event) {
   const tag = $("road-hover");
-  const road = event && !saved ? roadAt(event.point) : null;
+  const road = event && !saved && !turns?.open && !lineDot?.shown && $("click-menu").hidden ? roadAt(event.point) : null;
   // The road pointed at stands out from the rest.
   if ((road?.t ?? null) !== pointedRoad) {
     if (pointedRoad) map.setFeatureState({ source: "good-roads", id: pointedRoad }, { hover: false });
@@ -2063,19 +2416,40 @@ function drawPins() {
     const role = kind === "start" ? "start" : kind === "dest" ? "end" : "waypoint";
     // A note on this marker: the map's note badge on its pin.
     if (plan.markerNotes?.[markerKey(role, point)]) el.append(Object.assign(document.createElement("span"), { className: "pin-note" })); // a plain teal dot (Chris, 12/01: no pencil)
-    const marker = new maplibregl.Marker({ element: el, draggable: true }).setLngLat([point.lon, point.lat]).addTo(map);
+    const marker = new maplibregl.Marker({ element: el, draggable: !turns?.open }).setLngLat([point.lon, point.lat]).addTo(map);
     el.addEventListener("mouseenter", () => showPinTip(point, kind, label, marker));
     el.addEventListener("mouseleave", hidePinTip);
     // A click (not a drag) on the pin: its note.
     let dragged = false;
-    marker.on("dragstart", () => { dragged = true; });
-    el.addEventListener("click", (e) => { e.stopPropagation(); if (dragged) { dragged = false; return; } openMarkerNote(role, point); });
+    marker.on("dragstart", () => { dragged = true; closeClickMenu(); });
+    el.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (dragged) { dragged = false; return; }
+      // The second click of the double-click that put it here.
+      if (clicked?.id === point.id && Date.now() - clicked.when < DOUBLE_MS) return;
+      closeClickMenu();
+      openMarkerNote(role, point);
+    });
+    // A right-click: its menu (never on a phone, whose long press sends this
+    // too). Not a drag: the map doesn't hear the button go down. Pressed to be
+    // dragged, no menu is left over the map to catch it.
+    el.addEventListener("mousedown", (e) => { if (e.button === 2 || e.ctrlKey) e.stopPropagation(); else closeClickMenu(); });
+    el.addEventListener("contextmenu", (e) => {
+      if (!canPointMenu()) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const at = map.project(marker.getLngLat());
+      openPointMenu(role, point, { x: Math.round(at.x), y: Math.round(at.y), dx: 26, dy: -66 });
+    });
+    el.classList.toggle("raised", isPointed(role, point));
+    el.classList.toggle("just-put", !!lit && lit.id === point.id);
     marker.on("dragstart", hidePinTip);
     marker.on("dragend", () => {
       const { lng, lat } = marker.getLngLat();
       edit(() => onMove(round(lat), round(lng)));
       if (kind === "stop" || kind === "start" || kind === "dest") nameSpot(point);
     });
+    marker.key = pointKey(role, point);
     pins.push(marker);
   };
   if (plan.start) add(plan.start, "start", "", (lat, lon) => Object.assign(plan.start, { lat, lon, label: plan.start.label }), "Start: drag to move");
@@ -2087,6 +2461,8 @@ const round = (n) => Math.round(n * 1e6) / 1e6;
 
 /// Over a pin: what it is, its place, a stop's stay, and that it moves.
 function showPinTip(point, kind, label, marker) {
+  // Nor over the point just put under the pointer.
+  if (pointed || lit?.id === point.id) return;
   const what = { start: "Start", dest: "Destination", stop: `Stop ${label}`, wp: `Waypoint ${label}` }[kind];
   const name = point.label || (point.road ? `On ${point.road}` : kind === "start" || kind === "dest" ? "" : "On the route");
   const stay = kind === "stop" && point.stayMinutes ? `Stay ${stayWords(point.stayMinutes)}` : "";
@@ -2159,7 +2535,8 @@ class WholeRouteControl {
 function placeChips() {
   for (const chip of chips) chip.remove();
   chips = [];
-  if (!mapReady || !plan.path?.geometry?.length || !plan.roads?.length) return;
+  // None on your own route's map: the board's line has no names on it.
+  if (OWN || !mapReady || !plan.path?.geometry?.length || !plan.roads?.length) return;
   const taken = pins.map((p) => map.project(p.getLngLat()));
   const leftEdge = panelRight();
   const box = map.getContainer().getBoundingClientRect();
@@ -2182,60 +2559,133 @@ function placeChips() {
 
 // ── clicking the map: a small menu, the likeliest choice first ───────
 
-let menuAt = null;
+/// The map's menu while it's open: { at, the spot; point, where that is on the
+/// map; along, metres along the pass pointed at (a right-click on the line) or
+/// null; aside, px from there to where the line's drawn; path, the road it speaks of }.
+let mapMenu = null;
 let pressedAt = 0;
+/// A double-click's second click comes within this.
+const DOUBLE_MS = 600;
+/// The point a click on the map just put in: { id, when, gap: it was for one;
+/// ahead, what could be redone before it }.
+let clicked = null;
 function onMapClick(event, { press = false } = {}) {
-  if (saved) return;
+  if (saved || turns?.open) return;
   // The finger lifting after a long press isn't a tap that closes its menu.
   if (!press && Date.now() - pressedAt < 800) return;
+  // Nor is letting go of the line's dot a click, nor the button of a ctrl-click.
+  if (lineDot?.dropped || (event.originalEvent?.ctrlKey && lineDot?.asked)) return;
+  if (event.originalEvent?.detail > 1 && clicked && Date.now() - clicked.when < DOUBLE_MS) return;
   // A click away from an open menu only closes it.
   if (!$("click-menu").hidden) return closeClickMenu();
   // A phone's tap pans and picks out, and its long press is the menu; but a
   // tap on a great road opens it too, the road first (Chris, 11/16: he
   // tapped Skyline to add it and nothing came).
-  if (document.documentElement.classList.contains("phone") && !press && !roadAt(event.point)) return;
-  const { lng, lat } = event.lngLat;
-  menuAt = { lat: round(lat), lon: round(lng) };
+  if (onAPhone() && !press && !roadAt(event.point)) return;
+  const at = spotAt([event.lngLat.lng, event.lngLat.lat]);
+  // A gap's field is open: the click is its place, and no menu.
+  if (gap) {
+    clicked = { id: placeAt("wp", at), when: Date.now(), gap: true };
+    if (document.documentElement.classList.contains("adding-stop")) phoneAddStop(false);
+    return;
+  }
+  // On the dot: a waypoint, where the dot was.
+  const dot = lineDot?.take();
+  if (dot) {
+    const ahead = [...history.forward];
+    clicked = { id: placeAt("wp", spotAt(dot.at), { ...dot, order: orderNow(), line: lineNow() }), when: Date.now(), gap: false, ahead };
+    return;
+  }
+  openMapMenu({ at, point: event.point, along: null, aside: [0, 0] });
+}
+const spotAt = ([lon, lat]) => ({ lat: round(lat), lon: round(lon) });
+
+/// A double-click zooms the map. On the route's line its first click has put a
+/// point in: taken back, and what could be redone still can. In a gap waiting
+/// for its place that click was the place, so it stays, and the map where it is.
+function onMapDouble(event) {
+  if (!clicked?.id || Date.now() - clicked.when > DOUBLE_MS) return;
+  if (clicked.gap) event.preventDefault();
+  else if (pointOf(clicked.id)) {
+    history.forward.push(...clicked.ahead);
+    restore(history.back.pop());
+  }
+  clicked = null;
+}
+
+function openMapMenu(spot) {
+  closeClickMenu();
+  mapMenu = spot;
+  fillMapMenu();
+}
+
+/// What the map's menu says, for the road as it is: again when a road comes
+/// while it's open, since that can change where the point goes.
+function fillMapMenu() {
+  const { at, point, along, aside } = mapMenu;
+  mapMenu.path = plan.path;
+  const road = roadAt(point);
+  // Where the new point goes, and the other ways when the road's driven twice.
+  const found = slotsHere(at, along), order = orderNow(), line = lineNow();
+  const { ways, on } = found.ways;
+  let slot = { ...(ways.length > 1 ? ways[on] : found.slot), order, line };
+  // Nothing about its place while the road is on its way, or far from it.
+  const said = !!plan.path && !slot.guess;
   // The marks the rows use: flags for the ends, the next letter or number.
   // Theirs is the one the new point will have: between 3 and 4 it's the new 4,
   // not one past the last (Chris, 12/23).
-  const slot = slotFor(menuAt);
   const markOf = (type) => markerLabels([...plan.waypoints.slice(0, slot.index), { type }])[slot.index];
   // Always in this order; the likeliest lit (the user, 2026-10-29).
+  const twice = said && ways.length > 1;
   const choices = [
     { key: "start", label: "Start here", icon: `<span class="badge start">${MARKS.start}</span>` },
     { key: "wp", label: "Add a waypoint", icon: `<span class="badge wp">${markOf("marker")}</span>` },
     { key: "stop", label: "Add a stop", icon: `<span class="badge stop">${markOf("stop")}</span>` },
-  ];
-  if (!loops()) choices.push({ key: "end", label: "End here", icon: `<span class="badge dest">${MARKS.dest}</span>` });
-  const likeliest = !plan.start ? "start" : !plan.end && !loops() ? "end" : "wp";
-  const menu = $("click-menu");
-  menu.innerHTML = "";
-  const item = (html, onPick, className = "") => {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.setAttribute("role", "menuitem");
-    if (className) button.className = className;
-    button.innerHTML = html;
-    button.addEventListener("click", () => {
-      closeClickMenu();
-      onPick();
-    });
-    menu.append(button);
-    return button;
-  };
+    { key: "end", label: "End here", icon: `<span class="badge dest">${MARKS.dest}</span>` },
+  ].filter(({ key }) => (key === "end" ? !loops() && !twice : key !== "start" || !twice));
+  const first = twice ? "wp" : !plan.start ? "start" : !plan.end && !loops() ? "end" : "wp";
+  const kept = !$("click-menu").hidden && $("click-menu").contains(document.activeElement) ? document.activeElement.dataset.add || "" : null, back = menuBack;
+  const menu = clearMenu("Add this spot");
+  if (kept !== null) menuBack = back;
   // On one of Carve's drives: the road first, then what to do here.
-  const point = event.point;
-  const road = roadAt(point);
   menu.classList.toggle("with-road", !!road);
   if (road) menu.append(roadHeader(road));
+  let items = menu;
+  if (twice) {
+    // The question and its switch aren't a menu's: its rows are one of their own.
+    menu.classList.add("twice");
+    menu.setAttribute("role", "group");
+    menu.removeAttribute("aria-label");
+    menu.setAttribute("aria-labelledby", "ways-ask");
+    items = el("div", "cm-items");
+    items.setAttribute("role", "menu");
+    items.setAttribute("aria-label", "Add this spot");
+    const words = waysWords({ route: routeNow(), ways, miles, marks: marksNow() });
+    const switch_ = wayChoice({ el, words, on, times: found.times, pick: (i) => {
+      slot = { ...ways[i], order, line };
+      for (const sub of items.querySelectorAll(".place")) sub.textContent = words[i].place;
+      for (const type of ["wp", "stop"]) {
+        const badge = items.querySelector(`.badge.${type}`);
+        if (badge) badge.textContent = markOf(type === "wp" ? "marker" : "stop");
+      }
+    } });
+    menu.append(switch_.node, items);
+    // Sideways on a row of the menu: the other way.
+    items.addEventListener("keydown", (event) => {
+      const by = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+      if (by) { event.preventDefault(); switch_.step(by); }
+    });
+  }
+  const item = (html, onPick, className) => menuItem(items, html, onPick, className);
+  const place = !said ? "" : twice ? waysWords({ route: routeNow(), ways, miles, marks: marksNow() })[on].place : placeWords({ route: routeNow(), index: slot.index, along: slot.listed, miles, marks: marksNow() });
   let lit = null;
   for (const choice of choices) {
-    const button = item(`${choice.icon}<span>${choice.label}</span>`, () => placeAt(choice.key, menuAt, slot));
-    if (choice.key === likeliest) (lit = button).classList.add("on");
+    const where = place && ["wp", "stop"].includes(choice.key) ? `<small class="place">${escapeHTML(place)}</small>` : "";
+    const button = item(`${choice.icon}<span class="two"><span>${choice.label}</span>${where}</span>`, () => placeAt(choice.key, along === null ? at : spotAt(slot.at), slot));
+    button.dataset.add = choice.key;
+    if (choice.key === first) (lit = button).classList.add("on");
   }
   for (const choice of group?.menuChoices() || []) {
-    const at = menuAt;
     item(`${choice.icon}<span>${choice.label}</span>`, () => group.pick(choice.key, at));
   }
   if (road) {
@@ -2252,22 +2702,166 @@ function onMapClick(event, { press = false } = {}) {
     row.disabled = !!joined.why;
   }
   item("Cancel", () => {}, "cancel");
-  const box = map.getContainer().getBoundingClientRect();
-  menu.hidden = false;
-  const width = menu.offsetWidth, height = menu.offsetHeight;
-  // Beside the spot, kept on the map.
-  menu.style.left = `${point.x + 18 + width <= box.width - 8 ? point.x + 18 : Math.max(8, point.x - 18 - width)}px`;
-  menu.style.top = `${Math.max(12, Math.min(point.y - (road ? 160 : 110), box.height - height - 12))}px`;
-  $("road-hover").hidden = true;
+  showMenu({ x: point.x, y: point.y, dx: twice ? 26 : 23, dy: road ? -160 : twice ? -152 : -116 });
   tempPin?.remove();
-  tempPin = new maplibregl.Marker({ element: pinElement("temp", "") }).setLngLat([lng, lat]).addTo(map);
-  (lit || menu.querySelector("button")).focus();
+  tempPin = new maplibregl.Marker({ element: pinElement(`temp for-${first}`, ""), offset: aside }).setLngLat([at.lon, at.lat]).addTo(map);
+  // Right-clicked again there: still not the browser's menu.
+  if (along !== null) tempPin.getElement().addEventListener("contextmenu", (event) => event.preventDefault());
+  // A phone's sheet dims the map: its pin again, over that.
+  if (onAPhone()) {
+    const box = map.getContainer().getBoundingClientRect(), pin = el("span", `spot for-${first}`);
+    pin.setAttribute("aria-hidden", "true");
+    pin.style.left = `${Math.round(box.left + point.x)}px`;
+    pin.style.top = `${Math.round(box.top + point.y)}px`;
+    menu.append(pin);
+  }
+  // A phone's sheet itself: a finger has no use for a ring on a row.
+  if (onAPhone()) menu.tabIndex = -1;
+  (onAPhone() ? menu : (kept && menu.querySelector(`[data-add="${kept}"]`)) || lit || menu.querySelector("button")).focus({ preventScroll: true });
 }
 
-function closeClickMenu() {
+/// The menu, empty, for something new. `label`: what it's for.
+let menuBack = null; // what had the keyboard before it opened
+function clearMenu(label) {
+  const menu = $("click-menu");
+  menu.replaceChildren();
+  menu.className = "click-menu";
+  menu.setAttribute("role", "menu");
+  menu.removeAttribute("aria-labelledby");
+  menu.setAttribute("aria-label", label);
+  menuBack = document.activeElement;
+  return menu;
+}
+function menuItem(menu, html, onPick, className = "") {
+  const button = el("button", className);
+  button.type = "button";
+  button.setAttribute("role", "menuitem");
+  button.innerHTML = html;
+  button.addEventListener("click", (event) => {
+    closeClickMenu({ focus: event.detail === 0 });
+    onPick(event);
+  });
+  menu.append(button);
+  return button;
+}
+/// Beside a spot on the map (`dx`, `dy` from it), kept on the map.
+function showMenu({ x, y, dx, dy }) {
+  const menu = $("click-menu"), box = map ? map.getContainer().getBoundingClientRect() : $("map").getBoundingClientRect();
+  menu.hidden = false;
+  $("road-hover").hidden = true;
+  hidePinTip();
+  gapPlus?.sync();
+  lineDot?.hide();
+  const width = menu.offsetWidth, height = menu.offsetHeight;
+  menu.style.left = `${x + dx + width <= box.width - 8 ? x + dx : Math.max(8, x - dx - width)}px`;
+  menu.style.top = `${Math.max(12, Math.min(y + dy, box.height - height - 12))}px`;
+}
+
+/// `focus`: closed from the keyboard, which goes back where it was.
+function closeClickMenu({ focus = false } = {}) {
+  if ($("click-menu").hidden) return;
   $("click-menu").hidden = true;
+  mapMenu = null;
   tempPin?.remove();
   tempPin = null;
+  if (pointed) {
+    pointed = null;
+    $("rows").querySelector(".row.pointed")?.classList.remove("pointed");
+    for (const marker of pins) marker.getElement().classList.remove("raised");
+  }
+  gapPlus?.sync();
+  if (!focus || !menuBack || menuBack === document.body) return;
+  // Its row may have been drawn again since.
+  const again = menuBack.isConnected ? menuBack : menuBack.dataset?.focus && $("rows").querySelector(`[data-focus="${menuBack.dataset.focus}"]`);
+  again?.focus?.({ preventScroll: true });
+}
+
+// ── a point's own menu: right-click its pin or its row (Chris, 12/23) ──
+
+/// The point whose menu is open: its row is tinted and its pin raised.
+let pointed = null;
+const pointKey = (role, point) => (role === "waypoint" ? point?.id : role);
+const isPointed = (role, point) => !!pointed && pointed === pointKey(role, point);
+const onAPhone = () => document.documentElement.classList.contains("phone");
+/// Not on a phone (the row's ⋯ there), nor in the old group flow.
+const canPointMenu = () => !GROUP && !onAPhone() && !saved && !turns?.open;
+
+/// `at`: showMenu's. `keys`: from the keyboard.
+function openPointMenu(role, point, at, { keys = false } = {}) {
+  closeClickMenu();
+  hidePinTip();
+  const name = shortName(rowName(point, role)), menu = clearMenu(name);
+  menu.classList.add("of-point");
+  const title = el("p", "cm-title", name);
+  title.setAttribute("aria-hidden", "true");
+  menu.append(title);
+  const id = point.id;
+  const indexNow = () => (role === "start" ? -1 : role === "end" ? plan.waypoints.length : plan.waypoints.findIndex((w) => w.id === id));
+  const item = (glyph, label, run, className) => menuItem(menu, `<span class="cm-ic">${icon(glyph, 18)}</span><span>${label}</span>`, run, className);
+  if (role !== "start") item("before", "Add before", (event) => openGap(indexNow(), { keys: event.detail === 0 }));
+  if (role !== "end") item("after", "Add after", (event) => openGap(indexNow() + 1, { keys: event.detail === 0 }));
+  item("note", plan.markerNotes?.[markerKey(role, point)] ? "Edit note" : NOTE_WORDS.add, () => openMarkerNote(role, point));
+  item("remove", "Remove", (event) => {
+    // From the keyboard: on to the row that's there now.
+    const index = Math.min(indexNow(), plan.waypoints.length - 2);
+    if (event.detail === 0) focusAfterRender = `[data-focus="${role !== "waypoint" ? role : index < 0 ? "start" : `w${index}`}"]`;
+    removePoint(role, indexNow());
+  }, "danger");
+  pointed = pointKey(role, point);
+  const row = $("rows").querySelector(role === "waypoint" ? `li[data-role="waypoint"][data-index="${indexNow()}"]` : `li[data-role="${role}"]`);
+  row?.classList.add("pointed");
+  for (const marker of pins) marker.getElement().classList.toggle("raised", marker.key === pointed);
+  showMenu(at);
+  if (keys) menu.querySelector("button").focus();
+  else {
+    // The arrows go on from here; none is lit till then.
+    menu.tabIndex = -1;
+    menu.focus({ preventScroll: true });
+  }
+}
+
+/// A row's own: right-clicked, or the menu key or Shift+F10 on it.
+function rowMenu(li, at, keys) {
+  const role = li?.dataset.role, point = role === "start" ? plan.start : role === "end" ? plan.end : role === "waypoint" ? plan.waypoints[Number(li.dataset.index)] : null;
+  if (!point || !canPointMenu()) return false;
+  const box = $("map").getBoundingClientRect(), r = li.getBoundingClientRect();
+  openPointMenu(role, point, at ? { x: at.x - box.left, y: at.y - box.top, dx: 2, dy: 2 } : { x: r.left - box.left + 38, y: r.bottom - box.top, dx: 0, dy: -8 }, { keys });
+  return true;
+}
+function wireRowMenus() {
+  const list = $("rows");
+  // In a field that's being typed in, a right-click is the browser's (Paste).
+  let typing = null;
+  list.addEventListener("pointerdown", () => { typing = document.activeElement; }, true);
+  list.addEventListener("contextmenu", (event) => {
+    const field = event.target.closest("input");
+    if ((field && field === typing) || event.target.closest(".suggest")) return;
+    if (!rowMenu(event.target.closest("li"), { x: event.clientX, y: event.clientY })) return;
+    event.preventDefault();
+    if (field) menuBack = null; // the press only passed through it
+  });
+  list.addEventListener("keydown", (event) => {
+    if (event.key !== "ContextMenu" && !(event.key === "F10" && event.shiftKey)) return;
+    const input = event.target;
+    if (input.dataset.committed !== undefined && input.value !== input.dataset.committed) return;
+    if (rowMenu(input.closest("li"), null, true)) event.preventDefault();
+  });
+  // Some send the menu's own event after the key: not the browser's menu over ours.
+  $("click-menu").addEventListener("contextmenu", (event) => event.preventDefault());
+  // Tabbed out of, it closes, and its row has the keyboard. From its first or last item that's done here:
+  // left to the browser, the keyboard could go round to the top of the page after it closed.
+  $("click-menu").addEventListener("keydown", (event) => {
+    if (event.key !== "Tab") return;
+    const items = [...$("click-menu").querySelectorAll("button, a[href], input")].filter((n) => !n.disabled && n.tabIndex >= 0 && n.getClientRects().length);
+    if (document.activeElement !== (event.shiftKey ? items[0] : items.at(-1))) return;
+    event.preventDefault();
+    closeClickMenu({ focus: true });
+  });
+  $("click-menu").addEventListener("focusout", (event) => { if (tabbed && !$("click-menu").contains(event.relatedTarget)) setTimeout(() => closeClickMenu({ focus: true })); });
+  let tabbed = false;
+  $("click-menu").addEventListener("keydown", (event) => { tabbed = event.key === "Tab"; setTimeout(() => (tabbed = false)); });
+  // Another field in use: the gap's is done with.
+  list.addEventListener("focusin", (event) => { if (gap?.row && event.target.matches("input") && !gap.row.contains(event.target)) closeGap(); });
 }
 
 function placeAt(kind, at, slot = null) {
@@ -2277,71 +2871,284 @@ function placeAt(kind, at, slot = null) {
   else {
     if (plan.waypoints.length >= MAX_WAYPOINTS) return toast(`A route holds up to ${MAX_WAYPOINTS} stops and waypoints.`, true);
     let type = kind === "stop" ? "stop" : "marker";
-    if (type === "stop" && stopCount() >= MAX_STOPS) {
+    const road = !!lineNow(), full = type === "stop" && stopCount() >= MAX_STOPS;
+    if (full) {
       type = "marker";
       toast(`A route has up to ${MAX_STOPS} stops, so this is a waypoint.`);
     }
     edit(() => plan.waypoints.splice(bestSlot(spot, slot), 0, { ...spot, type }));
+    if (!full) sayAdded(spot.id, road);
   }
   if (kind !== "wp") nameSpot(spot);
+  return spot.id;
+}
+
+/// "Added after Waterman Gap", and a waypoint's town for the line under it.
+/// Not when it only went on the end of the list, with no road yet.
+let saidWords = ""; // gone with the point, undone
+function sayAdded(id, road) {
+  const index = plan.waypoints.findIndex((w) => w.id === id), waypoints = plan.waypoints.filter((w) => w.id !== id);
+  if (index < 0 || (!road && index === waypoints.length)) return;
+  saidWords = addedWords({ route: { ...routeNow(), waypoints }, index, marks: OWN ? null : markerLabels(waypoints) });
+  toast(saidWords);
+  if (OWN) askTown(plan.waypoints[index]);
+}
+
+// ── between two rows: a field in the gap (Chris, 12/23) ───────────────
+
+/// The gap waiting for its place: { prev, next, the points either side (gapNow);
+/// low, under the add row; keys, opened from the keyboard; row, input, close }.
+/// On a phone, Add a stop is its field.
+let gap = null;
+let gapPlus = null;
+let lineDot = null;
+const gapKeys = () => ["start", ...plan.waypoints.map((w) => w.id), "end"];
+const holdGap = (index) => { const keys = gapKeys(); return { prev: keys[index], next: keys[index + 1] }; };
+
+/// → whether it opened (a full route's says so).
+function openGap(index, { low = false, keys = false } = {}) {
+  closeGap();
+  if (index < 0) return;
+  if (plan.waypoints.length >= MAX_WAYPOINTS) return toast(`A route holds up to ${MAX_WAYPOINTS} stops and waypoints.`, true);
+  gap = { ...holdGap(index), low, keys };
+  if (onAPhone()) {
+    phoneAddStop(true);
+    gap.input = addSheet.querySelector('li[data-role="add"] input');
+    gap.input.setAttribute("aria-label", gapWords({ route: routeNow(), index, marks: marksNow() }));
+    return;
+  }
+  $("rows").querySelector("li.leg-add")?.remove();
+  Object.assign(gap, gapRow());
+  putGap();
+  gap.input.focus({ preventScroll: true });
+  gap.row.scrollIntoView({ block: "nearest" });
+  gapPlus?.sync();
+}
+
+/// Its row: a waypoint's mark, the search, and × (no words: the field's name
+/// says which gap it is).
+function gapRow() {
+  const row = el("li", "row between"), cell = el("div", "cell"), wrap = el("span", "input-wrap"), input = el("input", "gap-input"), x = el("button", "gap-x");
+  row.dataset.role = "between";
+  input.type = "text";
+  input.autocomplete = "off";
+  input.setAttribute("autocorrect", "off");
+  input.spellcheck = false;
+  input.placeholder = "Search, or click the map";
+  x.type = "button";
+  x.setAttribute("aria-label", "Cancel");
+  x.innerHTML = icon("close", 16);
+  x.addEventListener("click", (event) => closeGap({ focus: event.detail === 0 }));
+  wrap.append(input);
+  cell.append(wrap);
+  row.append(el("span", "badge wp"), cell, x);
+  input.addEventListener("keydown", (event) => { if (gap?.row === row) gap.picked = event.key === "Enter"; });
+  acceptDrops(row, () => (gap ? gapNow(gapKeys(), gap) : -1));
+  const close = attachSearch(row, input, (place) => {
+    // Closed while the place was looked up.
+    if (gap?.row === row) choosePlace("add", undefined, place);
+  }, null, { stay: true });
+  return { row, input, close };
+}
+
+/// Its row in the list, where the gap is now; gone when there's no such gap.
+function putGap() {
+  if (!gap?.row) return;
+  const index = gapNow(gapKeys(), gap), list = $("rows");
+  if (index < 0 || plan.waypoints.length >= MAX_WAYPOINTS) return closeGap();
+  const under = index < plan.waypoints.length ? list.querySelector(`li[data-role="waypoint"][data-index="${index}"]`)
+    : gap.low ? list.querySelector("li.dest") : list.querySelector('li[data-role="add"]');
+  list.insertBefore(gap.row, under);
+  gap.row.querySelector(".badge").textContent = markerLabels([...plan.waypoints.slice(0, index), { type: "marker" }])[index];
+  gap.input.setAttribute("aria-label", gapWords({ route: routeNow(), index, marks: marksNow() }));
+}
+
+/// `focus`: closed from the keyboard, which goes back to the + it came from
+/// (a tablet's keyboard has none: to the row over it).
+function closeGap({ focus = false } = {}) {
+  if (!gap) return;
+  const was = gap, index = gapNow(gapKeys(), was);
+  gap = null;
+  if (!was.row) return was.input?.setAttribute("aria-label", "Add a stop or waypoint");
+  // A search still out finds nothing to show.
+  was.input.value = "";
+  was.close();
+  was.row.remove();
+  gapPlus?.sync();
+  if (!focus || !was.keys || index < 0) return;
+  if (gapPlus?.focus(index)) return;
+  $("rows").querySelector(`[data-focus="${index ? `w${index - 1}` : "start"}"]`)?.focus({ preventScroll: true });
+}
+
+/// The + and the dot are a computer's: a pointer that hovers.
+const HOVERS = window.matchMedia("(hover: hover) and (pointer: fine)");
+const canPoint = () => !GROUP && HOVERS.matches && !onAPhone() && !saved && !turns?.open;
+const canAddHere = () => canPoint() && dragFrom === null && $("click-menu").hidden && plan.waypoints.length < MAX_WAYPOINTS;
+function startGapPlus() {
+  gapPlus = initGapPlus({
+    el,
+    list: $("rows"),
+    scroll: $("rows").closest(".scroll"),
+    // Two places to go between, and no list of results in the way.
+    allowed: () => canAddHere() && startMode !== "import" && [plan.start, loops() ? plan.start : plan.end, ...plan.waypoints].filter(Boolean).length > 1 && !$("rows").querySelector(".searching"),
+    count: () => plan.waypoints.length,
+    words: (index) => gapWords({ route: routeNow(), index, marks: marksNow() }),
+    open: (index, low, keys) => openGap(index, { low, keys }),
+  });
+  HOVERS.addEventListener("change", () => gapPlus.sync());
+}
+function startLineDot() {
+  if (GROUP) return; // its menu has choices of its own on the line
+  lineDot = initLineDot({
+    el, map,
+    holder: $("pin-tip").parentNode,
+    factor: (OWN ? OWN_DIRECTION : DAY_DIRECTION).factor,
+    route: routeNow,
+    allowed: () => canAddHere() && !gap && !!plan.path,
+    // Right-clicked, even from an open menu: the menu there (Chris, 12/23).
+    asks: () => canPoint() && !gap && !!plan.path,
+    menu: ({ slot, aside, x, y }) => openMapMenu({ at: spotAt(slot.at), point: { x, y }, along: slot.along, aside }),
+    words: (slot) => placeWords({ route: routeNow(), index: slot.index, along: slot.listed, miles, marks: marksNow() }),
+    hold: holdGap,
+    // Let go: in the gap it was taken from, wherever that is by then.
+    drop: (held, at) => {
+      const index = gapNow(gapKeys(), held);
+      if (index >= 0 && !saved && !turns?.open) placeAt("wp", { lat: round(at.lat), lon: round(at.lon) }, { index, guess: false, order: orderNow(), line: lineNow() });
+    },
+  });
 }
 
 /// Where a new point goes (Product's E3-6, Chris's E2E 11/30): by its place
 /// along the drawn route within 500 m of it, else where it adds the least
 /// distance (then its order is a guess: the order tip's cue). Its row lights
-/// up once drawn.
+/// up once drawn, for a while.
 let slotGuess = null;
-let flashId = null;
+let lit = null; // { id, left: they've scrolled the list since; timer }
+const LIT_MS = 6000;
+function light(id) {
+  clearTimeout(lit?.timer);
+  lit = { id, left: false, timer: setTimeout(() => {
+    lit = null;
+    $("rows").querySelector(".just-added")?.classList.remove("just-added");
+    for (const marker of pins) marker.getElement().classList.remove("just-put");
+  }, LIT_MS) };
+}
+/// The lit row kept in sight, by scrolling the rows alone: the list gets shorter
+/// when the road comes (Preview Turns' row is back). Not once they've scrolled it.
+function showLit() {
+  const row = lit && !lit.left && $("rows").querySelector(".just-added"), box = $("rows").closest(".scroll");
+  if (!row || !box.clientHeight) return;
+  const r = row.getBoundingClientRect(), view = box.getBoundingClientRect();
+  if (r.top < view.top) box.scrollTop -= Math.ceil(view.top - r.top);
+  else if (r.bottom > view.bottom) box.scrollTop += Math.ceil(Math.min(r.bottom - view.bottom, r.top - view.top));
+}
+function wireLit() {
+  const box = $("rows").closest(".scroll"), left = () => { if (lit) lit.left = true; };
+  for (const type of ["wheel", "touchmove"]) box.addEventListener(type, left, { passive: true });
+  box.addEventListener("pointerdown", (event) => { if (event.target === box) left(); }); // its scroll bar
+  new ResizeObserver(showLit).observe(box);
+}
 /// A leg's Add a stop (E3-7): its place goes in that leg, between its two points.
 let legSlot = null;
-function slotFor(p) {
-  const at = insertionIndex({ start: plan.start, waypoints: plan.waypoints, end: loops() ? plan.start : plan.end, line: plan.path?.geometry }, p);
-  return { ...at, order: orderNow() };
+
+/// The points as the last road drawn was for. While a new one's on its way for
+/// the same points (other roads, an avoid), places go by that line.
+let lastPath = null; // { path, key }
+const placesKey = () => JSON.stringify([plan.trip, ...[plan.start, ...plan.waypoints, plan.end].map((p) => p && [p.lat, p.lon])]);
+function keepLine() {
+  if (plan.path?.geometry?.length && lastPath?.path !== plan.path) lastPath = { path: plan.path, key: placesKey() };
+}
+const lineNow = () => (plan.path?.geometry?.length ? plan.path : lastPath?.key === placesKey() ? lastPath.path : null)?.geometry;
+/// The route as slots.js has it.
+const routeNow = () => ({ start: plan.start, waypoints: plan.waypoints, end: loops() ? plan.start : plan.end, line: lineNow(), trip: plan.trip });
+/// The numbers and letters where they show (your own route has dots).
+const marksNow = () => (OWN ? null : markerLabels(plan.waypoints));
+
+/// Every pass at `p`: { slot, the likeliest as drawn; ways, slots.js waysToAdd; times }.
+/// `along`: metres along the one that's pointed at, on the line: it's the likeliest.
+function slotsHere(p, along = null) {
+  const slots = slotsFor(routeNow(), p, along), zoom = mapReady ? map.getZoom() : 0;
+  const aside = asideAt(zoom, (OWN ? OWN_DIRECTION : DAY_DIRECTION).factor) * metresPerPixel(zoom, p.lat);
+  const ways = waysToAdd(slots, aside);
+  if (along === null) return { slot: slots[likeliest(slots, aside)], ways, times: slots.length };
+  const slot = slots.reduce((a, b) => (Math.abs(b.along - along) < Math.abs(a.along - along) ? b : a));
+  return { slot, ways: { ways: ways.ways, on: ways.ways.findIndex((w) => w.index === slot.index) }, times: slots.length };
 }
 const orderNow = () => [plan.start, ...plan.waypoints, plan.end].map((w) => (w ? `${w.id}@${w.lat},${w.lon}` : "")).join("|");
-/// `said`: the place the map's menu showed; kept unless the order changed since.
+/// `said`: the place the map's menu showed; kept unless the order or the road changed since.
+/// A gap open for it is where it goes, whatever else.
 function bestSlot(p, said = null) {
-  let { index, guess } = said?.order === orderNow() ? said : slotFor(p);
-  if (legSlot) {
+  let { index, guess } = said?.order === orderNow() && said.line === lineNow() ? said : slotsHere(p).slot;
+  const held = gap ? gapNow(gapKeys(), gap) : -1;
+  if (held >= 0) {
+    index = held;
+    guess = false;
+  } else if (legSlot) {
     index = Math.min(legSlot.hi, Math.max(legSlot.lo, index));
     guess = false;
-    legSlot = null;
   }
+  legSlot = null;
+  closeGap();
   slotGuess = guess;
-  flashId = p.id;
+  light(p.id);
   return index;
 }
 
-/// A place clicked on the map gets a name to show in the list.
-async function nameSpot(spot) {
-  try {
-    const { name, town } = await planner("reverse", { at: { lat: spot.lat, lon: spot.lon } });
-    const target = [plan.start, plan.end, ...plan.waypoints].find((p) => p && p.id === spot.id);
-    if (target && name) {
-      target.label = clip(name, MOST_LABEL_CHARACTERS);
-      if (town) target.town = town;
-      else delete target.town;
-      changed({ keepTyping: true });
-    }
-  } catch {
-    // Unnamed is fine: the row says what it is.
+/// Where a point is, asked once per spot (the server's own key: 4 decimals,
+/// about 11 m) on this page; one that failed can be asked again a minute later.
+const asked = new Map();
+function whereIs(at) {
+  const key = `${at.lat.toFixed(4)},${at.lon.toFixed(4)}`;
+  if (!asked.has(key)) {
+    asked.set(key, planner("reverse", { at: { lat: at.lat, lon: at.lon } }).catch(() => {
+      setTimeout(() => asked.delete(key), 60_000);
+      return null;
+    }));
   }
+  return asked.get(key);
 }
 
-/// The start's and destination's towns, for the drive's name: looked up
-/// once for an end that came without one (a Google link's, an import's).
-function findTowns() {
-  for (const end of [plan.start, plan.end]) {
-    if (!end || end.town || end.townAsked) continue;
-    end.townAsked = true;
-    planner("reverse", { at: { lat: end.lat, lon: end.lon } })
-      .then(({ town }) => {
-        if (!town) return;
-        end.town = town;
-        changed({ keepTyping: true });
-      })
-      .catch(() => {});
-  }
+/// Every point a lookup may still be for (an undo puts copies back).
+const pointOf = (id) => [plan.start, plan.end, ...plan.waypoints].find((p) => p && p.id === id);
+
+/// A lookup's answer onto its place (exact-places.js). A club day opened and
+/// not changed stays unchanged: the better name goes with the next real save.
+async function lookUp(point) {
+  const { id, lat, lon } = point;
+  const answer = await whereIs(point);
+  const target = pointOf(id);
+  // Moved again, or answered already.
+  if (!answer || !target || target.lat !== lat || target.lon !== lon || (target.exact && !target.moved)) return;
+  const next = placed(target, answer);
+  if (!next) return;
+  const untouched = driveBaseline !== null && driveKey() === driveBaseline;
+  Object.assign(target, next, { label: clip(next.label ?? target.label, MOST_LABEL_CHARACTERS) });
+  nameTownsByRoad();
+  if (untouched) driveBaseline = driveKey();
+  changed({ keepTyping: true });
+}
+
+/// A place clicked or dropped on the map: its street address, else its road
+/// and town (Chris, 12/21), whatever it was called before.
+function nameSpot(spot) {
+  Object.assign(spot, { exact: false, moved: true });
+  delete spot.address;
+  return lookUp(spot);
+}
+
+/// The start, finish and stops that still need it (exact-places.js
+/// wantsLookup): the towns the drive's name goes by, and an exact place for a
+/// route that came with only a town (an older one, an import, the app's), kept
+/// at its next save. A group drive's old flow looks up its ends only.
+function findPlaces() {
+  for (const p of [plan.start, plan.end, ...(GROUP ? [] : plan.waypoints.filter((w) => w.type === "stop"))]) if (wantsLookup(p)) lookUp(p);
+}
+
+/// A place picked from a list: its address for the line under its name.
+function lineOfPlace(place) {
+  const address = shortAddress(place.address, place.name);
+  const town = place.town || "";
+  return { ...(town ? { town } : {}), ...(address && address.toLowerCase() !== town.toLowerCase() ? { address } : {}) };
 }
 
 // ── routing ──────────────────────────────────────────────────────────
@@ -2353,6 +3160,7 @@ let routing = null;
 const askRoute = () => (routing = route());
 function scheduleRoute() {
   clearTimeout(routeTimer);
+  doneFixing();
   // An ask still out is for the places as they were: its line isn't this plan's.
   routeAsk++;
   routing = null;
@@ -2360,31 +3168,50 @@ function scheduleRoute() {
   plan.roads = [];
   drawRoute();
   renderFigures();
+  renderTurnsRow();
   if (!routable()) return;
   routeTimer = setTimeout(askRoute, ROUTE_DELAY_MS);
+}
+
+/// The club day's leave as the planner times a route by (v49): its local date and leave time and the drive's zone;
+/// null outside a club day, or a day with no date or leave time yet. New Drive's day: as its draft has it.
+function dayLeave() {
+  const d = NEWDRIVE ? newDriveDay : driveDay?.day?.();
+  const m = /^(\d{1,2}):(\d{2})/.exec(d?.leave || "");
+  if (!d || !/^\d{4}-\d{2}-\d{2}$/.test(d.date || "") || !m) return null;
+  return { date: d.date, time: `${m[1].padStart(2, "0")}:${m[2]}`, zone: NEWDRIVE ? Intl.DateTimeFormat().resolvedOptions().timeZone : driveDay.drive?.()?.time_zone || null };
+}
+
+/// What the planner is asked for the route through `waypoints`.
+function routeBody(waypoints = plan.waypoints) {
+  const open = openEnded();
+  const end = loops() ? plan.start : open ? waypoints[waypoints.length - 1] : plan.end;
+  const via = open ? waypoints.slice(0, -1) : waypoints;
+  return {
+    start: { lat: plan.start.lat, lon: plan.start.lon },
+    end: { lat: end.lat, lon: end.lon },
+    waypoints: via.map((w) => ({ lat: w.lat, lon: w.lon })),
+    // planner v6 (1.8): markers go to the router as via points, stops as stops
+    waypointTypes: via.map((w) => (w.type === "stop" ? "stop" : "marker")),
+    style: plan.style || "balanced",
+    trip: plan.trip,
+    avoids: plan.avoids || [],
+    // planner v49 (Chris 12/11): a club day's route is timed at its leave; without one, the server's
+    // next Saturday 09:00. Either way the time doesn't depend on when it's planned.
+    ...(dayLeave() ? { leave: dayLeave() } : {}),
+  };
 }
 
 async function route() {
   clearTimeout(routeTimer);
   const ask = ++routeAsk;
-  const open = openEnded();
-  const end = loops() ? plan.start : open ? plan.waypoints[plan.waypoints.length - 1] : plan.end;
-  const via = open ? plan.waypoints.slice(0, -1) : plan.waypoints;
   try {
-    const result = await planner("route", {
-      start: { lat: plan.start.lat, lon: plan.start.lon },
-      end: { lat: end.lat, lon: end.lon },
-      waypoints: via.map((w) => ({ lat: w.lat, lon: w.lon })),
-      // planner v6 (1.8): markers go to the router as via points, stops as stops
-      waypointTypes: via.map((w) => (w.type === "stop" ? "stop" : "marker")),
-      style: plan.style || "balanced",
-      trip: plan.trip,
-      avoids: plan.avoids || [],
-    });
+    const result = await planner("route", routeBody());
     if (ask !== routeAsk) return;
     plan.path = result.path;
     plan.roads = result.roads || [];
     nameWaypointsByRoad();
+    nameTownsByRoad();
     townsForRepeats();
     saveDraft();
     render({ keepTyping: true });
@@ -2437,16 +3264,19 @@ let townAsks = 0;
 function townsForRepeats() {
   const names = plan.waypoints.map((w) => rowName(w, "waypoint").trim().toLowerCase());
   const repeated = plan.waypoints.filter((w, i) => !w.town && !w.townAsked && names.filter((n) => n === names[i]).length > 1);
-  for (const w of repeated) {
-    if (townAsks >= 8) return;
-    townAsks += 1;
-    w.townAsked = true;
-    planner("reverse", { at: { lat: w.lat, lon: w.lon } }).then(({ town } = {}) => {
-      if (!town || !plan.waypoints.includes(w)) return;
-      w.town = town;
-      changed({ keepTyping: true });
-    }).catch(() => {});
-  }
+  repeated.forEach(askTown);
+}
+/// A waypoint's town, looked up; not one that has it.
+function askTown(w) {
+  if (w.type === "stop" || w.town || w.townAsked || townAsks >= 8) return;
+  townAsks += 1;
+  w.townAsked = true;
+  whereIs(w).then((answer) => {
+    const town = answer?.town;
+    if (!town || !plan.waypoints.includes(w)) return;
+    w.town = town;
+    changed({ keepTyping: true });
+  });
 }
 
 /// A waypoint with no name of its own is called by the road it sits on.
@@ -2455,17 +3285,35 @@ function nameWaypointsByRoad() {
   if (!line?.length || !plan.roads?.length) return;
   for (const w of plan.waypoints) {
     if (w.label || w.type === "stop") continue;
-    let nearest = 0;
-    let best = Infinity;
-    for (let i = 0; i < line.length; i += 1) {
-      const d = (line[i][0] - w.lon) ** 2 + (line[i][1] - w.lat) ** 2;
-      if (d < best) {
-        best = d;
-        nearest = i;
-      }
-    }
+    const nearest = nearestOn(line, w);
     const road = plan.roads.find((r) => r.from <= nearest && nearest <= r.to);
     w.road = road?.name || null;
+  }
+}
+function nearestOn(line, w) {
+  let nearest = 0;
+  let best = Infinity;
+  for (let i = 0; i < line.length; i += 1) {
+    const d = (line[i][0] - w.lon) ** 2 + (line[i][1] - w.lat) ** 2;
+    if (d < best) {
+      best = d;
+      nearest = i;
+    }
+  }
+  return nearest;
+}
+
+/// A place away from any road, where the lookup knows only the town: the road
+/// the route has there, and the town (never only a town; Chris, 12/21).
+function nameTownsByRoad() {
+  const line = plan.path?.geometry;
+  if (!line?.length || !plan.roads?.length) return;
+  for (const p of [plan.start, plan.end, ...plan.waypoints]) {
+    if (!p?.exact || !isOnlyTown(p.label, p)) continue;
+    const at = nearestOn(line, p);
+    const off = (r) => Math.max(r.from - at, at - r.to, 0);
+    const road = plan.roads.filter((r) => r.name).sort((a, b) => off(a) - off(b))[0];
+    if (road) p.label = clip(`${road.name}, ${p.town}`, MOST_LABEL_CHARACTERS);
   }
 }
 
@@ -2506,7 +3354,13 @@ function render({ keepTyping = false } = {}) {
     $("tab-import").setAttribute("aria-selected", "false");
   }
   const importing = startMode === "import";
+  // Your routes, on a club day with nothing planned yet (not on Import, not once a pick is on the map).
+  const picking = !!dayPick && !!DRIVE && dayNoRoute && !begun && !importing && dayPicked === null;
+  dayPick?.show(picking);
+  // Its line says how to start ("Plan it on the map, or start from one of your routes."): the mode's line steps aside.
+  $("mode-note").hidden = picking;
   $("intro").hidden = begun;
+  if (OWN) $("panel").classList.toggle("begun", begun);
   $("bring").hidden = !importing;
   $("rows").hidden = importing;
   syncRoadsKey();
@@ -2518,7 +3372,13 @@ function render({ keepTyping = false } = {}) {
   // The trip and the options only mean something once there's a start.
   $("head-left").hidden = !plan.start;
   $("list-head").hidden = importing || ($("head-left").hidden && $("history-buttons").hidden);
-  $("ctls").hidden = importing || !plan.start;
+  // On your own route's row of controls, Undo and Redo once there's something
+  // to undo or put back, and Options (Start over's in it) from the first place.
+  const undoable = !!(history.back.length || history.forward.length);
+  $("ctls").hidden = importing || (OWN ? !hasAny && !undoable : !plan.start);
+  $("ctls").classList.toggle("undoable", undoable);
+  $("ctls").classList.toggle("no-start", !plan.start);
+  $("ctls").classList.toggle("no-place", !hasAny);
   if ($("ctls").hidden) { closeOptions(); closeLeave(); }
   syncOptions();
   syncLeave();
@@ -2528,6 +3388,7 @@ function render({ keepTyping = false } = {}) {
   $("foot").hidden = importing;
   $("join").hidden = !!session;
   $("trip").value = plan.trip;
+  syncTrip();
   if (document.activeElement !== $("route-name")) $("route-name").value = plan.name || "";
   renderNotice();
   if (keepTyping && typingInRows()) rowsWaiting = true;
@@ -2537,17 +3398,278 @@ function render({ keepTyping = false } = {}) {
   }
   renderFigures();
   renderClosures();
+  keepLine();
+  lineDot?.hide();
   drawRoute();
   drawPins();
-  findTowns();
-  // A drive's day: Done, back to the drive page, with or without a route.
-  $("save").disabled = lineWaiting || (DRIVE ? !driveDay : !plan.path || libraryRefused);
+  if (mapMenu && mapMenu.path !== plan.path) fillMapMenu();
+  findPlaces();
+  // A drive's day: Done, back to the drive page, with or without a route. A
+  // saved route's stays on without its line: Save asks for it (lineReady).
+  $("save").disabled = lineWaiting || (DRIVE ? !driveDay || (DRIVE.fresh && !plan.path) : (!plan.path && !plan.id) || libraryRefused || newDriveSaving);
   if (DRIVE) $("db-done").disabled = $("save").disabled;
   // One label for a club day and your own route (Chris, 11/15: was Done on a day).
   // A club drive's day: Save route, one click back to the drive page at
   // its day (Chris, 11/30; no Save window any more).
-  $("save").textContent = DRIVE ? "Save route" : !plan.id ? "Save Route" : "Save changes";
+  renderTurnsRow();
+  $("save").textContent = NEWDRIVE ? "Continue" : DRIVE ? "Save route" : !plan.id ? "Save Route" : "Save changes";
+  turns?.changed();
   for (const hook of planHooks) hook();
+}
+
+// ── Preview Turns (Chris 12/23; preview-turns.js): every turn as drivers
+// will hear it. The row over Save Route opens it. ──
+
+/// The preview, from the first time it's opened.
+let turns = null;
+let turnsHeard = null; // what's said on the route, until its road, places or notes change
+/// The stops and waypoints on the way, and the finish. No finish yet: the last
+/// place is, as saving makes it.
+function pointsHeard() {
+  const open = openEnded();
+  return { points: open ? plan.waypoints.slice(0, -1) : plan.waypoints, end: open ? plan.waypoints.at(-1) : loops() ? plan.start : plan.end };
+}
+/// What's said on `path`, through `points` to `end`.
+function heardOn(path, { points, end }) {
+  // Out and back turns round at its last place on purpose: no issue there.
+  const turnaround = plan.trip === "outAndBack" ? points.at(-1)?.id : null;
+  return spokenTurns({ line: path.geometry, instructions: path.instructions, points, notes: plan.markerNotes || {}, units: miles ? "imperial" : "metric", end, turnaround });
+}
+function heardNow() {
+  const none = { cards: [], rows: [], issues: [] };
+  if (GROUP || !plan.path?.geometry?.length || !plan.path.instructions?.length) return none;
+  const { points, end } = pointsHeard();
+  const key = JSON.stringify([points.map((p) => [p.id, p.lat, p.lon, p.type, p.label]), end && [end.lat, end.lon], plan.markerNotes, plan.trip]);
+  if (turnsHeard?.path !== plan.path || turnsHeard.key !== key) {
+    let all = none;
+    try {
+      all = heardOn(plan.path, { points, end });
+    } catch (failure) {
+      // The route plans and saves without it.
+      console.warn("Preview Turns", failure);
+    }
+    turnsHeard = { path: plan.path, key, all };
+  }
+  return lookedAt(turnsHeard.all, plan.turnsOk);
+}
+
+/// "Preview Turns · 6 turns · 1 possible issue".
+function renderTurnsRow() {
+  const { cards, issues } = heardNow();
+  const was = $("turns-go").hidden;
+  $("turns-go").hidden = !cards.length;
+  $("turns-said").replaceChildren(`${cards.length} turn${cards.length === 1 ? "" : "s"}`, ...(issues.length ? [el("em", "", ` · ${issues.length} possible issue${issues.length === 1 ? "" : "s"}`)] : []));
+  // A phone's low sheet is as tall as what's at its foot.
+  if (was === cards.length > 0 && document.documentElement.classList.contains("phone")) sheet?.set(sheet.height(), { animate: false });
+}
+
+async function openTurns() {
+  if (turns?.open || saved || !heardNow().cards.length) return;
+  if (!turns) {
+    let made;
+    try {
+      made = await import("./preview-turns.js?v=4");
+    } catch {
+      return toast("Preview Turns didn't load. Try again.", true);
+    }
+    turns ||= made.initPreview({
+      el, miles,
+      factor: (OWN ? OWN_DIRECTION : DAY_DIRECTION).factor,
+      map: () => (mapReady ? map : null),
+      line: () => plan.path?.geometry,
+      steps: () => plan.path?.instructions,
+      turns: heardNow,
+      still: () => !!STILL?.matches,
+      looksGood: (key) => {
+        plan.turnsOk = [...(plan.turnsOk || []), key].slice(-200);
+        saveDraft();
+        renderTurnsRow();
+      },
+      edit: fixTurn,
+      opened: () => {
+        pills?.shown(false);
+        suggest?.close();
+        hidePinTip();
+        lineDot?.hide();
+        gapPlus?.sync();
+        drawPins();
+        showGreatRoads(false);
+      },
+      closed: (focus) => {
+        pills?.shown(mapReady && !saved);
+        drawPins();
+        gapPlus?.sync();
+        showGreatRoads(true);
+        if (focus) $("turns-open").focus({ preventScroll: true });
+      },
+    });
+  }
+  // The road could have gone, or the route been saved, while it loaded.
+  if (saved) return;
+  doneFixing();
+  closeOptions();
+  closeLeave();
+  closeClickMenu();
+  closeGap();
+  turns.show();
+}
+
+/// The great roads are drawn roughly: close in on a turn they'd cross the real ones.
+function showGreatRoads(on) {
+  for (const id of ["glow", "casing", "line", "hit"]) if (mapReady) map.setLayoutProperty(`good-roads-${id}`, "visibility", on ? "visible" : "none");
+}
+
+/// Edit Here: the planner again, at the spot. The stop or waypoint behind the
+/// issue is ringed, its row says what to do; with none near, the spot alone.
+let turnFix = null; // { path, id, words, and once there's a spot to move it to: spot, clear() }
+function fixTurn(card) {
+  const { pointId, why, do: words } = card.issue;
+  const point = plan.waypoints.find((w) => w.id === pointId);
+  turnFix = { path: plan.path, id: point ? pointId : null, words: words || why };
+  const phone = document.documentElement.classList.contains("phone");
+  const row = markTurnFix();
+  if (phone) roomFor(row);
+  const { left, top, right, bottom } = $("panel").getBoundingClientRect();
+  const box = $("map").getBoundingClientRect();
+  // A phone held sideways: clear of the buttons along the map's top, and a little further out.
+  const lying = !phone && box.height < 420;
+  const padding = phone ? { top: Math.min(40, (top - box.top) / 5), left: 0, right: 0, bottom: box.bottom - top } : { top: lying ? 100 : 0, left: right - box.left, right: 0, bottom: 0 };
+  // The turn in view too, when it's close by and there's room for both.
+  const near = point && (!phone || top - box.top > 300) && meters(point, { lon: card.at[0], lat: card.at[1] }) < 250;
+  turns.goTo(point ? [[point.lon, point.lat], ...(near ? [card.at] : [])] : [card.at], padding, phone ? 16.2 : lying ? 15.9 : 16.6);
+  if (!row) return $("turns-open").focus({ preventScroll: true });
+  row.focus({ preventScroll: true });
+  showFix(row);
+  offerMove(card);
+}
+/// The amber row in view. The rows alone scroll: scrollIntoView would move the sheet's inside too.
+function showFix(row) {
+  const phone = document.documentElement.classList.contains("phone");
+  const rows = row.closest(".scroll"), r = row.getBoundingClientRect(), view = rows.getBoundingClientRect();
+  // A phone held sideways: the list is shorter than the row, whose end is what to do.
+  if (!phone && r.height > view.height - 12) return void (rows.scrollTop += r.bottom - view.bottom + 12);
+  const head = phone && $("panel").classList.contains("fix-head") ? listHead() : 0;
+  if (phone || r.top < view.top || r.bottom > view.bottom) rows.scrollTop += r.top - view.top - (head ? head + 7 : 12);
+}
+
+// ── Moving a stop (Chris 12/24; move-stop.js) ──
+
+/// What came of the spots tried on the last few routes, so none is asked for twice.
+const spotsTried = new Map();
+function triedFor(path, id) {
+  const key = JSON.stringify([placesKey(), plan.waypoints.map((w) => w.type), plan.style, plan.avoids, dayLeave(), path.distanceMeters, path.geometry.length, id]);
+  if (!spotsTried.has(key)) spotsTried.set(key, new Map());
+  if (spotsTried.size > 20) spotsTried.delete(spotsTried.keys().next().value);
+  return spotsTried.get(key);
+}
+/// A stop the route makes a U-turn for: a spot on the road being driven that
+/// needs none, looked for on the side. With one, its row and the map offer it;
+/// with none, or no answer, they stay as they are.
+async function offerMove(card) {
+  const fix = turnFix, { points, end } = pointsHeard(), index = points.findIndex((w) => w.id === fix.id);
+  if (card.issue.kind !== "uturn" || points[index]?.type !== "stop") return;
+  const still = () => turnFix === fix && plan.path === fix.path;
+  const at = (spot) => points.map((w, i) => (i === index ? { ...w, ...spot } : w));
+  let made, spot = null;
+  try {
+    made = await import("./move-stop.js?v=2");
+    if (!still()) return;
+    spot = await made.findSpot({
+      path: fix.path, points, index, turn: card.meters, still, tried: triedFor(fix.path, fix.id),
+      ask: async (to) => (await planner("route", routeBody(plan.waypoints.map((w) => (w.id === fix.id ? { ...w, ...to } : w))), { quiet: true })).path,
+      hear: (path, to) => heardOn(path, { points: to ? at(to) : points, end }).issues,
+    });
+  } catch {
+    // It can still be dragged.
+  }
+  if (!spot || !still()) return;
+  fix.spot = spot;
+  fix.words = `${fix.words.split(". ")[0]}. A spot on ${spot.road} doesn’t need one.`;
+  fix.clear = mapReady ? made.ghostPin(map, points[index], spot) : null;
+  // Scrolled or slid away from it, the list stays where they have it.
+  const seen = fixInView(), row = markTurnFix();
+  if (!row || !seen) return;
+  if (document.documentElement.classList.contains("phone")) roomFor(row, 18);
+  showFix(row);
+}
+function fixInView() {
+  const row = $("rows").querySelector(".turn-fix");
+  if (!row || (document.documentElement.classList.contains("phone") && sheet?.height() !== "half")) return false;
+  const r = row.getBoundingClientRect(), view = row.closest(".scroll").getBoundingClientRect();
+  return r.top < view.bottom && r.bottom > view.top;
+}
+/// Move Stop: it keeps its name, note, minutes and place in the list; the road
+/// it's on now goes under its name, or is its name when that was an address
+/// (exact-places.js movedOnto). One step to undo.
+function moveStop() {
+  const { id, spot } = turnFix || {}, stop = plan.waypoints.find((w) => w.id === id);
+  if (!stop || !spot) return;
+  edit(() => Object.assign(stop, movedOnto(stop, spot.road), {
+    lat: spot.lat, lon: spot.lon, road: null, moved: undefined,
+    // Not looked up again, or a house number near there would take the road's place.
+    exact: stop.label && stop.town ? true : undefined,
+  }));
+  saidWords = `Stop moved to ${spot.road}`;
+  toast(saidWords, false, { onMap: true });
+  // Its button is gone: the way back is next.
+  $("undo").focus({ preventScroll: true });
+  if (!document.documentElement.classList.contains("phone")) return;
+  // Still in view, with the row after it, under the list's header.
+  const row = waypointRow(id);
+  roomFor(row, row.nextElementSibling.offsetHeight + 13);
+  showFix(row);
+}
+/// How tall the list's header is on a phone: its title, and One way to Options.
+const listHead = () => [$("list-head"), $("ctls")].reduce((sum, n) => sum + (n.offsetHeight && n.offsetHeight + 12), 0);
+/// A phone's sheet tall enough for the whole amber row, some of the next one
+/// (`more`) under it, and the list's header kept over it where that leaves a map.
+function roomFor(row, more = 32) {
+  if (!sheet) return;
+  $("panel").classList.remove("fix-head");
+  sheet.room(0);
+  sheet.set("half", { animate: false });
+  if (!row) return;
+  const need = row.offsetHeight + more, head = listHead();
+  sheet.room(need + head);
+  const over = sheet.top() - $("map").getBoundingClientRect().top;
+  if (over >= 160) $("panel").classList.add("fix-head");
+  else sheet.room(need);
+  sheet.set("half", { animate: false });
+}
+const waypointRow = (id) => $("rows").querySelector(`li[data-role="waypoint"][data-index="${plan.waypoints.findIndex((w) => w.id === id)}"]`);
+function markTurnFix() {
+  if (!turnFix) return null;
+  if (plan.path !== turnFix.path) return doneFixing();
+  const row = turnFix.id && waypointRow(turnFix.id);
+  if (!row) return null;
+  if (!row.classList.contains("turn-fix")) {
+    row.classList.add("turn-fix");
+    row.tabIndex = -1;
+    row.appendChild(el("p", "turn-why")).setAttribute("aria-live", "polite");
+  }
+  const why = row.querySelector(".turn-why");
+  if (why.textContent !== turnFix.words) turns.put(why, turnFix.words);
+  if (turnFix.spot && !row.querySelector(".turn-move")) {
+    const move = el("button", "turn-move", "Move Stop");
+    move.type = "button";
+    move.addEventListener("click", moveStop);
+    row.append(move);
+  }
+  return row;
+}
+/// The route changed, or they've moved on: the ring and the amber go.
+function doneFixing() {
+  sheet?.room(0);
+  $("panel").classList.remove("fix-head");
+  if (!turnFix) return null;
+  turnFix.clear?.();
+  turnFix = null;
+  turns?.ring(null);
+  const row = $("rows").querySelector(".turn-fix");
+  row?.classList.remove("turn-fix");
+  row?.querySelector(".turn-why")?.remove();
+  row?.querySelector(".turn-move")?.remove();
+  return null;
 }
 
 function renderNotice() {
@@ -2569,6 +3691,7 @@ const figureTime = (seconds) => formatDuration(seconds);
 
 function renderFigures() {
   if (DRIVE) return driveFigures();
+  if (OWN) return ownFigures();
   const distance = plan.path ? formatDistance(plan.path.distanceMeters, miles) : null;
   roll($("fig-dist"), distance ? distance.value : "–");
   $("fig-dist-unit").textContent = distance ? distance.unit : miles ? "miles" : "km";
@@ -2579,6 +3702,55 @@ function renderFigures() {
   const stops = stopCount();
   roll($("fig-stops"), String(stops));
   $("fig-stops-unit").textContent = stops === 1 ? "stop" : "stops";
+}
+
+/// Your own route (the 2.0 board, as the app's planner): Drive Time, Miles,
+/// Climb, each named under its figure.
+function ownFigures() {
+  roll($("fig-time"), plan.path ? figureTime(plan.path.durationSeconds) : "–");
+  $("fig-time-unit").textContent = "Drive Time";
+  roll($("fig-dist"), plan.path ? String(Math.round(plan.path.distanceMeters / (miles ? 1609.344 : 1000))) : "–");
+  $("fig-dist-unit").textContent = miles ? "Miles" : "Kilometers";
+  const climb = plan.path ? climbNow() : null;
+  roll($("fig-stops"), climb === null ? "–" : heightText(climb));
+  $("fig-stops-unit").textContent = "Climb";
+  askClimb();
+}
+
+/// How far it climbs, in metres, once it's been measured: null until then.
+const climbNow = () => plan.profile?.climbMeters ?? climbOf(plan.elevationProfile?.metersAboveSea);
+
+/// The climb of the road as it's drawn: asked once a road has stood for two
+/// seconds, so a run of edits asks once. A measure costs about a unit for
+/// every four miles from the day's lookups, which searches and roads need
+/// more, so a visit spends only so much on it; past that, the save measures
+/// it, as before.
+const CLIMB_WAIT_MS = 2000;
+const CLIMB_UNITS = { guest: 30, account: 300 };
+let climbTimer = 0;
+let climbFor = null;
+let climbSpent = 0;
+function askClimb() {
+  const road = plan.path;
+  if (!road?.geometry?.length || saved || climbFor === road || climbNow() !== null) return;
+  climbFor = road;
+  clearTimeout(climbTimer);
+  climbTimer = setTimeout(async () => {
+    if (plan.path !== road || climbNow() !== null) return;
+    const units = Math.min(60, Math.ceil(road.distanceMeters / 1609.344 / 4) + 2);
+    if (climbSpent + units > (session ? CLIMB_UNITS.account : CLIMB_UNITS.guest)) return;
+    climbSpent += units;
+    try {
+      const measured = await planner("profile", { path: road.geometry });
+      if (plan.path !== road || !measured) return;
+      plan.profile = measured;
+      plan.elevationProfile = measured.elevationProfile || plan.elevationProfile;
+      saveDraft();
+      renderFigures();
+    } catch {
+      // It stays "–": nothing depends on it.
+    }
+  }, CLIMB_WAIT_MS);
 }
 
 /// A drive's day (mock v11): distance, driving (the road's time, the stops'
@@ -2639,6 +3811,8 @@ function roll(node, text) {
 
 function renderRows() {
   const list = $("rows");
+  // A gap's field is kept through it, with what's typed and the caret.
+  const typing = gap?.row?.contains(document.activeElement) && document.activeElement === gap.input ? [gap.input.selectionStart, gap.input.selectionEnd] : null;
   list.innerHTML = "";
   const labels = markerLabels(plan.waypoints);
   suggest?.changed();
@@ -2648,38 +3822,44 @@ function renderRows() {
   list.append(placeRow({ role: "start", point: plan.start, placeholder: DRIVE ? "Meet place" : "Choose a start" }));
   // Under each marker's row, "Add note • Mile N" (Chris, 12/02): how far along the route it is.
   const line = plan.path?.geometry;
-  const along = (p) => (p && line?.length > 1 ? alongLine(line, p).along : undefined);
-  plan.waypoints.forEach((w, i) => list.append(placeRow({ role: "waypoint", point: w, index: i, label: labels[i], meters: along(w) })));
-  // The point just added, lit up for a moment where it landed (E3-6).
-  if (flashId) {
-    const at = plan.waypoints.findIndex((w) => w.id === flashId);
-    flashId = null;
-    const li = at >= 0 && list.querySelector(`li[data-role="waypoint"][data-index="${at}"]`);
-    if (li) {
-      li.classList.add("just-added");
-      requestAnimationFrame(() => li.scrollIntoView({ block: "nearest" }));
-      setTimeout(() => li.classList.remove("just-added"), 1500);
-    }
+  const along = line?.length > 1 ? inOrder(line, plan.waypoints) : [];
+  plan.waypoints.forEach((w, i) => list.append(placeRow({ role: "waypoint", point: w, index: i, label: labels[i], meters: along[i] })));
+  // The point just added, lit up for a while where it landed (E3-6).
+  const added = lit && list.querySelector(`li[data-role="waypoint"][data-index="${plan.waypoints.findIndex((w) => w.id === lit.id)}"]`);
+  if (added) {
+    added.classList.add("just-added");
+    requestAnimationFrame(showLit);
   }
   // Always there, even empty, so the list reads start, stops, destination
   // (the user, 2026-10-29).
-  list.append(addRow());
+  const adder = addRow();
+  acceptDrops(adder, plan.waypoints.length);
+  list.append(adder);
   if (loops()) {
     const li = el("li", "row dest");
     li.append(markBadge("dest"), textCell(plan.trip === "outAndBack" ? "Back the same way to the start" : "Back to the start"));
+    acceptDrops(li, plan.waypoints.length);
     list.append(li);
   } else {
-    list.append(placeRow({ role: "end", point: plan.end, placeholder: "Choose a destination", meters: along(plan.end) }));
+    list.append(placeRow({ role: "end", point: plan.end, placeholder: "Choose a destination", meters: line?.length > 1 ? plan.path.distanceMeters : undefined }));
   }
   if (DRIVE) scheduleRows(list);
+  if (pointed) list.querySelector(["start", "end"].includes(pointed) ? `li[data-role="${pointed}"]` : `li[data-role="waypoint"][data-index="${plan.waypoints.findIndex((w) => w.id === pointed)}"]`)?.classList.add("pointed");
+  putGap();
+  if (typing && gap) {
+    gap.input.focus({ preventScroll: true });
+    gap.input.setSelectionRange(...typing);
+  }
   // The empty panel already says to search or click the map.
   $("rows-hint").hidden = plan.waypoints.length < 2 || startMode === "import";
   $("rows-hint").textContent = document.documentElement.classList.contains("phone") ? "Press and hold a row to move it." : "Drag a row to reorder.";
+  markTurnFix();
   if (focusAfterRender) {
     const target = list.querySelector(focusAfterRender);
     focusAfterRender = null;
     target?.focus();
   }
+  gapPlus?.sync();
 }
 
 /// The day's leave time in minutes after midnight: the Leave picked here,
@@ -2710,7 +3890,17 @@ function scheduleRows(list) {
   const legNote = (li, i, lead = "") => {
     const leg = plan_.legs[i];
     if (!leg) return;
-    li.append(el("div", "leg-next", `${lead}${legLine(leg, miles)}`));
+    // On the row's note line when it has one (Chris 12/11: "Add note • 3h 3m · 61 mi", as a waypoint's
+    // "Add note • Mile 6"); else its own line, as before.
+    const sub = li.querySelector(":scope > .cell > .row-sub");
+    if (sub) {
+      // The "•" only between two things on a line: hidden when the leg wraps to a line of its own (Product S3,
+      // 12/11: Alice's "• Leave 9:26 · 29 min · 16 mi" opened its line with it). legDots, as the width changes.
+      const note = el("span", "row-mile row-leg");
+      note.append(el("span", "row-dot", "• "), `${lead}${legLine(leg, miles)}`);
+      sub.append(note);
+    }
+    else li.append(el("div", "leg-next", `${lead}${legLine(leg, miles)}`));
     if (!plan_.long.includes(i)) return;
     const brk = el("div", "brk", breakLine(leg));
     const add = el("button", "linkish", "+ Add a stop");
@@ -2753,6 +3943,25 @@ function scheduleRows(list) {
       li.prepend(el("span", "clock"));
     }
   }
+  legDots(list);
+}
+
+/// A leg note's "•" hidden when the note starts its own line (laid out once the rows are on the page, and again
+/// whenever the list's width changes).
+let legDotsWatch = null;
+function legDots(list) {
+  const mark = () => {
+    for (const note of list.querySelectorAll(".row-leg")) {
+      const prev = note.previousElementSibling;
+      const alone = !prev || note.getBoundingClientRect().top > prev.getBoundingClientRect().top + 4;
+      note.classList.toggle("line-start", alone);
+    }
+  };
+  requestAnimationFrame(mark);
+  if (!("ResizeObserver" in window)) return;
+  legDotsWatch?.disconnect();
+  legDotsWatch = new ResizeObserver(() => requestAnimationFrame(mark));
+  legDotsWatch.observe(list);
 }
 
 function el(tag, className, text) {
@@ -2767,6 +3976,18 @@ function textCell(text) {
   cell.style.minHeight = "46px";
   cell.style.justifyContent = "center";
   return cell;
+}
+
+const roleWord = (role, point) => (role === "start" ? "Start" : role === "end" ? "Finish" : point.type === "stop" ? "Stop" : "Waypoint");
+
+/// An empty row as the board has it: what goes here, and how; a click, or a
+/// key, and it's the search field under it.
+function emptyWords(cell, name) {
+  const words = el("span", "row-ph");
+  words.setAttribute("aria-hidden", "true");
+  words.append(el("b", "", name), el("span", "", "Tap the map, or search"));
+  words.addEventListener("click", () => cell.querySelector("input").focus());
+  cell.append(words);
 }
 
 function rowName(point, role) {
@@ -2862,6 +4083,7 @@ function placeRow({ role, point, index, label, placeholder, meters }) {
   const input = el("input", `row-input${point ? "" : " empty"}`);
   input.type = "text";
   input.autocomplete = "off";
+  input.setAttribute("autocorrect", "off");
   input.spellcheck = false;
   input.value = rowName(point, role);
   input.title = input.value;
@@ -2883,6 +4105,7 @@ function placeRow({ role, point, index, label, placeholder, meters }) {
       input.select();
     });
     input.addEventListener("blur", () => li.classList.remove("editing"));
+    if (OWN) cell.addEventListener("click", (event) => { if (event.target.closest(".row-under")) name.click(); });
     wrap.append(name);
   }
   if (role === "waypoint" && point.type === "stop") {
@@ -2893,8 +4116,19 @@ function placeRow({ role, point, index, label, placeholder, meters }) {
   line.append(wrap);
   if (role === "waypoint") line.append(kindSwitch(point));
   cell.append(line);
+  // The line under its name (Chris, 12/21): what it is, and its address or town.
+  if (point) {
+    const under = underLine(roleWord(role, point), point);
+    cell.append(el("span", "row-under", under));
+    // Nothing but what it is: its note goes on the same line.
+    cell.classList.toggle("bare", under === roleWord(role, point));
+  }
+  else if (OWN) emptyWords(cell, input.placeholder);
   // A placed marker's note line (Chris, 11/30).
-  if (point && (point.lat != null)) cell.append(noteLine(role, point, role === "start" ? undefined : meters));
+  if (point && (point.lat != null)) {
+    cell.append(noteLine(role, point, role === "start" ? undefined : meters));
+    cell.querySelector(".row-note").dataset.what = roleWord(role, point);
+  }
   li.append(cell);
   attachSearch(li, input, (place) => choosePlace(role, index, place));
 
@@ -2972,10 +4206,18 @@ function rowSheet(role, index) {
       select.addEventListener("change", () => sheetNode.close());
       items.push(stay);
     }
+  }
+  // Into the gap beside it: the field there, or a phone's Add a stop.
+  const at = role === "start" ? -1 : role === "end" ? plan.waypoints.length : index;
+  if (!GROUP && role !== "start") items.push({ label: "Add before", run: () => openGap(at) });
+  if (!GROUP && role !== "end") items.push({ label: "Add after", run: () => openGap(at + 1) });
+  if (role === "waypoint") {
     if (index > 0) items.push({ label: "Move up", run: () => move(index, index - 1) });
     if (index < plan.waypoints.length - 1) items.push({ label: "Move down", run: () => move(index, index + 1) });
   }
-  items.push({ label: role === "waypoint" ? `Remove this ${point.type === "stop" ? "stop" : "waypoint"}` : role === "start" ? "Remove the start" : "Remove the destination", danger: true, run: () => removePoint(role, index) });
+  // Its note too: nothing's shown by pointing at the row here.
+  if (OWN) items.push({ label: NOTE_WORDS.add, run: () => openMarkerNote(role, point) });
+  items.push({ label: role === "waypoint" ? `Remove this ${point.type === "stop" ? "stop" : "waypoint"}` : role === "start" ? "Remove the start" : "Remove the destination", run: () => removePoint(role, index) });
   const sheetNode = actionSheet({ title: rowName(point, role), items });
 }
 
@@ -3034,16 +4276,20 @@ let addType = "marker";
 function addRow({ after = null, leg = null } = {}) {
   const li = el("li", "row");
   li.dataset.role = "add";
-  li.append(el("span", "badge new", "+"));
+  const plus = el("span", "badge new", "+");
+  if (OWN) plus.insertAdjacentHTML("beforeend", '<svg class="add-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+  li.append(plus);
   const cell = el("div", "cell");
   const line = el("div", "field-line");
   cell.append(line);
   li.append(cell);
+  if (OWN) emptyWords(cell, leg ? "Add a stop" : "Add a stop or waypoint");
   // A plain search field, like the start's and the destination's: a pick
   // becomes a waypoint, whose row then has the Stop/Waypoint dropdown; it
   // works before there's a start or a destination (the user, 2026-10-29).
   const wrap = el("span", "input-wrap");
   const input = el("input", "row-input empty");
+  input.setAttribute("autocorrect", "off");
   input.placeholder = leg ? "Add a stop" : "Add a stop or waypoint";
   input.setAttribute("aria-label", leg ? "Add a stop" : "Add a stop or waypoint");
   input.dataset.focus = "add";
@@ -3063,7 +4309,9 @@ function addRow({ after = null, leg = null } = {}) {
     after?.();
   }, () => {
     adding = false;
-    renderRows();
+    // On to another field: drawn again once that's left, or the keyboard would be lost.
+    if (typingInRows()) rowsWaiting = true;
+    else renderRows();
   });
   return li;
 }
@@ -3083,12 +4331,14 @@ function choosePlace(role, index, place) {
   if (role === "add" && plan.waypoints.length >= MAX_WAYPOINTS) {
     return toast(`A route holds up to ${MAX_WAYPOINTS} stops and waypoints.`, true);
   }
-  const spot = { id: newUUID(() => crypto.randomUUID()), lat: place.lat, lon: place.lon, label: clip(place.name, MOST_LABEL_CHARACTERS), ...(place.town ? { town: place.town } : {}) };
+  const spot = { id: newUUID(() => crypto.randomUUID()), lat: place.lat, lon: place.lon, label: clip(place.name, MOST_LABEL_CHARACTERS), ...lineOfPlace(place) };
   const settingUp = !routable();
+  // Into a gap: where it is, and the map and the add row stay as they were.
+  const inGap = role === "add" && !!gap, byKey = !!gap?.picked, road = !!lineNow();
   edit(() => {
     if (role === "start") plan.start = spot;
     else if (role === "end") plan.end = spot;
-    else if (role === "waypoint") Object.assign(plan.waypoints[index], { lat: spot.lat, lon: spot.lon, label: spot.label, road: null });
+    else if (role === "waypoint") Object.assign(plan.waypoints[index], { lat: spot.lat, lon: spot.lon, label: spot.label, road: null, town: spot.town, address: spot.address, exact: undefined, moved: undefined });
     else {
       const type = addType === "stop" && stopCount() < MAX_STOPS ? "stop" : "marker";
       if (addType === "stop" && type !== "stop") toast(`A route has up to ${MAX_STOPS} stops, so this one is a waypoint.`);
@@ -3096,12 +4346,28 @@ function choosePlace(role, index, place) {
       plan.waypoints.splice(bestSlot(spot), 0, { ...spot, type });
     }
   });
+  // A town, or a place with no street in its address: looked up once.
+  if (!GROUP && !isHouse(spot.label) && !isHouse(spot.address)) {
+    const target = role === "waypoint" ? plan.waypoints[index] : pointOf(spot.id);
+    if (target && target.type !== "marker") lookUp(target);
+  }
+  if (inGap) {
+    sayAdded(spot.id, road);
+    if (!byKey || onAPhone()) return;
+    focusAfterRender = `[data-focus="w${plan.waypoints.findIndex((w) => w.id === spot.id)}"]`;
+    return renderRows();
+  }
   // Setting up the ends, the map goes to the place; after that, a place found
   // by search is only brought into view, at the zoom the planner chose. A
   // start with no destination yet: a few blocks around it (Chris, 11/10).
-  if (mapReady && role === "start" && !plan.end) map.flyTo({ center: [spot.lon, spot.lat], zoom: START_ZOOM, padding: fitPadding(), duration: 800 });
-  else if (mapReady && settingUp) map.easeTo({ center: [spot.lon, spot.lat], zoom: Math.max(map.getZoom(), 9), padding: fitPadding() });
-  else if (mapReady && !inView(spot.lon, spot.lat)) map.easeTo({ center: [spot.lon, spot.lat], padding: fitPadding() });
+  // A place that came along (search's, an event's) is here before the map is: then, once it is.
+  const show = () => {
+    if (role === "start" && !plan.end) map.flyTo({ center: [spot.lon, spot.lat], zoom: START_ZOOM, padding: fitPadding(), duration: 800 });
+    else if (settingUp) map.easeTo({ center: [spot.lon, spot.lat], zoom: Math.max(map.getZoom(), 9), padding: fitPadding() });
+    else if (!inView(spot.lon, spot.lat)) map.easeTo({ center: [spot.lon, spot.lat], padding: fitPadding() });
+  };
+  if (mapReady) show();
+  else mapReadyHooks.push(show);
   if (role === "add") {
     adding = true;
     focusAfterRender = '[data-focus="add"]';
@@ -3118,7 +4384,9 @@ function choosePlace(role, index, place) {
 /// function from before `places` gets today's suggestions instead.
 let placesAction = true;
 
-function attachSearch(li, input, onPick, onLeave) {
+/// `stay`: what's typed and found stays when the field is left (a gap's: the
+/// map is where to look next). → puts its results away.
+function attachSearch(li, input, onPick, onLeave, { stay = false } = {}) {
   let timer = 0;
   let results = [];
   let active = 0;
@@ -3126,13 +4394,15 @@ function attachSearch(li, input, onPick, onLeave) {
   let pins = [];
   let session = crypto.randomUUID();
   const original = input.value;
+  // What the field held when drawn: text typed past it and not yet picked keeps a draft's name step waiting.
+  input.dataset.committed = original;
   const pick = async (suggestion) => {
     // Already placed (an answer from before suggestions): nothing to look up.
     if (Number.isFinite(suggestion.lat) && Number.isFinite(suggestion.lon)) return onPick(suggestion);
     try {
       const data = await planner("place", { id: suggestion.id, session });
       session = crypto.randomUUID();
-      onPick({ ...data.place, name: suggestion.name });
+      onPick({ ...data.place, name: suggestion.name, address: suggestion.address || data.place.address });
     } catch (failure) {
       toast(failure.message, true);
     }
@@ -3220,6 +4490,9 @@ function attachSearch(li, input, onPick, onLeave) {
       list.append(item);
     });
     li.append(list);
+    // In the panel's own list, not over it: brought into view.
+    // The field itself stays in sight (a phone's keyboard leaves little room for both).
+    if (OWN) for (const it of [list, input]) it.scrollIntoView({ block: "nearest" });
     drawPins();
   };
   input.addEventListener("input", () => {
@@ -3273,6 +4546,7 @@ function attachSearch(li, input, onPick, onLeave) {
   });
   input.addEventListener("focus", () => input.select());
   input.addEventListener("blur", () => {
+    if (stay) return;
     setTimeout(() => {
       if (document.activeElement === input) return;
       // Choosing stop or waypoint for a new row keeps the row open.
@@ -3283,6 +4557,7 @@ function attachSearch(li, input, onPick, onLeave) {
       rowsAfterTyping();
     }, 120);
   });
+  return close;
 }
 
 /// Version 1's road on the map (null hides it).
@@ -3329,8 +4604,11 @@ function makeDraggable(li, grip, index) {
     li.classList.add("dragging");
     event.dataTransfer.effectAllowed = "move";
     event.dataTransfer.setData("text/plain", String(index));
+    gapPlus?.sync();
   });
   li.addEventListener("dragend", () => {
+    dragFrom = null;
+    gapPlus?.sync();
     li.draggable = false;
     li.classList.remove("dragging");
     document.querySelectorAll(".drop-before").forEach((n) => n.classList.remove("drop-before"));
@@ -3348,7 +4626,7 @@ function makeDraggable(li, grip, index) {
 }
 
 /// A row a dragged stop or waypoint can be dropped on, landing before it
-/// (the destination's row: after the last one).
+/// (the add row, the destination and Back to the start: after the last one).
 function acceptDrops(li, slot) {
   li.addEventListener("dragover", (event) => {
     if (dragFrom === null) return;
@@ -3361,7 +4639,8 @@ function acceptDrops(li, slot) {
     const from = dragFrom;
     dragFrom = null;
     if (from === null) return;
-    move(from, slot > from ? slot - 1 : slot);
+    const to = typeof slot === "function" ? slot() : slot;
+    move(from, to > from ? to - 1 : to);
   });
 }
 
@@ -3444,9 +4723,6 @@ async function importTrack(track, source) {
   nameWaypointsByRoad();
   changed();
   fitOnRoute = !fitRoute();
-  // Ends with no name of their own: look them up for the list.
-  if (!plan.start.label) nameSpot(plan.start);
-  if (plan.end && !plan.end.label) nameSpot(plan.end);
 }
 
 function loadStops(route, source) {
@@ -3479,21 +4755,30 @@ async function importCarve(token) {
   const rows = await rest("/rest/v1/rpc/redeem_share_token", { method: "POST", body: { share_token: token } });
   if (epoch !== planEpoch) return;
   const payload = rows?.[0]?.payload;
-  if (!payload) throw new Failure("That Carve link couldn't be found.");
+  if (!payload) {
+    // A club drive's route that's closed to them, as editShared.
+    const day = await rpc("route_drive", { p_share_token: token }).catch((failure) => { throw [401, 403].includes(failure?.status) ? failure : new Failure("Couldn't open that route. Try again."); });
+    if (epoch !== planEpoch) return;
+    throw new Failure({ hidden: "That route is hidden.", locked: "Route unlocks soon.", organizers_only: "The organizers will share the route.",
+      members_only: `Join ${day?.club_name || "the club"} to see the route.` }[day?.access?.state] || "That Carve link couldn't be found.");
+  }
   loadPayload(payload, "a Carve link");
 }
 
 /// What the planner doesn't make but a route of yours it edits had: its
-/// photo and its maker (its note and leave time are the planner's own now).
+/// photo, its maker and the name Carve gave it, if it did (its note and leave time are the planner's own now).
 function keptFrom(payload) {
   return {
     ...(payload.photo ? { photo: payload.photo } : {}),
     ...(payload.author ? { author: payload.author } : {}),
+    ...(typeof payload.autoName === "string" && payload.autoName ? { autoName: payload.autoName } : {}),
     // A time the app set (a 1.7 plan), carried as it was: the planner never
     // writes its own (private) time to the route.
     ...(Number.isFinite(payload.leaveAt) ? { leaveAt: payload.leaveAt } : {}),
   };
 }
+
+const endLabel = (name) => (typeof name === "string" ? name : "");
 
 /// A Carve route, as the app saves it, as a plan.
 function planFromPayload(payload, source) {
@@ -3501,8 +4786,9 @@ function planFromPayload(payload, source) {
   return {
     ...blankPlan(),
     name: payload.name || "",
-    start: spotFrom(payload.start),
-    end: payload.tripType === "roundtrip" ? null : spotFrom(payload.end),
+    // Its ends' names as it was saved with them (route-wire.js startName).
+    start: spotFrom({ ...payload.start, label: endLabel(payload.startName) }),
+    end: payload.tripType === "roundtrip" ? null : spotFrom({ ...payload.end, label: endLabel(payload.endName) }),
     waypoints: all.map((w) => ({
       ...spotFrom({ ...w.location, id: w.id, label: typeof w.label === "string" ? w.label : "" }),
       type: w.type === "stop" ? "stop" : "marker",
@@ -3520,6 +4806,8 @@ function planFromPayload(payload, source) {
       instructions: payload.turnInstructions || [],
       distanceMeters: payload.pathDistanceMeters || 0,
       durationSeconds: payload.pathDurationSeconds || 0,
+      // Whose line it is as saved, till an edit re-routes it (route-wire.js).
+      savedAs: payload.id || null,
     } : null,
     frozen: !!payload.pathGeometry?.length,
     imported: { source, matched: true, turns: payload.turnInstructions?.length || 0 },
@@ -3531,6 +4819,8 @@ function loadPayload(payload, source) {
   settle();
   remember();
   plan = planFromPayload(payload, source);
+  // Its climb, measured when it was saved: the same road.
+  if (OWN && plan.path) plan.elevationProfile = payload.elevationProfile || null;
   changed({ reroute: !plan.path });
   fitOnRoute = !(fitRoute() && plan.path);
 }
@@ -3543,7 +4833,12 @@ async function editShared(token) {
   try {
     const rows = await rest("/rest/v1/rpc/redeem_share_token", { method: "POST", body: { share_token: token } });
     const row = rows?.[0];
-    if (!row) throw new Failure("That route couldn't be found.");
+    if (!row) {
+      // A club drive's route that's closed to them: the drive's page, as editOwn.
+      const day = await rpc("route_drive", { p_share_token: token }).catch((failure) => { throw [401, 403].includes(failure?.status) ? failure : new Failure("Couldn't open that route. Try again."); });
+      if (day?.access && day.access.state !== "open") return location.replace(`/${encodeURIComponent(token)}`);
+      throw new Failure("That route couldn't be found.");
+    }
     // The share keeps its owner private: the routes table answers its owner.
     const owned = session ? await rest(`/rest/v1/routes?id=eq.${encodeURIComponent(String(row.id).toLowerCase())}&select=owner_id`).catch(() => null) : null;
     const mine = !!owned?.[0] && String(owned[0].owner_id).toLowerCase() === String(session.user.id).toLowerCase();
@@ -3560,6 +4855,7 @@ async function editShared(token) {
       plan.imported = null;
       plan.kept = keptFrom(payload);
       changed();
+      driveBaseline = driveKey() || null;
       await loadMarkerNotes(token);
     } else {
       toast("That's someone else's route. Saving makes a copy of your own.");
@@ -3577,10 +4873,20 @@ async function editOwn(id) {
   if (!/^[0-9a-f-]{36}$/i.test(id)) return;
   busy(true, "Opening your route…");
   try {
-    const rows = await rest(`/rest/v1/routes?id=eq.${id.toLowerCase()}&deleted_at=is.null&select=id,payload,shares(token,revoked_at)`);
+    const rows = await rest(`/rest/v1/routes?id=eq.${id.toLowerCase()}&deleted_at=is.null&select=id,payload,origin_route_id,copied_from,shares(token,revoked_at)`);
     const row = rows?.[0];
     if (!row?.payload) throw new Failure("That route couldn't be found.");
     const payload = row.payload;
+    // Kept from a club drive whose route is closed to them now: the drive's
+    // page, as its card in Saved goes to, and nothing drawn here.
+    const follows = payload.followsShareToken;
+    const [day, hidden] = await Promise.all([
+      follows ? rpc("route_drive", { p_share_token: follows }) : null,
+      follows || row.origin_route_id || row.copied_from ? rpc("routes_hidden", { p_ids: [row.id] }) : null,
+    ]).catch((failure) => { throw [401, 403].includes(failure?.status) ? failure : new Failure("Couldn't open that route. Try again."); });
+    if (day?.access && day.access.state !== "open") return location.replace(`/${encodeURIComponent(follows)}`);
+    // …or a copy that isn't on the drive's own link, which has no page to go to.
+    if (hidden?.length) throw new Failure("That route is hidden.");
     openingSaved = true;
     try { loadPayload(payload, "Saved"); } finally { openingSaved = false; }
     // Its link stays its link; a route never shared gets one when it's saved.
@@ -3592,6 +4898,7 @@ async function editOwn(id) {
     plan.imported = null;
     plan.kept = keptFrom(payload);
     changed();
+    driveBaseline = driveKey() || null;
     if (share?.token) await loadMarkerNotes(share.token);
   } catch (failure) {
     toast(failure.message, true);
@@ -3626,18 +4933,20 @@ async function importFile(file) {
 // ── saving ───────────────────────────────────────────────────────────
 
 async function save() {
-  if (!plan.path || libraryRefused) return;
+  if (libraryRefused || (!plan.path && !routable())) return;
+  if (NEWDRIVE) return continueNewDrive();
   // One of Carve's drives, whole and untouched: never a copy (the user,
   // 2026-10-29). The web can't put a catalog road in Saved, so the planner
   // stays as it is and says how to make it your own (Product, 11/11).
   // Changed at all, it's the planner's own route.
   if (plan.fromRoad && plan.fromRoad.shape === roadShape()) {
-    toast("Change the route to save your own copy, or plan it for a club.");
+    toast("Change the route to save your own copy, or plan it for a club.", true);
     return;
   }
+  if (!plan.path && !(await lineReady())) return;
   readyToSave();
   if (!session || !(await accessToken())) {
-    store.set(DRAFT_KEY, { plan, saved, draftId, resume: true });
+    store.set(DRAFT_KEY, { plan, saved, draftId, changed: ownChanged(), resume: true });
     openAccount();
     return;
   }
@@ -3650,21 +4959,11 @@ async function save() {
   $("save").disabled = true;
   busy(true, "Saving…");
   try {
-    const first = !plan.id || plan.ownerId !== session.user.id;
-    if (first) {
-      plan.id = newUUID(() => crypto.randomUUID());
-      plan.token = newShareToken((n) => crypto.getRandomValues(new Uint8Array(n)));
-      plan.createdAt = appleDate();
-      plan.ownerId = session.user.id;
-    }
-    await writeRoute();
-    await rest("/rest/v1/shares", {
-      method: "POST",
-      body: [{ token: plan.token, route_id: plan.id.toLowerCase() }],
-      headers: { Prefer: "resolution=merge-duplicates,return=minimal" },
-    });
+    const first = await writeOwnRoute();
     await syncMarkerNotes(plan.id);
     saved = true;
+    driveBaseline = driveKey();
+    plan.notesBase = { ...notesSent.notes };
     store.remove(PENDING_SAVE_KEY);
     // A route now, in Saved: its draft goes.
     routeDrafts?.saved();
@@ -3683,12 +4982,127 @@ async function save() {
   }
 }
 
+/// The plan as a route of your own, with its link. → true when it's a new one.
+async function writeOwnRoute() {
+  const first = !plan.id || plan.ownerId !== session.user.id;
+  if (first) {
+    plan.id = newUUID(() => crypto.randomUUID());
+    plan.token = newShareToken((n) => crypto.getRandomValues(new Uint8Array(n)));
+    plan.createdAt = appleDate();
+    plan.ownerId = session.user.id;
+  }
+  await writeRoute();
+  await rest("/rest/v1/shares", {
+    method: "POST",
+    body: [{ token: plan.token, route_id: plan.id.toLowerCase() }],
+    headers: { Prefer: "resolution=merge-duplicates,return=minimal" },
+  });
+  return first;
+}
+
+/// A name exactly as the route keeps it (route-wire.js; cut at a space, that
+/// goes too): autoName has to match it.
+const savedName = (name) => clip(clip(name, MOST_NAME_CHARACTERS), MOST_NAME_CHARACTERS);
+
+// ── New Drive's Plan a New Route (NEWDRIVE) ──
+let newDriveSaving = false;
+let newDriveDay = null; // this route's day in the draft: its date and leave time
+const signInForNewDrive = (saving) => openAccount("choose", { saving, title: "Sign in to plan your drive" });
+
+/// The draft as it is on Carve now. → { club: false } when they don't
+/// organize its club, { drive: null } when the draft has gone, else its
+/// drive, this route's day (from 0) and how many it has.
+async function readNewDrive() {
+  const [clubs, got] = await Promise.all([rpc("orgs_mine", {}), rpc("draft_get", { p_id: NEWDRIVE.draft })]);
+  const club = (clubs || []).some((o) => String(o.id).toLowerCase() === NEWDRIVE.org && o.role !== "member");
+  const drive = got && String(got.org_id).toLowerCase() === NEWDRIVE.org ? driveInDraft(got.plan) : null;
+  const count = drive?.days.length || 1;
+  return { club, drive, day: Math.min(NEWDRIVE.day, count) - 1, count };
+}
+
+/// Opened: signed out, the sign-in; not theirs or gone, back to New Drive,
+/// which says so. No answer keeps the planner: Continue asks again.
+async function openNewDrive() {
+  if (!session || !(await accessToken())) return signInForNewDrive(false);
+  const at = await readNewDrive().catch(() => null);
+  if (at && !(at.club && at.drive)) return leaveNewDrive(newDriveBack());
+  newDriveDay = at?.drive?.days[at.day] || null;
+}
+
+/// Continue (ND-3): the route named after its drive, saved, and on its day.
+async function continueNewDrive() {
+  if (newDriveSaving || (!plan.path && !(await lineReady())) || newDriveLeft) return;
+  newDriveSaving = true;
+  $("save").disabled = true;
+  busy(true, "Saving…");
+  try {
+    if (!session || !(await accessToken())) {
+      store.set(DRAFT_KEY, { plan, saved: false, draftId: null });
+      return signInForNewDrive(true);
+    }
+    if (!(await ensureProfile())) return openAccount(nameStep());
+    const at = await readNewDrive();
+    if (!at.club) return toast("This club isn't one you organize.", true, { stay: true });
+    // Its climb goes with it, as a club day's does (driveDone).
+    if (!plan.elevationProfile) {
+      try {
+        plan.profile ||= await planner("profile", { path: plan.path.geometry });
+        plan.elevationProfile = plan.profile?.elevationProfile || null;
+      } catch {
+        // Saved without it.
+      }
+    }
+    readyToSave();
+    // No naming step: Carve's name, kept in step with the drive's at each of
+    // its saves (app-new-drive-routes.js nameRoutes). A draft deleted since
+    // doesn't lose the route: New Drive opens with it, not named yet.
+    const name = savedName(routeNameFor(at.drive?.name, at.day, at.count));
+    Object.assign(plan, { name, nameMade: false, madeName: null, kept: { ...plan.kept, autoName: name } });
+    await writeOwnRoute();
+    if (!(await syncMarkerNotes(plan.id))) return;
+    leaveNewDrive(`${newDriveBack()}&route=${plan.id.toLowerCase()}&day=${at.day + 1}`);
+  } catch (failure) {
+    toast(saveFailureText(failure), true, { stay: true });
+  } finally {
+    newDriveSaving = false;
+    // Said until the page goes, once it's going.
+    if (!newDriveLeft) {
+      busy(false);
+      $("save").disabled = !plan.path;
+      saveDraft();
+    }
+  }
+}
+
+/// ‹: asked first when there's a route to lose (the app's words), then the
+/// draft as it was, no route saved.
+function askLeaveNewDrive() {
+  if (newDriveSaving) return;
+  if (!plan.start && !plan.end && !plan.waypoints.length) return backToNewDrive();
+  askExit();
+}
+function backToNewDrive() {
+  let from = null;
+  try { from = new URL(document.referrer); } catch {}
+  leaveNewDrive(from?.origin === location.origin && from.pathname === "/club/new/" && window.history.length > 1 ? null : newDriveBack());
+}
+/// `to`, in this page's place (the browser's Back then never lands on an empty
+/// planner), or the page before (null).
+function leaveNewDrive(to) {
+  newDriveLeft = true;
+  clearTimeout(draftTimer);
+  store.remove(DRAFT_KEY);
+  if (to) location.replace(to);
+  else window.history.back();
+}
+
 /// Library mode's panel (QA, 11/27): it says it's adding to the club's
 /// routes, and only the club's organizers may: anyone else is told so on
 /// arrival, before any work, with nothing to import or save.
 let libraryRefused = false;
 async function startLibrary() {
-  $("intro").querySelector("h1").textContent = "Add a route to the club's routes";
+  const title = (words) => { $("intro").querySelector("h1").textContent = words; $("p-title").textContent = words; };
+  title("Add a route to the club's routes");
   let club = null;
   if (session && (await accessToken())) {
     try {
@@ -3699,7 +5113,7 @@ async function startLibrary() {
     }
     if (!club || club.role !== "organizer") {
       libraryRefused = true;
-      $("intro").querySelector("h1").textContent = "Only the club's organizers can add routes";
+      title("Only the club's organizers can add routes");
       $("mode-note").textContent = club
         ? `Ask one of ${club.region_name || club.name}'s organizers to add it.`
         : "Ask one of the club's organizers to add it.";
@@ -3708,7 +5122,7 @@ async function startLibrary() {
       $("save").disabled = true;
       return;
     }
-    $("intro").querySelector("h1").textContent = `Add a route to ${club.region_name || club.name}'s routes`;
+    title(`Add a route to ${club.region_name || club.name}'s routes`);
   }
   if (!plan.path && !saved) setStartMode("import");
   $("mode-note").textContent = "Paste a Google Maps or Ride with GPS link, or open a GPX file. Saved, it's added to the club's routes.";
@@ -3735,9 +5149,14 @@ function readyToSave() {
   // one, start → end ("From X" for a loop), and the name follows the route
   // (Product's E6-8, Chris's E2E 11/30); an import's own name, and any name
   // given by hand, stay. An old day-named one ("<drive>" or "<drive> · Day
-  // N", never named by hand) takes the start → end name now.
+  // N", never named by hand) takes the start → end name now. As in the apps,
+  // a start → end name isn't the drive's to change later (no autoName).
   if (DRIVE && driveDay) {
-    if (!plan.name || driveDay.isDayName(plan.name) || (plan.nameMade && plan.name === plan.madeName)) {
+    // Named after the drive by Carve (planned in New Drive): still is.
+    if (plan.name && plan.kept?.autoName === plan.name && driveDay.isDayName(plan.name)) {
+      plan.name = savedName(driveDay.routeName());
+      plan.kept = { ...plan.kept, autoName: plan.name };
+    } else if (!plan.name || driveDay.isDayName(plan.name) || (plan.nameMade && plan.name === plan.madeName)) {
       plan.name = plan.madeName = suggestedName();
       plan.nameMade = true;
     }
@@ -3804,6 +5223,61 @@ async function saveGroupRoute(source) {
   return { route_id: leg.id.toLowerCase(), share_token: leg.token, plan: leg };
 }
 
+/// Your routes for a club day (day-pick.js): this organizer's saved routes with a road, which of them are on a
+/// live drive's day in the clubs they organize already (those are copied when picked, as the drive page did), and
+/// the live links of the newest (their pictures).
+async function loadYourRoutes() {
+  const me = String(session?.user?.id || "").toLowerCase();
+  if (!me) throw new Error("Sign in to see your routes.");
+  const [all, orgs, on, { closedOf }] = await Promise.all([
+    rest(`/rest/v1/routes?select=id,name,distance_meters,duration_seconds,updated_at,origin_route_id,copied_from,follows:payload->>followsShareToken&owner_id=eq.${encodeURIComponent(me)}&deleted_at=is.null&order=updated_at.desc&limit=500`),
+    rpc("orgs_mine").then((x) => (x || []).filter((o) => o.role !== "member")).catch(() => []),
+    rpc("routes_drives").catch(() => null),
+    import("/assets/app-saved-in.js?v=8eeeba4472"),
+  ]);
+  // Not another club's that's closed to them, or may be (Carve didn't say).
+  const closed = await closedOf(all, on), routes = (all || []).filter((r) => !closed.has(r.id));
+  if (!routes.length && [...closed.values()].some((x) => !x.words)) throw new Error("Couldn't get your routes. Try again.");
+  const onDrives = new Set();
+  const drives = (await Promise.all(orgs.map((o) => rpc("org_drives", { p_org_id: o.id }).catch(() => [])))).flat().filter(Boolean)
+    .filter((d) => d.status !== "cancelled" && (d.days || []).some((x) => x.routed));
+  for (const list of await Promise.all(drives.map((d) => rpc("drive_routes", { p_drive_id: d.id }).catch(() => [])))) {
+    for (const r of list || []) onDrives.add(String(r.route_id).toLowerCase());
+  }
+  const links = new Map();
+  const newest = routes.filter((r) => Number(r.distance_meters) > 0).slice(0, 60).map((r) => String(r.id).toLowerCase());
+  if (newest.length) {
+    const shares = await rest(`/rest/v1/shares?select=token,route_id&revoked_at=is.null&route_id=in.(${newest.join(",")})`).catch(() => []);
+    for (const x of shares || []) links.set(String(x.route_id).toLowerCase(), x.token);
+  }
+  return { routes, onDrives, links };
+}
+
+/// A route picked from Your routes, on the map (Club-Drive-Drafts-Web §2; the apps' Picked route): theirs and on
+/// no other drive, the route itself (Save links the day to it, its link kept); else a copy, theirs at Save (its
+/// marker notes come across with it). Choose another: the day as it opened.
+async function pickDayRoute(row, why, link) {
+  const got = await rest(`/rest/v1/routes?select=payload&id=eq.${encodeURIComponent(String(row.id).toLowerCase())}`);
+  const payload = got?.[0]?.payload;
+  if (!payload?.pathGeometry?.length) throw new Error("That route has no road to drive yet. Open it in the planner first.");
+  const base = { ...planFromPayload(payload, "your drive"), kept: keptFrom(payload), elevationProfile: payload.elevationProfile || null, leaveAt: plan.leaveAt };
+  // A copy is the club's: its maker's leave time stays theirs.
+  if (why) delete base.kept.leaveAt;
+  const next = why
+    ? { ...base, id: null, token: null, ownerId: null, createdAt: null }
+    : { ...base, id: String(row.id).toUpperCase(), token: link || newShareToken((n) => crypto.getRandomValues(new Uint8Array(n))), ownerId: session.user.id, createdAt: payload.createdAt ?? null };
+  dayPicked = why || "";
+  loadDayPlanNow(next);
+  // Save always saves a pick (the day has no route yet).
+  driveBaseline = null;
+  if (link) loadMarkerNotes(link);
+  dayPick.picked(why, () => {
+    dayPicked = null;
+    loadDayPlanNow(JSON.parse(JSON.stringify(dayBlank)));
+  });
+  render();
+}
+
 /// A leg's end, as a saved route needs one: the last stop, or where the
 /// road ends (in place).
 function endLeg(leg) {
@@ -3864,10 +5338,8 @@ async function writeRoute() {
   });
 }
 
-/// "Main Street, Ramona" is Ramona when a place stands for a whole end.
-/// An end's town: the one it was found in, or (until that's known) its
-/// name up to the first comma.
-const town = (point) => point?.town || (point?.label ? point.label.split(",")[0].trim() : null) || null;
+/// An end's town, for the drive's name (exact-places.js).
+const town = (point) => townOf(point);
 
 /// Town to town: "Escondido to Julian", never street to street.
 function suggestedName() {
@@ -3955,21 +5427,27 @@ async function driveOfPlan() {
   if (!id || !session) return;
   const list = await rpc("routes_drives", {}).catch(() => null);
   if (!Array.isArray(list) || String(plan.id || "").toLowerCase() !== id) return;
-  const drive = foldCopies([{ id }], list).drives.get(id)?.[0]?.drive;
+  const { drive, day_date: day } = foldCopies([{ id }], list).drives.get(id)?.[0] || {};
   if (!drive?.token) return;
   onDrive = drive;
-  $("s-part").textContent = partOf(drive);
-  $("s-part").href = drivePath(drive.token);
+  $("s-part").textContent = partOf(drive, undefined, day);
+  // The drive's Day 1 route page (the drive page is gone, Chris 12/08).
+  const to = await dayLinkOf(drive.token);
+  if (to) $("s-part").href = to;
   $("s-part").hidden = false;
 }
 
 function showSaved() {
+  turns?.close();
+  doneFixing();
   $("plan-view").hidden = true;
   $("legend").hidden = true;
   pills?.shown(false);
   layers?.shown(false);
   $("saved-view").hidden = false;
   closeClickMenu();
+  closeGap();
+  gapPlus?.sync();
   $("s-name").textContent = plan.name;
   const ends = [town(plan.start), loops() ? "back" : town(plan.end)].filter(Boolean).join(" → ");
   const tripWord = { oneWay: "One way", roundTrip: "Round trip", outAndBack: "Out and back" }[plan.trip];
@@ -3997,7 +5475,7 @@ function showSaved() {
 
 /// The start, the stops and waypoints, the end, with the map's marks.
 function renderAlong() {
-  const list = $("along-list");
+  const list = $("along-unit").querySelector(".along-list");
   list.innerHTML = "";
   const labels = markerLabels(plan.waypoints);
   const row = (badge, name) => {
@@ -4179,32 +5657,12 @@ function printDirections() {
   const unit = miles ? "mi" : "km";
   const turns = plan.path.instructions;
   const labels = markerLabels(plan.waypoints);
-  // Each stop goes in after the turn nearest to it.
-  const stopsAfter = new Map();
-  plan.waypoints.forEach((w, i) => {
-    if (w.type !== "stop") return;
-    let best = 0;
-    let nearest = Infinity;
-    turns.forEach((t, k) => {
-      const d = meters({ lat: t.location.latitude, lon: t.location.longitude }, w);
-      if (d < nearest) {
-        nearest = d;
-        best = k;
-      }
-    });
-    if (!stopsAfter.has(best)) stopsAfter.set(best, []);
-    stopsAfter.get(best).push({ label: labels[i], name: w.label || `Stop ${labels[i]}`, stay: w.stayMinutes });
-  });
-  let mile = 0;
-  let rows = "";
-  turns.forEach((t, k) => {
-    const kind = k === 0 ? "start" : turnKind(t.text);
-    rows += `<tr><td class="n">${k + 1}</td><td class="ic"><svg viewBox="0 0 24 24">${ARROWS[kind] || ARROWS.straight}</svg></td><td>${escapeHTML(t.text)}</td><td class="d">${t.arrives ? "" : `${(t.distanceMeters / unitMeters).toFixed(1)} ${unit}`}</td><td class="m">${(mile / unitMeters).toFixed(1)}</td></tr>`;
-    for (const stop of stopsAfter.get(k) || []) {
-      rows += `<tr class="stoprow"><td class="n"></td><td class="ic"><svg viewBox="0 0 24 24">${ARROWS.stop}</svg></td><td>Stop ${stop.label} · ${escapeHTML(stop.name)}${stop.stay ? ` · stay ${stayWords(Number(stop.stay))}` : ""}</td><td class="d"></td><td class="m">${((mile + t.distanceMeters) / unitMeters).toFixed(1)}</td></tr>`;
-    }
-    mile += t.distanceMeters;
-  });
+  const stops = plan.waypoints.map((w, i) => ({ ...w, letter: labels[i] })).filter((w) => w.type === "stop");
+  const rows = printRows(turns, stops).map(({ turn: t, n, stop, meters: at }) => {
+    const mile = (at / unitMeters).toFixed(1);
+    if (stop) return `<tr class="stoprow"><td class="n"></td><td class="ic"><svg viewBox="0 0 24 24">${ARROWS.stop}</svg></td><td>Stop ${stop.letter} · ${escapeHTML(stop.label || `Stop ${stop.letter}`)}${stop.stayMinutes ? ` · stay ${stayWords(Number(stop.stayMinutes))}` : ""}</td><td class="d"></td><td class="m">${mile}</td></tr>`;
+    return `<tr><td class="n">${n}</td><td class="ic"><svg viewBox="0 0 24 24">${ARROWS[n === 1 ? "start" : turnKind(t.text)] || ARROWS.straight}</svg></td><td>${escapeHTML(t.text)}</td><td class="d">${t.arrives ? "" : `${(t.distanceMeters / unitMeters).toFixed(1)} ${unit}`}</td><td class="m">${mile}</td></tr>`;
+  }).join("");
   const distance = formatDistance(plan.path.distanceMeters, miles);
   const sub = `${distance.value} ${distance.unit} · about ${formatDuration(plan.path.durationSeconds)}${$("s-sub").textContent ? ` · ${escapeHTML($("s-sub").textContent)}` : ""}`;
   const qr = qrModel ? qrModel.createSvgTag({ cellSize: 4, margin: 2, scalable: true }) : "";
@@ -4311,8 +5769,28 @@ function accountError(message) {
   $("acc-error").hidden = false;
 }
 
+/// Safari shows Apple's own sheet a moment after the tap. A second tap in that
+/// moment starts the sign-in over, and the sheet's answer goes nowhere (Chris,
+/// 12/24): the same button waits, and says it's opening. Another way in works at once.
+const HANDOFF_MS = 6000;
+let handoff = null;
+function handingOff(provider) {
+  if (handoff?.provider === provider) return true;
+  handoff?.end();
+  const button = $(`with-${provider}`), words = button.lastChild, said = words.data;
+  words.data = provider === "apple" ? "Opening Apple…" : "Opening Google…";
+  button.setAttribute("aria-disabled", "true");
+  const end = () => { clearTimeout(timer); removeEventListener("pageshow", back); words.data = said; button.removeAttribute("aria-disabled"); handoff = null; };
+  const back = (event) => { if (event.persisted) end(); };
+  const timer = setTimeout(end, HANDOFF_MS);
+  addEventListener("pageshow", back);
+  handoff = { provider, end };
+  return false;
+}
 function oauth(provider) {
-  store.set(DRAFT_KEY, { plan, saved, draftId, resume: true });
+  if (storageWorks && handingOff(provider)) return;
+  // (A club day signed out hasn't opened yet: nothing of it to keep.)
+  if (!DRIVE || driveDay) store.set(DRAFT_KEY, { plan, saved, draftId, changed: ownChanged(), resume: true });
   store.set(PENDING_SAVE_KEY, saveAfterSignIn);
   if (!storageWorks) {
     accountError("This browser isn't keeping data, so signing in with " + (provider === "apple" ? "Apple" : "Google") + " would lose your route. Use email instead.");
@@ -4323,6 +5801,10 @@ function oauth(provider) {
   // visitor in as them: the QA pass, 2026-10-29). The return address stays
   // exactly the one allowed in Supabase.
   store.set(OAUTH_STATE_KEY, Date.now());
+  try {
+    if (DRIVE || LIBRARY || NEWDRIVE) sessionStorage.setItem(MODE_RETURN_KEY, JSON.stringify({ to: location.pathname + location.search }));
+    else sessionStorage.removeItem(MODE_RETURN_KEY);
+  } catch {}
   const back = `${location.origin}/plan/`;
   // Google asks which account every time (the user, 2026-11-04).
   const choose = provider === "google" ? "&prompt=select_account" : "";
@@ -4344,7 +5826,28 @@ function signInReturn({ keep = false } = {}) {
   try {
     const u = new URL(to, location.origin);
     if (u.origin !== location.origin || u.pathname.startsWith("/plan/")) return null;
-    return u.pathname + u.search;
+    return u.pathname + u.search + u.hash;
+  } catch {
+    return null;
+  }
+}
+
+/// A new route pressed for: what an earlier press left in the browser goes,
+/// unless this is the same visit again.
+function startOver() {
+  let signedInHere = false;
+  try { signedInHere = !!JSON.parse(sessionStorage.getItem(MODE_RETURN_KEY) || "null")?.back; } catch {}
+  if (!window.history.state?.begun && !signedInHere) store.remove(DRAFT_KEY);
+  try { window.history.replaceState({ ...window.history.state, begun: true }, "", location.href); } catch {}
+}
+
+/// The planner address an Apple or Google sign-in left from, once: { to } on
+/// /plan/ itself, then { back: "in" | "failed" } on that address.
+function modeReturn() {
+  try {
+    const kept = JSON.parse(sessionStorage.getItem(MODE_RETURN_KEY) || "null");
+    sessionStorage.removeItem(MODE_RETURN_KEY);
+    return kept && typeof kept === "object" ? kept : null;
   } catch {
     return null;
   }
@@ -4401,6 +5904,15 @@ async function afterSignIn() {
     return editShared(pendingEdit);
   }
   if (GROUP) return group?.signedIn();
+  // A club drive's day opened signed out: it opens now. One whose Save asked: that save.
+  if (DRIVE && !driveDay) return location.reload();
+  if (DRIVE) {
+    const href = driveAfterName;
+    driveAfterName = null;
+    if (href && saveAfterSignIn) await driveDone(href);
+    return;
+  }
+  if (NEWDRIVE && !saveAfterSignIn) return openNewDrive();
   drafts?.render();
   if (saveAfterSignIn) await save();
 }
@@ -4410,10 +5922,12 @@ function renderWho() {
   checkSmart();
   $("sign-in").hidden = signedIn;
   $("who").hidden = !signedIn;
+  // Signed in, no bar and no menu (Chris 12/21): ‹ in the panel goes back.
+  document.documentElement.classList.toggle("no-bar", signedIn && !GROUP);
+  map?.resize();
   // "No account until you save" is for guests.
   if (signedIn) $("join").hidden = true;
   if (!signedIn) return;
-  import("/assets/notify-bell.js?v=2a018e46b6").then((m) => m.mountBell()).catch(() => {});
   $("who-name").textContent = profile?.username || session.user.email?.split("@")[0] || "Account";
   const avatar = $("avatar");
   const url = profile?.avatar_url;
@@ -4431,10 +5945,12 @@ function renderWho() {
 // ── small things ─────────────────────────────────────────────────────
 
 let toastTimer = 0;
-function toast(message, bad = false, { stay = false } = {}) {
+/// `onMap`: on a phone, over the sheet, not over its foot.
+function toast(message, bad = false, { stay = false, onMap = false } = {}) {
   const node = $("toast");
   node.textContent = message;
   node.classList.toggle("bad", bad);
+  node.classList.toggle("on-map", onMap);
   node.hidden = false;
   clearTimeout(toastTimer);
   // A save that failed stays said until the next tap or key (QA S2 #7, 11/30:
@@ -4514,6 +6030,9 @@ function osAwareGetApp() {
 function wire() {
   wireOptions();
   wireLeave();
+  wireRowMenus();
+  wireLit();
+  startGapPlus();
   $("ics").addEventListener("click", downloadICS);
   loadFlagged();
   $("undo").addEventListener("click", undo);
@@ -4524,25 +6043,36 @@ function wire() {
     closeClickMenu();
   });
   $("redo").addEventListener("click", redo);
-  $("start-over").addEventListener("click", () => $("start-over-dialog").showModal());
-  $("exit-dialog").addEventListener("close", () => { if ($("exit-dialog").returnValue === "exit") exitDay(exitTo); });
+  wireBack();
+  $("start-over").addEventListener("click", () => { closeOptions(); $("start-over-dialog").showModal(); });
   $("start-over-dialog").addEventListener("close", () => {
     if ($("start-over-dialog").returnValue !== "clear") return;
     planAnother();
     if (mapReady) map.easeTo({ zoom: Math.min(map.getZoom(), 9) });
   });
+  $("exit-dialog").addEventListener("close", () => { if ($("exit-dialog").returnValue === "exit") NEWDRIVE ? backToNewDrive() : DRIVE ? exitDay(exitTo) : leaveOwn(); });
+  $("details-dialog").addEventListener("close", () => {
+    const to = $("details-dialog").returnValue;
+    if (to === "save") driveDone(detailsHref());
+    else if (to === "drop") exitDay();
+  });
+  // Forward to a planner already left, or back to a drive's day from its
+  // details: a fresh one, not that page as it was.
+  addEventListener("pageshow", (event) => { if (event.persisted && (newDriveLeft || DRIVE)) location.reload(); });
   document.addEventListener("keydown", (event) => {
     const typing = /^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement?.tagName);
-    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "z" && !typing && !saved) {
+    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "z" && !typing && !saved && !turns?.open) {
       event.preventDefault();
       if (event.shiftKey) redo();
       else undo();
     }
-    if (event.key === "Escape") closeClickMenu();
+    if (event.key === "Escape" && !$("click-menu").hidden) closeClickMenu({ focus: true });
+    // (One Escape, one thing: not when it has just closed Options.)
+    else if (event.key === "Escape" && !event.defaultPrevented && gap?.row && !document.querySelector("dialog[open]")) closeGap({ focus: true });
     if (!$("click-menu").hidden && (event.key === "ArrowDown" || event.key === "ArrowUp")) {
-      const items = [...$("click-menu").querySelectorAll("button")];
-      const at = items.indexOf(document.activeElement);
-      items[(at + (event.key === "ArrowDown" ? 1 : items.length - 1)) % items.length]?.focus();
+      const items = [...$("click-menu").querySelectorAll('[role="menuitem"]:not(:disabled)')];
+      const at = items.indexOf(document.activeElement), down = event.key === "ArrowDown";
+      items[at < 0 ? (down ? 0 : items.length - 1) : (at + (down ? 1 : items.length - 1)) % items.length]?.focus();
       event.preventDefault();
     }
   });
@@ -4605,21 +6135,27 @@ function wire() {
     const file = event.dataTransfer?.files?.[0];
     if (hasFiles(event)) event.preventDefault();
     dropOff();
-    if (!file) return;
+    if (!file || turns?.open) return;
     if (!isGpxFile(file)) return toast("Only GPX files can be imported.", true);
     importFile(file);
   });
   window.addEventListener("dragend", dropOff);
   $("drop").addEventListener("click", dropOff);
   document.addEventListener("keydown", (event) => { if (event.key === "Escape" && !$("drop").hidden) dropOff(); });
+  // The connection back: the line it couldn't get.
+  addEventListener("online", () => { if (!plan.path && routable() && !routing) askRoute(); });
   // A day saved: the drive page, on the next day without a route (E2-7).
   // A catalog road left as it came: save() turns it away with a word.
   $("save").addEventListener("click", () => {
     if (DRIVE) return driveDay && openSave(() => driveDone(driveDay && driveDay.saved()));
-    if (!plan.path) return;
+    // Not enough places for a route: it says what's missing.
+    if (!plan.path && !routable()) return lineReady();
     if (plan.fromRoad && plan.fromRoad.shape === roadShape()) return save();
     openSave(save);
   });
+  $("turns-open").addEventListener("click", openTurns);
+  // Another row in use: they've seen the one Edit Here opened.
+  for (const type of ["click", "keyup"]) $("rows").addEventListener(type, (event) => { if (turnFix && !event.target.closest(".turn-fix")) doneFixing(); });
   $("edit").addEventListener("click", showPlan);
   $("plan-another").addEventListener("click", planAnother);
   $("share-out").addEventListener("click", () => navigator.share?.({ title: plan.name || "A drive on Carve", url: shareLink() }).catch(() => {}));
@@ -4659,7 +6195,7 @@ function wire() {
     $("who-menu").hidden = true;
     // Signed out, the page starts again as a guest's (the user, 2026-10-29);
     // the plan comes back from the draft.
-    store.set(DRAFT_KEY, { plan, saved, resume: true });
+    store.set(DRAFT_KEY, { plan, saved, changed: ownChanged(), resume: true });
     const loggedOut = token
       ? fetch(`${SUPABASE_URL}/auth/v1/logout`, { method: "POST", headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(3000) }).catch(() => {})
       : Promise.resolve();
@@ -4673,7 +6209,11 @@ function wire() {
 
   $("acc-close").addEventListener("click", () => $("account").close());
   // Closing the sign-in without signing in forgets the route it was for.
-  $("account").addEventListener("close", () => { if (!session) store.remove(PENDING_EDIT_KEY); });
+  $("account").addEventListener("close", () => {
+    if (!session) store.remove(PENDING_EDIT_KEY);
+    // A draft's name step closed unnamed: a later Save's name step saves, as before.
+    draftAfterName = false;
+  });
   $("with-apple").addEventListener("click", () => oauth("apple"));
   $("with-google").addEventListener("click", () => oauth("google"));
   $("with-email").addEventListener("click", () => setStep("email"));
@@ -4752,6 +6292,14 @@ function wire() {
       saveIntents();
       // The home page's greeting has the name at once (home.js greet).
       try { localStorage.setItem("carve.first-name", JSON.stringify({ id: session.user.id.toLowerCase(), name: displayName.split(/\s+/)[0] || "" })); } catch {}
+      // A draft that asked for the name: kept now; nothing else (no route saved, no page left).
+      if (draftAfterName) {
+        draftAfterName = false;
+        renderWho();
+        $("account").close();
+        routeDrafts?.changed();
+        return;
+      }
       // A club day's Save that asked for the name: that save, now (E3-0).
       if (driveAfterName) {
         const href = driveAfterName;
@@ -4760,6 +6308,7 @@ function wire() {
         $("account").close();
         return driveDone(href);
       }
+      if (DRIVE && !driveDay) return location.reload();
       const back = signInReturn();
       if (back) return location.replace(back);
       if (onPhone) return location.replace("/");
@@ -4889,16 +6438,22 @@ async function start() {
   // /plan/ opens on a new route (the user, 2026-11-01: not the last one
   // made; those are on My Drives). A route still being made comes back, and
   // so does one kept across a sign-in or sign-out.
+  if (ASKED_NEW) startOver();
   const draft = store.get(DRAFT_KEY);
   if (draft?.plan && draft.saved && !draft.resume) store.remove(DRAFT_KEY);
   else if (draft?.plan) {
-    if (draft.resume) store.set(DRAFT_KEY, { plan: draft.plan, saved: draft.saved, draftId: draft.draftId || null });
+    if (draft.resume) store.set(DRAFT_KEY, { plan: draft.plan, saved: draft.saved, draftId: draft.draftId || null, changed: draft.changed });
     plan = { ...blankPlan(), ...draft.plan };
     saved = !!draft.saved;
     draftId = draft.draftId || null;
+    // A saved route of theirs, reloaded: ‹ still knows whether it was changed (ownChanged).
+    if (OWN && plan.id && !saved) {
+      driveBaseline = draft.changed ? "changed" : driveKey();
+      notesSent = { route: plan.id.toLowerCase(), notes: { ...plan.notesBase } };
+    }
   }
   session = store.get(SESSION_KEY);
-  if (!GROUP && !DRIVE && !LIBRARY) {
+  if (!GROUP && !DRIVE && !LIBRARY && !NEWDRIVE) {
     startRouteDrafts();
     // Opened from Drafts (/plan/?draft=…): that draft, in place of the last.
     const wanted = new URLSearchParams(location.search).get("draft");
@@ -4916,8 +6471,17 @@ async function start() {
     // A route planned before signing in: kept as a draft now too.
     if (session && !draftId) routeDrafts.changed();
   }
-  const failed = readOAuthFailure();
-  const cameBack = await readOAuthReturn().catch(() => false);
+  let failed = readOAuthFailure();
+  let cameBack = await readOAuthReturn().catch(() => false);
+  // Signed in from a club drive's day, a library or New Drive: back to it.
+  const mode = modeReturn();
+  if (DRIVE || LIBRARY || NEWDRIVE) {
+    failed ||= mode?.back === "failed";
+    cameBack ||= mode?.back === "in" && !!session;
+  } else if ((cameBack || failed) && typeof mode?.to === "string" && mode.to.startsWith("/plan/?")) {
+    try { sessionStorage.setItem(MODE_RETURN_KEY, JSON.stringify({ back: cameBack ? "in" : "failed" })); } catch {}
+    return location.replace(mode.to);
+  }
   // Signed in from another page (a route's plan): straight back to it, once
   // there's a username; without one, the username step sends them on.
   if (cameBack && signInReturn({ keep: true })) {
@@ -4937,11 +6501,13 @@ async function start() {
   else if (!CLUB_V2) startDrafts();
   if (CLUB_V2) $("pd-group-link").setAttribute("href", "/club/");
   // A Club organizer has Club: no "Upgrade to Carve Club" (a new organizer, 11/18).
-  import("/assets/who.js?v=814f91f535").then(({ who }) => who()).then(({ state }) => {
+  import("/assets/who.js?v=776469678f").then(({ who }) => who()).then(({ state }) => {
     if (state === "club") $("pd-group-link").closest(".pd-group").hidden = true;
   }).catch(() => {});
   render();
   if (LIBRARY) await startLibrary();
+  // Back from signing in to save: that save looks at the draft itself.
+  if (NEWDRIVE && !(cameBack && store.get(PENDING_SAVE_KEY))) openNewDrive();
   // A guest's check runs while they look at the map, not when they search.
   if (!session) fetchPass();
   if (failed) {
@@ -4965,8 +6531,12 @@ async function start() {
       if (profile) await editShared(pendingEdit);
     } else if (cameBack && store.get(PENDING_SAVE_KEY)) {
       // Back from Google or Apple to save: saved, no question (save makes the
-      // profile; awaited, so the question below sees it).
-      await save();
+      // profile; awaited, so the question below sees it). A club day's: once it's open.
+      if (DRIVE) {
+        store.remove(PENDING_SAVE_KEY);
+        await dayOpened;
+        if (driveDay) await driveDone(driveDay.saved());
+      } else await save();
     }
   }
   // A new account back from Google or Apple that came from anywhere else (the
@@ -4992,7 +6562,7 @@ async function start() {
     try { window.history.replaceState(null, "", "/plan/"); } catch {}
     if (!session) openAccount("choose", { saving: false, title: "Sign in" });
   }
-  await takeHandoff();
+  if (!NEWDRIVE) await takeHandoff();
   tipsSetup({ arrived, narrow, dayOpened });
   if (!storageWorks) toast("This browser isn't keeping data, so a reload starts the route over.");
 }
@@ -5014,7 +6584,7 @@ function tipsSetup({ arrived, narrow, dayOpened }) {
   try { storage = window.localStorage; } catch { return; }
   if (!storageWorks || GROUP) return;
   const group = DRIVE ? "clubroute" : "plan";
-  const list = DRIVE ? CLUB_STEPS : STEPS.filter((s) => s.key !== "map");
+  const list = DRIVE ? CLUB_STEPS : STEPS.filter((s) => s.key !== "map" && !(NEWDRIVE && s.key === "save"));
   // The drive page's Show me how (&tour): the club route tips again, the first at once.
   if (DRIVE && new URLSearchParams(location.search).has("tour")) {
     try { for (const s of list) storage.removeItem(tipKey(`${group}.${s.key}`)); storage.removeItem(tipKey("clubroute")); } catch {}
@@ -5040,7 +6610,7 @@ function tipsSetup({ arrived, narrow, dayOpened }) {
     note: () => plan.waypoints.length > 0 && $("rows").querySelector('li[data-role="waypoint"] .row-note') && { target: () => $("rows").querySelector('li[data-role="waypoint"] .row-note') },
     save: () => plan.waypoints.length > 0 && !!plan.path && seen(DRIVE ? "note" : "pills") && { target: () => [$("save"), $("db-done")].find(shown) || null },
   };
-  const quiet = () => Date.now() - tipsBusyAt >= TIP_IDLE && !shown($("click-menu")) && !document.querySelector("ul.suggest, dialog[open], .tour-card");
+  const quiet = () => Date.now() - tipsBusyAt >= TIP_IDLE && !shown($("click-menu")) && !turns?.open && !document.querySelector("ul.suggest, dialog[open], .tour-card");
   let timer = 0;
   const tick = () => {
     if (!quiet()) return;
@@ -5103,7 +6673,10 @@ function greatRoadOnScreen() {
           const x = p.x + box.left, y = p.y + box.top;
           if (!clear(x, y)) continue;
           const d = (x - mx) ** 2 + (y - my) ** 2;
-          if (!best || d < best.d) best = { x, y, d };
+          if (best && d >= best.d) continue;
+          // Not under the route: the ring would point at their own line.
+          if (map.queryRenderedFeatures([[p.x - 20, p.y - 20], [p.x + 20, p.y + 20]], { layers: ["route-line"] }).length) continue;
+          best = { x, y, d };
         }
       }
     }

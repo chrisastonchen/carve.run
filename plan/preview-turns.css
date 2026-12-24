@@ -1,0 +1,242 @@
+/* Preview Turns (Chris 12/23; preview-turns.js): the row over Save Route, the
+   preview's list, card and phone sheets, and the planner's row after Edit
+   Here. The colors are the planner's own: the 2.0 board's on your own route,
+   plan.css's on a club drive's day. */
+
+html {
+  --t-card: #161B18; --t-line: var(--line); --t-soft: var(--fill); --t-ink: var(--ink); --t-sec: var(--ink-3); --t-page: #0E1210;
+  --t-acc: #6FD39A; --t-onacc: #0E1210; --t-tint: var(--green-tint);
+  --t-warn: #3A2E12; --t-warn-ink: #E8C46A; --t-stop: var(--stop);
+}
+html.plan2 { --t-card: #161C19; --t-line: #26302B; --t-soft: #1C2420; --t-ink: #EEF2EF; --t-sec: #A3ACA6; --t-tint: #1B3125; --t-stop: #C2571A; }
+@media not all and (prefers-color-scheme: dark) {
+  html { --t-card: #fff; --t-page: #F7F6F2; --t-acc: var(--green); --t-onacc: #fff; --t-warn: #FFF1CC; --t-warn-ink: #7A5600; }
+  html.plan2 { --t-card: #fff; --t-line: #E4E2DB; --t-soft: #EFEEE9; --t-ink: #1C1C1E; --t-sec: #5F5F64; --t-tint: #E4F0E8; }
+}
+
+/* ── the row over Save Route ── */
+.turns-go button { display: flex; align-items: center; gap: 14px; width: 100%; padding: 12px 14px; border: 1px solid var(--t-line); border-radius: 16px; background: var(--t-card); color: var(--t-ink); text-align: left; }
+@media (hover: hover) {
+  .turns-go button:hover, .turns-row:hover { background: var(--t-soft); }
+  .turns-go button:hover .turns-icon, .turns-row:hover .turns-icon:not(.on, .warn) { background: var(--t-card); }
+  .turns-circle:hover:not(:disabled) { background: var(--t-line); }
+}
+.turns-go svg { flex: none; }
+.turns-go button > svg { color: var(--t-sec); }
+.turns-go button > span:nth-child(2) { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.turns-go b { font-size: 16px; font-weight: 700; line-height: 1.3; }
+.turns-go small { font-size: 14px; line-height: 1.4; color: var(--t-sec); }
+.turns-go em, .turns-row em { font-style: normal; font-weight: 700; color: var(--t-warn-ink); }
+@media (min-width: 700px) {
+  /* The line over Save Route goes under the row. */
+  html.plan2 .turns-go { flex: none; padding: 0 20px 20px; border-bottom: 1px solid var(--t-line); }
+  html.plan2 .foot .figures:has(+ .turns-go:not([hidden])) { border-bottom: 0; }
+}
+@media (max-width: 699px) {
+  /* The board's figures, with the row under them. */
+  html.phone.plan2 .foot { padding-bottom: max(16px, env(safe-area-inset-bottom)); gap: 12px; }
+  html.phone.plan2 .foot .figures { padding: 0; }
+  html.phone.plan2 .foot .figures > div { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0; }
+  html.phone.plan2 .foot .figures b { font-size: 24px; font-weight: 600; line-height: 1.2; white-space: nowrap; color: var(--t-ink); }
+  html.phone.plan2 .foot .figures > div > span { font-size: 13px; font-weight: 600; line-height: normal; color: var(--t-sec); }
+  html.phone.plan2 .foot .figures :is(.slot, .reel span) { height: 1.2em; line-height: 1.2; }
+  html.phone.plan2 .foot .figures b .slot.unit { display: inline-block; height: 1.2em; padding: 0; font: inherit; color: inherit; }
+  html.phone.plan2 #save { font-size: 15px; line-height: normal; }
+}
+
+/* ── the pieces ── */
+.turns-icon { flex: none; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: var(--t-soft); color: var(--t-ink); }
+.turns-icon.on { background: #2F6FE0; color: #fff; }
+.turns-icon.warn { background: var(--t-warn); color: var(--t-warn-ink); }
+.turns-circle { flex: none; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: var(--t-soft); color: var(--t-ink); }
+:is(.turns-prev, .turns-next):disabled { opacity: .4; }
+.turns-whole { white-space: nowrap; }
+.turns-grab { display: none; }
+:is(.turns-go, .turns-list, .turns-over) :focus-visible { outline: 2px solid var(--t-acc); outline-offset: 2px; }
+.turns-over .turns-card:is(:focus, :focus-visible) { outline: none; }
+
+/* ── the list, in the planner's own panel ── */
+.turns-open .panel > :not(.turns-list, .drive-bar) { display: none !important; }
+/* A club drive's day: as tall as its turns, as your own route's is. */
+@media (min-width: 700px) { .turns-open .panel.drive-mode { bottom: auto; max-height: calc(100% - 32px); } }
+.turns-list { display: flex; flex-direction: column; min-height: 0; max-height: 100%; background: var(--t-card); color: var(--t-ink); }
+.turns-top { flex: none; display: flex; align-items: center; gap: 12px; padding: 18px 20px 14px; }
+.turns-top h2 { flex: 1; min-width: 0; font-size: 22px; font-weight: 800; line-height: 1.2; letter-spacing: -.01em; }
+.turns-list .turns-x { display: none; }
+.turns-pills { flex: none; display: flex; gap: 8px; padding: 2px 20px 14px; }
+.turns-pills button { flex: none; height: 38px; padding: 0 16px; border: 1px solid var(--t-line); border-radius: 19px; background: var(--t-card); color: var(--t-ink); font-size: 14px; font-weight: 700; line-height: normal; }
+.turns-pills button[aria-pressed="true"] { border-color: var(--t-ink); background: var(--t-ink); color: var(--t-page); }
+.turns-pills span { font-weight: 500; opacity: .65; }
+.turns-rows { flex: 0 1 auto; min-height: 0; margin: 0; padding: 0 0 12px; overflow-y: auto; list-style: none; }
+.turns-row, .turns-stop { display: flex; align-items: center; gap: 14px; width: 100%; padding: 10px 20px; }
+.turns-row { border: 0; background: none; color: var(--t-ink); text-align: left; }
+.turns-row[aria-current] { background: var(--t-tint); }
+.turns-list .turns-row:focus-visible { outline-offset: -3px; }
+.turns-row-words { flex: 1; min-width: 0; display: flex; flex-direction: column; overflow-wrap: anywhere; }
+.turns-row-words b { font-size: 16px; font-weight: 700; line-height: 1.3; }
+.turns-row-words > span { font-size: 14px; line-height: 1.4; color: var(--t-sec); }
+.turns-stop b { font-size: 15px; font-weight: 600; color: var(--t-sec); }
+.turns-dot { flex: none; width: 14px; height: 14px; margin: 0 13px; border-radius: 7px; background: var(--t-stop); }
+
+/* ── the card ── */
+.turns-over > .turns-back { display: none; }
+.turns-holder { position: absolute; z-index: 6; top: 16px; left: var(--turns-beside, 500px); right: 24px; max-width: 640px; margin: 0 auto; container-type: inline-size; }
+/* Clear of the map's own buttons where they'd meet. */
+@media (min-width: 700px) and (max-width: 1279px) { .turns-holder { right: 76px; } }
+.turns-card { box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; max-height: calc(100vh - var(--bar) - var(--drive-bar, 0px) - 32px); padding: 18px 20px 20px; border-radius: 20px; background: var(--t-card); color: var(--t-ink); box-shadow: 0 6px 30px rgba(0,0,0,.18); overflow-y: auto; overscroll-behavior: contain; }
+.turns-card > * { flex: none; }
+.turns-head { display: flex; align-items: center; gap: 14px; }
+.turns-head .turns-icon { width: 56px; height: 56px; }
+.turns-head .turns-circle { width: 44px; height: 44px; }
+.turns-words { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; overflow-wrap: anywhere; }
+.turns-words h2 { font-size: 22px; font-weight: 800; line-height: 1.2; letter-spacing: normal; }
+.turns-words p { font-size: 15px; line-height: 1.4; color: var(--t-sec); }
+.turns-head .turns-all { display: none; }
+.turns-hear { display: flex; flex-direction: column; gap: 6px; }
+.turns-hear h3 { margin: 0; font-size: 13px; font-weight: 700; line-height: normal; letter-spacing: .06em; color: var(--t-sec); }
+.turns-hear p { font-size: 17px; font-weight: 500; line-height: 1.4; overflow-wrap: anywhere; }
+.turns-hear .turns-note { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.turns-note svg { flex: none; color: var(--t-sec); }
+.turns-note span { max-width: calc(100% - 26px); }
+.turns-note small { font-size: 13px; font-weight: 600; color: var(--t-sec); white-space: nowrap; }
+.turns-warn { display: flex; flex-direction: column; gap: 12px; padding: 14px; border-radius: 14px; background: var(--t-warn); color: var(--t-warn-ink); }
+.turns-warn p { font-size: 15px; font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
+.turns-warn > div { display: flex; gap: 8px; }
+.turns-warn button { flex: 1; height: 42px; padding: 0 16px; border: 1px solid var(--t-warn-ink); border-radius: 21px; background: transparent; color: var(--t-warn-ink); font-size: 15px; font-weight: 700; line-height: normal; white-space: nowrap; }
+.turns-warn .turns-edit { border: 0; background: #1C1C1E; color: #fff; }
+@media (prefers-color-scheme: dark) { .turns-warn .turns-edit { background: var(--t-warn-ink); color: #1C1C1E; } }
+.turns-step { display: none; grid-template-columns: 1fr 1fr; gap: 10px; }
+.turns-step button { height: 50px; padding: 0 16px; border: 1px solid var(--t-line); border-radius: 25px; background: var(--t-card); color: var(--t-ink); font-size: 15px; font-weight: 700; line-height: normal; }
+.turns-step .turns-next { border-color: var(--t-acc); background: var(--t-acc); color: var(--t-onacc); }
+/* As that phone's own Save Route is in the dark. */
+@media (max-width: 699px) { html.phone.plan2 .turns-step .turns-next { border-color: var(--green); background: var(--green); color: #fff; } }
+/* Little room beside the panel (a tablet upright): the phone's two buttons under it. */
+@container (max-width: 440px) {
+  .turns-head > :is(.turns-prev, .turns-next) { display: none; }
+  .turns-step { display: grid; }
+}
+@media (min-width: 700px) and (max-width: 899px) {
+  .turns-holder { right: 16px; }
+  .turns-open .maplibregl-ctrl-top-right { display: none; }
+}
+
+/* ── the map under it: to look at, and nothing on it to press ── */
+.turns-open :is(.legend, .layers, .place-bar, .p-back-map, .road-hover, .pin-tip, .road-chip, .maplibregl-popup) { display: none !important; }
+.turns-open .maplibregl-marker { pointer-events: none; }
+
+/* ── a phone: the card a sheet, and the list one over it ── */
+@media (max-width: 699px) {
+  html.phone.turns-open .panel { display: none; }
+  html.phone.turns-open.turns-all-open .panel { display: flex; flex-direction: column; top: max(72px, calc(var(--bar) + 12px)) !important; padding: 0; border-radius: 20px 20px 0 0; background: var(--t-card); box-shadow: 0 -4px 24px rgba(0,0,0,.16); z-index: 30; }
+  /* A club drive's bar is in the panel: it stays, the rest of it gone. */
+  html.phone.turns-open:not(.turns-all-open) .panel.drive-mode { display: contents; }
+  html.phone.turns-open:not(.turns-all-open) .turns-list { display: none; }
+  html.phone.turns-open .maplibregl-ctrl-top-right { top: 0 !important; }
+  .phone .turns-list { flex: 1 1 auto; }
+  .phone .turns-grab { flex: none; display: block; align-self: center; width: 38px; height: 5px; margin: 10px 0 14px; border-radius: 3px; background: var(--t-line); }
+  .phone .turns-top { padding: 0 16px 12px; }
+  .phone .turns-list .turns-back { display: none; }
+  .phone .turns-list .turns-x { display: flex; }
+  .phone .turns-pills { padding: 0 16px 12px; }
+  .phone .turns-rows { flex: 1 1 auto; padding-bottom: max(12px, env(safe-area-inset-bottom)); overscroll-behavior: contain; }
+
+  .phone .turns-over > .turns-back { display: flex; position: fixed; z-index: 21; left: 12px; top: calc(var(--bar) + 12px); background: rgba(255,255,255,.92); color: #1C1C1E; box-shadow: 0 1px 5px rgba(0,0,0,.18); }
+  .phone .drive-day .turns-over > .turns-back { top: calc(var(--bar) + 64px); }
+  .phone.turns-all-open .turns-over > .turns-back { display: none; }
+  .phone .turns-holder { position: fixed; z-index: 20; left: 0; right: 0; top: auto; bottom: 0; max-width: none; }
+  .phone .turns-card { gap: 14px; --most: calc(100vh - var(--bar) - var(--drive-bar, 0px) - 64px); min-height: min(304px, 48vh); max-height: var(--most); padding: 0 16px max(16px, env(safe-area-inset-bottom)); border-radius: 20px 20px 0 0; box-shadow: 0 -4px 24px rgba(0,0,0,.16); }
+  /* The same height turn after turn, so Next stays under the thumb. */
+  .phone .turns-card:has(.turns-warn:not([hidden])) { min-height: min(432px, 58vh); }
+  @supports (height: 1dvh) { .phone .turns-card { --most: calc(100dvh - var(--bar) - var(--drive-bar, 0px) - 64px); } }
+  .phone .turns-card > .turns-grab { margin: 10px 0 0; }
+  html.phone.turns-open { --sheet-gap: var(--turns-gap) !important; }
+  .phone .turns-head { gap: 12px; }
+  .phone .turns-head .turns-icon { width: 48px; height: 48px; }
+  .phone .turns-head .turns-circle { width: 40px; height: 40px; }
+  .phone .turns-head > :is(.turns-prev, .turns-next) { display: none; }
+  .phone .turns-head .turns-all { display: flex; }
+  .phone .turns-words h2 { font-size: 20px; }
+  .phone .turns-words p { font-size: 14px; }
+  .phone .turns-step { display: grid; margin-top: auto; }
+}
+@media (max-width: 699px) and (prefers-color-scheme: dark) { .phone .turns-over > .turns-back { background: var(--t-card); color: var(--t-ink); } }
+
+/* ── a phone lying down: the card beside the map, the list over it when asked for ── */
+@media (max-height: 480px) and (min-width: 560px) {
+  html.turns-open:not(.turns-all-open) .panel:not(.drive-mode) { display: none; }
+  html.turns-open:not(.turns-all-open) .panel.drive-mode { display: contents; }
+  html.turns-open:not(.turns-all-open) .turns-list { display: none; }
+  html .turns-over > .turns-holder { position: absolute; z-index: 20; top: 10px; bottom: 10px; left: max(10px, env(safe-area-inset-left)); right: auto; width: min(380px, 54vw); max-width: none; margin: 0; }
+  html .turns-over .turns-card, html.phone .turns-over .turns-card:has(.turns-warn:not([hidden])) { gap: 10px; min-height: 0; max-height: 100%; padding: 14px 16px 0; border-radius: 20px; box-shadow: 0 6px 30px rgba(0,0,0,.18); }
+  html .turns-card > .turns-grab { display: none; }
+  html .turns-head .turns-icon { width: 44px; height: 44px; }
+  html .turns-words h2 { font-size: 18px; }
+  html .turns-hear p { font-size: 16px; }
+  html .turns-warn { gap: 8px; padding: 10px 12px; }
+  html .turns-warn button { height: 38px; }
+  html .turns-head > :is(.turns-prev, .turns-next) { display: none; }
+  html .turns-head .turns-all { display: flex; }
+  /* Previous and Next in view, whatever's over them. */
+  html .turns-card .turns-step { display: grid; position: sticky; z-index: 1; bottom: 0; margin: auto -16px 0; padding: 6px 16px 12px; background: var(--t-card); }
+  html .turns-step button { height: 42px; }
+  html.turns-open .app .turns-over > .turns-back { display: flex; position: absolute; z-index: 21; top: 10px; left: calc(max(10px, env(safe-area-inset-left)) + min(380px, 54vw) + 10px); background: var(--t-card); color: var(--t-ink); box-shadow: 0 1px 5px rgba(0,0,0,.18); }
+  html.turns-all-open .turns-over { visibility: hidden; }
+  html.turns-all-open .turns-list .turns-back { display: none; }
+  html.turns-all-open .turns-list .turns-x { display: flex; }
+  .turns-open .maplibregl-ctrl-top-right { display: none; }
+  /* The planner's foot takes less of the little there is. */
+  html.plan2:not(.phone) .foot .figures { padding: 8px 20px; }
+  html.plan2:not(.phone) .turns-go { padding: 0 20px 8px; }
+  html.plan2:not(.phone) #save { height: 44px; margin: 8px 20px; }
+  .turns-go button { padding-block: 6px; }
+  .panel:has(.turn-fix) .foot .figures, .panel.drive-mode:has(.turn-fix) .turns-go { display: none; }
+}
+
+/* ── after Edit Here: the row to move or remove ── */
+html { --t-x: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E"); }
+.rows .row.turn-fix, html.plan2 .rows .row.turn-fix { background: var(--t-warn); }
+.rows .row.turn-fix:focus { outline: none; }
+.rows .row.turn-fix .cell { flex: 1 1 0; }
+.rows .row.turn-fix .turn-why { margin: 0; font-size: 14px; font-weight: 600; line-height: 1.4; color: var(--t-warn-ink); overflow-wrap: anywhere; }
+/* Moving a stop (Chris 12/24; move-stop.js): the button under the words, and the faint pin where it would go. */
+.rows .row.turn-fix .turn-move { flex: none; order: 3; justify-self: start; height: 42px; margin: 0; padding: 0 22px; border: 0; border-radius: 21px; background: #1C1C1E; color: #fff; font: inherit; font-size: 15px; font-weight: 700; line-height: normal; }
+.rows .row.turn-fix .turn-move:focus-visible { outline: 2px solid var(--t-acc); outline-offset: 2px; }
+@media (prefers-color-scheme: dark) { .rows .row.turn-fix .turn-move { background: var(--t-warn-ink); color: #1C1C1E; } }
+.ghost-pin { width: 44px; height: 44px; pointer-events: none; }
+.ghost-pin svg { display: block; overflow: visible; }
+.ghost-dot { fill: var(--t-stop); opacity: .5; }
+/* The name in full, where it can't be pointed at (pointed at, it makes way for its buttons). */
+@media (max-width: 699px), (hover: none) { html #rows .row.turn-fix .row-name { white-space: normal; } }
+html .rows .row.turn-fix .cell :is(.row-under, .row-sub, .row-note, .row-note.has, .row-mile) { color: var(--t-warn-ink); }
+/* Its × there to press, not only when it's pointed at. */
+html .rows .row.turn-fix > .clear { visibility: visible; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; margin: 0; padding: 0; background: none; color: var(--t-warn-ink); font-size: 0; }
+.turn-fix > .clear::before { content: ""; width: 16px; height: 16px; background: currentColor; -webkit-mask: var(--t-x) center / contain no-repeat; mask: var(--t-x) center / contain no-repeat; }
+@media (min-width: 700px) {
+  .rows .row.turn-fix { flex-wrap: wrap; }
+  .rows .row.turn-fix .turn-why { flex: 0 0 100%; order: 2; box-sizing: border-box; padding-left: 28px; }
+  .rows .row.turn-fix .turn-move { margin: 4px 0 0 28px; }
+  html.plan2 .rows .row.turn-fix { row-gap: 8px; }
+  html.plan2 .rows .row.turn-fix > .clear:not(.off) { position: static; order: 1; margin: 0; opacity: 1; background: none; color: var(--t-warn-ink); }
+  html.plan2 .rows .row.turn-fix > :is(.grip, .row-more) { display: none; }
+  html.plan2 .rows .row.turn-fix .row-sub:not(:has(.has)) { right: 56px; }
+  /* Come to from Edit Here, it isn't being pointed at: the board's row, the name in full. */
+  html.plan2 .rows .row.turn-fix:focus:not(:hover) :is(.kind, .stay, .row-sub:not(:has(.has))) { opacity: 0 !important; }
+  html.plan2 .rows .row.turn-fix:focus:not(:hover) :is(.row-name, .row-under) { padding-right: 0 !important; }
+}
+@media (max-width: 699px) {
+  html.phone.plan2 #rows .row.turn-fix :is(.row-under, .row-note) { color: var(--t-warn-ink); }
+  html.phone .rows .row.turn-fix .turn-why { grid-column: 2 / -1; padding: 4px 0 2px; }
+  html.phone.plan2 #rows .row.turn-fix .turn-why { padding: 6px 0 0; }
+  html.phone .rows .row.turn-fix .turn-move { grid-column: 2 / -1; margin: 10px 0 0; }
+  /* The list's header stays over it, as on the board (plan.js roomFor). */
+  html.phone .panel.fix-head :is(#list-head, #ctls) { position: sticky; z-index: 8; background: var(--t-card); }
+  html.phone .panel.fix-head #list-head { top: 0; box-shadow: 0 -12px 0 var(--t-card), 0 12px 0 var(--t-card); }
+  html.phone .panel.fix-head #ctls { top: 48px; box-shadow: 0 12px 0 var(--t-card); }
+  /* The list's round top, over the rows slid under the header (#ctls scrolls sideways: it would cut it off). */
+  html.phone.plan2 .panel.fix-head #list-head::after { content: ""; position: absolute; left: 0; right: 0; top: calc(100% + 60px); height: 16px; box-sizing: border-box; border: 1px solid var(--t-line); border-bottom: 0; border-radius: 16px 16px 0 0; box-shadow: 0 0 0 6px var(--t-card); clip-path: inset(0); pointer-events: none; }
+  /* "Stop moved to Highway 9", as on its board: over the sheet. */
+  html.phone .toast.on-map { bottom: min(calc(var(--sheet-gap, 0px) + 16px), calc(100dvh - 130px)); align-items: center; gap: 10px; padding: 14px 20px; background: #161B18; color: #fff; font-weight: 600; line-height: normal; box-shadow: 0 8px 28px rgba(0,0,0,.25); }
+  html.phone .toast.on-map::before { margin-top: 0; background: #6FD39A; -webkit-mask-image: var(--ap-check); mask-image: var(--ap-check); }
+  html.phone .rows.timed-rows .row.turn-fix :is(.turn-why, .turn-move) { grid-column: 3 / -1; }
+  html.phone .rows .row.turn-fix > .row-more, html.phone .rows .row.turn-fix .row-sub:not(:has(.has)) { display: none; }
+}

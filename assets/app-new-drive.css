@@ -1,0 +1,177 @@
+/* New Drive, Edit Details and Duplicate (app-new-drive.js), exactly the
+   mockups NewDrive, NewDriveFilled, ChooseRoute, RouteVisibility,
+   PhoneNewDrive and PhoneRouteVisibility. The club's color, set by the page:
+   --nd-l and --nd-d fill (light and dark), --nd-lo and --nd-do on it, --nd-lt
+   as words, --nd-lb a picked row's ground. Without one, Carve's green. */
+html.app { --nd-c: var(--nd-l, #1D5B3A); --nd-on: var(--nd-lo, #fff); --nd-t: var(--nd-lt, #1D5B3A); --nd-b: var(--nd-lb, #E4F0E8); }
+@media (prefers-color-scheme: dark) { html.app { --nd-c: var(--nd-d, #6FD39A); --nd-on: var(--nd-do, #0E1210); --nd-t: var(--nd-d, #6FD39A); --nd-b: color-mix(in srgb, var(--nd-c) 16%, var(--a-card)); } }
+:is(.nd, .nd-w, .nd-ask) { --a-acc: var(--nd-c); --a-onacc: var(--nd-on); }
+:is(.nd, .nd-w) .btn.line { color: var(--nd-t); border-color: var(--nd-t); }
+:is(.nd, .nd-w, .nd-ask) :focus-visible { outline-color: var(--nd-t); }
+
+/* ── The map, and what's on it ── */
+.nd { position: fixed; inset: 0 0 0 var(--a-nav-w); overflow: hidden; }
+.nd-map { position: absolute !important; inset: 0; background: var(--a-soft); }
+.nd-map .maplibregl-canvas:focus-visible { outline-offset: -3px; }
+.nd-add { position: absolute; inset: 0; padding-left: 500px; background: rgba(247,246,242,.8); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
+.nd-add .btn { height: 54px; border-radius: 27px; font-size: 17px; padding: 0 28px; box-shadow: 0 4px 16px rgba(0,0,0,.2); }
+.nd-add > span { font-size: 16px; font-weight: 500; line-height: 1.4; color: var(--a-ink); padding: 0 24px; text-align: center; }
+.nd-pill { position: absolute; z-index: 2; left: 520px; top: 24px; max-width: calc(100% - 520px - 140px); height: 48px; box-sizing: border-box; padding: 0 8px 0 20px; border-radius: 24px; background: #fff; box-shadow: 0 1px 8px rgba(0,0,0,.2); display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; color: #1C1C1E; }
+.nd-pill > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nd-pill .btn { flex: none; height: 34px; padding: 0 14px; font-size: 14px; }
+html.app .nd-cancel { position: absolute; z-index: 3; top: 24px; right: 24px; font: inherit; font-size: 15px; font-weight: 700; height: 44px; padding: 0 18px; border-radius: 22px; border: 0; background: #fff; color: #1C1C1E; box-shadow: 0 1px 6px rgba(0,0,0,.2); cursor: pointer; }
+.nd-cancel .ic, .nd-title { display: none; }
+/* A window over the page has the map to itself, as drawn. */
+.nd-over :is(.nd-add, .nd-pill) { visibility: hidden; }
+@media (prefers-color-scheme: dark) {
+  .nd-add { background: rgba(14,18,16,.72); }
+  .nd-pill, html.app .nd-cancel { background: #1C2420; color: #EEF2EF; }
+}
+
+/* ── The panel ── */
+.nd-panel { position: relative; z-index: 2; margin: 16px; width: 484px; max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); box-sizing: border-box; background: var(--a-page); border-radius: 20px; box-shadow: 0 6px 30px rgba(0,0,0,.18); overflow: hidden; display: flex; flex-direction: column; }
+.nd-body { flex: 0 1 auto; min-height: 0; overflow-y: auto; padding: 20px 22px 24px; scrollbar-width: thin; }
+.nd-cap { margin: 0 0 14px; }
+:is(.nd-cap, .nd-w .caps) { line-height: normal; }
+.nd-form { display: flex; flex-direction: column; gap: 24px; }
+.nd-names { display: flex; flex-direction: column; gap: 12px; }
+html.app .nd-name { font: inherit; font-size: 28px; font-weight: 800; color: var(--a-ink); border: 0; border-bottom: 1.5px dashed #B9B8B2; background: transparent; padding: 0 0 8px; width: 100%; box-sizing: border-box; outline: 0; border-radius: 0; margin: 0; }
+html.app .nd-name:focus { border-bottom: 1.5px solid var(--nd-t); }
+.nd-club { display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 700; line-height: 1.4; }
+html.app .nd-slot { font: inherit; width: 100%; min-height: 180px; border: 1.5px dashed #B9B8B2; border-radius: 16px; background: transparent; color: var(--a-sec); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; cursor: pointer; }
+.nd-slot b { font-size: 16px; font-weight: 700; color: var(--nd-t); }
+.nd-slot span { font-size: 14px; }
+.nd-cover.drop > * { border-color: var(--nd-t) !important; background: var(--nd-b) !important; }
+.nd-pic { position: relative; height: 210px; border-radius: 16px; overflow: hidden; background: var(--a-soft); }
+.nd-pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.nd-pic .btn { position: absolute; right: 12px; bottom: 12px; height: 38px; padding: 0 14px; font-size: 14px; }
+.nd-about { display: flex; flex-direction: column; gap: 2px; }
+.nd-about .h2 { font-size: 18px; }
+.nd-about > span { font-size: 13px; line-height: 1.4; color: var(--a-sec); }
+.nd-about textarea { font: inherit; font-size: 15px; line-height: 1.45; color: var(--a-ink); margin: 8px 0 0; height: 88px; box-sizing: border-box; width: 100%; padding: 12px 14px; border: 1px solid var(--a-line); border-radius: 14px; background: var(--a-field); resize: none; }
+.nd-about textarea:focus-visible { outline: 2px solid var(--nd-t); outline-offset: 0; }
+.nd-when { display: flex; flex-direction: column; gap: 14px; }
+.nd-days { display: flex; gap: 8px; flex-wrap: wrap; }
+html.app .nd-days button { font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+html.app .nd-day, html.app .nd-more { height: 40px; padding: 0 18px; border-radius: 20px; border: 1.5px solid var(--nd-t); background: transparent; color: var(--nd-t); }
+html.app .nd-more { padding: 0 16px; }
+html.app .nd-day[aria-pressed="true"] { border: 0; background: var(--nd-c); color: var(--nd-on); }
+.nd-dayx { display: flex; align-items: center; height: 40px; box-sizing: border-box; padding-right: 6px; border-radius: 20px; border: 1.5px solid var(--nd-t); color: var(--nd-t); }
+html.app .nd-dayx .nd-day { height: 37px; padding: 0 0 0 18px; border: 0; background: none; color: inherit; }
+html.app .nd-dayx [data-off] { width: 30px; height: 30px; padding: 0; border: 0; border-radius: 15px; background: transparent; color: inherit; display: flex; align-items: center; justify-content: center; }
+.nd-dayx.on { border-color: var(--nd-c); background: var(--nd-c); color: var(--nd-on); }
+.nd-fs { display: flex; gap: 6px; flex-wrap: wrap; }
+.nd-f { position: relative; display: block; font-size: 14px; font-weight: 600; white-space: nowrap; cursor: pointer; height: 44px; box-sizing: border-box; padding: 0 10px; border-radius: 12px; border: 1px solid var(--a-line); background: var(--a-card); color: var(--a-sec); overflow: hidden; }
+.nd-f.set { color: var(--a-ink); }
+.nd-f > span { height: 100%; display: flex; align-items: center; gap: 8px; }
+/* The browser's own field is under the words, and shows while it's in use. */
+html.app .nd-f input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; box-sizing: border-box; padding: 0 8px; border: 0; background: var(--a-card); color: var(--a-ink); font: inherit; font-size: 14px; opacity: 0; pointer-events: none; }
+html.app .nd-f input:focus { opacity: 1; pointer-events: auto; outline: none; }
+.nd-f:focus-within { outline: 2px solid var(--nd-t); outline-offset: 0; }
+.nd-f input::-webkit-calendar-picker-indicator { margin: 0; padding: 0; cursor: pointer; }
+.nd-stats { padding: 14px 16px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.nd-stats > span { display: flex; flex-direction: column; gap: 2px; text-align: center; }
+.nd-stats b { font-size: 24px; }
+.nd-stats span span { font-size: 13px; font-weight: 600; color: var(--a-sec); }
+.nd-link input { font-size: 15px; }
+.nd-link i { font-style: normal; font-weight: 400; }
+html.app .nd-vis { font: inherit; width: 100%; display: flex; align-items: center; gap: 12px; padding: 14px 16px; text-align: left; color: var(--a-ink); cursor: pointer; }
+.nd-vis > span { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.nd-vis b { font-size: 16px; font-weight: 600; line-height: 1.4; }
+.nd-vis span span { font-size: 14px; line-height: 1.4; color: var(--a-sec); }
+.nd-vis > .ic:last-child { color: var(--a-sec); }
+.nd-err { margin: 0; font-size: 15px; line-height: 1.4; color: var(--a-red); }
+.nd-foot { flex: none; padding: 14px 22px; border-top: 1px solid var(--a-line); background: var(--a-card); }
+.nd-foot > div { display: flex; gap: 10px; }
+.nd-foot .btn { flex: 1; }
+.nd-foot .nd-err { margin-bottom: 12px; }
+:is(.nd-err, .dlg-err) a { color: inherit; font-weight: 700; text-decoration: underline; }
+
+/* ── Nothing to fill in: signed out, or not theirs ── */
+.nd-none-page { position: static; min-height: calc(100vh - var(--bar, 0px)); box-sizing: border-box; padding: 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; text-align: center; }
+/* app.css has the bar's white pill take the bar's own white. */
+html.app .bar a.pill { color: #1D5B3A; }
+@media (prefers-color-scheme: dark) { html.app .bar a.pill { color: #0E1210; } }
+.nd-none-page p { margin: 0; font-size: 17px; line-height: 1.4; }
+
+/* ── The windows ── */
+.dlg.nd-w { left: var(--a-nav-w); max-width: calc(100vw - var(--a-nav-w) - 32px); box-shadow: 0 20px 60px rgba(0,0,0,.35); }
+.dlg.nd-w::backdrop { left: var(--a-nav-w, 0px); background: rgba(0,0,0,.45); }
+.dlg.nd-pick { background: var(--a-card); }
+.nd-wh { display: flex; align-items: center; gap: 10px; }
+.nd-wh .h1 { flex: 1; font-size: 22px; }
+html.app .nd-back { display: none; }
+html.app .nd-w .nd-go, html.app .nd-plan { width: 100%; height: 50px; border-radius: 25px; }
+html.app .nd-pick .nd-plan { margin: 14px 0; }
+html.app .nd-pick .nd-go { margin-top: 14px; }
+.nd-rows { margin-top: 10px; max-height: max(180px, calc(100vh - 460px)); overflow-y: auto; scrollbar-width: thin; }
+html.app .nd-row { font: inherit; width: 100%; text-align: left; display: flex; align-items: center; gap: 14px; padding: 10px; border-radius: 14px; border: 2px solid transparent; background: transparent; color: var(--a-ink); cursor: pointer; }
+html.app .nd-row[aria-pressed="true"] { border-color: var(--nd-t); background: var(--nd-b); }
+html.app .nd-row:focus-visible { outline-offset: -3px; }
+html.app .nd-row:disabled { cursor: default; opacity: .55; }
+.nd-row > .ic { color: var(--nd-t); }
+.nd-th { flex: none; width: 84px; height: 62px; border-radius: 10px; overflow: hidden; background: var(--a-soft); }
+.nd-th > span, .nd-th img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.nd-rw { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.nd-rw b { font-size: 16px; font-weight: 700; line-height: 1.4; overflow-wrap: anywhere; }
+.nd-rw span { font-size: 14px; line-height: 1.4; color: var(--a-sec); }
+.nd-none { margin: 0; padding: 28px 10px; text-align: center; font-size: 15px; color: var(--a-sec); }
+.nd-vis-w > .caps { display: block; margin: 18px 0 8px; }
+.nd-who label { display: flex; gap: 14px; align-items: flex-start; }
+.nd-who input { flex: none; width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--nd-c); }
+.nd-who label > span { display: flex; flex-direction: column; }
+.nd-who b { font-size: 16px; font-weight: 600; line-height: 1.4; }
+.nd-who span span { font-size: 14px; line-height: 1.4; color: var(--a-sec); }
+.nd-when-b { margin-top: 22px; display: flex; flex-direction: column; gap: 8px; }
+.nd-hours label { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 16px; font-weight: 600; }
+.nd-hours select { min-width: 0; font: inherit; font-size: 15px; font-weight: 500; color: var(--a-sec); border: 0; background: transparent; text-align: right; }
+.nd-hours option { color: #1C1C1E; background: #fff; }
+.nd-help { margin: 0; font-size: 14px; line-height: 1.4; color: var(--a-sec); }
+.nd-app { margin-top: 12px; }
+html.app .nd-vis-w .nd-go { margin-top: 22px; }
+.nd-three { display: flex; flex-direction: column; gap: 10px; margin-top: 22px; }
+html.app .nd-red { color: var(--a-red); }
+
+@media (max-width: 1099px) and (min-width: 768px) {
+  .nd-panel { width: 420px; }
+  .nd-add { padding-left: 436px; }
+  .nd-pill { left: 456px; top: 80px; max-width: calc(100% - 456px - 24px); }
+}
+
+/* ── A phone: the map over the form ── */
+@media (max-width: 767px) {
+  html.shell .sh-bar:has(~ .nd:not(.nd-none-page)) { display: none; }
+  .nd:not(.nd-none-page) { position: relative; inset: auto; overflow: visible; min-height: 100vh; box-sizing: border-box; padding-top: 220px; }
+  .nd-map { inset: 0 0 auto; height: 220px; }
+  .nd:not(.routed) .nd-map { opacity: .3; }
+  .nd-add { inset: 0 0 auto; height: 220px; box-sizing: border-box; padding: 30px 0 0; background: none; gap: 8px; }
+  .nd-add .btn { height: 50px; border-radius: 25px; font-size: 16px; padding: 0 20px; }
+  .nd-add .btn .ic { width: 19px; height: 19px; }
+  .nd-add > span { font-size: 14px; color: var(--a-ink); }
+  .nd-pill { left: 14px; right: 14px; top: 160px; max-width: none; width: fit-content; margin: 0 auto; }
+  html.app .nd-cancel { top: 14px; left: 14px; right: auto; width: 44px; padding: 0; display: flex; align-items: center; justify-content: center; }
+  .nd-cancel span { display: none; }
+  .nd-cancel .ic { display: block; }
+  .nd-title { display: block; position: absolute; z-index: 2; left: 60px; right: 60px; top: 24px; text-align: center; font-size: 17px; font-weight: 700; line-height: 1.4; pointer-events: none; }
+  .routed .nd-title { display: none; }
+  .nd-panel { position: static; margin: 0; width: auto; max-height: none; border-radius: 0; box-shadow: none; overflow: visible; }
+  .nd-body { overflow: visible; padding: 20px 16px 110px; }
+  .nd-cap { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
+  /* What's focused comes to rest above the buttons. */
+  .nd-form :is(button, input, textarea) { scroll-margin: 16px 0 104px; }
+  .nd-foot { position: fixed; z-index: 5; left: 0; right: 0; bottom: 0; padding: 12px 16px max(24px, env(safe-area-inset-bottom)); }
+
+  .nd-hours select { font-size: clamp(13px, 4vw, 15px); }
+  .dlg.nd-w { left: 0; max-width: none; }
+  .nd-rows { max-height: max(160px, calc(100vh - 400px)); }
+  .dlg.nd-vis-w { width: 100%; height: 100%; max-height: none; margin: 0; padding: 16px 16px 110px; border-radius: 0; box-shadow: none; }
+  html.app .nd-vis-w .nd-back { display: flex; background: var(--a-card); color: var(--a-ink); box-shadow: none; }
+  html.app .nd-vis-w .nd-wh [aria-label="Close"] { display: none; }
+  .nd-vis-w .h1 { font-size: 20px; text-align: center; margin-right: 50px; }
+  .nd-vis-w > .caps { margin-top: 20px; }
+  html.app .nd-vis-w .nd-go { position: fixed; left: 16px; right: 16px; bottom: 28px; width: auto; margin: 0; z-index: 1; }
+  /* On a short phone the words scroll away under this, not under the button. */
+  .nd-vis-w::after { content: ""; position: fixed; inset: auto 0 0; height: 88px; background: var(--a-page); pointer-events: none; }
+}
+/* An iPhone zooms the page into a field with smaller letters than 16 px, and leaves it so. */
+@supports (-webkit-touch-callout: none) { .nd-about textarea, .nd-link input { font-size: 16px; } }

@@ -177,7 +177,7 @@ export function planCards(plans) {
     plan: p.plan,
     name: p.name,
     price: p.price,
-    lines: ["Multi-day drives", "Pre-drives with your crew", "Smart planning for every organizer", `${p.organizers} organizers`],
+    lines: ["Multi-day drives", "Pre-drives with your crew", "Route Visibility: choose who sees each drive's route, and when", `${p.organizers} organizers`],
   }));
 }
 
@@ -653,12 +653,23 @@ export function lighten(color, t) {
 /// and whether the header keeps Carve's own (no color, or Carve green).
 export function lookColors(color) {
   const club = hex6(color);
-  if (!club || club === CARVE_GREEN) return { club: null, ink: null, text: null, carve: true, light: false };
+  if (!club || club === CARVE_GREEN) return { club: null, ink: null, text: null, textLight: null, carve: true, light: false };
   const lum = luminance(club);
   const light = lum > 0.4;
   let text = club;
   for (let t = 0.15; luminance(text) < 0.3 && t <= 0.75; t += 0.15) text = lighten(club, t);
-  return { club, ink: light ? "#0E1210" : "#FFFFFF", text, carve: false, light };
+  // The color as text on a light page (Chris 12/11: Add Photos read as disabled in its pale dark-page tint): itself,
+  // darkened only until it reads at 4.5:1 on white.
+  let textLight = club;
+  for (let t = 0.1; luminance(textLight) > 0.183 && t <= 0.9; t += 0.1) textLight = darken(club, t);
+  return { club, ink: light ? "#0E1210" : "#FFFFFF", text, textLight, carve: false, light };
+}
+
+/// `color` mixed with black by `t` (0–1).
+export function darken(color, t) {
+  const h = hex6(color);
+  if (!h) return null;
+  return "#" + channels(h).map((v) => Math.round(v * (1 - t)).toString(16).padStart(2, "0")).join("").toUpperCase();
 }
 
 /// A stored picture as the page loads it: carve.run's own by its path (so a
@@ -676,12 +687,13 @@ export function clubTitle(org) {
 /// link adds, any time; Chris's E2E 11/30, E2-6): `line` under the header in
 /// every state, `empty` with no photos (none when you can add: the button
 /// says it), `note` over the photos.
-export const ALBUM_LINE = "People on the drive can upload photos to this shared album.";
+// The album's line under its header (S6) is gone from every album (Chris 12/09: in the Terms, and
+// clutter; Product gate 2, as the apps' ff4565b49a). Nothing in its place: Legal's N-8 waits on Chris.
 export function albumWords(album) {
   switch (album?.refusal) {
-    case "sign_in": return { line: ALBUM_LINE, empty: "Sign in to add yours.", note: "" };
-    case "full": return { line: ALBUM_LINE, empty: "", note: `You've added ${album.most || 20} photos, the most for one driver.` };
-    default: return { line: ALBUM_LINE, empty: "", note: "" };
+    case "sign_in": return { empty: "Sign in to add yours.", note: "" };
+    case "full": return { empty: "", note: `You've added ${album.most || 20} photos, the most for one driver.` };
+    default: return { empty: "", note: "" };
   }
 }
 

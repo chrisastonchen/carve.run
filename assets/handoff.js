@@ -5,7 +5,9 @@
 // it's traded, once, for a magic-link token hash (web-handoff exchange),
 // which /auth/v1/verify turns into this browser's session, kept as every
 // sign-in on the site is (carve.plan.session). Signed in already as that
-// account: nothing to do. As another: ask first, never switch silently.
+// account: the fresh session taken, silently (DevOps 12/09: the app's browser
+// now keeps its sessions, and one kept may be dead, e.g. after the app's Sign
+// Out). As another: ask first, never switch silently.
 // Any failure: the page as it is, the usual sign-in, no detail.
 
 import { realEmail, SESSION_KEY, SUPABASE_KEY, SUPABASE_URL, store } from "/assets/carve-session.js?v=9a2cb34985";
@@ -37,12 +39,13 @@ export async function takeHandoff() {
     if (!tokenHash || !userId) return ended("failed", false);
     const now = store.get(SESSION_KEY);
     const current = now?.refresh_token ? String(now.user?.id || "").toLowerCase() : "";
-    if (current && current === String(userId).toLowerCase()) return ended("same", true);
-    if (current && !(await askSwitch(realEmail(now.user?.email)))) return ended("kept", false);
+    const same = !!current && current === String(userId).toLowerCase();
+    if (current && !same && !(await askSwitch(realEmail(now.user?.email)))) return ended("kept", false);
     const verified = await post("/auth/v1/verify", { type: "magiclink", token_hash: tokenHash });
-    if (!verified.ok) return ended("failed", false);
+    // The same account and no fresh session: the one kept, as before.
+    if (!verified.ok) return same ? ended("same", true) : ended("failed", false);
     const data = await verified.json();
-    if (!data.access_token) return ended("failed", false);
+    if (!data.access_token) return same ? ended("same", true) : ended("failed", false);
     store.set(SESSION_KEY, {
       access_token: data.access_token,
       refresh_token: data.refresh_token,
@@ -51,7 +54,7 @@ export async function takeHandoff() {
     });
     try { localStorage.removeItem("carve.who.hint"); } catch {}
     window.dispatchEvent(new Event("carve:session"));
-    return ended("signed_in", true);
+    return ended(same ? "same" : "signed_in", true);
   } catch {
     return ended("failed", false);
   }

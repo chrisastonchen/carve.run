@@ -9,11 +9,13 @@
 // and the apps redeem it; a page without one (no token, no network, no
 // WebGL) keeps its picture of the road and still reads.
 import { markerLabels, turnKind, formatDistance, formatDuration, usesMiles } from "/plan/route-wire.js";
+import { printRows } from "/assets/print-rows.js?v=7d27d9a249";
 import { nameSuffixes } from "/assets/route-names.js?v=8e0cea2231";
 import { climbText, driveTime } from "/assets/time-words.js?v=051422b3e1";
-import { session, signedIn } from "/assets/site-bar.js?v=7f4e88657d";
-import { drawRoadNames, stretches } from "/assets/road-names.js?v=45fdbd4cb0";
+import { session, signedIn } from "/assets/site-bar.js?v=c14147a8ac";
+import { drawRoadNames, stretches } from "/assets/road-names.js?v=40bfb5a67b";
 import { initLayers } from "/plan/layers.js?v=2";
+import { APPS_2_0 } from "/plan/club-flags.js?v=8";
 
 // The route, impossible to miss (Chris, 11/15: thin white and blue melted
 // into the tan roads near Saratoga): a vivid blue core in a dark casing,
@@ -32,8 +34,9 @@ function overRoads(layers) {
   return layers.slice(last + 1).find((l) => l.type === "symbol")?.id;
 }
 
-const SUPABASE_URL = "https://uvaabajzkzupecemzsug.supabase.co";
-const SUPABASE_KEY = "sb_publishable_06nXswMcxyIj4PwTOb_0pg_3_IB5r0U";
+// Carve's backend as the other pages have it (carve-session.js: a local
+// preview's carve.dev.backend on localhost, else production; 12/09).
+import { SUPABASE_KEY, SUPABASE_URL, accessToken } from "/assets/carve-session.js?v=9a2cb34985";
 // The map follows the device's theme, light unless it's set to dark (the
 // user, 2026-11-02); map-dark.json is scripts/map_dark_style.py's.
 const LIGHT_DEVICE = !window.matchMedia("(prefers-color-scheme: dark)").matches;
@@ -56,11 +59,16 @@ async function routeRow(token, attempts = 1) {
   for (let attempt = 0; attempt < attempts; attempt++) {
     if (attempt) await new Promise((resolve) => setTimeout(resolve, 1500));
     try {
-      const response = await fetch(`${SUPABASE_URL}/rest/v1/rpc/redeem_share_token`, {
+      // As whoever's signed in, as the page's own ask (r/index.html, QA 12/09):
+      // a locked club route is open to its organizers, leads and sweeps.
+      const ask = (bearer) => fetch(`${SUPABASE_URL}/rest/v1/rpc/redeem_share_token`, {
         method: "POST",
-        headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}`, "content-type": "application/json" },
+        headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${bearer || SUPABASE_KEY}`, "content-type": "application/json" },
         body: JSON.stringify({ share_token: token }),
       });
+      const bearer = await accessToken().catch(() => null);
+      let response = await ask(bearer);
+      if (bearer && response.status === 401) response = await ask(null);
       if (response.ok) {
         const row = (await response.json())[0];
         if (row) return row;
@@ -383,14 +391,6 @@ const ARROWS = {
   stop: '<circle cx="12" cy="12" r="8" fill="#E4731C"/>',
 };
 
-function meters(a, b) {
-  const rad = Math.PI / 180;
-  const dLat = (b.lat - a.lat) * rad;
-  const dLon = (b.lon - a.lon) * rad;
-  const h = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin(dLon / 2) ** 2;
-  return 2 * 6371000 * Math.asin(Math.sqrt(h));
-}
-
 /// Two pages, as the planner prints them: the code to scan, then every turn.
 function printDirections(token, payload, row) {
   const unitMeters = miles ? 1609.344 : 1000;
@@ -398,33 +398,14 @@ function printDirections(token, payload, row) {
   const turns = payload.turnInstructions || [];
   const places = placesOf(payload);
   const labels = markerLabels(places);
-  const stopsAfter = new Map();
-  places.forEach((w, i) => {
-    if (w.type !== "stop") return;
-    let best = 0;
-    let nearest = Infinity;
-    turns.forEach((t, k) => {
-      const d = meters({ lat: t.location.latitude, lon: t.location.longitude }, w);
-      if (d < nearest) {
-        nearest = d;
-        best = k;
-      }
-    });
-    if (!stopsAfter.has(best)) stopsAfter.set(best, []);
-    stopsAfter.get(best).push({ label: labels[i], name: w.label || `Stop ${labels[i]}`, stay: w.stayMinutes });
-  });
-  let mile = 0;
-  let rows = "";
-  turns.forEach((t, k) => {
-    const kind = k === 0 ? "start" : turnKind(t.text);
-    rows += `<tr><td class="n">${k + 1}</td><td class="ic"><svg viewBox="0 0 24 24">${ARROWS[kind] || ARROWS.straight}</svg></td><td>${escapeHTML(t.text)}</td><td class="d">${t.arrives ? "" : `${(t.distanceMeters / unitMeters).toFixed(1)} ${unit}`}</td><td class="m">${(mile / unitMeters).toFixed(1)}</td></tr>`;
-    for (const stop of stopsAfter.get(k) || []) {
-      rows += `<tr class="stoprow"><td class="n"></td><td class="ic"><svg viewBox="0 0 24 24">${ARROWS.stop}</svg></td><td>Stop ${stop.label} · ${escapeHTML(stop.name)}${stop.stay ? ` · stay ${Number(stop.stay)} min` : ""}</td><td class="d"></td><td class="m">${((mile + t.distanceMeters) / unitMeters).toFixed(1)}</td></tr>`;
-    }
-    mile += t.distanceMeters;
-  });
+  const stops = places.map((w, i) => ({ ...w, letter: labels[i] })).filter((w) => w.type === "stop");
+  const rows = printRows(turns, stops).map(({ turn: t, n, stop, meters: at }) => {
+    const mile = (at / unitMeters).toFixed(1);
+    if (stop) return `<tr class="stoprow"><td class="n"></td><td class="ic"><svg viewBox="0 0 24 24">${ARROWS.stop}</svg></td><td>Stop ${stop.letter} · ${escapeHTML(stop.label || `Stop ${stop.letter}`)}${stop.stayMinutes ? ` · stay ${Number(stop.stayMinutes)} min` : ""}</td><td class="d"></td><td class="m">${mile}</td></tr>`;
+    return `<tr><td class="n">${n}</td><td class="ic"><svg viewBox="0 0 24 24">${ARROWS[n === 1 ? "start" : turnKind(t.text)] || ARROWS.straight}</svg></td><td>${escapeHTML(t.text)}</td><td class="d">${t.arrives ? "" : `${(t.distanceMeters / unitMeters).toFixed(1)} ${unit}`}</td><td class="m">${mile}</td></tr>`;
+  }).join("");
   const name = row.name || payload.name || "A Carve route";
-  const distance = formatDistance(row.distance_meters || mile, miles);
+  const distance = formatDistance(row.distance_meters || turns.reduce((sum, t) => sum + (t.distanceMeters || 0), 0), miles);
   const time = row.duration_seconds ? ` · about ${formatDuration(row.duration_seconds)}` : "";
   const sub = `${distance.value} ${distance.unit}${time}`;
   const qr = qrModel ? qrModel.createSvgTag({ cellSize: 4, margin: 2, scalable: true }) : "";
@@ -478,7 +459,10 @@ function listAlong(payload) {
   };
   // A waypoint is listed only with a note (Product, from Chris's E2E 11/30:
   // "Waypoint" ×4 was noise for drivers); listNotes shows the ones that
-  // have one. The map and the turns keep them all.
+  // have one. The map and the turns keep them all. Every waypoint, named by
+  // the planner or not, is titled by how far along it is, "Mile 12.4" /
+  // "Km 19.9" in the viewer's units, a grey dot for its mark (the apps'
+  // Along the way rule, Chris 12/09); stops, the start and the end by name.
   const waypointRow = (li) => { li.classList.add("wp-row"); li.hidden = true; return li; };
   const at = metersAlong(payload);
   const keyed = (li, key, meters) => { li.dataset.marker = key; li.dataset.meters = String(meters); return li; };
@@ -486,7 +470,9 @@ function listAlong(payload) {
   // A name the route has more than once, told apart (E3-14b).
   const named = places.map((p, i) => (p.type === "stop" ? p.label || `Stop ${labels[i]}` : p.label || "Waypoint"));
   const wheres = nameSuffixes(places.map((p, i) => ({ name: named[i], town: p.town, meters: at(p.lat, p.lon) })), { metric: !miles });
-  const said = (i) => (wheres[i] ? `${named[i]} ${wheres[i]}` : named[i]);
+  // No line to measure a waypoint along: its name, as the apps do.
+  const said = (i) => (places[i].type !== "stop" && at.measured ? mileText(at(places[i].lat, places[i].lon))
+    : wheres[i] ? `${named[i]} ${wheres[i]}` : named[i]);
   places.forEach((p, i) => rows.push(keyed(p.type === "stop"
     ? row(mark("stop", labels[i]), said(i))
     : waypointRow(row(mark("wp", ""), said(i))), p.id, at(p.lat, p.lon))));
@@ -519,6 +505,7 @@ function metersAlong(payload) {
     return m;
   };
   at.total = cum.at(-1) || 0;
+  at.measured = line.length > 1;
   return at;
 }
 
@@ -531,7 +518,8 @@ async function routeNotes(token) {
       headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}`, "content-type": "application/json" },
       body: JSON.stringify({ p_share_token: token }),
     });
-    return response.ok ? ((await response.json())?.notes || []) : [];
+    // A review's notes wait for the 2.0 apps, as reviews do (app-data.js othersShown).
+    return response.ok ? ((await response.json())?.notes || []).filter((n) => APPS_2_0 || n.source !== "review") : [];
   } catch {
     return [];
   }
@@ -684,6 +672,13 @@ function wireBanner() {
   });
 }
 
+/// Opened, signed in: in Home's Recently viewed (Main). A road by its guide's address, a shared route by its link.
+async function keepSeen(token, row, payload) {
+  const { climbOf, pictureFrom, sawPage } = await import("/assets/app-data.js?v=e7a0bda6f4");
+  sawPage({ href: location.pathname.startsWith("/drives/") ? location.pathname : `/${token}`, name: row.name || payload.name,
+    photo: pictureFrom(payload.photo).src || `/map/${token}.png`, meters: Number(row.distance_meters) || 0, feet: climbOf(payload) });
+}
+
 /// A road's guide: Plan a drive on this road hands the road to the planner
 /// (plan.js takeHandoff, "road"), in this tab's sessionStorage, never the
 /// address. A new tab or window goes to a plain planner.
@@ -791,6 +786,7 @@ async function start() {
   showNotes(token);
   wirePrint(token, payload, row);
   wireOwner(token, row);
+  if (signedIn) keepSeen(token, row, payload).catch(() => {});
 }
 
 // share_page.js may already hold the row; it says when it's ready.

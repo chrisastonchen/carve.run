@@ -31,7 +31,7 @@ async function call(url, body, method = "POST", { orKey = false } = {}) {
   let response;
   try {
     response = await fetch(url, {
-      method,
+      method, cache: "no-store", // on Back a browser gives the last answer again, however old
       headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${token}`, ...(body ? { "content-type": "application/json" } : {}) },
       body: body ? JSON.stringify(body) : undefined,
     });

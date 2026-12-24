@@ -1,0 +1,15 @@
+/* Saved (board Saved). */
+.sv-h { display: flex; align-items: center; gap: 10px; min-height: 44px; }
+.sv-h .h1 { flex: 1; min-width: 0; }
+#saved .srch { margin-top: 18px; }
+#sv-list { margin-top: 24px; display: flex; flex-direction: column; gap: 28px; }
+#sv-list .lst-none { margin-top: 0; }
+.sv-g { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+@media (max-width: 899px) { .sv-g { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 20px; } }
+@media (max-width: 599px) { .sv-g { grid-template-columns: minmax(0, 1fr); gap: 24px; } }
+.sv-g .dc-pic { height: 200px; }
+.sv-g .dc h3 { overflow-wrap: anywhere; }
+html.app .sv-part[href] { position: relative; z-index: 1; color: var(--a-acc); font-weight: 700; }
+html.app .btn.sv-more { align-self: center; }
+.sv-ev { margin-top: 8px; }
+.sv-said { margin: 0; line-height: 1.4; }

@@ -9,8 +9,9 @@ export const PHONE = "(max-width: 699px)";
 const HEIGHTS = ["low", "half", "full"];
 const SNAP_MS = 240;
 
-/// The sheet: { set(height), height(), top() }. onMove(top) after each
-/// settle, so the map can keep what's shown clear of it.
+/// The sheet: { set(height), height(), top(), room(px) }. onMove(top) after
+/// each settle, so the map can keep what's shown clear of it. room(px): half
+/// shows at least that much over the totals, from its next set; 0 ends it.
 export function initPhoneSheet({ panel, onMove = () => {} }) {
   const root = document.documentElement;
   const grab = document.createElement("button");
@@ -18,7 +19,7 @@ export function initPhoneSheet({ panel, onMove = () => {} }) {
   grab.className = "sheet-grab";
   grab.innerHTML = "<i></i>";
   panel.prepend(grab);
-  let height = "half";
+  let height = "half", room = 0;
 
   const bar = () => parseFloat(getComputedStyle(root).getPropertyValue("--bar")) || 64;
   const viewH = () => window.innerHeight;
@@ -31,7 +32,8 @@ export function initPhoneSheet({ panel, onMove = () => {} }) {
     const low = H - (feet || 120) - 22;
     if (h === "full") return above + 10;
     if (h === "low") return Math.max(above + 10, low);
-    return Math.max(above + 10, Math.min(low, Math.round(H * 0.46)));
+    // (24: the list's own padding, which would push the button off a short screen.)
+    return Math.max(above + 10, Math.min(low - Math.max(room, 24), Math.round(H * 0.46)));
   }
   function place(top, animate) {
     panel.style.transition = animate ? `top ${SNAP_MS}ms cubic-bezier(.2,.8,.2,1)` : "none";
@@ -150,7 +152,7 @@ export function initPhoneSheet({ panel, onMove = () => {} }) {
     clearTimeout(resized);
     resized = setTimeout(() => { if (root.classList.contains("phone") && !drag) set(height, { animate: false }); }, 120);
   });
-  return { set, height: () => height, top: () => topOf(height) };
+  return { set, height: () => height, top: () => topOf(height), room: (px) => { room = px; } };
 }
 
 /// Your own drive opened on a phone (screen 1): the app, or here. Shown
@@ -187,7 +189,7 @@ export function actionSheet({ title, sub = "", items, label = title }) {
   x.type = "button";
   x.className = "act-x";
   x.setAttribute("aria-label", "Close");
-  x.textContent = "✕";
+  x.innerHTML = '<svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>';
   x.addEventListener("click", () => d.close());
   head.append(words, x);
   d.append(head);
@@ -215,7 +217,7 @@ export function actionSheet({ title, sub = "", items, label = title }) {
 export function initRowDrag(list, { canDrag, drop, slots }) {
   let press = null;
   let drag = null;
-  const clear = () => list.querySelectorAll(".drop-before").forEach((n) => n.classList.remove("drop-before"));
+  const clear = () => list.querySelectorAll(".drop-before, .drop-after").forEach((n) => n.classList.remove("drop-before", "drop-after"));
   list.addEventListener("touchstart", (event) => {
     if (!document.documentElement.classList.contains("phone") || event.touches.length > 1) return;
     const li = event.target.closest("li");
@@ -242,7 +244,12 @@ export function initRowDrag(list, { canDrag, drop, slots }) {
     for (const [li, slot] of slots()) {
       if (li === drag.li) continue;
       const r = li.getBoundingClientRect();
-      if (t.clientY >= r.top && t.clientY < r.bottom) { li.classList.add("drop-before"); drag.to = slot; break; }
+      if (t.clientY < r.top || t.clientY >= r.bottom) continue;
+      // Down onto a later stop: after it, as up onto one is before it.
+      const after = li.dataset.role === "waypoint" && slot > drag.from;
+      li.classList.add(after ? "drop-after" : "drop-before");
+      drag.to = slot + after;
+      break;
     }
   }, { passive: false });
   const end = () => {

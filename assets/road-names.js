@@ -29,6 +29,9 @@ export function roadName(text) {
   return rest || null;
 }
 
+/// Leaves the road it was on: "Turn right toward CA 84." names none to go by.
+const leaves = (text) => /\b(turn|make|take|merge|exit)\b/i.test(text || "") && !/u-turn/i.test(text);
+
 /// One road's name, as a tag has room for: "US 395 South/CA 120" is two
 /// roads and a heading; the first, without it.
 export function short(name) {
@@ -82,7 +85,8 @@ export function along(fraction, line) {
 /// Each run of one road in the order driven, long enough to name: { name,
 /// middle }. `path`: [{ lat, lon }]; `instructions`: [{ text,
 /// distanceMeters, arrives }]. A step naming no road ("Continue straight")
-/// stays on the last one; the steps' lengths are scaled to the line's own.
+/// stays on the last one, a turn onto one it doesn't name has no tag; the
+/// steps' lengths are scaled to the line's own.
 export function stretches(path, instructions) {
   if (!Array.isArray(path) || path.length < 2 || !Array.isArray(instructions) || !instructions.length) return [];
   const runs = [];
@@ -91,7 +95,7 @@ export function stretches(path, instructions) {
   for (const step of instructions) {
     if (!step || step.arrives) continue;
     const named = roadName(step.text);
-    if (named) current = named;
+    if (named || leaves(step.text)) current = named;
     const end = offset + Math.max(0, Number(step.distanceMeters) || 0);
     if (current) {
       const last = runs[runs.length - 1];

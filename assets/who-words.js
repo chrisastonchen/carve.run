@@ -68,7 +68,8 @@ export const memberClubsOf = (clubs = []) =>
     .map((c) => ({ name: c.name || "", href: `/club/${encodeURIComponent(c.share_token)}` }));
 
 /// A club's New drive (O3).
-export const newDriveHref = (club) => `/club/drive/?org=${encodeURIComponent(club.id)}`;
+/// A club's New Drive: the fill-in route page (board 34, Chris yes 12/14).
+export const newDriveHref = (club) => `/club/new/?org=${encodeURIComponent(club.id)}`;
 export const FOR_MYSELF = { label: "Plan a drive for myself", href: "/plan/" };
 /// Plan ▾'s first item for everyone (Chris, 11/12): without Club it's the
 /// For Clubs page, to start one.
@@ -76,15 +77,6 @@ export const GROUP_OR_CLUB = "Plan a group or club drive";
 /// When an organizer has no club by name (shouldn't happen: the plan and the
 /// club are made together).
 export const NO_CLUB_NAME = "My club or group";
-
-/// Home's menu for a Club organizer (N2): a group drive for each club, then
-/// one for themselves.
-export function homeMenu(clubs) {
-  return [
-    ...clubs.map((c) => ({ label: `Plan a group drive for ${c.name || NO_CLUB_NAME}`, href: newDriveHref(c) })),
-    FOR_MYSELF,
-  ];
-}
 
 // ── The site's bar, by who's looking (board N3; Chris 11/11) ──
 // Plan first after the logo, then My Clubs ▾ (an organizer) or For Clubs in
@@ -130,7 +122,8 @@ export function planMenu(state, clubs = []) {
 
 /// My Clubs ▾ (board N5): each club to its Club home (one to finish setting
 /// up, to its Start; one they've joined as a driver, to its page), by name,
-/// then + Add a club (the Club page, to start another).
+/// then + Add a club: the Add a club dialog (board 7c, site-nav.js), its
+/// href Start a club as before, for a page without it.
 export function myClubsMenu(clubs = [], setup = [], members = []) {
   const items = [
     ...[...clubs, ...setup].map((c) => ({ label: c.name || NO_CLUB_NAME, href: `/club/?org=${encodeURIComponent(c.id)}`, ...(c.note ? { note: c.note } : {}) })),
@@ -138,9 +131,18 @@ export function myClubsMenu(clubs = [], setup = [], members = []) {
   ];
   return [
     ...items.sort((a, b) => a.label.localeCompare(b.label)),
-    { label: "+ Add a club", href: "/club/?add=1" },
+    { label: "+ Add a club", href: "/club/?add=1", add: true },
   ];
 }
+
+/// + Add a club's dialog (board 7c; Chris 12/08): find one to join, or start one.
+export const ADD_CLUB = {
+  title: "Add a club",
+  lede: "Join a club that's already on Carve, or start your own.",
+  find: { label: "Find your club", note: "Search by name or make, then ask to join.", href: "/clubs/" },
+  start: { label: "Start a club", note: "Set up a new club and plan its drives.", href: "/club/?add=1" },
+  close: "Close",
+};
 
 /// Which item a page is under (its aria-current).
 export function currentKey(path) {

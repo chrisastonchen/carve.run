@@ -93,7 +93,10 @@ function shell(label, place, closeLabel, back, onShut = () => {}) {
   }
   document.addEventListener("keydown", keys, true);
   close.addEventListener("click", shut);
-  return { box, stage, head, close, said, shut, show: () => { document.body.append(box); document.body.classList.add("sv-open"); close.focus(); } };
+  // Over an open modal dialog (the album grid, 12/10), inside it: a modal sits in the
+  // top layer, above anything added to the body.
+  const host = () => { try { return document.querySelector("dialog:modal") || document.body; } catch { return document.body; } };
+  return { box, stage, head, close, said, shut, show: () => { host().append(box); document.body.classList.add("sv-open"); close.focus(); } };
 }
 
 /// A Commons photo full screen (Chris, 11/15: not Commons's file page), in
@@ -133,7 +136,12 @@ export function openPhotoView({ place, photo, back = document.activeElement }) {
 /// drive album's photos): `src` large, `title` on top (may be empty), and
 /// `credit`, the bottom scrim's line (the uploader and when). ✕ and Esc.
 /// On a page without plan.css, its stylesheet first.
-export function openImageView({ src, alt = "", title = "", credit = "", actions = null, back = document.activeElement }) {
+/// `gallery` (the drive album, boards 8 and 9): { size, index, at(i) → { src,
+/// credit, actions, label } } steps through photos: "12 of 48" and the
+/// photo's day on top, ‹ › and ← → (round from the last to the first), and on
+/// a phone a swipe (the next one peeking in), a swipe down closing.
+export function openImageView({ src, alt = "", title = "", credit = "", actions = null, back = document.activeElement, gallery = null }) {
+  if (gallery) return openGallery({ gallery, back });
   // Shown once its styles are in, never unstyled (a slow phone).
   let styled = Promise.resolve();
   if (!document.querySelector('link[href^="/plan/plan.css"], link[href^="/plan/photo-view.css"]')) {
@@ -246,7 +254,7 @@ export async function openStreetView({ place, imageId, token, back = document.ac
   try {
     const mly = await load();
     if (!box.isConnected) return;
-    viewer = new mly.Viewer({ accessToken: token, container: stage, component: { cover: false, sequence: false, attribution: false, bearing: false, zoom: false } });
+    viewer = new mly.Viewer({ accessToken: token, container: stage, component: { cover: false, sequence: false, attribution: false, bearing: false, zoom: false, direction: false } });
     viewer.on("image", async (e) => {
       const image = e.image;
       at = String(image.id);
@@ -270,4 +278,146 @@ export async function openStreetView({ place, imageId, token, back = document.ac
     steps.hidden = true;
   }
   return { close: shut };
+}
+
+
+const HINT_KEY = "carve.album.swipe-hint";
+/// The album's viewer (openImageView's `gallery`): the same shell, one photo
+/// at a time, its ··· its own.
+function openGallery({ gallery, back }) {
+  const sheets = [["/plan/photo-view.css?v=1", 'link[href^="/plan/plan.css"], link[href^="/plan/photo-view.css"]'],
+    ["/plan/photo-actions.css?v=1", 'link[href^="/plan/photo-actions.css"]'], ["/plan/photo-gallery.css?v=1", 'link[href^="/plan/photo-gallery.css"]']];
+  const loads = [];
+  for (const [href, have] of sheets) {
+    if (document.querySelector(have)) continue;
+    const css = el("link");
+    css.rel = "stylesheet";
+    css.href = href;
+    loads.push(new Promise((done) => { css.onload = done; css.onerror = done; }));
+    document.head.append(css);
+  }
+  let i = Math.max(0, Math.min(gallery.size - 1, gallery.index || 0));
+  // ✕, Esc or a swipe down: the arrow keys go with it.
+  const v = shell("Photo viewer", "", "Close the photo", back, () => document.removeEventListener("keydown", arrows));
+  v.box.classList.add("sv-photo", "sv-album", "sv-gallery");
+  const img = el("img", "sv-img");
+  img.alt = "";
+  img.decoding = "async";
+  img.addEventListener("load", () => v.box.classList.add("in"));
+  img.addEventListener("error", () => { v.said.textContent = "Couldn't open the photo."; });
+  const peek = el("img", "sv-peek");
+  peek.alt = "";
+  peek.setAttribute("aria-hidden", "true");
+  v.stage.append(img, peek);
+  const count = el("span", "sv-count");
+  const day = el("small", "sv-day");
+  v.head.replaceChildren(count, day);
+  const creditBox = el("div", "sv-credit");
+  const prev = el("button", "sv-nav prev");
+  prev.type = "button";
+  prev.setAttribute("aria-label", "Previous photo");
+  prev.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>';
+  const next = el("button", "sv-nav next");
+  next.type = "button";
+  next.setAttribute("aria-label", "Next photo");
+  next.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>';
+  const keysHint = el("p", "sv-keys", "Use ← → to move between photos");
+  const more = el("div", "sv-more-box");
+  v.box.append(creditBox, prev, next, keysHint, v.said, more);
+  const single = gallery.size < 2;
+  prev.hidden = next.hidden = keysHint.hidden = single;
+  // The phone's first open: how to move and close (board 9).
+  let seen = true;
+  try { seen = !!localStorage.getItem(HINT_KEY); localStorage.setItem(HINT_KEY, "1"); } catch {}
+  if (!seen && !single) {
+    const tip = el("div", "sv-swipe-hint");
+    tip.append(el("b", "", "‹ Swipe for more ›"), el("span", "", "Swipe down or tap ✕ to close"));
+    v.box.append(tip);
+  }
+  const wrap = (k) => (k + gallery.size) % gallery.size;
+  function show(k) {
+    i = wrap(k);
+    const item = gallery.at(i);
+    v.said.textContent = "";
+    v.box.classList.remove("in");
+    img.style.transform = "";
+    img.src = item.src;
+    count.textContent = `${i + 1} of ${gallery.size}`;
+    day.textContent = item.label || "";
+    creditBox.textContent = item.credit || "";
+    drawMore(item.actions || []);
+  }
+  // ··· with this photo's actions (as openImageView's).
+  function drawMore(actions) {
+    more.replaceChildren();
+    more.hidden = !actions.length;
+    if (!actions.length) return;
+    const btn = el("button", "sv-more", "···");
+    btn.type = "button";
+    btn.setAttribute("aria-haspopup", "menu");
+    btn.setAttribute("aria-expanded", "false");
+    btn.setAttribute("aria-label", "More for this photo");
+    const menu = el("div", "sv-menu");
+    menu.setAttribute("role", "menu");
+    menu.hidden = true;
+    const toggle = (open) => { menu.hidden = !open; btn.setAttribute("aria-expanded", String(open)); };
+    btn.addEventListener("click", (e) => { e.stopPropagation(); toggle(menu.hidden); });
+    for (const a of actions) {
+      const b = el("button", `sv-menu-item${a.danger ? " danger" : ""}`, a.label);
+      b.type = "button";
+      b.setAttribute("role", "menuitem");
+      let armed = false;
+      b.addEventListener("click", () => {
+        if (a.confirm && !armed) { armed = true; b.textContent = a.confirm; return; }
+        shut();
+        a.run();
+      });
+      menu.append(b);
+    }
+    more.append(btn, menu);
+  }
+  v.box.addEventListener("click", (e) => { if (!e.target.closest(".sv-more-box")) { const m = more.querySelector(".sv-menu"); if (m) m.hidden = true; } });
+  prev.addEventListener("click", () => show(i - 1));
+  next.addEventListener("click", () => show(i + 1));
+  function arrows(e) {
+    if (single || e.altKey || e.metaKey || e.ctrlKey) return;
+    if (e.key === "ArrowLeft") { e.preventDefault(); show(i - 1); }
+    if (e.key === "ArrowRight") { e.preventDefault(); show(i + 1); }
+  }
+  document.addEventListener("keydown", arrows);
+  const shut = v.shut;
+  // A finger: sideways moves (the next peeking in at the edge), down closes.
+  let from = null;
+  v.stage.addEventListener("pointerdown", (e) => {
+    if (e.pointerType === "mouse") return;
+    from = { x: e.clientX, y: e.clientY, way: null };
+  });
+  v.stage.addEventListener("pointermove", (e) => {
+    if (!from) return;
+    const dx = e.clientX - from.x, dy = e.clientY - from.y;
+    from.way ||= Math.abs(dx) > 8 || Math.abs(dy) > 8 ? (Math.abs(dx) > Math.abs(dy) ? "side" : "down") : null;
+    if (from.way === "side" && !single) {
+      img.style.transform = `translateX(${dx}px)`;
+      const k = wrap(dx < 0 ? i + 1 : i - 1);
+      if (peek.dataset.k !== String(k)) { peek.dataset.k = String(k); peek.src = gallery.at(k).src; }
+      peek.style.transform = `translateX(calc(${dx < 0 ? "100%" : "-100%"} + ${dx}px))`;
+      peek.classList.add("on");
+    }
+    if (from.way === "down" && dy > 0) img.style.transform = `translateY(${dy}px)`;
+  });
+  const end = (e) => {
+    if (!from) return;
+    const dx = e.clientX - from.x, dy = e.clientY - from.y, way = from.way;
+    from = null;
+    peek.classList.remove("on");
+    peek.style.transform = "";
+    if (way === "side" && Math.abs(dx) > 60 && !single) return show(dx < 0 ? i + 1 : i - 1);
+    if (way === "down" && dy > 90) return shut();
+    img.style.transform = "";
+  };
+  v.stage.addEventListener("pointerup", end);
+  v.stage.addEventListener("pointercancel", end);
+  show(i);
+  Promise.all(loads).then(() => v.show());
+  return { close: shut, show };
 }

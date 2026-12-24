@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <!-- The app's Start a club (0186): its one-time code out of the address before anything else runs, in memory only (handoff.js trades it). -->
 <!-- ?app=1 (opened from the app's Club tab): kept for this tab only (sessionStorage) and taken off the address; club-home.js sends the start's end back to the app. -->
-<script>(function(){var q=new URLSearchParams(location.search),a=q.get("app")==="1",h=/(^#|&)h=/.test(location.hash);if(a){try{sessionStorage.setItem("carve.club.from-app","1");var f=(q.get("sf")||"").toUpperCase();if(/^[a-z]{2}$/i.test(f))sessionStorage.setItem("carve.club.sf",f)}catch(e){}q.delete("app");q.delete("sf")}if(!a&&!h)return;var m=h&&/(?:^#|&)h=([A-Za-z0-9_-]{43})(?:&|$)/.exec(location.hash);var s=q.toString();try{history.replaceState(null,"",location.pathname+(s?"?"+s:"")+(h?"":location.hash))}catch(e){if(h)location.hash=""}if(m)window.__carveHandoff=m[1];})();</script>
+<script>(function(){var q=new URLSearchParams(location.search),a=q.get("app")==="1",h=/(^#|&)h=/.test(location.hash);if(a){try{sessionStorage.setItem("carve.club.from-app","1");var f=(q.get("sf")||"").toUpperCase();if(/^[a-z]{2}$/i.test(f))sessionStorage.setItem("carve.club.sf",f)}catch(e){}q.delete("app");q.delete("sf")}if(!a&&!h)return;var m=h&&/(?:^#|&)h=([A-Za-z0-9_-]{43})(?:&|$)/.exec(location.hash);var s=q.toString();try{var rest=location.hash.replace(/(^#|&)h=[^&]*/,"").replace(/^&/,"").replace(/^#?/,"");history.replaceState(null,"",location.pathname+(s?"?"+s:"")+(h?(rest?"#"+rest:""):location.hash))}catch(e){if(h)location.hash=""}if(m)window.__carveHandoff=m[1];})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Car Club Route Planner: Plan Club Drives | Carve</title>
 <meta name="description" content="Plan your club&#x27;s drives on the web and share one link. Club is $499 a year. Your first drive is free, with no card.">
@@ -23,17 +23,17 @@
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=7ff55aa7d9">
 <link rel="preload" href="/assets/fonts/figtree.woff2?v=eddba2ef40" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css?v=d7edf0bbe4">
-<link rel="stylesheet" href="/assets/site-bar.css?v=3963f7d70b">
-<link rel="stylesheet" href="/assets/club-pages.css?v=61b181d6bc">
-<link rel="stylesheet" href="/assets/club-v2.css?v=5aa416ad2a">
-<link rel="stylesheet" href="/assets/home.css?v=6d763bf222">
-<link rel="stylesheet" href="/assets/club-intro.css?v=7644d409bf">
-<link rel="stylesheet" href="/assets/club-refresh.css?v=74b267d5b9">
-<link rel="stylesheet" href="/assets/share-unit.css?v=66d5af3df8">
+<link rel="stylesheet" href="/assets/site-bar.css?v=3b7c6ea404">
+<link rel="stylesheet" href="/assets/club-pages.css?v=8adc88f9cd">
+<link rel="stylesheet" href="/assets/club-v2.css?v=0df538cf03">
+<link rel="stylesheet" href="/assets/home.css?v=28109ad6ab">
+<link rel="stylesheet" href="/assets/club-intro.css?v=64ae6de9a3">
+<link rel="stylesheet" href="/assets/club-refresh.css?v=29c7675e36">
 <link rel="stylesheet" href="/assets/drive-page.css?v=0792d33530">
 <meta name="apple-itunes-app" content="app-id=6808087716">
 
 <link rel="stylesheet" href="/assets/club-guides.css?v=92eed3ee59">
+<script>try{if(JSON.parse(localStorage.getItem("carve.plan.session")).refresh_token){document.documentElement.classList.add("shell");document.write('<link rel="stylesheet" href="/assets/app-shell.css?v=5ba31954a6">')}}catch(e){}</script>
 </head>
 <body>
 <!-- Written by scripts/club/car_clubs.py from /club/'s For Clubs intro: change it there. -->
@@ -122,7 +122,8 @@
             <a class="fc-cta" id="o-signin-go" href="/club/?start=1">Start your club</a>
             <span class="fc-then" id="fc-then">Your club's first drive is free. No card needed.</span>
           </div>
-          <a class="fc-login" id="o-login" href="/club/">Already have a club? Log in</a>
+          <!-- Join a Club (mock board 7b, Chris 12/08): for drivers, under Start your club; Log in is the bar's. -->
+          <p class="fc-find" id="o-find">Looking for a club to join? <a href="/clubs/">Join a Club</a></p>
         </div>
         <div class="fc-tall">
           <video class="fc-clip" muted loop playsinline preload="metadata" disablepictureinpicture poster="/assets/club/coast.jpg?v=5809779ce1" src="/assets/club/coast.mp4?v=ce390454c7" aria-hidden="true"></video>
@@ -147,8 +148,8 @@
             </div>
             <div class="fc-step-copy">
               <span class="fc-n">1 · Plan</span>
-              <h3>Plan on the web</h3>
-              <p>Plan it all on your computer: routes, stops and meet times. Your crew can drive it first.</p>
+              <h3>Plan the drive</h3>
+              <p>Plan it on the web: routes, stops and meet times. Your crew can drive it first.</p>
               <a class="fc-cta fc-step-cta" href="#fc-price-h">Start your club, first drive free</a>
             </div>
           </li>
@@ -197,7 +198,7 @@
             <li>Road conditions</li>
             <li>Popular times, where available</li>
           </ul>
-          <p><b>Multi-day drives:</b> each day gets its own route, meet time, link and QR code, and Apex covers every day of the drive.</p>
+          <p><b>Multi-day drives:</b> each day gets its own route, meet time and link, and Apex covers every day.</p>
         </div>
         <dl class="fc-maths">
           <div><dt>100 drivers, each buying Individual</dt><dd id="f1-many">$4,999</dd></div>
@@ -206,34 +207,27 @@
       </div>
     </section>
 
-    <!-- 5. Pre-drives: the clip, the lines, and the mock's report panel marked Preview (Chris, 11/12). -->
+    <!-- 5. Pre-drives: the clip, the lines, and two notes along the way (2.0; no report any more). -->
     <section class="fc-band fc-alt" aria-labelledby="fc-pre-h">
       <div class="fc-in fc-pre">
         <div class="fc-tall"><video class="fc-clip" muted loop playsinline preload="metadata" disablepictureinpicture poster="/assets/club/pov.jpg?v=bf08f2d92a" src="/assets/club/pov.mp4?v=024fbd1320" aria-hidden="true"></video></div>
         <div class="fc-pre-copy">
           <p class="fc-eyebrow">Pre-drives</p>
           <h2 id="fc-pre-h">Your crew drives it first.</h2>
-          <p>Find the closed road a week early, not on the morning of the drive. Before the drive, your crew runs the route with the same links.</p>
-          <!-- The mock's Pre-drive report (Chris, 11/12: put back as mocked, with its Preview chip). -->
-          <div class="fc-report" aria-label="Pre-drive report, preview">
-            <div class="fc-report-head"><b>Pre-drive report · Day 1</b><span class="fc-chip">Preview</span></div>
+          <p>Find the closed road a week early, not on the morning of the drive. Before the drive, your Leads and Sweeps drive the route with the same link. You add what they find as notes along it, on the drive's page.</p>
+          <!-- Two notes from the pre-drive, as the drive's page lists them (2.0). -->
+          <div class="fc-report" aria-label="Along the way, two notes on the route">
+            <div class="fc-report-head"><b>Along the way</b></div>
             <div class="fc-report-body">
-              <span class="fc-label">Reviews by road</span>
-              <div class="fc-road"><b>Highway 1, Ragged Point to Gorda</b><span>"One lane at the slide repair near Gorda. Expect a 5-minute signal."</span></div>
-              <div class="fc-road"><b>Nacimiento-Fergusson Road</b><span>"Fresh gravel on the first switchbacks. Pullout at the top fits about 10 cars."</span></div>
-              <span class="fc-label">Times</span>
-              <dl class="fc-times">
-                <div><dt>Driving</dt><dd>2:40</dd></div>
-                <div><dt>At stops</dt><dd>1:05</dd></div>
-                <div><dt>Lunch stop</dt><dd>12:15</dd></div>
-              </dl>
+              <div class="fc-road"><span>Mile 5.6 · Gravel on the right after the bridge.</span></div>
+              <div class="fc-road"><span>Mile 23.6 · Good place to regroup. Room for about 10 cars.</span></div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 6. Organizers, then smart planning as a drawn map (Chris's layout round, 11/12). As Chris approved it. club-intro.js plays them once, 40% in view. -->
+    <!-- 6. Organizers, who sees the route, finding the club, then stops along the route as a drawn map (Chris's layout round, 11/12; 2.0's words). club-intro.js plays the pins once, 40% in view. -->
     <section class="fc-band" aria-labelledby="fc-org-h">
       <div class="fc-in fc-org">
         <div>
@@ -244,19 +238,25 @@
           <h3>No driver cap</h3>
           <p>Ten cars or a hundred. Drivers open your link in the free app, with no account needed.</p>
         </article>
+        <article class="fc-box">
+          <h3>You choose who sees the route</h3>
+          <p>Anyone with the link, club members, or organizers only. Set it for each drive, and set when the route unlocks.</p>
+        </article>
+        <article class="fc-box">
+          <h3>Drivers can find your club</h3>
+          <p>It shows in club search at carve.run/clubs, unless you turn that off. Let anyone join, or approve each request.</p>
+        </article>
         <article class="fc-box fc-smart">
-          <h3>Smart planning</h3>
-          <p>No more scouting gas stations on Street View.</p>
-          <div class="fc-map" id="fc-map" role="img" aria-label="A drawn route with suggested stops on it: a meeting place, gas, restrooms, a vista point and a photo spot, a suggested route, and a break check for a stop every 90 minutes">
-            <svg class="fc-map-wide" viewBox="0 0 640 360" aria-hidden="true"><path d="M0 250 C120 230 200 300 320 270 S520 160 640 190" stroke="#CFE0F2" stroke-width="26" fill="none"/><path d="M380 0 C360 80 420 140 400 360" stroke="#F5F1E6" stroke-width="10" fill="none"/><path d="M40 300 C110 250 150 170 230 190 C310 210 330 300 430 230 C530 160 560 90 610 70" stroke="#FFFFFF" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M40 300 C110 250 150 170 230 190 C310 210 330 300 430 230 C530 160 560 90 610 70" stroke="#2E92FF" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M230 190 C260 110 380 90 470 120 S580 100 610 70" stroke="#2E92FF" stroke-width="5" fill="none" stroke-dasharray="2 12" stroke-linecap="round" opacity=".7"/><circle cx="40" cy="300" r="10" fill="#2E9E52" stroke="#FFFFFF" stroke-width="4"/><circle cx="610" cy="70" r="10" fill="#0E1210" stroke="#FFFFFF" stroke-width="4"/></svg>
-            <svg class="fc-map-tall" viewBox="0 0 360 450" aria-hidden="true"><path d="M0 330 C100 300 200 380 360 340" stroke="#CFE0F2" stroke-width="26" fill="none"/><path d="M300 0 C280 120 330 300 310 450" stroke="#F5F1E6" stroke-width="10" fill="none"/><path d="M80 420 C60 350 250 350 250 290 C250 230 100 230 110 170 C120 110 270 130 280 40" stroke="#FFFFFF" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M80 420 C60 350 250 350 250 290 C250 230 100 230 110 170 C120 110 270 130 280 40" stroke="#2E92FF" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M110 170 C200 200 300 150 280 40" stroke="#2E92FF" stroke-width="5" fill="none" stroke-dasharray="2 12" stroke-linecap="round" opacity=".7"/><circle cx="80" cy="420" r="10" fill="#2E9E52" stroke="#FFFFFF" stroke-width="4"/><circle cx="280" cy="40" r="10" fill="#0E1210" stroke="#FFFFFF" stroke-width="4"/></svg>
-            <span class="fc-pin" style="--d: 0.00s; --x: 10.0%; --y: 78.0%; --mx: 22.6%; --my: 88.4%"><span><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Meeting place</span><i></i><b></b></span>
-            <span class="fc-pin" style="--d: 0.15s; --x: 27.6%; --y: 53.3%; --mx: 58.2%; --my: 73.6%"><span><svg viewBox="0 0 24 24"><path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M6 8h6M14 10h2a2 2 0 0 1 2 2v4a1.5 1.5 0 0 0 3 0V8l-3-3"/></svg>Gas</span><i></i><b></b></span>
-            <span class="fc-pin" style="--d: 0.30s; --x: 51.7%; --y: 69.0%; --mx: 57.8%; --my: 54.2%"><span><svg viewBox="0 0 24 24"><circle cx="7" cy="5" r="2"/><circle cx="17" cy="5" r="2"/><path d="M5 21v-6H4l1.5-6h3L10 15H9v6M15 21v-7h-1v-5h6v5h-1v7M12 3v18"/></svg>Restrooms</span><i></i><b></b></span>
-            <span class="fc-pin" style="--d: 0.45s; --x: 78.7%; --y: 46.8%; --mx: 34.2%; --my: 32.8%"><span><svg viewBox="0 0 24 24"><path d="M3 20l6-10 4 6 3-4 5 8z"/><circle cx="17" cy="6" r="2"/></svg>Vista point</span><i></i><b></b></span>
-            <span class="fc-pin" style="--d: 0.60s; --x: 89.8%; --y: 26.0%; --mx: 66.9%; --my: 21.4%"><span><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Photo spot</span><i></i><b></b></span>
-            <span class="fc-sugg" style="--d: 0.75s"><svg viewBox="0 0 24 24"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h7"/></svg>Suggested route</span>
-            <span class="fc-break" style="--d: 0.85s"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>Break check: a stop every 90 min</span>
+          <h3>Stops along the route</h3>
+          <p>Find gas, coffee, food, rest areas and viewpoints along your route, and add one as a stop.</p>
+          <div class="fc-map" id="fc-map" role="img" aria-label="A drawn route with stops along it: gas, coffee, food, a rest area and a viewpoint">
+            <svg class="fc-map-wide" viewBox="0 0 640 360" aria-hidden="true"><path d="M0 250 C120 230 200 300 320 270 S520 160 640 190" stroke="#CFE0F2" stroke-width="26" fill="none"/><path d="M380 0 C360 80 420 140 400 360" stroke="#F5F1E6" stroke-width="10" fill="none"/><path d="M40 300 C110 250 150 170 230 190 C310 210 330 300 430 230 C530 160 560 90 610 70" stroke="#FFFFFF" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M40 300 C110 250 150 170 230 190 C310 210 330 300 430 230 C530 160 560 90 610 70" stroke="#2E92FF" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="40" cy="300" r="10" fill="#2E9E52" stroke="#FFFFFF" stroke-width="4"/><circle cx="610" cy="70" r="10" fill="#0E1210" stroke="#FFFFFF" stroke-width="4"/></svg>
+            <svg class="fc-map-tall" viewBox="0 0 360 450" aria-hidden="true"><path d="M0 330 C100 300 200 380 360 340" stroke="#CFE0F2" stroke-width="26" fill="none"/><path d="M300 0 C280 120 330 300 310 450" stroke="#F5F1E6" stroke-width="10" fill="none"/><path d="M80 420 C60 350 250 350 250 290 C250 230 100 230 110 170 C120 110 270 130 280 40" stroke="#FFFFFF" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M80 420 C60 350 250 350 250 290 C250 230 100 230 110 170 C120 110 270 130 280 40" stroke="#2E92FF" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="80" cy="420" r="10" fill="#2E9E52" stroke="#FFFFFF" stroke-width="4"/><circle cx="280" cy="40" r="10" fill="#0E1210" stroke="#FFFFFF" stroke-width="4"/></svg>
+            <span class="fc-pin" style="--d: 0.00s; --x: 10.0%; --y: 78.0%; --mx: 22.6%; --my: 88.4%"><span><svg viewBox="0 0 24 24"><path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M6 8h6M14 10h2a2 2 0 0 1 2 2v4a1.5 1.5 0 0 0 3 0V8l-3-3"/></svg>Gas</span><i></i><b></b></span>
+            <span class="fc-pin" style="--d: 0.15s; --x: 27.6%; --y: 53.3%; --mx: 58.2%; --my: 73.6%"><span><svg viewBox="0 0 24 24"><path d="M4 8h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM16 9h2a3 3 0 0 1 0 6h-2M7 2v3M11 2v3M15 2v3"/></svg>Coffee</span><i></i><b></b></span>
+            <span class="fc-pin" style="--d: 0.30s; --x: 51.7%; --y: 69.0%; --mx: 57.8%; --my: 54.2%"><span><svg viewBox="0 0 24 24"><path d="M7 2v20M4 2v6a3 3 0 0 0 6 0V2M17 22V2c-2 1-3 4-3 7v4h3"/></svg>Food</span><i></i><b></b></span>
+            <span class="fc-pin" style="--d: 0.45s; --x: 78.7%; --y: 46.8%; --mx: 34.2%; --my: 32.8%"><span><svg viewBox="0 0 24 24"><path d="M4 9h16M5 9V6h14v3M3 13h18M6 13v6M18 13v6"/></svg>Rest area</span><i></i><b></b></span>
+            <span class="fc-pin" style="--d: 0.60s; --x: 85.4%; --y: 34.1%; --mx: 66.9%; --my: 21.4%"><span><svg viewBox="0 0 24 24"><path d="m3 20 6-9 4 6 3-4 5 7z"/><circle cx="17" cy="5.5" r="2"/></svg>Viewpoint</span><i></i><b></b></span>
           </div>
         </article>
       </div>
@@ -308,8 +308,8 @@
   </div>
 </footer>
 
-<script src="/assets/carve-site.js?v=0801f4438b" defer></script>
-<script type="module" src="/assets/site-bar.js?v=7f4e88657d"></script>
-<script type="module" src="/assets/car-clubs.js?v=4a14f268a9"></script>
+<script src="/assets/carve-site.js?v=a6e69b647c" defer></script>
+<script type="module" src="/assets/site-bar.js?v=c14147a8ac"></script>
+<script type="module" src="/assets/car-clubs.js?v=fdf2b2f7c7"></script>
 </body>
 </html>

@@ -7,6 +7,47 @@
                 ],
                 "components": [
                     {
+                        "/": "/reviews*",
+                        "exclude": true,
+                        "comment": "Pages the app doesn't open, which the rules below would take"
+                    },
+                    {
+                        "/": "/clubs/*",
+                        "exclude": true
+                    },
+                    {
+                        "/": "/car-clubs/*",
+                        "exclude": true
+                    },
+                    {
+                        "/": "/drives/*",
+                        "exclude": true
+                    },
+                    {
+                        "/": "/club/*",
+                        "exclude": true
+                    },
+                    {
+                        "/": "/drive/*",
+                        "exclude": true
+                    },
+                    {
+                        "/": "/plan/*",
+                        "exclude": true
+                    },
+                    {
+                        "/": "/s/*",
+                        "exclude": true
+                    },
+                    {
+                        "/": "/d/*",
+                        "exclude": true
+                    },
+                    {
+                        "/": "/u/*",
+                        "exclude": true
+                    },
+                    {
                         "/": "/r*",
                         "comment": "Long links: /r/<token>?d=<route>"
                     },

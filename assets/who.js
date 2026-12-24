@@ -7,7 +7,7 @@
 // corrects them. Only a whole answer with a club sets it; one without, a
 // sign-out or another account clears it.
 import { SESSION_KEY, SUPABASE_KEY, SUPABASE_URL, accessToken, store } from "/assets/carve-session.js?v=9a2cb34985";
-import { clubsOf, memberClubsOf, setupOf, stateOf } from "/assets/who-words.js?v=898f216c89";
+import { clubsOf, memberClubsOf, setupOf, stateOf } from "/assets/who-words.js?v=db39e61f9e";
 import { PLANS } from "/assets/plans.js?v=b09e29c7f1";
 
 const KEPT = "carve.who";

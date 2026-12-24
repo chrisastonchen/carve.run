@@ -1,0 +1,7 @@
+/* What Saved, Activity and Notifications say with nothing to list. */
+.lst { max-width: 760px; }
+.lst-none { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin-top: 20px; }
+.lst-none .h2 { font-size: 20px; }
+.lst-none p { margin: 0; max-width: 520px; font-size: 16px; line-height: 1.4; color: var(--a-sec); }
+.lst-none .btn { margin-top: 8px; }
+/* Signed out: the bar keeps its own link colors (app.css gives every link the page's). */

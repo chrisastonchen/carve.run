@@ -168,6 +168,11 @@
      it follows the name and the facts, a picture in the column. */
   .rv .scroll > * { order: 3; }
   .rv .scroll > .rv-head { order: 0; }
+  .rv .scroll > .dx-when { order: 0; }
+  .rv .scroll > .dx-mosaic-sec { order: 0; }
+  /* With Open in Carve (club-open.js): that button stays in Safari's first 660 px (Chris 11/30),
+     so the mosaic comes after it, above the numbers (.facts, order 1; the mosaic is earlier in the page). */
+  html.club-open .rv .scroll > .dx-mosaic-sec { order: 1; }
   .rv .scroll > .facts { order: 1; }
   .rv .scroll > .rv-photo { order: 2; margin: 0; height: 190px; border-radius: 16px; }
   .rv-head h1 { font-size: 28px; }
@@ -270,7 +275,8 @@
    11/10); stops keep their orange letters. The planner keeps its numbers. */
 .rv .pin.wp { width: 14px; height: 14px; border-width: 2px; font-size: 0; }
 .rv .along .badge.wp { background: none; box-shadow: none; }
-.rv .along .badge.wp::after { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--wp); border: 2px solid #fff; box-shadow: 0 0 0 .5px rgba(0,0,0,.2); }
+/* In Along the way, a waypoint's small grey dot (the apps' rule, Chris 12/09); the map keeps its own. */
+.rv .along .badge.wp::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--ink-3); }
 /* The key's waypoint a dot too; guides built before this still carry a
    "1" in it, which goes. */
 .rv .legend .k-wp { width: 12px; height: 12px; margin: 0 3px; font-size: 0; }
@@ -297,10 +303,91 @@
 .rv .dx-day { margin: 0 0 4px; color: var(--green-ink); font-size: 15px; font-weight: 700; }
 .rv .dx-day-link { color: inherit; text-decoration: none; }
 .rv .dx-day-link:hover { text-decoration: underline; }
+/* The club row under the route's name (§7): the club's logo and name, a link in the "Part of …" style. */
+/* The club row (§7) and, for a non-member, its one join control (Product 12/11; Club-Drawer-Join §2): the small
+   pill at its end, outlined in the club's colour, 28 high; under the row one line at body contrast (ML-1 to ML-3). */
+.rv .dx-club-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 2px 0 14px; }
+.rv .dx-club-row > .dx-club { margin: 0; flex: 0 1 auto; }
+.rv .dx-joinpill { margin-left: auto; flex: none; box-sizing: border-box; height: 28px; min-height: 0; padding: 0 12px; border-radius: 14px; border: 1.5px solid var(--club-text, var(--green-ink)); background: transparent; color: var(--club-text, var(--green-ink)); font: inherit; font-size: 14px; font-weight: 700; line-height: 1; cursor: pointer; white-space: nowrap; }
+.rv .dx-joinpill.on { background: color-mix(in srgb, var(--club-text, var(--green-ink)) 14%, transparent); }
+.rv .dx-joinpill:disabled { opacity: .55; cursor: default; }
+.rv .dx-joinpill:focus-visible { outline: 3px solid var(--green-ink); outline-offset: 2px; }
+.rv .dx-ml { flex-basis: 100%; margin: 0; color: var(--ink); font-size: 14.5px; line-height: 1.4; }
+.rv .dx-ml-said { flex-basis: 100%; margin: 0; font-size: 13.5px; color: var(--ink-2, var(--ink)); }
+.rv .dx-ml-said:empty { display: none; }
+@media not all and (prefers-color-scheme: dark) {
+  .rv .dx-joinpill { border-color: var(--club-text-light, var(--club-text, var(--green-ink))); color: var(--club-text-light, var(--club-text, var(--green-ink))); }
+}
+.rv .dx-club { display: flex; align-items: center; gap: 10px; margin: 2px 0 14px; color: var(--green-ink); font-size: 15px; font-weight: 700; text-decoration: none; min-width: 0; }
+.rv a.dx-club:hover .dx-club-name, .rv a.dx-club:focus-visible .dx-club-name { text-decoration: underline; }
+.rv .dx-club-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rv .dx-club-logo { width: 30px; height: 30px; border-radius: 7px; background: #fff; display: inline-flex; align-items: center; justify-content: center; overflow: hidden; flex: none; box-shadow: inset 0 0 0 1px var(--line, rgba(0,0,0,.08)); }
+.rv .dx-club-logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.rv .dx-club-logo.letter { background: var(--club, #6FD39A); color: var(--club-ink, #0E1210); font-weight: 900; font-size: 15px; box-shadow: none; }
 /* A drive's day from the drive page (E3-17): back to the drive, the days as pills. */
-.rv .dx-nav { display: flex; flex-direction: column; gap: 10px; margin: 0 0 12px; }
-.rv .dx-back { color: var(--green-ink); font-size: 15px; font-weight: 800; text-decoration: none; align-self: flex-start; }
-.rv .dx-back:hover { text-decoration: underline; }
+/* The day under the route's name, for everyone on a club drive's day
+   (day-extras.js drawDays): the day pills, the date as an eyebrow, then Meet
+   and Leave (board 5's .ml). */
+.rv .dx-when { display: flex; flex-direction: column; gap: 12px; margin: 4px 0 14px; }
+.rv .dx-date { margin: 0; font-size: 13px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); }
+.rv .dx-times { display: flex; gap: 28px; }
+.rv .dx-time { display: flex; flex-direction: column; gap: 2px; }
+.rv .dx-time span { font-size: 14px; color: var(--ink-3); }
+/* Not in the club: the album's join row (Club-Search-Join §8). */
+.rv .dx-join { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 16px; border-radius: 16px; background: var(--fill-2); border: 1px solid var(--line); }
+.rv .dx-join-line { margin: 0; font-size: 16px; font-weight: 600; color: var(--ink); }
+.rv .dx-join-go { min-height: 44px; padding: 0 20px; border: 0; border-radius: 999px; background: var(--green); color: #fff; font: inherit; font-size: 15px; font-weight: 800; cursor: pointer; }
+/* A filled primary: the club's colour on its pages (Product 12/09, gate 2). */
+html.club-look .rv .dx-join-go { background: var(--club); color: var(--club-ink); }
+.rv .dx-join-go:disabled { opacity: .55; cursor: default; }
+/* The cover and the album in one (Chris 12/09, option C; the apps' ClubRouteCoverAlbum):
+   under the headline, above the day's date. The cover two thirds wide, two photos stacked
+   beside it ("+N" on the lower), the app's 220 pt section scaled to the column; nothing
+   beside it, the cover the whole width. Add Photos outlined in the club's colour. */
+.rv .dx-mosaic-sec { margin: 4px 0 16px; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.rv .dx-mosaic-sec > div { width: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.rv .dx-mosaic-sec .dv-said { margin: 0; }
+/* The album's lines (JM-10 in Add Photos' place, the cap's line, what was just added): the route page's own
+   secondary ink, readable in light and dark (the club pages' --dv-ink2 is a dark-page grey: 1.8:1 on white). */
+.rv .dx-mosaic-sec .dv-note, .rv .dx-mosaic-sec .dv-said { margin: 0; color: var(--ink-2); }
+.rv .dx-mos { width: 100%; display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: 1fr 1fr; gap: 4px; aspect-ratio: 350 / 220; border-radius: 18px; overflow: hidden; background: var(--fill-2); }
+.rv .dx-mos.solo { grid-template-columns: 1fr; }
+.rv .dx-mos-big, .rv .dx-mos-lock { grid-row: 1 / span 2; position: relative; overflow: hidden; min-height: 0; }
+.rv .dx-mos-sm { position: relative; overflow: hidden; min-height: 0; }
+.rv .dx-mos-sm.one { grid-row: 1 / span 2; }
+.rv .dx-mos-open { display: block; width: 100%; height: 100%; position: relative; }
+.rv .dx-mos-open:focus-visible { outline: 3px solid var(--club-text, var(--green-ink)); outline-offset: -3px; }
+/* The locked side is the join button's (Product 12/11): pressed as it, focused as the mosaic's photos. */
+.rv .dx-mos-lock[role="button"] { cursor: pointer; }
+.rv .dx-mos-lock[role="button"]:focus-visible { outline: 3px solid var(--club-text, var(--green-ink)); outline-offset: -3px; }
+.rv .dx-mos img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.rv .dx-mos-credit { position: absolute; left: 12px; bottom: 9px; right: 12px; font-size: 11px; color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, .7); text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rv a.dx-mos-credit:hover { text-decoration: underline; }
+.rv .dx-mos-more { position: absolute; inset: 0; background: rgba(10, 12, 14, .5); color: #fff; font-weight: 800; font-size: 18px; display: flex; align-items: center; justify-content: center; }
+/* Not a member: the cover itself, blurred past reading and a little darkened, the white lock over it (Chris
+   12/10); a cover that fails to load leaves the neutral grey. */
+.rv .dx-mos-lock { background: #6E7276; }
+.rv .dx-mos .dx-mos-blur { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(28px) brightness(.72) saturate(.85); transform: scale(1.5); }
+.rv .dx-mos-lock svg { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: #fff; filter: drop-shadow(0 1px 4px rgba(0, 0, 0, .35)); }
+.rv .dx-mos-add { min-height: 44px; padding: 0 16px; display: inline-flex; align-items: center; gap: 6px; border: 0; border-radius: 999px; background: transparent; color: var(--green-ink); box-shadow: inset 0 0 0 1.5px var(--green-ink); font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+html.club-look .rv .dx-mos-add { color: var(--club-text); box-shadow: inset 0 0 0 1.5px var(--club-text); }
+.rv .dx-mos-add:disabled { opacity: .55; cursor: default; }
+/* On a light page: the club's color at full strength, read at 4.5:1 or more on white (Chris 12/11: its pale
+   dark-page tint read as disabled; Club-Drawer-Join §6, the apps' look). */
+@media not all and (prefers-color-scheme: dark) {
+  html.club-look .rv .dx-mos-add { color: var(--club-text-light, var(--club-text)); box-shadow: inset 0 0 0 1.5px var(--club-text-light, var(--club-text)); }
+}
+.rv .dx-mosaic-sec .dx-join { width: 100%; box-sizing: border-box; }
+/* The cover is the mosaic's now: the route's own photo at the card's top steps aside. */
+html.dx-cover .rv .scroll > .rv-photo { display: none; }
+/* About this drive is the route's own words (no organizer's; day-extras.js): "The drive" doesn't say them again (QA 12/10, S2). */
+html.dx-about-route .rv [data-route-blurb] { display: none; }
+/* The album's grid ("+N", drive-album.js): the Groups modal's shell, at most 960 px wide on a
+   computer so the tiles stay a grid's size (no transform: the viewer opens inside it). */
+@media (min-width: 700px) { dialog.gm.dx-album-dlg { left: max(24px, calc(50% - 480px)); right: max(24px, calc(50% - 480px)); } }
+.rv .dx-join-fine, .rv .dx-join-said { margin: 0; font-size: 14px; color: var(--ink-3); }
+.rv .dx-join-said:empty { display: none; }
+.rv .dx-time b { font-family: "Oxanium", "Figtree", system-ui, sans-serif; font-variant-numeric: tabular-nums; font-size: 22px; font-weight: 600; color: var(--ink); }
 .rv .dx-days { display: flex; flex-wrap: wrap; gap: 8px; }
 .rv .dx-pill { display: inline-flex; align-items: center; height: 34px; padding: 0 14px; border-radius: 999px; border: 1.5px solid var(--rule, #3A443E); color: inherit; font-size: 14px; font-weight: 800; text-decoration: none; }
 .rv a.dx-pill:hover { border-color: var(--green-ink); }
@@ -313,6 +400,8 @@
 html.club-wait .rv .go, html.club-wait .rv .app-banner, html.club-wait #rv-app, html.club-wait .rv .sect.near { display: none !important; }
 .rv .co-go { order: 0; }
 .rv .scroll > .co-sub { order: 0; margin: 0; color: var(--ink-3); font-size: 14px; }
+/* A club drive's day (§7): the page's own order (day-extras.js orderModules, the apps'), on a phone too. */
+html.club-day-route .rv .scroll > *, html.club-day-route.club-open .rv .scroll > .dx-mosaic-sec { order: 0; }
 @media (max-width: 699px), (max-height: 560px) {
   html.club-open .rv-map { height: 220px; min-height: 0; }
   html.club-open .rv .scroll > .sp { order: 1; }
@@ -398,6 +487,8 @@ html.club-look .rv .dx-pill[aria-current="page"] { background: var(--club); bord
 html.club-look .rv a.dx-pill:hover { border-color: var(--club-text); }
 html.club-look .rv .dx-back, html.club-look .rv .dx-day, html.club-look .rv .prose a, html.club-look .rv .more-link a, html.club-look .rv .apex-ends { color: var(--club-text); }
 html.club-look .rv .go a, html.club-look .rv .pill.green { background: var(--club); color: var(--club-ink); border-color: var(--club); }
+/* Open in Carve on a phone (club-open.js: the button under the title and the sheet's) and the app banner's Open, in the club's colour on its pages (DevOps 12/09). */
+html.club-look .co-open, html.club-look .rv .app-banner .open { background: var(--club); color: var(--club-ink); }
 html.club-look .rv .go a svg { fill: var(--club-ink); }
 @media not all and (prefers-color-scheme: dark) {
   html.club-look .rv .dx-back, html.club-look .rv .dx-day, html.club-look .rv .prose a, html.club-look .rv .more-link a, html.club-look .rv .apex-ends { color: var(--club); }

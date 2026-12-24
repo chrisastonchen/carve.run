@@ -37,6 +37,19 @@
 .cp-options.cp-row { flex-direction: row; }
 .cp-option { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--rule); background: var(--paper-2); cursor: pointer; }
 .cp-option input { width: 20px; height: 20px; accent-color: var(--green); flex: none; }
+/* One choice in one box (Club settings › Joining; Chris's mock note 12/11): the rows split by a rule, the chosen one
+   tinted; and the box a switch sits in (Show in club search). */
+.cv-group { display: flex; flex-direction: column; gap: 0; border: 1px solid var(--rule); border-radius: 16px; background: var(--paper-2); overflow: hidden; }
+.cv-group .cp-option { border: 0; border-radius: 0; background: transparent; padding: 14px 16px; align-items: flex-start; }
+.cv-group .cp-option + .cp-option { border-top: 1px solid var(--rule); }
+.cv-group .cp-option:has(input:checked) { background: color-mix(in srgb, var(--green) 9%, transparent); }
+.cv-group .cp-option input { margin-top: 2px; }
+.cv-search { margin-top: 12px; }
+.cv-search .pf-switch { border-top: 0; padding: 14px 16px; }
+.cv-search .pf-switch small { color: var(--ink-3); font-size: 14px; line-height: 1.4; }
+/* Club settings › Joining (§8b): Open / Approval as these options, stacked; its legend read, not seen. */
+.cv-choices { border: 0; margin: 0; padding: 0; display: grid; gap: 10px; min-width: 0; }
+.cv-choices .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .cp-option span { display: flex; flex-direction: column; }
 .cp-option small { color: var(--ink-3); font-size: 14px; }
 .cp .go { align-self: flex-start; display: inline-flex; align-items: center; height: 48px; padding: 0 24px; border-radius: 999px; background: var(--green); color: #fff; font: inherit; font-weight: 800; font-size: 16px; border: 0; text-decoration: none; cursor: pointer; }

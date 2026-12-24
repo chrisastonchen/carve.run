@@ -6,25 +6,26 @@
 <meta name="referrer" content="strict-origin">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A Carve route</title>
-<meta name="description" content="Someone shared a driving route with you. Open it in Carve to drive it turn by turn, with the map and every turn downloaded before you go.">
+<!-- A drive, a club or a route may be forwarded from here, so its preview names none. -->
+<title>Carve</title>
+<meta name="description" content="Open this in Carve.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Carve">
-<meta property="og:title" content="A Carve route">
-<meta property="og:description" content="Someone shared a driving route with you — open it in Carve.">
+<meta property="og:title" content="Carve">
+<meta property="og:description" content="Open this in Carve.">
 <meta property="og:image" content="https://carve.run/assets/og-route.jpg?v=7d4e67c337">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Cars on a canyon road at sunset">
 <meta property="og:url" content="https://carve.run/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="A Carve route">
-<meta name="twitter:description" content="Someone shared a driving route with you — open it in Carve.">
+<meta name="twitter:title" content="Carve">
+<meta name="twitter:description" content="Open this in Carve.">
 <meta name="twitter:image" content="https://carve.run/assets/og-route.jpg?v=7d4e67c337">
 <meta name="theme-color" content="#15181C">
 <link rel="icon" href="/assets/favicon-64.png?v=aabafaa3c5" type="image/png">
 <link rel="stylesheet" href="/styles.css?v=d7edf0bbe4">
-<link rel="stylesheet" href="/assets/site-bar.css?v=3963f7d70b">
+<link rel="stylesheet" href="/assets/site-bar.css?v=3b7c6ea404">
 <script>
   // GitHub Pages has no rewrites, so a share link's /r/<token> path lands
   // here. Hand it to the share page with the token as a query parameter;
@@ -46,6 +47,12 @@
       location.replace("/club/view/?" + params.toString());
       return;
     }
+    // A club only in the catalog: /clubs/<slug> (a region's or club's id; 0206, board 7d) to its page.
+    if (parts[0] === "clubs" && parts[1] && !parts[2] && parts[1] !== "club" && /^[a-z0-9][a-z0-9-]{0,95}$/.test(parts[1])) {
+      params.set("s", parts[1]);
+      location.replace("/clubs/club/?" + params.toString());
+      return;
+    }
     // The long form's path: /r/<token>?d=<route>.
     if (parts[0] === "r") {
       if (parts[1] && !params.get("t")) params.set("t", parts[1]);
@@ -61,6 +68,7 @@
     }
   })();
 </script>
+<script>try{if(JSON.parse(localStorage.getItem("carve.plan.session")).refresh_token){document.documentElement.classList.add("shell");document.write('<link rel="stylesheet" href="/assets/app-shell.css?v=5ba31954a6">')}}catch(e){}</script>
 </head>
 <body>
 <div class="terrain" aria-hidden="true"></div>
@@ -111,7 +119,9 @@
   <p class="stamp">There&rsquo;s no page at this address.</p>
   <p><a href="/">Back to carve.run</a></p>
 </main>
-<script type="module" src="/assets/site-bar.js?v=7f4e88657d"></script>
-<script type="module" src="/assets/site-nav.js?v=e3a7f3c83d"></script>
+<script type="module" src="/assets/site-bar.js?v=c14147a8ac"></script>
+<!-- Signed in, the 2.0 menu in the bar's place; not through carve-site.js, which would count a link that's only forwarded here. -->
+<script type="module">if (document.documentElement.classList.contains("shell")) import("/assets/app-shell.js?v=d61f8dbeff").then((m) => m.mountShell()); else import("/assets/site-nav.js?v=afffd7189d");</script>
+
 </body>
 </html>

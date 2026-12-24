@@ -79,36 +79,78 @@ export function dayChip(day, i) {
 }
 
 /// `hooks` from plan.js: { $, el, rpc, userId, planFromPayload, loadPlan,
-/// hasDraft, done(href) }. → { load, setRoute, back, saved, day }
-export function initDriveDay({ ids, $, el, rpc, userId, planFromPayload, loadPlan, hasDraft, done }) {
+/// hasDraft, done(href) }. A new drive (1.7.10, /plan/?club=<org>&new;
+/// `fresh`: { org, details(), onBack() }): no drive yet, its details from the
+/// dialog (drive-details.js); Day 1's Save makes the drive, its days and the
+/// route's link at once (drive_create_with_route, 0200), then its route page.
+/// → { load, setRoute, back, saved, day, refresh, fresh }
+export function initDriveDay({ ids, $, el, rpc, userId, planFromPayload, loadPlan, hasDraft, done, fresh = null }) {
   let drive = null;
   let routes = [];
   let token = null; // the drive's own link (0162), for after Save
+  let made = null; // the saved day's route link (a new drive's Day 1), once saved
   const n = ids.day;
-  const back = () => `/club/drive/?id=${encodeURIComponent(ids.id)}`;
-  /// Where Save goes (Product's E2-7, Chris's E2E 11/30): the drive page
-  /// with its "Before the drive", on the next day still without a route,
-  /// else the day just saved; the tools page from a server without links.
-  const saved = () => {
-    if (!token) return `${back()}#d-day-${n}`;
-    const days = drive?.days || [];
-    const next = days.findIndex((d, i) => i + 1 !== n && !routeOf(d.id)) + 1;
-    return `/drive/${encodeURIComponent(token)}?day=${next || n}`;
+  /// A day's club route page (carve.run/<code>), or null with no route yet.
+  const dayLink = (k) => {
+    const d = (drive?.days || [])[k - 1];
+    const r = d && routeOf(d.id);
+    return r?.share_token ? `/${encodeURIComponent(r.share_token)}` : null;
   };
+  /// ‹ Back: this day's route page, else Day 1's, else the club's home (the
+  /// drive page is gone, Chris 12/08).
+  const back = () => (fresh ? `/club/?org=${encodeURIComponent(fresh.org)}`
+    : dayLink(n) || dayLink(1) || (drive?.org_id ? `/club/?org=${encodeURIComponent(drive.org_id)}` : "/club/"));
+  /// Where Save goes (Route-First 12/07, "Done to the day"): the saved day's
+  /// route page, the organizer's view, its day pills there; a new drive's is Day 1's.
+  const saved = () => (made ? `/${encodeURIComponent(made)}` : back());
   const url = (k) => `/plan/?drive=${encodeURIComponent(ids.id)}&day=${k}`;
   const routeOf = (dayId) => routes.filter((r) => r.day_id === dayId).sort((a, b) => a.position - b.position)[0] || null;
+
+  const dayNo = (r) => (drive.days || []).findIndex((d) => d.id === r.day_id);
+  /// Before this day's shared route changes: later days on it get their own copy, notes and all.
+  async function apart() {
+    const mine = fresh ? null : routeOf(drive.days[n - 1].id);
+    const others = mine ? routes.filter((x) => dayNo(x) > n - 1 && x.route_id === mine.route_id) : [];
+    if (!others.length) return;
+    const { copyNotes, makeReady } = await import("/assets/app-new-drive-routes.js?v=cc9cf9e027");
+    for (const x of others) {
+      const one = await makeReady({ id: x.route_id, payload: x.payload, from: true }, new Set(), "");
+      await rpc("drive_day_routes_set", { p_day_id: x.day_id, p_routes: routes.filter((y) => y.day_id === x.day_id).sort((a, b) => a.position - b.position).map((y) => (y === x ? { route_id: one.rid, share_token: one.token, label: x.label || "" } : { route_id: y.route_id, share_token: y.share_token, label: y.label || "" })) });
+      Object.assign(x, { route_id: one.rid, share_token: one.token });
+      await copyNotes(mine.route_id, one.rid, true);
+    }
+  }
 
   /// The saved route as the planner edits it: yours keeps its id and link;
   /// another organizer's goes through drive_route_update (driveRoute).
   function planOf(r) {
     // Its elevation too: the day's link draws the climb from it.
     const plan = { ...planFromPayload(r.payload || {}), elevationProfile: r.payload?.elevationProfile || null };
+    // On another day of this drive too (one link for both, from the 2.0 apps): saving gives this day its own route
+    // and link, so the other day stays as it is. Its marker notes come across (notesFrom).
+    // The first of them keeps the link people have (apart()).
+    if (routes.some((x) => dayNo(x) < dayNo(r) && x.route_id === r.route_id)) return { ...plan, id: null, token: null, ownerId: null, createdAt: null, notesFrom: r.share_token, notesRoute: String(r.route_id).toLowerCase() };
     return r.yours
       ? { ...plan, id: String(r.route_id).toUpperCase(), token: r.share_token, createdAt: r.payload?.createdAt ?? null, ownerId: userId() }
       : { ...plan, id: null, token: null, ownerId: null, createdAt: r.payload?.createdAt ?? null, driveRoute: { id: String(r.route_id).toLowerCase(), token: r.share_token } };
   }
 
+  /// A new drive as its details have it (no ids yet).
+  const fromDetails = () => {
+    const v = fresh.details();
+    return { name: v.name, days: v.days.map((d) => ({ date: d.date, meet: d.meet, leave: d.leave })) };
+  };
+
   async function load() {
+    if (fresh) {
+      drive = fromDetails();
+      routes = [];
+      renderBar();
+      const leaveAt = leaveAtOf(drive.days[0]);
+      if (hasDraft()) return { kept: true };
+      loadPlan({ name: "", start: null, leaveAt });
+      return { start: false, near: null };
+    }
     let face;
     [drive, routes, face] = await Promise.all([rpc("drive_get", { p_drive_id: ids.id }), rpc("drive_routes", { p_drive_id: ids.id }).then((x) => x || []),
       rpc("club_drive", { p_drive_id: ids.id }).catch(() => null)]);
@@ -146,6 +188,18 @@ export function initDriveDay({ ids, $, el, rpc, userId, planFromPayload, loadPla
     // Too long for the phone's bar (360 px): the date goes first (Chris, 11/16).
     requestAnimationFrame(() => short.classList.toggle("no-date", short.scrollWidth > short.clientWidth + 1));
     $("route-eyebrow").textContent = `Day ${n} schedule`;
+    // A new drive: back to its details (App-Club-Planning §1b, "‹ Details");
+    // only Day 1 until it's made, its other days from the route page after.
+    if (fresh) {
+      $("db-back").textContent = "‹ Details";
+      $("db-back").setAttribute("href", "#details");
+      $("db-days").hidden = true;
+      if (!$("db-back").dataset.fresh) {
+        $("db-back").dataset.fresh = "1";
+        $("db-back").addEventListener("click", (e) => { e.preventDefault(); fresh.onBack(); });
+      }
+      return;
+    }
     // The day switch as pills above Plan / Import, not in the bar's corner
     // (Chris's E2E 11/30, E3-11: easy to miss there).
     const pills = $("db-days");
@@ -163,7 +217,11 @@ export function initDriveDay({ ids, $, el, rpc, userId, planFromPayload, loadPla
       if (i + 1 !== n) b.addEventListener("click", () => done(url(i + 1)));
       return b;
     }));
-    $("db-back").addEventListener("click", (e) => { e.preventDefault(); done(back()); });
+    // Once: the bar may be drawn again.
+    if (!$("db-back").dataset.wired) {
+      $("db-back").dataset.wired = "1";
+      $("db-back").addEventListener("click", (e) => { e.preventDefault(); done(back()); });
+    }
   }
 
   /// The day's route name, from the drive (Chris, 11/10: no Name field
@@ -175,10 +233,26 @@ export function initDriveDay({ ids, $, el, rpc, userId, planFromPayload, loadPla
     return days.length > 1 ? `${drive.name || "Drive"} · Day ${n}` : drive?.name || "Drive";
   }
 
-  /// The day's route, set on the drive (its one route a day).
+  /// The day's route, set on the drive (its one route a day). A new drive:
+  /// made now, with Day 1's route and link, in one call.
   async function setRoute({ route_id, share_token }) {
+    if (fresh) {
+      const v = fresh.details();
+      const p_drive = {
+        name: v.name.trim(),
+        time_zone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+        days: v.days.map((d) => ({ date: d.date, meet: d.meet, leave: d.leave })),
+        ...(v.about?.trim() ? { description: v.about.trim() } : {}),
+        ...(v.photoUrl ? { photo_url: v.photoUrl } : {}),
+        ...(v.regUrl?.trim() ? { registration_url: v.regUrl.trim() } : {}),
+      };
+      drive = await rpc("drive_create_with_route", { p_org_id: fresh.org, p_drive, p_route_id: route_id, p_share_token: share_token });
+      made = share_token;
+      return;
+    }
     const day = drive.days[n - 1];
     await rpc("drive_day_routes_set", { p_day_id: day.id, p_routes: [{ route_id, share_token, label: "" }] });
+    made = share_token;
   }
 
   /// A name the drive gave its day's route before E6-8 (the drive's, or
@@ -188,5 +262,13 @@ export function initDriveDay({ ids, $, el, rpc, userId, planFromPayload, loadPla
     return name === d || (name.startsWith(`${d} · Day `) && /^\d+$/.test(name.slice(d.length + 7)));
   };
 
-  return { load, setRoute, back, saved, routeName, isDayName, day: () => drive?.days?.[n - 1] || null };
+  /// A new drive's details changed (Edit Details, ‹ Details): its bar again.
+  function refresh() {
+    if (!fresh) return;
+    drive = fromDetails();
+    renderBar();
+  }
+
+  return { load, apart, setRoute, back, saved, routeName, isDayName, refresh, fresh: !!fresh, day: () => drive?.days?.[n - 1] || null,
+    drive: () => drive };
 }

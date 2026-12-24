@@ -68,12 +68,22 @@ function wireBar() {
     }
     return;
   }
+  drawWho(session);
+}
+
+let whoDrawn = false;
+/// The account in the bar: at load, or in place when a sign-in arrives on a page drawn signed out (a #h=
+/// hand-off traded after this module ran; Chris 12/11 on 8930: "Sign in" stayed over qa-chris's club home).
+function drawWho(s) {
+  const who = $("who");
   // A bar with no account in it (the /go/ ad pages' wordmark-only bar): this
   // module runs on import, so a throw here stopped home.js for anyone signed
   // in and left those pages blank below the hero (11/6).
-  if (!who || !$("who-name")) return;
+  if (whoDrawn || !who || !$("who-name") || !s?.user?.id) return;
+  whoDrawn = true;
+  for (const id of ["sign-in", "join"]) if ($(id)) $(id).hidden = true;
   who.hidden = false;
-  $("who-name").textContent = session.user.email ? session.user.email.split("@")[0] : "Account";
+  $("who-name").textContent = s.user.email ? s.user.email.split("@")[0] : "Account";
   $("who-btn")?.addEventListener("click", () => {
     const menu = $("who-menu");
     menu.hidden = !menu.hidden;
@@ -87,13 +97,12 @@ function wireBar() {
     try { localStorage.removeItem(SESSION_KEY); localStorage.removeItem("carve.who.hint"); } catch {}
     location.reload();
   });
-  loadProfile();
-  // The bell, loaded only for someone signed in.
-  import("/assets/notify-bell.js?v=2a018e46b6").then((m) => m.mountBell()).catch(() => {});
+  // Under the 2.0 menu this bar isn't seen, and the menu asks for the same.
+  if (!document.documentElement.classList.contains("shell")) loadProfile(s);
 }
 
 /// The planner's account, as the planner shows it: username and picture.
-async function loadProfile() {
+async function loadProfile(session) {
   if (!(session.expires_at > Date.now() / 1000)) return;
   try {
     const response = await fetch(`${SUPABASE_URL}/rest/v1/profiles?id=eq.${session.user.id.toLowerCase()}&select=username,avatar_url`, {
@@ -116,3 +125,23 @@ async function loadProfile() {
 }
 
 wireBar();
+
+// Another account signed in after this page was drawn for one: on this page (the app's hand-off trades its code
+// after this module has run; Chris 12/11: the earlier account's name and bell stayed over the new one's page), or
+// in another tab (the sign-in is the browser's: Chris 12/11, a tab still showing qa-chris's club sent Start a club
+// as the account another tab had switched to, and was refused). The page once more, as the new account, all of
+// it, before anything else is sent as someone it doesn't show. The code is spent and out of the address already. A
+// token refreshed for the same account changes nothing; a sign-in from signed out is drawn into the bar in place
+// (drawWho), nothing reloaded, so a form being filled in keeps what's typed.
+let drawnFor = session?.user?.id || null;
+const otherAccount = () => {
+  const now = readStore(SESSION_KEY);
+  const id = now?.user?.id || null;
+  if (drawnFor && id && id !== drawnFor) return location.reload();
+  if (!drawnFor && id) {
+    drawnFor = id;
+    drawWho(now);
+  }
+};
+window.addEventListener("carve:session", otherAccount);
+window.addEventListener("storage", (e) => { if (e.key === SESSION_KEY || e.key === null) otherAccount(); });

@@ -226,3 +226,12 @@ export function notSavedLine(name, patch, why = "") {
   else if ("passenger" in patch) what = `${name} wasn't marked as ${patch.passenger ? "a passenger" : "a driver"}.`;
   return `${what} ${why || "Try again."}`;
 }
+
+/// The groups tour (Chris, 11/30; Final words): the board's first open in
+/// this browser: the drive page's Groups once, the club route page's Groups
+/// sheet now (Product 12/09).
+export const GROUPS_TOUR = [
+  { title: "Import your sign-up list", body: "Upload your sign-up export, such as MotorsportReg's. Carve matches the names to drivers." },
+  { title: "Drag drivers into groups", body: "Set each group's Lead and Sweep the same way." },
+  { title: "One link for every group", body: "Every group drives the same route link. Print the groups to read out at the drivers' meeting." },
+];

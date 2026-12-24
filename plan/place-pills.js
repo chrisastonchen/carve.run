@@ -9,12 +9,13 @@
 // pill-words.js.
 
 import { PILLS, WORDS, labelOf, noneText, pathKey, pillItems, viewBox, waitFor } from "./pill-words.js?v=3";
-import { icon } from "./suggest.js?v=20";
+import { icon } from "./suggest.js?v=21";
 import { mapsUrl } from "./suggest-words.js?v=10";
-import { askPhotos, cardPhoto, openPhoto } from "./pin-photo.js?v=5";
+import { askPhotos, cardPhoto, openPhoto } from "./pin-photo.js?v=6";
 
 /// `h` from plan.js: { el, planner, plan, map, mapReady, addStop, miles,
-/// closeSuggest }. → { changed(), hide(), shown(on) }
+/// closeSuggest, kinds, plain }: `kinds`, the pills to show (all of them
+/// without it); `plain`, words only (the 2.0 Planner board). → { changed(), hide(), shown(on) }
 export function initPills(h) {
   const row = document.getElementById("place-pills");
   const chip = document.getElementById("place-chip");
@@ -32,12 +33,12 @@ export function initPills(h) {
   let active = -1; // the place whose card is open
   const routeAnswers = new Map(); // `${pathKey}|${kind}` → answer
 
-  for (const p of PILLS) {
+  for (const p of h.kinds ? PILLS.filter((x) => h.kinds.includes(x.kind)) : PILLS) {
     const b = h.el("button", "place-pill");
     b.type = "button";
     b.dataset.kind = p.kind;
     b.setAttribute("aria-pressed", "false");
-    b.innerHTML = icon(p.kind);
+    if (!h.plain) b.innerHTML = icon(p.kind);
     b.append(p.label);
     b.addEventListener("click", () => tap(p.kind));
     row.append(b);

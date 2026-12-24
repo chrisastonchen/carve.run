@@ -1,0 +1,35 @@
+/* The drive album's viewer (street-view.js openGallery; boards 8 and 9): the
+   photo viewer's shell with "12 of 48" and its day on top, ‹ › at the sides
+   and the arrow keys' line; on a phone, black, a swipe moving (the next photo
+   peeking in) and the first open's hint. */
+
+.sv-gallery .sv-head { display: flex; align-items: baseline; gap: 10px; left: 96px; }
+.sv-gallery .sv-count { font-family: "Oxanium", "Figtree", system-ui, sans-serif; font-size: 17px; font-weight: 600; color: #fff; font-variant-numeric: tabular-nums; }
+.sv-gallery .sv-day { font-size: 14px; font-weight: 600; color: rgba(255, 255, 255, .65); }
+.sv-gallery .sv-stage { overflow: hidden; touch-action: none; }
+.sv-gallery .sv-img { transition: opacity .2s, transform .18s ease-out; will-change: transform; }
+.sv-gallery .sv-peek { position: absolute; max-width: calc(100% - 32px); max-height: calc(100% - 160px); object-fit: contain; opacity: 0; pointer-events: none; }
+.sv-gallery .sv-peek.on { opacity: .9; }
+.sv-nav { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; width: 56px; height: 56px; border-radius: 28px; border: 0;
+  background: rgba(255, 255, 255, .14); color: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.sv-nav:hover { background: rgba(255, 255, 255, .26); }
+.sv-nav:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.sv-nav.prev { left: 36px; }
+.sv-nav.next { right: 36px; }
+.sv-nav[hidden], .sv-keys[hidden] { display: none; }
+.sv-keys { position: absolute; left: 0; right: 0; bottom: 18px; margin: 0; text-align: center; color: rgba(255, 255, 255, .75); font-size: 14px; pointer-events: none; }
+.sv-gallery .sv-credit { bottom: 44px; }
+.sv-swipe-hint { display: none; }
+
+/* A phone: black, the photo the screen's width; no ‹ ›, a finger instead; the hint once. */
+@media (max-width: 699px), (pointer: coarse) {
+  .sv-gallery { background: #000; }
+  .sv-gallery .sv-head { left: 0; right: 0; top: 22px; flex-direction: column; align-items: center; gap: 0; }
+  .sv-gallery .sv-photo .sv-stage, .sv-gallery.sv-photo .sv-stage { padding: 96px 0 96px; }
+  .sv-nav, .sv-keys { display: none !important; }
+  .sv-gallery .sv-credit { left: 16px; right: 16px; bottom: 24px; text-align: center; }
+  .sv-swipe-hint { position: absolute; left: 0; right: 0; bottom: 60px; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 6px; color: rgba(255, 255, 255, .7);
+    font-size: 13px; pointer-events: none; text-shadow: 0 1px 6px rgba(0, 0, 0, .9); animation: sv-hint-out 0s 4s forwards; }
+  .sv-swipe-hint b { color: #fff; font-size: 14px; }
+}
+@keyframes sv-hint-out { to { visibility: hidden; } }

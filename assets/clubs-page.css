@@ -1,0 +1,44 @@
+/* A club only in the catalog, carve.run/clubs/<slug> (1.7.10; board 7d):
+   one card on the page, its Ask the organizer dialog (confirm-dialog.css). */
+.cg { max-width: 680px; margin: 0 auto; padding: calc(var(--bar, 64px) + 20px) 20px 60px; display: flex; flex-direction: column; gap: 14px; }
+.cg-back { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--green-ink); text-decoration: none; align-self: flex-start; min-height: 36px; }
+.cg-back:hover { text-decoration: underline; }
+.cg-card { background: #161B18; border: 1px solid var(--line); border-radius: 22px; padding: 28px 30px; display: flex; flex-direction: column; gap: 14px; }
+.cg-hd { display: flex; align-items: center; gap: 16px; }
+.cg-av { width: 72px; height: 72px; flex: none; border-radius: 18px; background: var(--fill); color: var(--ink-3); font-weight: 900; font-size: 24px; display: flex; align-items: center; justify-content: center; }
+.cg-av.logo { background: #fff; padding: 6px; box-sizing: border-box; }
+.cg-av img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.cg-av.tinted { color: #fff; }
+.cg-words { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.cg-words h1 { margin: 0; font-size: 30px; line-height: 1.1; }
+.cg-words span { color: var(--ink-3); font-size: 15px; }
+.cg-tag { align-self: flex-start; background: var(--fill); color: var(--ink-3); font-size: 13px; font-weight: 800; border-radius: 8px; padding: 5px 10px; }
+.cg-st { margin: 4px 0 0; font-size: 18px; font-weight: 800; }
+.cg-line { margin: 0; color: var(--ink-3); font-size: 16px; }
+.cg-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+.cg-btns .pill { height: 48px; font-size: 16px; font-weight: 800; }
+.cg-btns .pill.grey { background: var(--fill); color: var(--ink); }
+.cg-btns .pill.grey:hover { background: #26302A; }
+.cg-btns a.pill.green, .cg-btns a.pill.green:hover { color: #fff; }
+@media not all and (prefers-color-scheme: dark) {
+  :where(html:not(.night)) .cg-card { background: #fff; box-shadow: var(--shadow); border-color: transparent; }
+  :where(html:not(.night)) .cg-btns .pill.grey:hover { background: #E8E7E3; }
+}
+.cg-said:empty { display: none; }
+.cg-web { display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid var(--line); padding-top: 14px; font-weight: 700; color: var(--ink); text-decoration: none; }
+.cg-web .cg-dom { color: var(--ink-3); font-weight: 600; }
+.cg-web:hover .cg-dom { text-decoration: underline; }
+.cg-fine { margin: 0; padding: 0 4px; font-size: 13px; line-height: 1.45; color: var(--ink-3); }
+.cg-fine a { color: inherit; }
+.cg-dlg { position: relative; }
+.cg-dlg h2 { padding-right: 44px; }
+.cg-x { position: absolute; top: 18px; right: 18px; width: 40px; height: 40px; border-radius: 20px; border: 0; background: var(--fill, rgba(120, 120, 128, .24)); color: inherit; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+.cg-msg { white-space: pre-wrap; background: var(--fill-2, rgba(255, 255, 255, .06)); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; line-height: 1.45; user-select: all; }
+.cd-dlg .go.ghost { background: var(--fill, rgba(120, 120, 128, .24)); color: var(--ink); text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+@media (max-width: 699px) {
+  .cg { padding: calc(var(--bar, 56px) + 14px) 12px 40px; }
+  .cg-card { padding: 22px 20px; }
+  .cg-av { width: 56px; height: 56px; font-size: 19px; border-radius: 14px; }
+  .cg-words h1 { font-size: 23px; }
+  .cg-btns { flex-direction: column; }
+}

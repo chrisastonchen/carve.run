@@ -22,12 +22,24 @@
   // A phone coming back from Apple or Google, or here to sign in, sees the
   // sign-in's full-screen pages only, never this page for computers under them.
   try { if (matchMedia("(max-width: 699px)").matches && /access_token=|^#sign-in|error/.test(location.hash + location.search)) document.documentElement.classList.add("phone-account"); } catch (e) {}
-  // A club drive's day is dark in either device setting, its map too (club flow mock v11, Chris 11/13).
-  try { if (/[?&]drive=/.test(location.search) && !/[?&]group\b/.test(location.search)) document.documentElement.classList.add("night"); } catch (e) {}
+  // Your own route is the 2.0 planner (plan-app.css), and signed in there's no
+  // bar (Chris 12/21): said here, before anything draws. plan.js says it again.
+  try {
+    var q = new URLSearchParams(location.search), c = document.documentElement.classList;
+    if (!q.has("group")) {
+      if (!q.has("drive") && !(q.has("new") && q.has("club"))) c.add("plan2");
+      if ((JSON.parse(localStorage.getItem("carve.plan.session") || "null") || {}).refresh_token) c.add("no-bar");
+    }
+  } catch (e) {}
+  // A club drive's day is in the device's theme, as every page (Chris 12/11; it was forced dark here, html.night).
 </script>
-<link rel="stylesheet" href="/plan/plan.css?v=95">
+<link rel="stylesheet" href="/plan/plan.css?v=98">
+<link rel="stylesheet" href="/plan/plan-app.css?v=3">
 <link rel="stylesheet" href="/plan/tour.css?v=2">
 <link rel="stylesheet" href="/plan/club-steps.css">
+<link rel="stylesheet" href="/plan/drive-details.css?v=7">
+<link rel="stylesheet" href="/plan/preview-turns.css?v=2">
+<link rel="stylesheet" href="/plan/add-points.css?v=3">
 </head>
 <body>
 <svg style="display:none" aria-hidden="true">
@@ -147,6 +159,11 @@
       <p class="db-title"><b id="db-name">Your drive</b> <span id="db-when"></span><span class="db-when-short" id="db-when-short"></span></p>
       <div class="db-days" id="db-days" role="group" aria-label="Days" hidden></div>
       <button type="button" class="db-done" id="db-done" hidden>Save route</button>
+    </div>
+    <!-- Your own route's head (the 2.0 Planner board): back, and what this is. -->
+    <div class="p-head">
+      <button type="button" class="p-back" id="p-back" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <h1 id="p-title">Plan a Route</h1>
     </div>
     <!-- Planning -->
     <section class="view" id="plan-view">
@@ -386,7 +403,7 @@
               </div>
               <p class="dim small" id="sd-preview-said">Some inboxes block images. Check both.</p>
               <p class="sd-preview-subject" id="sd-preview-subject"></p>
-              <iframe class="sd-preview-frame" id="sd-preview-frame" title="Email preview" sandbox=""></iframe>
+              <div class="sd-preview-frame" id="sd-preview-frame"></div>
             </div>
           </section>
           <section class="g-sec" id="g-drives" aria-labelledby="g-drives-h" hidden>
@@ -440,6 +457,8 @@
             <p class="dim small" id="pd-said" role="status" aria-live="polite"></p>
           </section>
         </div>
+        <!-- A club day with no route yet: start from one of your routes (day-pick.js; Club-Drive-Drafts-Web §2). -->
+        <section class="day-pick" id="day-pick" aria-label="Your routes" hidden></section>
         <div class="notice" id="import-notice" hidden>
           <svg class="tick" aria-hidden="true"><use href="#i-check"/></svg>
           <div><strong id="import-title">Imported</strong><span id="import-detail"></span></div>
@@ -457,7 +476,7 @@
         </div>
         <!-- Trip, Leave and Options in one row, as the app's planner (the user, 2026-11-07). -->
         <div class="ctls" id="ctls" hidden>
-          <span class="select small"><select id="trip" aria-label="Trip"><option value="oneWay">One way</option><option value="roundTrip">Round trip</option><option value="outAndBack">Out and back</option></select><svg aria-hidden="true"><use href="#i-chev"/></svg></span>
+          <span class="select small" id="trip-pill"><select id="trip" aria-label="Trip"><option value="oneWay">One way</option><option value="roundTrip">Round trip</option><option value="outAndBack">Out and back</option></select><svg class="trip-chev" aria-hidden="true"><use href="#i-chev"/></svg><svg class="trip-chev2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           <button type="button" class="ctl" id="leave-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="leave"><span id="leave-label">Leave Now</span><svg aria-hidden="true"><use href="#i-chev"/></svg></button>
           <button type="button" class="ctl" id="options-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="options">Options</button>
         </div>
@@ -485,6 +504,12 @@
           <div><b id="fig-time">–</b><span id="fig-time-unit">drive time</span></div>
           <div><b id="fig-stops">0</b><span id="fig-stops-unit">stops</span></div>
         </div>
+        <!-- Preview Turns (Chris 12/23; preview-turns.js): once the route has its road and its turns. -->
+        <div class="turns-go" id="turns-go" hidden><button type="button" id="turns-open">
+          <span class="turns-icon" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24"><path d="M7 20v-8a3 3 0 0 1 3-3h9M15 5l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span><b>Preview Turns</b><small id="turns-said"></small></span>
+          <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button></div>
         <label for="route-name" class="visually-hidden">Route name</label>
         <input id="route-name" class="field" type="text" maxlength="120" placeholder="Name your drive">
         <button type="button" class="pill green big" id="save" disabled>Save Route</button>
@@ -553,7 +578,7 @@
         </div>
         <section class="unit" id="along-unit" hidden>
           <div class="unit-head"><b>Along the way</b></div>
-          <ol class="along-list" id="along-list"></ol>
+          <ol class="along-list"></ol>
         </section>
         <div class="unit" id="curve-unit" hidden>
           <div class="unit-head"><b>Curves</b><span class="dim" id="curve-text"></span></div>
@@ -588,6 +613,8 @@
   </button>
   <!-- The map's key: the dashed violet lines (the pins match the list, and
        say what they are on hover; the user, 2026-10-29). -->
+  <!-- A phone, signed in: no bar, so ‹ stands on the map. -->
+  <button type="button" class="p-back p-back-map" id="p-back-map" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   <div class="legend roads-key" id="legend" hidden tabindex="0" aria-describedby="roads-key-tip">
     <span><i class="k-road" aria-hidden="true"></i>Great driving roads</span>
     <div class="key-tip" id="roads-key-tip" role="tooltip"><b>Great driving roads</b>Roads Carve recommends for driving: twisty, scenic, worth the detour. Point at one to see its name; click it to see the road and add it to your route.</div>
@@ -607,6 +634,9 @@
   <!-- Route options, as the app's Options sheet: roads, avoids, reverse. -->
   <div class="pop" id="options" role="dialog" aria-label="Route options" hidden>
     <p class="pop-title">Route options</p>
+    <!-- Your own route on a computer: its name and when you'll leave (plan.js placeControls). -->
+    <div class="opt-name" id="opt-name"></div>
+    <div class="opt-leave" id="opt-leave"><span>Leave</span></div>
     <div id="roads-choice" hidden>
       <p class="eyebrow">Roads</p>
       <div class="seg3" role="group" aria-label="Roads">
@@ -620,6 +650,7 @@
     <label class="tg"><span>Ferries</span><input type="checkbox" role="switch" data-avoid="ferries"></label>
     <label class="tg"><span>Unpaved roads</span><input type="checkbox" role="switch" data-avoid="unpaved"></label>
     <button type="button" class="pill grey reverse" id="reverse"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4L3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Reverse the route</button>
+    <div class="opt-over" id="opt-over"></div>
   </div>
   <div class="road-hover" id="road-hover" aria-hidden="true" hidden></div>
   <div class="drop" id="drop" hidden><span>Drop the GPX file to bring it in</span></div>
@@ -638,7 +669,7 @@
   </form>
 </dialog>
 
-<!-- A club day left with a change that has no line to save (as 2.0). -->
+<!-- New Drive's Plan a New Route, left with a route on the map (the app's words). -->
 <dialog class="sheet-dialog" id="exit-dialog" aria-labelledby="exit-title">
   <form method="dialog">
     <h2 id="exit-title">Exit without saving?</h2>
@@ -646,6 +677,19 @@
     <div class="dialog-actions">
       <button type="submit" class="pill grey" value="cancel" autofocus>Go Back</button>
       <button type="submit" class="pill green" value="exit">Yes, Exit</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Edit Details with a day's route changed and not saved (plan.js). -->
+<dialog class="sheet-dialog" id="details-dialog" aria-labelledby="details-title">
+  <form method="dialog">
+    <h2 id="details-title">Save your changes first?</h2>
+    <p class="dim">Your route isn't saved.</p>
+    <div class="dialog-actions">
+      <button type="submit" class="pill grey" value="cancel" autofocus>Cancel</button>
+      <button type="submit" class="pill grey" value="drop">Don’t Save</button>
+      <button type="submit" class="pill green" value="save">Save</button>
     </div>
   </form>
 </dialog>
@@ -706,7 +750,7 @@
 
 <script src="/plan/vendor/maplibre-gl.js?v=471"></script>
 <script src="/plan/vendor/qrcode.js?v=144"></script>
-<script type="module" src="/plan/plan.js?v=185"></script>
-<script src="/assets/carve-site.js?v=0801f4438b" defer></script>
+<script type="module" src="/plan/plan.js?v=217"></script>
+<script src="/assets/carve-site.js?v=a6e69b647c" defer></script>
 </body>
 </html>

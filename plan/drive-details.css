@@ -1,0 +1,110 @@
+/* New drive's details dialog and the Drive details card (drive-details.js;
+   boards 12, 13b, 14, mobile 16). The planner's tokens (plan.css). */
+
+dialog.dd { width: min(640px, calc(100vw - 32px)); max-height: calc(100vh - 48px); padding: 0; border: 1px solid var(--line); border-radius: 22px;
+  background: var(--fill-2); color: var(--ink); box-shadow: 0 24px 70px rgba(0, 0, 0, .55); overflow: hidden; }
+dialog.dd[open] { display: flex; flex-direction: column; }
+dialog.dd::backdrop, dialog.dd-ask::backdrop { background: rgba(0, 0, 0, .55); }
+.dd-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 22px 24px 14px; border-bottom: 1px solid var(--line); }
+.dd-head h2 { margin: 0; font-size: 24px; font-weight: 800; }
+.dd-sub { margin: 2px 0 0; font-size: 14px; color: var(--ink-2); }
+.dd-x { width: 44px; height: 44px; flex: none; border: 0; border-radius: 22px; background: rgba(255, 255, 255, .06); color: var(--ink); cursor: pointer;
+  display: flex; align-items: center; justify-content: center; }
+.dd-body { flex: 1; min-height: 0; overflow: auto; padding: 16px 24px; display: flex; flex-direction: column; gap: 18px; }
+.dd-err { margin: 0; padding: 10px 12px; border-radius: 10px; background: rgba(255, 138, 128, .12); color: #FF8A80; font-size: 14px; font-weight: 600; }
+.dd-err[hidden] { display: none; }
+.dd-f { display: flex; flex-direction: column; gap: 7px; }
+.dd-f > b { font-size: 15px; font-weight: 800; }
+.dd-f > b small { margin-left: 6px; font-size: 13px; font-weight: 600; color: var(--ink-3); }
+.dd-in { box-sizing: border-box; min-height: 44px; padding: 0 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--map); color: var(--ink);
+  font: inherit; font-size: 16px; }
+.dd-in:focus-visible { outline: 2px solid var(--green-ink); outline-offset: 1px; }
+.dd-ta { padding: 10px 12px; min-height: 76px; resize: vertical; line-height: 1.4; }
+.dd-in.bad, .cd-tsel.bad { border-color: #FF8A80; box-shadow: 0 0 0 1px #FF8A80; }
+
+.dd-days { display: flex; flex-direction: column; gap: 8px; }
+.dd-row { display: grid; grid-template-columns: 52px minmax(0, 1fr) 128px 128px 32px; gap: 8px; align-items: center; }
+.dd-hd span { font-size: 12px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-3); margin-bottom: -4px; }
+.dd-dn { font-size: 13px; font-weight: 800; color: var(--ink-2); }
+.dd-cell { display: flex; flex-direction: column; min-width: 0; }
+.dd-cell > .dd-in, .dd-cell > .cd-tsel { width: 100%; }
+.dd-cl { display: none; }
+.dd .cd-tsel { box-sizing: border-box; display: inline-flex; align-items: center; gap: 2px; min-height: 44px; padding: 0 8px; border-radius: 12px; border: 1px solid var(--line); background: var(--map); }
+.dd .cd-tsel select { appearance: none; -webkit-appearance: none; height: 30px; margin: 0; padding: 0 2px; border: 0; border-radius: 6px; background: transparent; color: var(--ink);
+  font: inherit; font-size: 15px; cursor: pointer; }
+.dd .cd-tsel select:focus-visible { outline: 2px solid var(--green-ink); }
+.dd .cd-tsel.blank select { color: var(--ink-3); }
+.dd .cd-tsep { color: var(--ink-3); }
+.dd-rm { width: 32px; height: 32px; border: 0; border-radius: 16px; background: none; color: var(--ink-3); cursor: pointer; }
+.dd-rm:hover { background: rgba(255, 255, 255, .06); color: var(--ink); }
+.dd-add { align-self: flex-start; min-height: 40px; padding: 0; border: 0; background: none; color: var(--green-ink); font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+.dd-add[hidden] { display: none; }
+
+.dd-photo { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 8px 14px; border: 1.5px dashed var(--line); border-radius: 12px; background: none;
+  color: var(--ink-2); font: inherit; font-size: 14px; font-weight: 600; text-align: left; cursor: pointer; }
+.dd-photo b { font-size: 22px; color: var(--green-ink); }
+.dd-photo.over { border-color: var(--green-ink); background: rgba(111, 211, 154, .06); }
+.dd-photo[hidden], .dd-picked[hidden] { display: none; }
+.dd-picked { display: flex; align-items: center; gap: 12px; }
+.dd-picked img { width: 120px; height: 68px; object-fit: cover; border-radius: 10px; }
+.dd-said { margin: 0; font-size: 14px; color: var(--ink-2); }
+.dd-said:empty, .dd-said[hidden] { display: none; }
+
+.dd-vis { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-radius: 14px; background: rgba(111, 211, 154, .07); border: 1px solid rgba(111, 211, 154, .25); }
+.dd-vis svg { flex: none; margin-top: 2px; color: var(--green-ink); }
+.dd-vis > div { display: flex; flex-direction: column; gap: 3px; font-size: 14px; line-height: 1.45; color: var(--ink-2); }
+/* JM-9 (§8b): under the line, quieter. */
+.dd-vis .dd-vis-public { margin: 0; font-size: 13px; color: var(--ink-3, var(--ink-2)); }
+.dd-vis > div b { font-size: 15px; color: var(--ink); }
+
+.dd-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 24px; border-top: 1px solid var(--line); }
+.dd-link { min-height: 44px; padding: 0 4px; border: 0; background: none; color: var(--ink-2); font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+.dd-go { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 22px; border: 0; border-radius: 999px; background: var(--green); color: #fff;
+  font: inherit; font-size: 16px; font-weight: 800; cursor: pointer; }
+.dd-go:disabled { opacity: .6; cursor: default; }
+.dd-go { background: var(--dd-club, var(--green)); color: var(--dd-club-ink, #fff); }
+/* The dialog itself takes the focus as it opens (no button's ring, Chris 11/25): no ring around it either (Product 12/09, gate 2). */
+dialog.dd:focus, dialog.dd:focus-visible { outline: none; }
+
+/* Leave without creating this drive? (board 14) */
+dialog.dd-ask { width: min(440px, calc(100vw - 32px)); padding: 24px; border: 1px solid var(--line); border-radius: 20px; background: var(--fill-2); color: var(--ink);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, .6); }
+.dd-ask h3 { margin: 0 0 8px; font-size: 21px; font-weight: 800; }
+.dd-ask p { margin: 0; font-size: 15px; line-height: 1.45; color: var(--ink-2); }
+.dd-ask-row { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+.dd-leave { min-height: 48px; padding: 0 20px; border-radius: 999px; border: 1px solid rgba(255, 138, 128, .5); background: none; color: #FF8A80; font: inherit; font-weight: 800; cursor: pointer; }
+
+/* The Drive details card (board 13b), at the top of the panel. */
+.dd-card { display: flex; flex-direction: column; margin: 0 0 12px; border-radius: 16px; border: 1px solid var(--line); background: var(--fill-2); }
+.dd-card-top { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px 6px; }
+.dd-card h3 { margin: 0; font-size: 13px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
+.dd-edit { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 4px; border: 0; background: none; color: var(--green-ink); font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; }
+.dd-kv { display: grid; grid-template-columns: 64px 1fr; gap: 5px 10px; margin: 0; padding: 0 14px 12px; font-size: 14px; }
+.dd-kv dt { color: var(--ink-3); font-weight: 600; }
+.dd-kv dd { margin: 0; font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
+.dd-kv dd span { color: var(--ink-2); font-weight: 500; }
+
+/* Over the planner's map: Hidden from drivers · Unlocks in … (board 13b),
+   centred right of the panel (16 + 530 px), under the category chips. */
+.pl-access { position: absolute; z-index: 5; top: 76px; left: 546px; right: 0; margin: 0 auto; width: max-content; max-width: calc(100% - 580px);
+  display: flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px; background: rgba(14, 18, 16, .92); border: 1px solid var(--line);
+  color: #fff; font-size: 15px; font-weight: 700; box-shadow: 0 4px 14px rgba(0, 0, 0, .35); pointer-events: none; }
+.pl-access svg { flex: none; color: #6FD39A; }
+
+/* A phone: the dialog full screen (board 16, screen 1). */
+@media (max-width: 699px) {
+  dialog.dd { width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; border: 0; border-radius: 0; }
+  .dd-head, .dd-body, .dd-foot { padding-left: 16px; padding-right: 16px; }
+  .dd-row { grid-template-columns: 1fr 1fr 32px; grid-template-areas: "dn dn rm" "date date date" "meet leave leave"; row-gap: 6px; }
+  .dd-hd { display: none; }
+  .dd-row .dd-dn { grid-area: dn; }
+  .dd-row .dd-c-date { grid-area: date; }
+  .dd-row .dd-c-meet { grid-area: meet; }
+  .dd-row .dd-c-leave { grid-area: leave; }
+  .dd-row > :last-child { grid-area: rm; }
+  .dd-cl { display: block; margin: 0 0 4px 2px; font-size: 12px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-3); }
+  .dd-foot { padding-bottom: calc(14px + env(safe-area-inset-bottom)); }
+  .dd-go { flex: 1; justify-content: center; }
+  /* Clear of the map's buttons on the right (zoom, locate). */
+  .pl-access { left: 12px; right: 72px; top: 64px; width: auto; max-width: none; margin: 0; padding: 8px 10px; gap: 6px; font-size: 13px; white-space: nowrap; justify-content: center; }
+}

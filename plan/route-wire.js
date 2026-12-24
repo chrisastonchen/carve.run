@@ -134,6 +134,114 @@ export function legDurationsSeconds(plan) {
   return legs;
 }
 
+/// PolylineSimplifier's limit: of a longer line, both apps keep only every
+/// Nth point before they draw it, and cut its corners.
+export const MOST_LINE_POINTS = 2048;
+/// How far off the full line, in metres, the saved one may be.
+const MOST_OFF = 3;
+/// A straight needs no points between its ends, but readers go by a line's
+/// nearest point, and the apps take 1,000 m without one for a jump: that many
+/// metres without a point count as one metre off.
+const GAP_AS_OFF = 100;
+/// All of the road this near (metres) a turn, a stop or a waypoint is kept,
+/// and at the line's ends: what's said is worked out from it.
+const KEEP_NEAR = 45, KEEP_ENDS = 60;
+
+/// The line a route is saved with: `line` itself up to MOST_LINE_POINTS,
+/// else about that many of its own points, the ones that hold its shape
+/// (Douglas-Peucker, the furthest off first), with all of it near `places`
+/// ([lon, lat]). `line` itself too when those can't stay within MOST_OFF.
+export function savedLine(line, places = []) {
+  const n = line.length;
+  if (n <= MOST_LINE_POINTS) return line;
+  // The apps know a line they've drawn by its route and its number of points,
+  // so that still has to change when the line does: up to 255 fewer, by what's
+  // in the line. The same line always gets the same number.
+  const most = MOST_LINE_POINTS - (hashOf(line) % 256);
+  const along = new Float64Array(n);
+  for (let i = 1; i < n; i++) along[i] = along[i - 1] + metresBetween(line[i - 1], line[i]);
+  // A road driven again keeps the same points each time: what's on it is found
+  // on the first pass, as on the full line, not on whichever has a point nearer.
+  const passes = new Map();
+  line.forEach((p, i) => { const key = `${p}`, there = passes.get(key); if (there) there.push(i); else passes.set(key, [i]); });
+  const passesOf = (i) => passes.get(`${line[i]}`);
+  const keep = new Uint8Array(n);
+  for (const i of nearPlaces(line, along, places)) for (const j of passesOf(i)) keep[j] = 1;
+  const open = [];
+  const add = (a, b) => { if (b - a > 1) open.push(stretch(line, along, a, b)); };
+  let kept = 1;
+  for (let a = 0, b = 1; b < n; b++) if (keep[b]) { add(a, b); a = b; kept++; }
+  while (open.length) {
+    const worst = open.reduce((x, y) => (y.need > x.need ? y : x)), next = passesOf(worst.at).filter((i) => !keep[i]);
+    // A line that needs those points for its shape has them.
+    if (kept + next.length > (worst.off > MOST_OFF ? MOST_LINE_POINTS : most)) break;
+    for (const i of next) {
+      const k = open.findIndex((s) => s.a < i && i < s.b), [{ a, b }] = open.splice(k, 1);
+      keep[i] = 1;
+      kept++;
+      add(a, i);
+      add(i, b);
+    }
+  }
+  if (kept > MOST_LINE_POINTS || open.some((s) => s.off > MOST_OFF)) return line;
+  return line.filter((_, i) => keep[i]);
+}
+
+/// A number for what's in a line: any point moved, added or gone changes it (FNV-1a).
+function hashOf(line) {
+  let h = 2166136261;
+  for (const p of line) for (const v of p) h = Math.imul(h ^ Math.round(v * 1e6), 16777619);
+  return (h ^ (h >>> 15)) >>> 0;
+}
+
+const METRES_A_DEGREE = (Math.PI / 180) * 6371008.8;
+const metresEast = (lat) => METRES_A_DEGREE * Math.cos((lat * Math.PI) / 180);
+
+/// The points of a line kept whatever its shape: its ends' and its places'.
+function nearPlaces(line, along, places) {
+  const near = [], length = along[line.length - 1];
+  for (let i = 0; i < line.length; i++) if (along[i] <= KEEP_ENDS || length - along[i] <= KEEP_ENDS) near.push(i);
+  for (const [lon, lat] of places) {
+    const k = metresEast(lat);
+    // A place off the road has no points that near: the nearest, each time the road goes by.
+    let best = -1, bestD = Infinity;
+    for (let i = 0; i < line.length; i++) {
+      const x = (line[i][0] - lon) * k, y = (line[i][1] - lat) * METRES_A_DEGREE, d = Math.sqrt(x * x + y * y);
+      if (d <= KEEP_NEAR) near.push(i);
+      if (d < bestD) { best = i; bestD = d; }
+      else if (d > 400 && bestD <= 150) { near.push(best); best = -1; bestD = Infinity; }
+    }
+    if (best >= 0) near.push(best);
+  }
+  return near;
+}
+
+/// The points between a and b of a line against the straight from one to the
+/// other: how far `off` it they get, and `at` which the next point goes: that
+/// one, or the one halfway when the gap is worse (`need`; a corner more than
+/// MOST_OFF off comes before any gap).
+function stretch(line, along, a, b) {
+  const [ax, ay] = line[a], k = metresEast(ay), bx = (line[b][0] - ax) * k, by = (line[b][1] - ay) * METRES_A_DEGREE, long = bx * bx + by * by;
+  const half = (along[a] + along[b]) / 2;
+  let worst = -1, corner = a, middle = a + 1;
+  for (let i = a + 1; i < b; i++) {
+    const x = (line[i][0] - ax) * k, y = (line[i][1] - ay) * METRES_A_DEGREE, t = long ? Math.max(0, Math.min(1, (x * bx + y * by) / long)) : 0;
+    const d = (x - t * bx) ** 2 + (y - t * by) ** 2;
+    if (d > worst) { worst = d; corner = i; }
+    if (Math.abs(along[i] - half) < Math.abs(along[middle] - half)) middle = i;
+  }
+  const off = Math.sqrt(worst), gap = Math.min(MOST_OFF, (along[b] - along[a]) / GAP_AS_OFF);
+  return { a, b, off, need: Math.max(off, gap), at: gap > off ? middle : corner };
+}
+
+/// Where a plan's saved line is kept whole: its turns, stops and waypoints.
+const linePlaces = (plan) => [
+  ...(plan.path.instructions || []).map((t) => [t.location?.longitude, t.location?.latitude]),
+  ...[plan.start, plan.end, ...plan.waypoints].map((p) => [p?.lon, p?.lat]),
+].filter(([lon, lat]) => Number.isFinite(lon) && Number.isFinite(lat));
+
+const sameId = (a, b) => !!a && !!b && String(a).toLowerCase() === String(b).toLowerCase();
+
 /// A place's plain name for "meet at" (DevOps, 11/9): the label's first
 /// part, without the address after it or a search's lead-in ("Pet
 /// Friendly", "Budget"…). "" when there's none.
@@ -144,7 +252,7 @@ export function plainName(label) {
 
 /// The Route payload. `plan` is the page's own state:
 ///   { id, token, createdAt, name, start, end, waypoints:[{id,lat,lon,type,label,stayMinutes}],
-///     trip: "oneWay"|"roundTrip"|"outAndBack", style, path:{geometry:[[lon,lat]],instructions,distanceMeters,durationSeconds},
+///     trip: "oneWay"|"roundTrip"|"outAndBack", style, path:{geometry:[[lon,lat]],instructions,distanceMeters,durationSeconds,savedAs?},
 ///     elevationProfile?, blurb? }
 export function routePayload(plan, now = appleDate()) {
   const all = plan.waypoints.slice(0, MAX_WAYPOINTS).map(wireWaypoint);
@@ -158,7 +266,10 @@ export function routePayload(plan, now = appleDate()) {
     start: coordinate(plan.start),
     end: coordinate(end),
     waypoints: thinned(all, OLDER_BUILDS_WAYPOINT_LIMIT),
-    pathGeometry: plan.path.geometry.map(([lon, lat]) => ({ latitude: lat, longitude: lon })),
+    // Everything else here is worked out from the full line. A route's own line
+    // from its last save goes back as it was: another, however near, tells a
+    // club drive's drivers "The route changed." (0060).
+    pathGeometry: (sameId(plan.path.savedAs, plan.id) ? plan.path.geometry : savedLine(plan.path.geometry, linePlaces(plan))).map(([lon, lat]) => ({ latitude: lat, longitude: lon })),
     turnInstructions: plan.path.instructions,
     pathDistanceMeters: plan.path.distanceMeters,
     pathDurationSeconds: plan.path.durationSeconds,

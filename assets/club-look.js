@@ -2,7 +2,7 @@
 // the buttons, links and calendar month in the club's color; a club on
 // Carve green, or with none, keeps today's header. Plan, Explore and Saved
 // never load this.
-import { DEFAULT_COVER, lookColors, lookSrc } from "/assets/club-words.js?v=faa9a64a58";
+import { DEFAULT_COVER, lookColors, lookSrc } from "/assets/club-words.js?v=1a3ce6bfeb";
 
 /// Paints the page in `org`'s color (or takes it off, with none).
 export function applyLook(org) {
@@ -10,7 +10,7 @@ export function applyLook(org) {
   const root = document.documentElement;
   root.classList.toggle("club-look", !look.carve);
   root.classList.toggle("club-light", !look.carve && look.light);
-  for (const [name, value] of [["--club", look.club], ["--club-ink", look.ink], ["--club-text", look.text]]) {
+  for (const [name, value] of [["--club", look.club], ["--club-ink", look.ink], ["--club-text", look.text], ["--club-text-light", look.textLight]]) {
     if (value) root.style.setProperty(name, value);
     else root.style.removeProperty(name);
   }

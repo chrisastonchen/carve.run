@@ -12,9 +12,9 @@
 // the default: the dialog itself takes the focus, so Enter does nothing.
 // Signed out, Join signs in (or up) and comes back here, then joins.
 
-import { forgetWho } from "/assets/who.js?v=814f91f535";
+import { forgetWho } from "/assets/who.js?v=776469678f";
 import { SUPABASE_KEY, SUPABASE_URL, accessToken } from "/assets/carve-session.js?v=9a2cb34985";
-import { ensureProfile } from "/assets/club-api.js?v=ed05725443";
+import { ensureProfile } from "/assets/club-api.js?v=7bd1db9778";
 import { count } from "/assets/site-events.js?v=a350325606";
 
 const PHONE = "(max-width: 699px), (max-height: 560px)";
@@ -70,6 +70,16 @@ export async function joinOrSignIn(token) {
     }
     return null;
   }
+}
+
+/// (0223, §8b) An Approval club's request, as its club page reads it (club_page's request: pending, declined
+/// with again_after, or none), without asking; and Cancel Request. `orgId`: drive_view's org_id.
+export async function requestState(orgId) {
+  const { data } = await call("club_page", { p_org: orgId });
+  return data?.role ? { state: "member" } : data?.request || { state: "none" };
+}
+export async function cancelRequest(orgId) {
+  return (await call("club_request_cancel", { p_org: orgId })).data;
 }
 
 /// Whether a join for `token` waits (back from signing in), without taking it.

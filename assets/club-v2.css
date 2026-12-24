@@ -101,6 +101,12 @@
 .cv-nav a { color: var(--ink); font-weight: 700; text-decoration: none; }
 .cv-nav a:hover { text-decoration: underline; }
 .cv-nav a.cv-back { color: var(--ink-3); font-weight: 600; font-size: 14.5px; }
+/* Route Visibility in club settings (1.7.10, board 10): two choices side by side, their help under each. */
+.cv-two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+.cv-help { display: block; margin-top: 6px; font-size: 13.5px; font-weight: 500; line-height: 1.4; color: var(--ink-3); }
+.cv-new { margin-left: 8px; padding: 2px 6px; border-radius: 6px; font-size: 11px; font-weight: 800; letter-spacing: .06em; vertical-align: 2px; background: rgba(111, 211, 154, .16); color: #6FD39A; }
+.cv-box.cv-lit { box-shadow: 0 0 0 2px #6FD39A; }
+@media (max-width: 699px) { .cv-two { grid-template-columns: 1fr; } }
 .cv-box p { margin: 0; }
 .cv-plan-row { display: flex; align-items: center; gap: 16px; justify-content: space-between; flex-wrap: wrap; }
 .cv-plan-name { font-size: 20px; font-weight: 800; }

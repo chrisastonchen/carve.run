@@ -4,17 +4,19 @@
 // drivers' sign-ins, its notes and recorded times; the routes themselves
 // and their links stay, so a driver's link still opens the route, but not
 // the drive: no meet times, no change alerts, and no free Carve Apex (that
-// comes from the drive's dates).
-import { el, rpc } from "/assets/club-api.js?v=ed05725443";
+// comes from the drive's dates). A route that isn't open to everyone with
+// the link then stays closed to them (0265).
+import { el, rpc } from "/assets/club-api.js?v=7bd1db9778";
 
-/// The second step's words, by the drive's name.
-export function deleteWords(name) {
+/// The second step's words, by the drive's name; `open`: whether its route is
+/// open to everyone with the link.
+export function deleteWords(name, open = true) {
   const what = name ? name : "this drive";
   return {
     first: { h: "Delete this drive?", p: "It comes off your club's drives, and you can't get it back.", go: "Delete drive" },
     second: {
       h: `Delete ${what} for everyone?`,
-      p: "Its days, sign-ins and notes go for every organizer and driver. Drivers' links still open the routes, but not the drive: no meet times, no change alerts, no free Carve Apex.",
+      p: `Its days, sign-ins and notes go for every organizer and driver. ${open ? "Drivers' links still open the routes, but not the drive: no meet times, no change alerts, no free Carve Apex." : "Drivers' links won't open the routes."}`,
       go: "Yes, delete it",
     },
   };
@@ -67,9 +69,22 @@ export function confirmLeave(club, leave, { organizer = false } = {}) {
   return ask([leaveWords(club, organizer)], leave, { busy: "Leaving…", failed: "Couldn't leave. Try again.", cls: "cd-leave-dlg" });
 }
 
+/// A plain question with a go-ahead (not a deletion: the go button is the
+/// page's primary, not red), e.g. Leave Carve? before a club's own link
+/// (registration-link.js). `act` runs in the press, so a new tab may open.
+export function confirmOpen(words, act) {
+  return ask([words], act, { busy: "", failed: "", cls: "cd-open-dlg", goCls: "go" });
+}
+
+/// Report something to Carve (a registration link): asked once, the go
+/// button red as Report This Photo; `act` sends it. Resolves true once sent.
+export function confirmReport(words, act, failed) {
+  return ask([words], act, { busy: "", failed, cls: "cd-report-dlg" });
+}
+
 /// A dialog asking each of `steps` ({ h, p, go }) in turn, Keep it at any;
 /// past the last, `act()`. Resolves true once it's done, false if kept.
-function ask(steps, act, { busy, failed, cls = "" }) {
+function ask(steps, act, { busy, failed, cls = "", goCls = "go danger" }) {
   const dlg = el("dialog", `cd-dlg cd-del-dlg ${cls}`.trim());
   dlg.setAttribute("aria-labelledby", "cd-del-h");
   // The dialog itself takes the focus, not a button: Keep it showed a focus
@@ -80,7 +95,7 @@ function ask(steps, act, { busy, failed, cls = "" }) {
   const p = el("p", "", steps[0].p);
   const said = el("p", "cd-del-said");
   said.setAttribute("role", "status");
-  const go = el("button", "go danger", steps[0].go);
+  const go = el("button", goCls, steps[0].go);
   go.type = "button";
   const keep = el("button", "textlink", steps[0].keep || "Keep it");
   keep.type = "button";

@@ -1,0 +1,159 @@
+/* Adding waypoints (Chris, 12/23; the "Adding waypoints" boards): the + between
+   rows and the field it opens, the map's menu with a point's place, a point's
+   own menu, the dot on the line. Not in plan.css, which every guide page loads.
+   The 2.0 colors on your own route; a club drive's day has the page's own. */
+:root {
+  --ap-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
+  --ap-card: var(--p-card, #161B18); --ap-line: var(--p-line, var(--line)); --ap-soft: var(--p-soft, var(--fill)); --ap-ink: var(--p-ink, var(--ink)); --ap-sec: var(--p-sec, var(--ink-3));
+  --ap-acc: var(--p-acc, var(--green-ink)); --ap-onacc: var(--p-onacc, #0E1210); --ap-tint: var(--p-tint, var(--green-tint)); --ap-red: #EC796F; --ap-on: #2E3732;
+}
+@media not all and (prefers-color-scheme: dark) {
+  html:not(.night) { --ap-card: var(--p-card, #fff); --ap-onacc: var(--p-onacc, #fff); --ap-red: #B3261E; --ap-on: var(--ap-card); }
+}
+
+/* ── the + on the line between two rows ── */
+/* Over the list, not in it: its scroll box would cut it at the edges. */
+.gap-add { position: fixed; left: 0; top: 0; z-index: 6; height: 0; pointer-events: none; opacity: 0; }
+.gap-add[hidden] { display: none; }
+.gap-add.on { opacity: 1; }
+.gap-line { position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--ap-acc); }
+.gap-plus { position: absolute; top: -12px; display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 14px; background: var(--ap-acc); color: var(--ap-onacc); box-shadow: 0 2px 8px rgba(0,0,0,.25); cursor: pointer; }
+.gap-add.on .gap-plus { pointer-events: auto; }
+.gap-plus:focus-visible { outline: 3px solid var(--ap-acc); outline-offset: 2px; }
+
+/* ── the field in the gap ── */
+.rows .row.between, html.plan2 .rows .row.between { align-items: center; background: var(--ap-tint); }
+.rows .row.between > .badge, .rows.timed-rows .row.between > .badge { margin-top: 0; margin-bottom: 0; }
+.rows .between .cell { flex: 1 1 0; min-width: 0; }
+.rows .between .input-wrap { display: block; }
+.rows .between .gap-input { display: block; width: 100%; height: 40px; margin: 0; padding: 0 14px; border: 0; border-radius: 12px; background: var(--ap-card); color: var(--ap-ink); font: inherit; font-size: 16px; font-weight: 500; line-height: normal; box-shadow: inset 0 0 0 2px var(--ap-acc); outline: 0; }
+.rows .between .gap-input::placeholder { color: var(--ap-sec); opacity: 1; text-indent: 3.5px; }
+.gap-x { display: flex; align-items: center; justify-content: center; flex: none; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 16px; background: none; color: var(--ap-sec); cursor: pointer; }
+.gap-x:hover { background: var(--ap-soft); }
+.gap-x:focus-visible { outline: 2px solid var(--ap-acc); }
+@media (min-width: 700px) {
+  html.plan2 .rows .row.between.searching { background: var(--ap-tint); }
+  html.plan2 .rows .between .suggest { margin-top: 10px; }
+}
+
+/* ── the row just added, and the one whose menu is open ── */
+.rows .row.just-added, .rows .row.pointed { background: var(--ap-tint); transition: background .4s; }
+html.plan2 .rows .row:is(.just-added, .pointed) { border-radius: 0; background: var(--ap-tint); }
+html:not(.plan2) .rows .row.pointed { border-radius: 12px; }
+@media (max-width: 699px) {
+  html.phone.plan2 #rows .row.just-added { background: var(--ap-tint); }
+}
+@media (min-width: 700px) {
+  html.plan2 .toast { left: calc(var(--p-beside) + (100vw - var(--p-beside) - 24px) / 2); bottom: 28px; align-items: center; gap: 10px; max-width: min(520px, calc(100vw - var(--p-beside) - 48px)); padding: 14px 20px; line-height: normal; box-shadow: 0 8px 28px rgba(0,0,0,.25); }
+  html.plan2 .toast::before { margin-top: 0; }
+  html.plan2 .toast:not(.bad) { background: #161B18; color: #fff; font-weight: 600; }
+  html.plan2 .toast:not(.bad)::before { background: #6FD39A; -webkit-mask-image: var(--ap-check); mask-image: var(--ap-check); }
+  @media (prefers-color-scheme: dark) { html.plan2 .toast:not(.bad) { box-shadow: 0 0 0 1px var(--p-line), 0 8px 28px rgba(0,0,0,.45); } }
+}
+
+/* ── the map's menu, with where the point goes ── */
+.click-menu:not(.with-road) { width: 290px; }
+.click-menu.twice { width: 320px; }
+.click-menu.of-point { width: 250px; }
+html .click-menu:is(:focus, :focus-visible), html.plan2 .click-menu:is(:focus, :focus-visible) { outline: 0; }
+/* A short window (a phone lying down): the whole menu can be reached. */
+@media (min-width: 700px) { .click-menu { max-height: calc(100% - 24px); overflow-y: auto; } .click-menu.with-road { overflow: hidden auto; } .click-menu > * { flex-shrink: 0; } }
+.click-menu button { height: auto; min-height: 48px; padding: 9px 14px; font-size: 16px; line-height: 1.3; color: var(--ap-ink); }
+.click-menu button:is(:hover, :focus-visible, .on) { background: var(--ap-tint); }
+/* One lit at a time: the one pointed at or reached with an arrow. */
+.click-menu:has([role="menuitem"]:is(:hover, :focus-visible):not(:disabled)) .on:not(:hover, :focus-visible) { background: none; font-weight: 600; }
+.click-menu .two { gap: 0; min-width: 0; line-height: 1.3; overflow-wrap: anywhere; }
+.click-menu .two .place { font-size: 14px; font-weight: 400; line-height: 1.35; color: var(--ap-sec); }
+.click-menu .cancel, .click-menu .cancel:hover { height: 48px; padding: 0 14px; line-height: normal; border-top: 1px solid var(--ap-line); color: var(--ap-sec); }
+.click-menu .cancel:not(:hover, :focus-visible) { background: none; }
+.cm-items { display: flex; flex-direction: column; gap: 2px; }
+/* Your own route's points are dots, here as in the list. */
+html.plan2 .click-menu .badge:is(.start, .wp, .stop, .dest) { width: 14px; height: 14px; margin: 0 3px; border-radius: 7px; font-size: 0; }
+html.plan2 .click-menu .badge:is(.start, .wp, .stop, .dest) svg { display: none; }
+html.plan2 .click-menu .badge.start { background: #2E9E57; }
+html.plan2 .click-menu .badge.wp { background: var(--p-wp); }
+html.plan2 .click-menu .badge.stop { background: #C2571A; }
+html.plan2 .click-menu .badge.dest { background: var(--p-ink); }
+@media (min-width: 700px) { html.plan2 .click-menu { background: var(--ap-card); } }
+
+/* a road driven twice */
+.ways { display: flex; flex-direction: column; gap: 10px; padding: 8px 6px 10px; }
+.ways p { margin: 0; padding: 0 8px; font-size: 15px; font-weight: 700; line-height: 1.35; color: var(--ap-ink); }
+.ways-seg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 3px; border-radius: 28px; background: var(--ap-soft); }
+.click-menu .ways-seg button { display: block; min-height: 0; padding: 7px 0; border-radius: 25px; background: none; color: var(--ap-ink); font-weight: 400; line-height: 1.25; text-align: center; }
+.click-menu .ways-seg button[aria-checked="true"] { background: var(--ap-on); box-shadow: 0 1px 3px rgba(0,0,0,.14); }
+.click-menu .ways-seg button:focus-visible { background: none; outline: 2px solid var(--ap-acc); outline-offset: -2px; }
+.click-menu .ways-seg button[aria-checked="true"]:focus-visible { background: var(--ap-on); }
+.ways-seg b, .ways-seg span { display: block; }
+.ways-seg b { font-size: 15px; font-weight: 700; }
+.ways-seg span { font-size: 13px; font-weight: 500; color: var(--ap-sec); }
+
+/* a point's own menu */
+.cm-title { margin: 0; padding: 8px 14px 6px; font-size: 16px; font-weight: 800; line-height: 1.4; color: var(--ap-ink); overflow-wrap: anywhere; }
+.cm-ic { display: flex; justify-content: center; flex: none; width: 20px; }
+.click-menu .danger { color: var(--ap-red); }
+
+/* ── the pin for a spot on the map ── */
+html.plan2 .pin-wrap .pin.temp, .click-menu .spot { box-sizing: border-box; width: 20px; height: 20px; border: 3px solid #fff; border-radius: 50%; background: #6A5FE8; box-shadow: 0 1px 5px rgba(0,0,0,.4); }
+html.plan2 .pin-wrap .pin.temp.for-start, .click-menu .spot.for-start { background: #2E9E57; }
+html.plan2 .pin-wrap .pin.temp.for-end, .click-menu .spot.for-end { background: #1C1C1E; }
+.click-menu .spot { position: fixed; margin: -10px 0 0 -10px; pointer-events: none; }
+.pin-wrap:hover .pin.temp { transform: none; }
+/* The point whose menu is open: over the others, and bigger. */
+.maplibregl-marker.pin-wrap.raised { z-index: 4; }
+.pin-wrap.raised .pin { transform: scale(1.3); }
+html.plan2 .pin-wrap.raised .pin { width: 24px; height: 24px; border: 3px solid #fff; box-shadow: 0 1px 5px rgba(0,0,0,.4); transform: none; }
+
+/* The point just added. */
+.pin-wrap.just-put:hover .pin { transform: none; }
+html.plan2 .pin-wrap.just-put .pin.wp { width: 20px; height: 20px; border-width: 3px; box-shadow: 0 1px 5px rgba(0,0,0,.4); }
+
+/* ── the dot on the line ── */
+.line-dot { position: absolute; left: -11px; top: -11px; z-index: 3; width: 22px; height: 22px; box-sizing: border-box; border: 5px solid #2F6FE0; border-radius: 50%; background: #fff; box-shadow: 0 1px 6px rgba(0,0,0,.4); pointer-events: none; }
+html:not(.plan2) .line-dot { border-color: var(--route); }
+.line-tip { position: absolute; left: 0; top: 0; z-index: 7; display: flex; flex-direction: column; max-width: 320px; padding: 9px 14px; border-radius: 14px; background: var(--ap-card); color: var(--ap-ink); box-shadow: 0 4px 16px rgba(0,0,0,.2); pointer-events: none; }
+.line-dot[hidden], .line-tip[hidden] { display: none; }
+.line-tip b { font-size: 15px; font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; }
+.line-tip span { font-size: 14px; font-weight: 400; line-height: 1.35; color: var(--ap-sec); }
+.maplibregl-map.on-line .maplibregl-canvas-container.maplibregl-interactive { cursor: pointer; }
+
+/* ── a phone's sheets, as the boards draw them ── */
+@media (max-width: 699px) {
+  html.phone .click-menu:not([hidden]) { gap: 0; padding: 8px 16px max(20px, env(safe-area-inset-bottom)); background: var(--ap-card); box-shadow: 0 0 0 100vmax rgba(10,14,12,.36); }
+  html.phone .click-menu button { height: auto; min-height: 52px; gap: 14px; padding: 8px 0; border-top: 1px solid var(--ap-line); font-size: 17px; }
+  html.phone .click-menu button:is(.on, :hover, :focus-visible) { background: none; font-weight: 600; }
+  html.phone .click-menu:not(.with-road, .twice) > button:first-child { border-top: 0; }
+  html.phone .click-menu .cancel { min-height: 48px; margin-top: 4px; padding: 0; font-size: 16px; font-weight: 700; }
+  html.phone .click-menu .cm-items { gap: 0; }
+  html.phone .click-menu .ways { padding: 8px 0 12px; }
+  html.phone .click-menu .ways p { padding: 0; }
+  html.phone .click-menu .ways-seg button { min-height: 0; padding: 7px 0; border-top: 0; border-radius: 25px; }
+  html.phone .click-menu .ways-seg button[aria-checked="true"] { background: var(--ap-on); }
+}
+/* A row's sheet: on a tablet too, its ⋯ is the same. */
+.act-sheet { box-sizing: border-box; position: fixed; inset: auto 0 0 0; width: auto; max-width: none; max-height: 85vh; margin: 0; padding: 8px 16px max(20px, env(safe-area-inset-bottom)); border: 0; border-radius: 22px 22px 0 0; background: var(--ap-card); color: var(--ap-ink); overflow-y: auto; }
+.act-sheet::backdrop { background: rgba(10,14,12,.36); }
+@media (min-width: 700px) { .act-sheet { inset: 0; width: 400px; height: fit-content; margin: auto; border-radius: 22px; } }
+.act-sheet .act-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 10px 0 12px; }
+.act-sheet .act-head > div { align-self: center; }
+.act-sheet .act-head h2 { letter-spacing: normal; margin: 0; font-size: 19px; font-weight: 800; line-height: 1.3; overflow-wrap: anywhere; }
+.act-sheet .act-head p { margin: 2px 0 0; font-size: 14px; color: var(--ap-sec); }
+.act-sheet .act-x { display: flex; align-items: center; justify-content: center; flex: none; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 18px; background: var(--ap-soft); color: var(--ap-ink); }
+.act-sheet .act { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; width: 100%; min-height: 52px; padding: 8px 0; border: 0; border-top: 1px solid var(--ap-line); background: none; color: var(--ap-ink); font: inherit; font-size: 17px; font-weight: 600; line-height: 1.3; text-align: left; }
+.act-sheet .act .sub { font-size: 14px; font-weight: 400; color: var(--ap-sec); }
+.act-sheet .act-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 3px; margin-bottom: 12px; border-radius: 24px; background: var(--ap-soft); }
+.act-sheet .act-seg button { height: 40px; padding: 0; border: 0; border-radius: 20px; background: none; color: var(--ap-sec); font: inherit; font-size: 15.5px; font-weight: 700; }
+.act-sheet .act-seg button[aria-pressed="true"] { background: var(--ap-on); color: var(--ap-ink); box-shadow: 0 1px 3px rgba(0,0,0,.14); }
+.act-sheet .act.danger { color: var(--ap-red); }
+.act-sheet .act-stay { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; border-top: 1px solid var(--ap-line); font-size: 17px; font-weight: 600; }
+
+/* A club drive's day on a tablet, which can't point: ⋯ in place of the timer and ×,
+   which are on its sheet with Add before and Add after. (Your own route: plan-app.css.) */
+@media (min-width: 700px) and (hover: none) {
+  html:not(.plan2) body:not(.gshell) .rows .row:has(> .row-more) :is(.stay, .clear) { display: none; }
+  html:not(.plan2) body:not(.gshell) .rows .row > .row-more { display: flex; align-items: center; justify-content: center; flex: none; width: 32px; height: 32px; margin-top: 8px; padding: 0; border: 0; border-radius: 16px; background: var(--ap-soft); color: var(--ap-ink); font: inherit; font-size: 18px; font-weight: 800; line-height: 1; }
+  html:not(.plan2) .rows .row > .row-more svg { width: 17px; height: 17px; }
+  html:not(.plan2) body:not(.gshell) .rows .row > .row-more.timer.set { background: var(--stop); color: #fff; }
+}
+
+@media (prefers-reduced-motion: reduce) { .rows .row:is(.just-added, .pointed), .pin { transition: none; } }

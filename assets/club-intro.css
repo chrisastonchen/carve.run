@@ -30,9 +30,11 @@ main.cp:has(> .fc:not([hidden])) > #cp-status { display: none; }
 .fc-act { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 8px; }
 .fc-cta { border: 0; border-radius: 999px; background: var(--fc-green); color: #0E1210; font: inherit; font-size: 18px; font-weight: 800; padding: 18px 28px; cursor: pointer; }
 .fc-cta:hover { background: #8BDDAE; }
-.fc-cta:focus-visible, .fc-login:focus-visible { outline: 3px solid var(--fc-ink); outline-offset: 3px; }
+.fc-cta:focus-visible, .fc-find a:focus-visible { outline: 3px solid var(--fc-ink); outline-offset: 3px; }
 .fc-then { font-size: 15px; color: var(--fc-mute); }
-.fc-login { padding: 0; border: 0; background: none; font: inherit; font-size: 16px; font-weight: 700; color: var(--fc-green); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+/* Find Your Club (board 7b): the question quiet, the link in the hero's link style. */
+.fc-find { font-size: 16px; font-weight: 600; color: var(--fc-ink-2); }
+.fc-find a { font-weight: 700; color: var(--fc-green); text-decoration: underline; text-underline-offset: 3px; }
 .fc-tall { flex: 1 1 300px; max-width: 340px; margin: 0 auto; aspect-ratio: 9 / 16; border-radius: 28px; overflow: hidden; border: 1px solid rgba(238,241,238,.18); box-shadow: 0 40px 80px rgba(0,0,0,.55); background: var(--fc-card); }
 .fc-clip { display: block; width: 100%; height: 100%; object-fit: cover; }
 

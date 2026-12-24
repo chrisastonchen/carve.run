@@ -15,7 +15,7 @@ async function rest(path, { method = "GET", body, prefer } = {}) {
   const token = await accessToken();
   if (!token) throw Object.assign(new Error("Sign in to save roads."), { status: 401 });
   const response = await fetch(SUPABASE_URL + path, {
-    method,
+    method, cache: "no-store", // as club-api.js
     headers: {
       apikey: SUPABASE_KEY, Authorization: `Bearer ${token}`, "content-type": "application/json",
       ...(prefer ? { Prefer: prefer } : {}),

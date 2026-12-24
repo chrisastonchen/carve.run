@@ -1,0 +1,135 @@
+/* The 2.0 menu (app-shell.js): the left one, the narrow one, the phone's bar
+   and drawer, with the colors and buttons it shares with the 2.0 pages. On
+   any page while someone's signed in (html.shell), so nothing here styles a
+   page that isn't one of the 2.0 set (html.app; app.css). Exactly the
+   mockups, "Carve web 2.0" (Chris 12/21). */
+@font-face {
+  font-family: "Figtree";
+  src: url("/assets/fonts/figtree.woff2?v=eddba2ef40") format("woff2");
+  font-weight: 300 900; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Oxanium";
+  src: url("/assets/fonts/oxanium.woff2?v=f687b1df34") format("woff2");
+  font-weight: 300 600; font-style: normal; font-display: swap;
+}
+:root {
+  --a-page: #F7F6F2; --a-nav: #fff; --a-card: #fff; --a-line: #E4E2DB; --a-soft: #EFEEE9; --a-ink: #1C1C1E; --a-sec: #5F5F64;
+  --a-acc: #1D5B3A; --a-onacc: #fff; --a-tint: #E4F0E8; --a-field: #fff; --a-red: #B3261E;
+  --a-font: "Figtree", system-ui, sans-serif; --a-fig: "Oxanium", "Figtree", sans-serif;
+  --a-nav-w: 0px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --a-page: #0E1210; --a-nav: #0B0F0D; --a-card: #161C19; --a-line: #26302B; --a-soft: #1C2420; --a-ink: #EEF2EF; --a-sec: #A3ACA6;
+    --a-acc: #6FD39A; --a-onacc: #0E1210; --a-tint: #1B3125; --a-field: #161C19; --a-red: #FF8A80;
+  }
+}
+
+:where(.sh, html.app) .ic, :where(.sh, html.app) .wm { flex: none; }
+:where(.sh, html.app) .av, :where(.sh, html.app) .mark { flex: none; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+:where(.sh, html.app) .av { border-radius: 50%; color: #fff; font-weight: 700; }
+:where(.sh, html.app) .mark { font-weight: 800; }
+:where(.sh, html.app) .av img, :where(.sh, html.app) .mark img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* ── The shell ── */
+@media (min-width: 768px) { html.shell { --a-nav-w: 76px; } }
+@media (min-width: 1200px) { html.shell:not(.rail) { --a-nav-w: 248px; } }
+html.shell body { padding-left: var(--a-nav-w); }
+/* The older pages lay themselves out under a bar this high; the ones held to
+   the window (Explore, a shared route) start beside the menu. */
+html.shell { --bar: 0px; }
+@media (max-width: 767px) { html.shell { --bar: 57px; } }
+html.shell body > :is(.ex, .rv) { left: var(--a-nav-w); }
+/* On a phone the menu's bar is in the page, so nothing leaves room for it. */
+@media (max-width: 767px) { html.shell body > :is(.ex, .rv) { padding-top: 0; } html.shell body > .cg { padding-top: 14px; } }
+/* Signed out elsewhere: the page is loading once more (app-shell.js). */
+html.again body > :not(.sh) { visibility: hidden; }
+/* A page from before 2.0: its own bar and phone menu make way for the shell. */
+html.shell header.bar, html.shell #sheet.sheet { display: none !important; }
+
+.sh, .sh * { box-sizing: border-box; }
+.sh { font-family: var(--a-font); font-size: 16px; line-height: normal; color: var(--a-ink); -webkit-font-smoothing: auto; }
+.sh a { color: inherit; text-decoration: none; }
+.sh button { margin: 0; border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.sh [hidden] { display: none !important; }
+.sh :focus-visible { outline: 3px solid var(--a-acc); outline-offset: 2px; }
+.sh .wm { color: var(--a-acc); }
+
+.sh-nav, .sh-rail { position: fixed; z-index: 40; left: 0; top: 0; bottom: 0; background: var(--a-nav); border-right: 1px solid var(--a-line); }
+.sh-nav { display: none; width: 248px; padding: 14px 12px 19px; flex-direction: column; gap: 2px; overflow-y: auto; overscroll-behavior: contain; }
+.sh-rail { display: none; width: 76px; padding: 14px 5px; flex-direction: column; align-items: center; gap: 6px; }
+@media (min-width: 768px) { html.shell .sh-rail { display: flex; } }
+@media (min-width: 1200px) { html.shell:not(.rail) .sh-rail { display: none; } html.shell:not(.rail) .sh-nav { display: flex; } }
+
+.sh-head { flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 0 12px 12px; }
+.sh-bell { position: relative; flex: none; width: 44px; height: 44px; border-radius: 22px; display: flex; align-items: center; justify-content: center; }
+.sh-bell[aria-current] { background: var(--a-tint); }
+.sh-n { position: absolute; top: 5px; right: 4px; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9px; background: #D92D20; color: #fff; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+
+/* A row of the menu, and the smaller ones under My Clubs and Me. */
+.sh .sh-i { flex: none; width: 100%; display: flex; align-items: center; gap: 12px; height: 46px; padding: 0 12px; border-radius: 12px; font-size: 16px; font-weight: 600; text-align: left; }
+.sh-i > span:not(.av) { flex: 1; min-width: 0; }
+.sh-i[aria-current] { font-weight: 800; background: var(--a-tint); }
+.sh-i[aria-current] > .ic:first-child { color: var(--a-acc); }
+.sh-split { flex: none; position: relative; }
+.sh-split .sh-i { padding-right: 44px; }
+.sh .sh-chev { flex: none; display: flex; color: var(--a-sec); transition: transform .15s; }
+.sh button.sh-chev { position: absolute; right: 0; top: 0; width: 40px; height: 46px; align-items: center; justify-content: center; border-radius: 12px; }
+.sh [aria-expanded="false"] > .sh-chev, .sh .sh-chev[aria-expanded="false"] { transform: rotate(-90deg); }
+.sh-subs { flex: none; display: flex; flex-direction: column; gap: 2px; }
+.sh .sh-s { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 12px 0 36px; border-radius: 12px; font-size: 15px; font-weight: 500; }
+.sh .sh-s.bare { padding-left: 70px; }
+.sh-s > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sh-s[aria-current] { font-weight: 700; background: var(--a-tint); }
+.sh-s .lead { flex: none; width: 24px; display: flex; justify-content: center; }
+.sh-foot { flex: none; margin-top: auto; border-top: 1px solid var(--a-line); padding-top: 8px; }
+@media (hover: hover) {
+  .sh-i:not([aria-current]):hover, .sh-s:not([aria-current]):hover, .sh-r:not([aria-current]):hover, .sh-bell:not([aria-current]):hover, .sh-fly a:hover { background: var(--a-soft); }
+}
+
+/* The narrow menu, and what My Clubs and Me open beside it. */
+.sh-rail .sh-top { flex: none; height: 30px; display: flex; align-items: center; }
+.sh .sh-r { flex: none; width: 64px; height: 58px; padding: 0; border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11px; font-weight: 700; }
+.sh-r[aria-current] { background: var(--a-tint); }
+.sh-r[aria-current] > .ic { color: var(--a-acc); }
+.sh-fly { position: absolute; z-index: 5; left: 80px; width: 282px; max-height: calc(100vh - 24px); overflow-y: auto; padding: 8px; background: var(--a-card); border: 1px solid var(--a-line); border-radius: 16px; box-shadow: 0 12px 36px rgba(0,0,0,.18); }
+.sh-fly a { display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 10px; border-radius: 10px; font-size: 15px; font-weight: 600; }
+.sh-fly a.wide { gap: 12px; padding: 0 12px; }
+.sh-fly .lead { flex: none; width: 26px; display: flex; justify-content: center; }
+.sh-fly .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sh-fly hr { height: 1px; margin: 6px 10px; border: 0; background: var(--a-line); }
+
+/* Phones: the bar, and the menu over the page. */
+.sh-bar { display: none; position: sticky; z-index: 40; top: 0; align-items: center; height: 57px; padding: 0 8px 0 6px; background: var(--a-nav); border-bottom: 1px solid var(--a-line); }
+.sh .sh-btn { width: 44px; height: 44px; padding: 0; display: flex; align-items: center; justify-content: center; }
+.sh-bar .grow { flex: 1; }
+.sh-drawer { position: fixed; z-index: 60; inset: 0; background: rgba(0,0,0,.45); }
+.sh-panel { position: absolute; left: 0; top: 0; bottom: 0; width: 304px; max-width: calc(100vw - 48px); padding: 6px 12px 16px; background: var(--a-nav); display: flex; flex-direction: column; gap: 1px; overflow-y: auto; overscroll-behavior: contain; }
+.sh-panel .sh-ph { flex: none; display: flex; align-items: center; justify-content: space-between; height: 50px; padding-left: 12px; }
+.sh-panel .sh-subs { gap: 1px; }
+.sh-panel .sh-foot { padding-top: 6px; }
+.sh-panel .sh-open { width: 100%; height: 50px; border-radius: 25px; margin-top: 6px; }
+@media (max-width: 767px) { html.shell .sh-bar { display: flex; } }
+@media (min-width: 768px) { .sh-drawer { display: none; } }
+
+/* The Terms and Privacy Policy changed (app-terms-notice.js). On a drive's page, as wide as its panel. */
+.sh-terms { padding: 16px 40px 0; }
+.sh-terms > div { max-width: 1112px; margin: 0 auto; padding: 5px 5px 5px 16px; display: flex; align-items: center; gap: 8px; background: var(--a-card); border: 1px solid var(--a-line); border-radius: 16px; }
+.sh-terms p { flex: 1; min-width: 0; margin: 0; padding: 7px 0; font-size: 15px; line-height: 1.4; }
+html.app .sh-terms p a:any-link { font-weight: 700; text-decoration: underline; }
+.sh-terms .sh-btn { flex: none; border-radius: 22px; color: var(--a-sec); }
+html.dp-page .sh-terms { position: relative; z-index: 2; width: calc(16px + clamp(360px, 50vw, 484px)); padding: 16px 0 0 16px; }
+@media (max-width: 767px) { .sh-terms { padding: 12px 16px 0; } html.dp-page .sh-terms { width: auto; padding: 12px 16px; } }
+
+/* ── Buttons (the mockups' four) ── */
+:where(.sh, html.app) .btn { font: inherit; font-size: 15px; font-weight: 700; height: 44px; padding: 0 20px; border-radius: 22px; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap; cursor: pointer; text-decoration: none; background: var(--a-acc); color: var(--a-onacc); border: 1px solid var(--a-acc); }
+:where(.sh, html.app) a.btn { color: var(--a-onacc); }
+:where(.sh, html.app) .btn.line, :where(.sh, html.app) a.btn.line { background: transparent; color: var(--a-acc); border: 1.5px solid var(--a-acc); }
+:where(.sh, html.app) .btn.quiet, :where(.sh, html.app) a.btn.quiet { background: var(--a-card); color: var(--a-ink); border-color: var(--a-line); }
+:where(.sh, html.app) .btn.off { background: var(--a-soft); color: var(--a-sec); border-color: var(--a-soft); cursor: default; }
+:where(.sh, html.app) .btn:focus-visible { outline: 3px solid var(--a-acc); outline-offset: 2px; }
+
+/* A page drawn with the green bar (site-bar.css) has the menu in its place.
+   The class is set in the page's head, so neither shows for a moment. */
+html.shell body > header.bar, html.shell body > nav.sheet { display: none !important; }

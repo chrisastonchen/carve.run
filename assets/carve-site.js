@@ -327,8 +327,8 @@
     ".cs-signin .cs-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}" +
     ".cs-signin .x{position:absolute;right:14px;top:14px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;border:0;border-radius:50%;background:#F1EEE5;color:#3D434B;cursor:pointer}" +
     ".cs-signin .x svg{width:18px;height:18px}" +
-    ".cs-signin [data-intents-skip]{display:block;margin:12px auto 0;font-size:16px;color:#5D636C}.cs-signin h2:focus{outline:none}" +
-    ".cs-signin .go:disabled{opacity:.45;cursor:default}" +
+    ".cs-signin [data-intents-skip]{display:block;margin:12px auto 0;font-size:16px;color:#5D636C}.cs-signin h2:focus,.cs-signin:focus{outline:none}" +
+    ".cs-signin .go:disabled{opacity:.45;cursor:default}.cs-signin .b[aria-disabled=true]{opacity:.6;cursor:default}" +
     ".cs-signin .err{margin-top:12px;padding:12px 14px;border-radius:12px;background:#FBE9E7;color:#B0352B;font-size:15px;font-weight:600}" +
     // On a phone, sign-in and sign-up are full-screen pages, not a pop-up (the user, 2026-11-04).
     "@media (max-width:699px){.cs-signin{width:100%;max-width:none;height:100%;max-height:none;margin:0;border-radius:0;box-shadow:none;" +
@@ -414,12 +414,13 @@
   var RETURN_KEY = "carve.signin.return";
   var signInThen = null;
   /// A place to come back to after a sign-in: a path on this site only
-  /// ("/club/?start=1"), never another site's (no open redirect); else null.
+  /// ("/club/?start=1", "/settings/#notifications"), never another site's
+  /// (no open redirect); else null.
   function sameSitePath(to) {
     if (typeof to !== "string" || !/^\/(?![\/\\])/.test(to) || /[\s\\]/.test(to)) return null;
     try {
       var u = new URL(to, location.origin);
-      return u.origin === location.origin ? u.pathname + u.search : null;
+      return u.origin === location.origin ? u.pathname + u.search + u.hash : null;
     } catch (e) { return null; }
   }
   window.carveSameSitePath = sameSitePath;
@@ -432,6 +433,7 @@
       signInDialog = document.createElement("dialog");
       signInDialog.className = "cs-signin";
       signInDialog.setAttribute("aria-labelledby", "cs-signin-title");
+      signInDialog.tabIndex = -1;
       signInDialog.innerHTML = SIGN_IN_HTML;
       document.body.append(signInDialog);
       wireSignIn(signInDialog);
@@ -439,7 +441,10 @@
     // Join free (the home page's) and Sign in open the same choices under their own name.
     signInDialog.querySelector("#cs-signin-title").textContent = options && options.join ? "Join for free" : "Sign in";
     signInDialog.step("choose");
-    if (!signInDialog.open) signInDialog.showModal();
+    if (!signInDialog.open) {
+      signInDialog.showModal();
+      signInDialog.focus(); // the window, not its × (Safari draws a ring there, app-window.js)
+    }
   }
 
   function wireSignIn(dialog) {
@@ -464,7 +469,13 @@
     // Club invitations waiting for this email join first (account_claim,
     // App Dev's contract 1a), never holding the sign-in up past 3 s.
     var signedIn = function () {
-      var go = function () { location.href = signInThen || "/"; };
+      var go = function () {
+        var to = signInThen || "/";
+        // This page at a part of it: the address alone would change, so it's loaded again.
+        var here = to.indexOf("#") > 0 && to.split("#")[0] === location.pathname + location.search;
+        location.href = to;
+        if (here) location.reload();
+      };
       if (!session || !session.access_token) return go();
       var claim = fetch(SUPABASE_URL + "/rest/v1/rpc/account_claim", {
         method: "POST",
@@ -478,9 +489,27 @@
     dialog.querySelectorAll("[data-to]").forEach(function (button) {
       button.addEventListener("click", function () { dialog.step(button.getAttribute("data-to")); });
     });
+    // Safari shows Apple's own sheet a moment after the tap. A second tap in that
+    // moment starts the sign-in over, and the sheet's answer goes nowhere (Chris,
+    // 12/24): the same button waits, and says it's opening (plan.js is the same).
+    var handoff = null;
+    function handingOff(button) {
+      if (handoff && handoff.button === button) return true;
+      if (handoff) handoff.end();
+      var words = button.lastChild, said = words.data;
+      words.data = button.getAttribute("data-provider") === "apple" ? "Opening Apple…" : "Opening Google…";
+      button.setAttribute("aria-disabled", "true");
+      var end = function () { clearTimeout(timer); window.removeEventListener("pageshow", back); words.data = said; button.removeAttribute("aria-disabled"); handoff = null; };
+      var back = function (event) { if (event.persisted) end(); };
+      var timer = setTimeout(end, 6000);
+      window.addEventListener("pageshow", back);
+      handoff = { button: button, end: end };
+      return false;
+    }
     dialog.querySelectorAll("[data-provider]").forEach(function (button) {
       button.addEventListener("click", function () {
         if (!storageWorks()) return error("This browser isn't keeping data, so a sign-in wouldn't stay. Turn off private browsing and try again.");
+        if (handingOff(button)) return;
         // The planner takes the return only in the browser that set it off,
         // within a quarter hour (plan.js readOAuthReturn).
         safe(function () { localStorage.setItem(OAUTH_STATE_KEY, JSON.stringify(Date.now())); });
@@ -617,17 +646,19 @@
   // own: the sign-in over this page instead (Chris, 11/29: For Clubs' sign-
   // in left people on the planner). Back to this page after it; from For
   // Clubs and the club pages, to the club's setup (/club/: Start a club for
-  // someone with no club, their club for an organizer).
+  // someone with no club, their club for an organizer). One club's own page
+  // (/club/<link>, /club/view/, ?org=) comes back to that club.
   function signInBack() {
-    return /^\/(car-clubs|club)\//.test(location.pathname) ? "/club/" : location.pathname + location.search;
+    var one = /^\/club\/(view\/|[A-Za-z0-9]{12}\/?$)/.test(location.pathname) || (location.pathname === "/club/" && /[?&]org=/.test(location.search));
+    return !one && /^\/(car-clubs|club)\//.test(location.pathname) ? "/club/" : location.pathname + location.search + location.hash;
   }
   window.carveSignInBack = signInBack;
   function phoneSignIn() {
     if (/^\/plan\//.test(location.pathname) || typeof HTMLDialogElement === "undefined") return;
     document.addEventListener("click", function (event) {
       var link = event.target.closest && event.target.closest('a[href="/plan/#sign-in"]');
-      // Taken already (the home page's own Sign in and Join).
-      if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey) return;
+      // Taken already (the home page's own Sign in and Join), or meant for a new tab (New Drive's, over a typed form).
+      if (!link || link.target === "_blank" || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey) return;
       event.preventDefault();
       var sheet = document.getElementById("sheet");
       var menu = document.getElementById("menu-btn");
@@ -712,16 +743,20 @@
     menu.prepend(a);
   }
 
-  /// "Sign out?" with Cancel and Sign out; resolves true to go ahead.
-  window.carveConfirmSignOut = function () {
-    if (typeof HTMLDialogElement === "undefined") return Promise.resolve(window.confirm("Sign out of Carve?"));
+  /// The site's confirm (Sign out's; and Requested's Cancel Request, Product 12/11): a title, a line, the way back
+  /// and the way on; resolves true to go ahead. Words as text, never markup.
+  window.carveConfirm = function (o) {
+    if (typeof HTMLDialogElement === "undefined") return Promise.resolve(window.confirm(o.title + "\n\n" + (o.line || "")));
     whoStyle();
     return new Promise(function (resolve) {
       var dialog = document.createElement("dialog");
       dialog.className = "cs-confirm";
       dialog.setAttribute("aria-labelledby", "cs-confirm-title");
-      dialog.innerHTML = '<h2 id="cs-confirm-title">Sign out?</h2><p>Your routes stay on your account, ready when you sign in again.</p>' +
-        '<div class="row"><button type="button" class="no">Cancel</button><button type="button" class="yes">Sign out</button></div>';
+      dialog.innerHTML = '<h2 id="cs-confirm-title"></h2><p></p><div class="row"><button type="button" class="no"></button><button type="button" class="yes"></button></div>';
+      dialog.querySelector("h2").textContent = o.title;
+      dialog.querySelector("p").textContent = o.line || "";
+      dialog.querySelector(".no").textContent = o.no;
+      dialog.querySelector(".yes").textContent = o.yes;
       var answer = false;
       dialog.querySelector(".no").addEventListener("click", function () { dialog.close(); });
       dialog.querySelector(".yes").addEventListener("click", function () { answer = true; dialog.close(); });
@@ -732,13 +767,66 @@
     });
   };
 
+  /// "Sign out?" with Cancel and Sign out; resolves true to go ahead.
+  window.carveConfirmSignOut = function () {
+    if (typeof HTMLDialogElement === "undefined") return Promise.resolve(window.confirm("Sign out of Carve?"));
+    return window.carveConfirm({ title: "Sign out?", line: "Your routes stay on your account, ready when you sign in again.", no: "Cancel", yes: "Sign out" });
+  };
+
   // The bar and the phone's menu by who's looking, signed out too (boards
   // N3–N5; Plan ▾ for everyone, Chris 11/12): site-nav.js draws them.
+  // Signed in, the 2.0 menu takes the bar's place (Chris 12/21): the page's
+  // head has already made room (stamp-site.py), or a sign-in just arrived.
+  // Not in the planner or on the ads' pages.
+  var SHELL_OFF = /^\/(plan|go)(\/|$)/;
+  function signedIn() { var kept = safe(function () { return JSON.parse(localStorage.getItem("carve.plan.session") || "null"); }, null); return !!(kept && kept.refresh_token); }
+  function siteShell() {
+    if (document.documentElement.classList.contains("app") || SHELL_OFF.test(location.pathname) || !document.querySelector("header.bar")) return false;
+    if (!signedIn()) return false;
+    if (!document.querySelector('link[href^="/assets/app-shell.css?v=5ba31954a6"]')) {
+      var css = document.createElement("link");
+      css.rel = "stylesheet";
+      css.href = "/assets/app-shell.css?v=5ba31954a6";
+      document.head.append(css);
+    }
+    safe(function () { import("/assets/app-shell.js?v=d61f8dbeff").then(function (m) { m.mountShell(); }).catch(function () { document.documentElement.classList.remove("shell"); }); });
+    return true;
+  }
+  // What this browser kept for the account that was signed in: gone with it.
+  function forgetSignedOut() {
+    if (!signedIn()) ["carve.menu", "carve.recent", "carve.home.hidden", "carve.first-name"].forEach(function (key) { safe(function () { localStorage.removeItem(key); }); });
+  }
+  forgetSignedOut();
+  // Signed in or out on this page, or in another tab: the menu or the bar.
+  function followSignIn() {
+    forgetSignedOut();
+    if (!signedIn()) siteNav();
+    else if (!document.documentElement.classList.contains("shell")) siteShell();
+  }
+  ["carve:who", "carve:session"].forEach(function (name) { window.addEventListener(name, followSignIn); });
+  window.addEventListener("storage", function (e) { if (e.key === "carve.plan.session" || e.key === null) followSignIn(); });
   function siteNav() {
-    safe(function () { import("/assets/site-nav.js?v=e3a7f3c83d").catch(function () {}); });
+    if (siteShell()) return;
+    // A 2.0 page puts its own menu on, and has no bar to draw while signed in.
+    if (signedIn() && document.documentElement.classList.contains("app")) return;
+    safe(function () { import("/assets/site-nav.js?v=afffd7189d").catch(function () {}); });
   }
 
-  function ready() { tagLinks(); tagBanner(); myDrivesLink(); siteNav(); phoneSignIn(); sheetApp(); whoProfile(); }
+  // The page behind a window stays still, on every page: no scrolling, and the
+  // width of a scrollbar that was there kept, so nothing moves sideways. Held
+  // by the body: some pages clip theirs, and a bar that sticks would let go
+  // if the page's own were held too.
+  function holdPage() {
+    var style = document.createElement("style");
+    style.textContent = "html:has(dialog:modal) body{overflow:hidden}html.had-scrollbar:has(dialog:modal){scrollbar-gutter:stable}";
+    document.head.append(style);
+    document.addEventListener("beforetoggle", function (event) {
+      var root = document.documentElement;
+      if (event.newState === "open" && event.target.localName === "dialog") root.classList.toggle("had-scrollbar", window.innerWidth > root.clientWidth);
+    }, true);
+  }
+
+  function ready() { holdPage(); tagLinks(); tagBanner(); myDrivesLink(); siteNav(); phoneSignIn(); sheetApp(); whoProfile(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ready);
   else ready();
 

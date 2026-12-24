@@ -4,23 +4,22 @@
 <meta charset="utf-8">
 <!-- The app's Start a club (0186): its one-time code out of the address before anything else runs, in memory only (handoff.js trades it). -->
 <!-- ?app=1 (opened from the app's Club tab): kept for this tab only (sessionStorage) and taken off the address; club-home.js sends the start's end back to the app. -->
-<script>(function(){var q=new URLSearchParams(location.search),a=q.get("app")==="1",h=/(^#|&)h=/.test(location.hash);if(a){try{sessionStorage.setItem("carve.club.from-app","1");var f=(q.get("sf")||"").toUpperCase();if(/^[a-z]{2}$/i.test(f))sessionStorage.setItem("carve.club.sf",f)}catch(e){}q.delete("app");q.delete("sf")}if(!a&&!h)return;var m=h&&/(?:^#|&)h=([A-Za-z0-9_-]{43})(?:&|$)/.exec(location.hash);var s=q.toString();try{history.replaceState(null,"",location.pathname+(s?"?"+s:"")+(h?"":location.hash))}catch(e){if(h)location.hash=""}if(m)window.__carveHandoff=m[1];})();</script>
+<script>(function(){var q=new URLSearchParams(location.search),a=q.get("app")==="1",h=/(^#|&)h=/.test(location.hash);if(a){try{sessionStorage.setItem("carve.club.from-app","1");var f=(q.get("sf")||"").toUpperCase();if(/^[a-z]{2}$/i.test(f))sessionStorage.setItem("carve.club.sf",f)}catch(e){}q.delete("app");q.delete("sf")}if(!a&&!h)return;var m=h&&/(?:^#|&)h=([A-Za-z0-9_-]{43})(?:&|$)/.exec(location.hash);var s=q.toString();try{var rest=location.hash.replace(/(^#|&)h=[^&]*/,"").replace(/^&/,"").replace(/^#?/,"");history.replaceState(null,"",location.pathname+(s?"?"+s:"")+(h?(rest?"#"+rest:""):location.hash))}catch(e){if(h)location.hash=""}if(m)window.__carveHandoff=m[1];})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Your club | Carve</title>
-<!-- A club's own page on Carve, signed in: never in search results (the club sprint, item 5). -->
-<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
+<!-- Never in search results (a club's own page, signed in). Then, on the robots line (car_clubs.py copies this head but not that line): signed in, /club/ is 2.0's (app-start.js: Start a Club, a club's page, an invite, Stripe's return), decided before anything draws, the signed-out page's styles off; signed out, For Clubs and signing in, a Claim pressed first kept for this tab. -->
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai"><script>(function(){try{var k=JSON.parse(localStorage.getItem("carve.plan.session")||"null"),d=document.documentElement;if(!k||!k.refresh_token){var q=new URLSearchParams(location.search),s=q.get("claim")||q.get("club");if(s&&/^[a-z0-9-]{1,96}$/.test(s))sessionStorage.setItem("carve.club.claim",s);return}d.className="app shell";var o=new MutationObserver(function(all){all.forEach(function(m){m.addedNodes.forEach(function(n){if(n.localName==="link"&&n.rel==="stylesheet"&&!/\/app[-.]/.test(n.getAttribute("href")))n.media="not all"})})});o.observe(d,{childList:true,subtree:true});addEventListener("DOMContentLoaded",function(){o.disconnect()});document.write('<link rel="stylesheet" href="/assets/app-shell.css?v=5ba31954a6"><link rel="stylesheet" href="/assets/app.css?v=a251de37fe"><link rel="stylesheet" href="/assets/app-start.css?v=e9b5060a88"><link rel="stylesheet" href="/assets/app-club.css?v=cb5d8f4d5d">')}catch(e){}})();</script>
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0E1210"><meta name="theme-color" content="#1D5B3A">
 <link rel="icon" href="/assets/favicon-64.png?v=aabafaa3c5" type="image/png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=7ff55aa7d9">
 <link rel="preload" href="/assets/fonts/figtree.woff2?v=eddba2ef40" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css?v=d7edf0bbe4">
-<link rel="stylesheet" href="/assets/site-bar.css?v=3963f7d70b">
-<link rel="stylesheet" href="/assets/club-pages.css?v=61b181d6bc">
-<link rel="stylesheet" href="/assets/club-v2.css?v=5aa416ad2a">
-<link rel="stylesheet" href="/assets/home.css?v=6d763bf222">
-<link rel="stylesheet" href="/assets/club-intro.css?v=7644d409bf">
-<link rel="stylesheet" href="/assets/club-refresh.css?v=74b267d5b9">
-<link rel="stylesheet" href="/assets/share-unit.css?v=66d5af3df8">
+<link rel="stylesheet" href="/assets/site-bar.css?v=3b7c6ea404">
+<link rel="stylesheet" href="/assets/club-pages.css?v=8adc88f9cd">
+<link rel="stylesheet" href="/assets/club-v2.css?v=0df538cf03">
+<link rel="stylesheet" href="/assets/home.css?v=28109ad6ab">
+<link rel="stylesheet" href="/assets/club-intro.css?v=64ae6de9a3">
+<link rel="stylesheet" href="/assets/club-refresh.css?v=29c7675e36">
 <link rel="stylesheet" href="/assets/drive-page.css?v=0792d33530">
 <meta name="apple-itunes-app" content="app-id=6808087716">
 
@@ -137,7 +136,8 @@
             <button type="button" class="fc-cta" id="o-signin-go">Start your club</button>
             <span class="fc-then" id="fc-then">Your club's first drive is free. No card needed.</span>
           </div>
-          <button type="button" class="fc-login" id="o-login">Already have a club? Log in</button>
+          <!-- Join a Club (mock board 7b, Chris 12/08): for drivers, under Start your club; Log in is the bar's. -->
+          <p class="fc-find" id="o-find">Looking for a club to join? <a href="/clubs/">Join a Club</a></p>
         </div>
         <div class="fc-tall">
           <video class="fc-clip" muted loop playsinline preload="metadata" disablepictureinpicture poster="/assets/club/coast.jpg?v=5809779ce1" src="/assets/club/coast.mp4?v=ce390454c7" aria-hidden="true"></video>
@@ -162,8 +162,8 @@
             </div>
             <div class="fc-step-copy">
               <span class="fc-n">1 · Plan</span>
-              <h3>Plan on the web</h3>
-              <p>Plan it all on your computer: routes, stops and meet times. Your crew can drive it first.</p>
+              <h3>Plan the drive</h3>
+              <p>Plan it on the web: routes, stops and meet times. Your crew can drive it first.</p>
               <a class="fc-cta fc-step-cta" href="#fc-price-h">Start your club, first drive free</a>
             </div>
           </li>
@@ -212,7 +212,7 @@
             <li>Road conditions</li>
             <li>Popular times, where available</li>
           </ul>
-          <p><b>Multi-day drives:</b> each day gets its own route, meet time, link and QR code, and Apex covers every day of the drive.</p>
+          <p><b>Multi-day drives:</b> each day gets its own route, meet time and link, and Apex covers every day.</p>
         </div>
         <dl class="fc-maths">
           <div><dt>100 drivers, each buying Individual</dt><dd id="f1-many">$4,999</dd></div>
@@ -221,34 +221,27 @@
       </div>
     </section>
 
-    <!-- 5. Pre-drives: the clip, the lines, and the mock's report panel marked Preview (Chris, 11/12). -->
+    <!-- 5. Pre-drives: the clip, the lines, and two notes along the way (2.0; no report any more). -->
     <section class="fc-band fc-alt" aria-labelledby="fc-pre-h">
       <div class="fc-in fc-pre">
         <div class="fc-tall"><video class="fc-clip" muted loop playsinline preload="metadata" disablepictureinpicture poster="/assets/club/pov.jpg?v=bf08f2d92a" src="/assets/club/pov.mp4?v=024fbd1320" aria-hidden="true"></video></div>
         <div class="fc-pre-copy">
           <p class="fc-eyebrow">Pre-drives</p>
           <h2 id="fc-pre-h">Your crew drives it first.</h2>
-          <p>Find the closed road a week early, not on the morning of the drive. Before the drive, your crew runs the route with the same links.</p>
-          <!-- The mock's Pre-drive report (Chris, 11/12: put back as mocked, with its Preview chip). -->
-          <div class="fc-report" aria-label="Pre-drive report, preview">
-            <div class="fc-report-head"><b>Pre-drive report · Day 1</b><span class="fc-chip">Preview</span></div>
+          <p>Find the closed road a week early, not on the morning of the drive. Before the drive, your Leads and Sweeps drive the route with the same link. You add what they find as notes along it, on the drive's page.</p>
+          <!-- Two notes from the pre-drive, as the drive's page lists them (2.0). -->
+          <div class="fc-report" aria-label="Along the way, two notes on the route">
+            <div class="fc-report-head"><b>Along the way</b></div>
             <div class="fc-report-body">
-              <span class="fc-label">Reviews by road</span>
-              <div class="fc-road"><b>Highway 1, Ragged Point to Gorda</b><span>"One lane at the slide repair near Gorda. Expect a 5-minute signal."</span></div>
-              <div class="fc-road"><b>Nacimiento-Fergusson Road</b><span>"Fresh gravel on the first switchbacks. Pullout at the top fits about 10 cars."</span></div>
-              <span class="fc-label">Times</span>
-              <dl class="fc-times">
-                <div><dt>Driving</dt><dd>2:40</dd></div>
-                <div><dt>At stops</dt><dd>1:05</dd></div>
-                <div><dt>Lunch stop</dt><dd>12:15</dd></div>
-              </dl>
+              <div class="fc-road"><span>Mile 5.6 · Gravel on the right after the bridge.</span></div>
+              <div class="fc-road"><span>Mile 23.6 · Good place to regroup. Room for about 10 cars.</span></div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 6. Organizers, then smart planning as a drawn map (Chris's layout round, 11/12). As Chris approved it. club-intro.js plays them once, 40% in view. -->
+    <!-- 6. Organizers, who sees the route, finding the club, then stops along the route as a drawn map (Chris's layout round, 11/12; 2.0's words). club-intro.js plays the pins once, 40% in view. -->
     <section class="fc-band" aria-labelledby="fc-org-h">
       <div class="fc-in fc-org">
         <div>
@@ -259,19 +252,25 @@
           <h3>No driver cap</h3>
           <p>Ten cars or a hundred. Drivers open your link in the free app, with no account needed.</p>
         </article>
+        <article class="fc-box">
+          <h3>You choose who sees the route</h3>
+          <p>Anyone with the link, club members, or organizers only. Set it for each drive, and set when the route unlocks.</p>
+        </article>
+        <article class="fc-box">
+          <h3>Drivers can find your club</h3>
+          <p>It shows in club search at carve.run/clubs, unless you turn that off. Let anyone join, or approve each request.</p>
+        </article>
         <article class="fc-box fc-smart">
-          <h3>Smart planning</h3>
-          <p>No more scouting gas stations on Street View.</p>
-          <div class="fc-map" id="fc-map" role="img" aria-label="A drawn route with suggested stops on it: a meeting place, gas, restrooms, a vista point and a photo spot, a suggested route, and a break check for a stop every 90 minutes">
-            <svg class="fc-map-wide" viewBox="0 0 640 360" aria-hidden="true"><path d="M0 250 C120 230 200 300 320 270 S520 160 640 190" stroke="#CFE0F2" stroke-width="26" fill="none"/><path d="M380 0 C360 80 420 140 400 360" stroke="#F5F1E6" stroke-width="10" fill="none"/><path d="M40 300 C110 250 150 170 230 190 C310 210 330 300 430 230 C530 160 560 90 610 70" stroke="#FFFFFF" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M40 300 C110 250 150 170 230 190 C310 210 330 300 430 230 C530 160 560 90 610 70" stroke="#2E92FF" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M230 190 C260 110 380 90 470 120 S580 100 610 70" stroke="#2E92FF" stroke-width="5" fill="none" stroke-dasharray="2 12" stroke-linecap="round" opacity=".7"/><circle cx="40" cy="300" r="10" fill="#2E9E52" stroke="#FFFFFF" stroke-width="4"/><circle cx="610" cy="70" r="10" fill="#0E1210" stroke="#FFFFFF" stroke-width="4"/></svg>
-            <svg class="fc-map-tall" viewBox="0 0 360 450" aria-hidden="true"><path d="M0 330 C100 300 200 380 360 340" stroke="#CFE0F2" stroke-width="26" fill="none"/><path d="M300 0 C280 120 330 300 310 450" stroke="#F5F1E6" stroke-width="10" fill="none"/><path d="M80 420 C60 350 250 350 250 290 C250 230 100 230 110 170 C120 110 270 130 280 40" stroke="#FFFFFF" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M80 420 C60 350 250 350 250 290 C250 230 100 230 110 170 C120 110 270 130 280 40" stroke="#2E92FF" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M110 170 C200 200 300 150 280 40" stroke="#2E92FF" stroke-width="5" fill="none" stroke-dasharray="2 12" stroke-linecap="round" opacity=".7"/><circle cx="80" cy="420" r="10" fill="#2E9E52" stroke="#FFFFFF" stroke-width="4"/><circle cx="280" cy="40" r="10" fill="#0E1210" stroke="#FFFFFF" stroke-width="4"/></svg>
-            <span class="fc-pin" style="--d: 0.00s; --x: 10.0%; --y: 78.0%; --mx: 22.6%; --my: 88.4%"><span><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Meeting place</span><i></i><b></b></span>
-            <span class="fc-pin" style="--d: 0.15s; --x: 27.6%; --y: 53.3%; --mx: 58.2%; --my: 73.6%"><span><svg viewBox="0 0 24 24"><path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M6 8h6M14 10h2a2 2 0 0 1 2 2v4a1.5 1.5 0 0 0 3 0V8l-3-3"/></svg>Gas</span><i></i><b></b></span>
-            <span class="fc-pin" style="--d: 0.30s; --x: 51.7%; --y: 69.0%; --mx: 57.8%; --my: 54.2%"><span><svg viewBox="0 0 24 24"><circle cx="7" cy="5" r="2"/><circle cx="17" cy="5" r="2"/><path d="M5 21v-6H4l1.5-6h3L10 15H9v6M15 21v-7h-1v-5h6v5h-1v7M12 3v18"/></svg>Restrooms</span><i></i><b></b></span>
-            <span class="fc-pin" style="--d: 0.45s; --x: 78.7%; --y: 46.8%; --mx: 34.2%; --my: 32.8%"><span><svg viewBox="0 0 24 24"><path d="M3 20l6-10 4 6 3-4 5 8z"/><circle cx="17" cy="6" r="2"/></svg>Vista point</span><i></i><b></b></span>
-            <span class="fc-pin" style="--d: 0.60s; --x: 89.8%; --y: 26.0%; --mx: 66.9%; --my: 21.4%"><span><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Photo spot</span><i></i><b></b></span>
-            <span class="fc-sugg" style="--d: 0.75s"><svg viewBox="0 0 24 24"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h7"/></svg>Suggested route</span>
-            <span class="fc-break" style="--d: 0.85s"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>Break check: a stop every 90 min</span>
+          <h3>Stops along the route</h3>
+          <p>Find gas, coffee, food, rest areas and viewpoints along your route, and add one as a stop.</p>
+          <div class="fc-map" id="fc-map" role="img" aria-label="A drawn route with stops along it: gas, coffee, food, a rest area and a viewpoint">
+            <svg class="fc-map-wide" viewBox="0 0 640 360" aria-hidden="true"><path d="M0 250 C120 230 200 300 320 270 S520 160 640 190" stroke="#CFE0F2" stroke-width="26" fill="none"/><path d="M380 0 C360 80 420 140 400 360" stroke="#F5F1E6" stroke-width="10" fill="none"/><path d="M40 300 C110 250 150 170 230 190 C310 210 330 300 430 230 C530 160 560 90 610 70" stroke="#FFFFFF" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M40 300 C110 250 150 170 230 190 C310 210 330 300 430 230 C530 160 560 90 610 70" stroke="#2E92FF" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="40" cy="300" r="10" fill="#2E9E52" stroke="#FFFFFF" stroke-width="4"/><circle cx="610" cy="70" r="10" fill="#0E1210" stroke="#FFFFFF" stroke-width="4"/></svg>
+            <svg class="fc-map-tall" viewBox="0 0 360 450" aria-hidden="true"><path d="M0 330 C100 300 200 380 360 340" stroke="#CFE0F2" stroke-width="26" fill="none"/><path d="M300 0 C280 120 330 300 310 450" stroke="#F5F1E6" stroke-width="10" fill="none"/><path d="M80 420 C60 350 250 350 250 290 C250 230 100 230 110 170 C120 110 270 130 280 40" stroke="#FFFFFF" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M80 420 C60 350 250 350 250 290 C250 230 100 230 110 170 C120 110 270 130 280 40" stroke="#2E92FF" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="80" cy="420" r="10" fill="#2E9E52" stroke="#FFFFFF" stroke-width="4"/><circle cx="280" cy="40" r="10" fill="#0E1210" stroke="#FFFFFF" stroke-width="4"/></svg>
+            <span class="fc-pin" style="--d: 0.00s; --x: 10.0%; --y: 78.0%; --mx: 22.6%; --my: 88.4%"><span><svg viewBox="0 0 24 24"><path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M6 8h6M14 10h2a2 2 0 0 1 2 2v4a1.5 1.5 0 0 0 3 0V8l-3-3"/></svg>Gas</span><i></i><b></b></span>
+            <span class="fc-pin" style="--d: 0.15s; --x: 27.6%; --y: 53.3%; --mx: 58.2%; --my: 73.6%"><span><svg viewBox="0 0 24 24"><path d="M4 8h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM16 9h2a3 3 0 0 1 0 6h-2M7 2v3M11 2v3M15 2v3"/></svg>Coffee</span><i></i><b></b></span>
+            <span class="fc-pin" style="--d: 0.30s; --x: 51.7%; --y: 69.0%; --mx: 57.8%; --my: 54.2%"><span><svg viewBox="0 0 24 24"><path d="M7 2v20M4 2v6a3 3 0 0 0 6 0V2M17 22V2c-2 1-3 4-3 7v4h3"/></svg>Food</span><i></i><b></b></span>
+            <span class="fc-pin" style="--d: 0.45s; --x: 78.7%; --y: 46.8%; --mx: 34.2%; --my: 32.8%"><span><svg viewBox="0 0 24 24"><path d="M4 9h16M5 9V6h14v3M3 13h18M6 13v6M18 13v6"/></svg>Rest area</span><i></i><b></b></span>
+            <span class="fc-pin" style="--d: 0.60s; --x: 85.4%; --y: 34.1%; --mx: 66.9%; --my: 21.4%"><span><svg viewBox="0 0 24 24"><path d="m3 20 6-9 4 6 3-4 5 7z"/><circle cx="17" cy="5.5" r="2"/></svg>Viewpoint</span><i></i><b></b></span>
           </div>
         </article>
       </div>
@@ -293,286 +292,8 @@
   </section>
 
 
-  <!-- Club v2 (CLUB_V2 in club-flags.js): Start a club (O1) and Club home (O2, O2b). -->
-  <!-- Start a club (O1), redesigned (Chris 11/12; Product's mock): the plan
-       on top, then one question, Typeform-style. club-home.js fills the
-       price, the chip or the no-trial note, and the button's words. -->
-  <section class="cv-start cv-o1" id="v-start" hidden>
-    <!-- One paragraph, one style, the free first drive first (Product, from
-         Chris's E2E 11/30: E1-1). club-home.js fills it from plans.js. -->
-    <div class="o1-head" aria-label="Club plan">
-      <p class="o1-lede"><b id="v-trial-note">Your first club drive is free. Then, $499 a year. No card needed today.</b> <span id="v-head-rest">Every driver on your drives gets Carve Apex at no cost.</span></p>
-    </div>
-    <p class="cp-note v-login-note" id="v-login-note" hidden>This account isn't an organizer of a club yet. Start one below, or ask your club's organizer to add you.</p>
-    <p class="cp-note" id="v-individual" hidden>Organizers get everything in Individual with Club. You can cancel Individual in your App Store or Google Play settings.</p>
-    <p class="cp-note o1-changed" id="v-start-changed" role="status" aria-live="polite" hidden></p>
-    <!-- Start a club (Chris via Product, 11/25-26; mock v13): 1 the name (as
-         today, matches from Carve's club list), then 2 the logo, 3 the cover
-         and 4 the color with a preview, then Start your club (no card, 0156). Each
-         has a ready answer, so Next works without doing anything. -->
-    <form class="o1-ask" id="v-start-form" autocomplete="off">
-      <div class="o1-prog" id="v-prog" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
-      <div class="o1-step" id="v-step-1">
-        <div class="o1-q">
-          <span class="o1-n" aria-hidden="true">1</span>
-          <h1><label for="v-name">What's your club called?</label></h1>
-        </div>
-        <div class="o1-name-box">
-          <input type="text" class="o1-name" id="v-name" maxlength="80" autocomplete="off" placeholder="Ridge Road Club">
-          <ul class="o1-names" id="v-names" role="listbox" aria-label="Clubs with this name" hidden></ul>
-        </div>
-        <!-- An account with no email (most old Apple sign-ins, from the app; 0214):
-             the club's contact asked for here (Product 12/09, Legal N-6). -->
-        <div class="o1-email" id="v-email-box" hidden>
-          <label class="cp-field">Your email<input type="email" id="v-email" maxlength="120" autocomplete="email"></label>
-          <p class="o1-hint">Your club's receipts come here. Its organizers can see this address.</p>
-        </div>
-        <div class="o1-foot"><button type="button" class="go o1-go o1-next" id="v-next-1" disabled>Next</button></div>
-      </div>
-      <div class="o1-step" id="v-step-2" hidden>
-        <div class="o1-q"><span class="o1-n" aria-hidden="true">2</span><h2 class="o1-h" id="v-logo-h" tabindex="-1">Your club's logo</h2></div>
-        <p class="o1-hint">Shown on your club page and on every drive you share.</p>
-        <div class="lk-opts" id="v-logo-opts"></div>
-        <div class="o1-foot"><button type="button" class="go o1-go o1-next" id="v-next-2">Next</button><button type="button" class="textlink o1-back" data-back="1">Back</button></div>
-      </div>
-      <div class="o1-step" id="v-step-3" hidden>
-        <div class="o1-q"><span class="o1-n" aria-hidden="true">3</span><h2 class="o1-h" id="v-cover-h" tabindex="-1">Pick a cover photo</h2></div>
-        <p class="o1-hint">The wide photo across the top of your club page. A photo from one of your drives works well.</p>
-        <div class="lk-covers" id="v-covers"></div>
-        <div class="lk-pos" id="v-cover-pos"></div>
-        <div class="o1-foot"><button type="button" class="go o1-go o1-next" id="v-next-3">Next</button><button type="button" class="textlink o1-back" data-back="2">Back</button></div>
-      </div>
-      <div class="o1-step" id="v-step-4" hidden>
-        <div class="o1-q"><span class="o1-n" aria-hidden="true">4</span><h2 class="o1-h" id="v-color-h" tabindex="-1">Pick your club's color</h2></div>
-        <p class="o1-hint">For buttons and highlights on your club and drive pages.</p>
-        <div class="lk-swatches" id="v-swatches"></div>
-        <div class="lk-preview" id="v-preview" aria-label="How your club page will look"></div>
-        <div class="o1-foot"><button type="submit" class="go o1-go" id="v-start-go" disabled>Start your club</button><button type="button" class="textlink o1-back" data-back="3">Back</button></div>
-        <p class="cp-note o1-terms" id="v-terms" hidden></p>
-      </div>
-      <p class="cp-note o1-said" id="v-start-said" role="status" aria-live="polite"></p>
-      <button type="button" class="o1-delete" id="v-delete" hidden>Delete this club</button>
-      <input type="file" id="v-look-file" accept="image/*" hidden>
-    </form>
-  </section>
-
-  <!-- Club home (club flow mock v11, Chris 11/13): the coast photo band with
-       the club's name, the first steps until they're done, the next drive's
-       card, Later and Past with their status, organizers by initials, the
-       trial's quiet meter. club-home.js fills it. -->
-  <div class="cv-home" id="v-home" hidden>
-    <!-- The club's cover across the top (Chris via Product, 11/25-26; mock
-         v13): its logo, the parent club over the region's name (or the
-         club's own name), how many drives are coming up and organizers,
-         + Plan a drive; ✎ Customize the only way to change the look. -->
-    <header class="cl-hero" id="v-band">
-      <div class="cl-cust cl-tools">
-        <!-- ··· Customize (Chris, 12/01: in the menu, not its own button), Share club
-             and Leave <club> (Chris, 11/30; clubs_mine 0160), the drive page's ···. -->
-        <div class="cv-more dv-more" id="v-club-more-box" hidden>
-          <button type="button" class="glass cd-more-label" id="v-club-more" aria-haspopup="menu" aria-expanded="false" aria-label="More for this club">···</button>
-          <div class="cv-menu" id="v-club-menu" role="menu" hidden>
-            <a role="menuitem" id="v-customize" href="#">Customize</a>
-            <button type="button" role="menuitem" id="v-club-share">Share club</button>
-            <button type="button" role="menuitem" id="v-club-leave" class="danger" hidden></button>
-          </div>
-        </div>
-      </div>
-      <div class="cl-in">
-        <span class="cl-logo" id="v-logo" aria-hidden="true"></span>
-        <div class="cl-words">
-          <span class="cl-kick" id="v-kicker" hidden></span>
-          <h1 id="v-title"></h1>
-          <p class="cd-meta cl-meta" id="v-meta"></p>
-        </div>
-      </div>
-    </header>
-    <label class="cp-field cd-club-pick" id="v-pick-row" hidden data-moved="My Clubs ▾">Your clubs<select id="v-pick"></select></label>
-    <div class="cd-home">
-      <div class="cv-main">
-        <p class="cp-note" id="v-drives-said" role="status" aria-live="polite"></p>
-        <!-- Before the first drive, the page's one thing (Product, from Chris's
-             E2E 11/30: E1-7 to E1-9): plan it. -->
-        <div class="cv-empty" id="v-empty" hidden>
-          <h2>Plan your first drive</h2>
-          <p class="cp-note">Set the days and meet times, add a route for each day, then share one link with your drivers.</p>
-          <a class="go" id="v-empty-new" href="/club/drive/">Plan a drive</a>
-          <a class="textlink small cd-how" id="v-empty-how" href="/car-clubs/organize-a-drive/#step-2" target="_blank" rel="noopener">Show me how</a>
-        </div>
-        <section class="cv-list" id="v-up" aria-labelledby="v-next-h" hidden>
-          <h2 class="cd-lbl" id="v-next-h">Next up</h2>
-          <article class="cd-next" id="v-next"></article>
-          <h2 class="cd-lbl" id="v-later-h">Later</h2>
-          <ul class="cd-rows" id="v-up-list"></ul>
-          <p class="cp-note" id="v-up-none" hidden>Nothing coming up. Plan the next drive.</p>
-        </section>
-        <!-- Past Drives (Chris via DevOps, 12/01, as the app's): one section for
-             past drives and the library's routes on no drive, newest first, each
-             a card (past-drives.js). The tour book to start while there's none. -->
-        <section class="cv-list cl-lib pd" id="v-lib" aria-labelledby="v-lib-h" hidden>
-          <div class="cl-lib-head"><h2 class="cd-lbl" id="v-lib-h">Past Drives</h2>
-            <a class="textlink" id="v-lib-add" href="/plan/">+ Add Past Routes</a></div>
-          <div class="cl-lib-none" id="v-lib-none" hidden>
-            <p class="cp-note">Build your club's tour book. Add past routes here.</p>
-            <a class="go" id="v-lib-start" href="/plan/">Get Started</a>
-          </div>
-          <ul class="pd-list" id="v-lib-list"></ul>
-          <p class="cp-note" id="v-lib-said" role="status" aria-live="polite"></p>
-        </section>
-      </div>
-      <aside class="cv-side">
-        <!-- + New Club Drive (Chris, 12/01): out of the cover, above Organizers, its width. -->
-        <a class="go cl-new-drive" id="v-new" href="/club/drive/">+ New Club Drive</a>
-        <!-- Shown once the club has a drive (E1-9). While you're its only
-             organizer: First steps' Add organizers words, Invite an Organizer
-             and Show me how, no circles; with more, their circles. -->
-        <section class="cv-box cd-panel cl-orgz" id="v-orgz-box" aria-labelledby="v-orgz-head" hidden>
-          <h2 class="cd-lbl" id="v-orgz-head">Organizers · <span class="num" id="v-orgz-n"></span></h2>
-          <div class="cl-avs" id="v-avs" aria-hidden="true"></div>
-          <div class="cl-orgz-one" id="v-orgz-one" hidden>
-            <!-- Chris 12/01: the caption and its Show me how (a link at the caption's size), then Invite, then Manage. -->
-            <p class="cl-orgz-cap"><span id="v-orgz-line"></span> <a class="cl-orgz-how" id="v-orgz-how" href="/car-clubs/organize-a-drive/#step-6" target="_blank" rel="noopener">Show me how</a></p>
-            <button type="button" class="textlink" id="v-orgz-add">Invite an Organizer</button>
-          </div>
-          <a class="textlink" id="v-orgz-manage" href="/club/settings/">Manage Organizers</a>
-          <!-- The list stays in Club settings (no emails here); kept, hidden, for the count. -->
-          <div hidden><h2 id="v-orgz-h"></h2><ul class="cv-orgz cd-people" id="v-orgz-list"></ul><p class="cp-note" id="v-orgz-full" hidden>Club has room for 10 organizers.</p></div>
-          <form class="cv-orgz-form" id="v-orgz-form" hidden>
-            <label class="cp-field">Their email<input type="email" id="v-orgz-email" maxlength="120" autocomplete="off"></label>
-            <button type="submit" class="go" id="v-orgz-go">Invite</button>
-          </form>
-          <p class="cp-note" id="v-orgz-said" role="status" aria-live="polite"></p>
-        </section>
-        <!-- Members (0143, phase 2): organizers only, names only; members see the club in the app. -->
-        <section class="cv-box cd-panel cl-mem" id="v-mem" aria-labelledby="v-mem-head" hidden>
-          <h2 class="cd-lbl" id="v-mem-head">Members · <span class="num" id="v-mem-n"></span></h2>
-          <p class="cp-note" id="v-mem-none" hidden>No members yet. Drivers join from a drive's link, or by your invite.</p>
-          <ul class="cv-orgz cd-people cl-mem-list" id="v-mem-list"></ul>
-          <button type="button" class="textlink" id="v-mem-more" hidden></button>
-          <h3 class="cd-lbl cl-mem-sub" id="v-mem-inv-h" hidden>Invited</h3>
-          <ul class="cv-orgz cd-people cl-mem-list" id="v-mem-invited"></ul>
-          <button type="button" class="textlink" id="v-mem-add">+ Invite members</button>
-          <form class="cv-orgz-form cl-mem-form" id="v-mem-form" hidden>
-            <label class="cp-field">Their emails<textarea id="v-mem-emails" rows="3" maxlength="6000" placeholder="One per line, or separated by commas"></textarea></label>
-            <button type="submit" class="go" id="v-mem-go">Invite</button>
-          </form>
-          <p class="cp-note" id="v-mem-said" role="status" aria-live="polite"></p>
-          <p class="cp-note cl-mem-who">Only organizers see this list. Members see the club's drives and routes in the Carve app.</p>
-        </section>
-        <section class="cv-box cd-panel cd-trial" aria-labelledby="v-eyebrow">
-          <h2 class="cd-lbl" id="v-eyebrow"></h2>
-          <div class="cd-meter" id="v-meter" hidden><i id="v-meter-bar"></i></div>
-          <p id="v-trial-line" hidden></p>
-          <!-- After the free drive (spec §7): Start Club, opening Keep planning drives. -->
-          <button type="button" class="go cd-free-go" id="v-free-start" hidden>Upgrade</button>
-          <a class="cd-settings" id="v-settings" href="/club/settings/">Club settings ›</a>
-          <!-- The guides and Show tips again (Chris, 11/30: re-openable from Help). -->
-          <a class="cd-settings" id="v-guides" href="/support/#organizers">Guides and tips ›</a>
-        </section>
-      </aside>
-    </div>
-  </div>
-
-  <!-- Customize (✎ Customize on the cover, the only way in; mock v13): the
-       same three choices as at the start, changed any time. -->
-  <section class="cv-custom" id="v-custom" aria-labelledby="v-custom-h" hidden>
-    <a class="cd-back" id="v-custom-back" href="#">‹ Your club</a>
-    <h1 id="v-custom-h">Club look</h1>
-    <div class="lk-grid">
-      <section class="cv-box lk-card"><h2 class="cd-lbl">Logo</h2><div class="lk-opts" id="v-c-logo"></div></section>
-      <section class="cv-box lk-card"><h2 class="cd-lbl">Color</h2><div id="v-c-color"></div></section>
-      <section class="cv-box lk-card lk-wide"><h2 class="cd-lbl">Cover photo</h2><div class="lk-covers" id="v-c-cover"></div><div class="lk-pos" id="v-c-pos"></div></section>
-    </div>
-    <p class="cp-note" id="v-custom-said" role="status" aria-live="polite"></p>
-    <input type="file" id="v-c-file" accept="image/*" hidden>
-  </section>
-
-  <section class="cp-sect" id="o-register" hidden>
-    <h1>Register your club</h1>
-    <p class="cp-note">Plan group drives and email everyone their details and their group. Your club's first drive is free.</p>
-    <fieldset>
-      <legend>Who's it for?</legend>
-      <div class="cp-options">
-        <label class="cp-option"><input type="radio" name="o-kind" value="club" checked><span><b>A club</b><small>A car club or chapter in our directory</small></span></label>
-        <label class="cp-option"><input type="radio" name="o-kind" value="group"><span><b>A group</b><small>Any group, like Sunday Canyon Crew</small></span></label>
-        <label class="cp-option"><input type="radio" name="o-kind" value="solo"><span><b>Just me</b><small>Drives you run yourself</small></span></label>
-      </div>
-    </fieldset>
-    <div class="o-club-pick" id="o-club-pick">
-      <div id="o-club-search">
-        <label class="cp-field">Find your club<input type="search" id="o-club-q" autocomplete="off" placeholder="Porsche Club of America, BMW CCA…"></label>
-        <ul class="o-hits" id="o-club-hits"></ul>
-      </div>
-      <div id="o-club-chosen" hidden>
-        <p class="o-chosen"><b id="o-club-name"></b> <button type="button" class="textlink" id="o-club-change">Change</button></p>
-        <label class="cp-field">Chapter or region (optional)<input type="search" id="o-region-q" autocomplete="off" placeholder="Golden Gate, Northern California…"></label>
-        <ul class="o-hits" id="o-region-hits"></ul>
-      </div>
-    </div>
-    <label class="cp-field" id="o-name-row"><span id="o-name-label">Name on Carve</span><input type="text" id="o-name" maxlength="80" autocomplete="organization"></label>
-    <label class="cp-field">Replies go to<input type="email" id="o-contact" maxlength="120" autocomplete="email"></label>
-    <p class="cp-note">Emails to your drivers come from Carve, with replies to this address.</p>
-    <button type="button" class="go" id="o-register-go">Register</button>
-    <p class="cp-note" id="o-reg-said" role="status" aria-live="polite"></p>
-    <p class="cp-note">We approve new clubs by hand, usually the same day. Until then you can plan drives and send them to yourself.</p>
-  </section>
-
-  <div class="cp-inner" id="o-org" hidden>
-    <div><p class="cp-eyebrow" id="o-kind"></p><h1 id="o-title"></h1><p class="cp-mine dim" id="o-approval" hidden></p></div>
-    <label class="cp-field" id="o-pick-row" hidden>Your clubs<select id="o-pick"></select></label>
-    <p><a class="go" id="o-plan-link" href="/plan/?group">Plan a group drive</a></p>
-
-    <section class="cp-sect" id="o-plan" aria-labelledby="o-plan-h" hidden>
-      <h2 id="o-plan-h">Plan</h2>
-      <p class="o-strong" id="o-plan-line"></p>
-      <p class="cp-note" id="o-renew"></p>
-      <p class="cp-note" id="o-free"></p>
-      <ul class="o-plans" id="o-plans"></ul>
-      <button type="button" class="go dark" id="o-portal" hidden>Manage billing</button>
-      <p class="cp-note" id="o-plan-said" role="status" aria-live="polite"></p>
-      <p class="cp-note" id="o-bigger">More than 10 organizers, invoicing or event help? Write to <a id="o-bigger-link" href="mailto:chris@carve.run">chris@carve.run</a>.</p>
-    </section>
-
-    <section class="cp-sect" id="o-members" aria-labelledby="o-members-h" hidden>
-      <h2 id="o-members-h">Organizers</h2>
-      <p class="cp-note">People who can plan and send your club's drives. They all have the same access, and each gets Apex all year.</p>
-      <p class="o-strong" id="o-seats"></p>
-      <div class="o-meter" id="o-seat-meter" role="presentation"><span></span></div>
-      <p class="cp-mine" id="o-full" hidden></p>
-      <div class="o-invite" id="o-invite-box" hidden>
-        <p class="cp-field">Invite by email</p>
-        <div class="o-invite-rows" id="o-invite-rows"></div>
-        <div class="o-row"><button type="button" class="textlink" id="o-invite-add">+ Add row</button><button type="button" class="go" id="o-invite-go">Invite</button></div>
-      </div>
-      <p class="cp-note" id="o-members-said" role="status" aria-live="polite"></p>
-      <ul class="o-members" id="o-member-list"></ul>
-      <h3 id="o-former-h" hidden>Former organizers</h3>
-      <ul class="o-members" id="o-former"></ul>
-    </section>
-
-    <!-- The club's address book (Chris, 11/9): for "Pick from your club's members" when inviting to a drive. No access, no Apex, no Carve account needed. -->
-    <section class="cp-sect" id="o-book" aria-labelledby="o-book-h" hidden>
-      <h2 id="o-book-h">Members</h2>
-      <p class="cp-note">Your club's list, for inviting to drives. Members don't need a Carve account and don't get access to the club. Everyone going on a drive gets Apex for that drive.</p>
-      <p class="o-strong" id="o-book-count"></p>
-      <div class="o-invite">
-        <p class="cp-field">Add members</p>
-        <div class="o-invite-rows" id="o-book-rows"></div>
-        <div class="o-row"><button type="button" class="textlink" id="o-book-add-row">+ Add row</button><button type="button" class="textlink" id="o-book-paste-open">Paste many at once</button><button type="button" class="go" id="o-book-add">Add</button></div>
-        <label class="cp-field" id="o-book-paste-box" hidden>Paste emails, one per line (names too: "Ray Kim &lt;ray@x.com&gt;")<textarea id="o-book-paste" rows="4"></textarea></label>
-      </div>
-      <p class="cp-note" id="o-book-said" role="status" aria-live="polite"></p>
-      <ul class="o-members" id="o-book-list"></ul>
-    </section>
-
-    <section class="cp-sect" id="o-details" aria-labelledby="o-details-h" hidden>
-      <h2 id="o-details-h">Details</h2>
-      <label class="cp-field">Name on Carve<input type="text" id="o-org-name" maxlength="80"></label>
-      <label class="cp-field">Replies go to<input type="email" id="o-reply" maxlength="120"></label>
-      <div class="o-row"><button type="button" class="go" id="o-save">Save</button><span class="cp-note" id="o-details-said" role="status" aria-live="polite"></span></div>
-    </section>
-  </div>
-  <dialog class="cd-dlg dp-sheet" id="v-club-sheet" aria-label="Share the club"></dialog>
+  <!-- Club v2's pages, signed in, are 2.0's (app-start.js, app-club.js).
+       car_clubs.py reads the section above, up to here. -->
 </main>
 
 <footer>
@@ -592,9 +313,17 @@
   </div>
 </footer>
 
-<script src="/assets/carve-site.js?v=0801f4438b" defer></script>
-<script type="module" src="/assets/site-bar.js?v=7f4e88657d"></script>
-<script src="/plan/vendor/qrcode.js?v=144" defer></script>
-<script type="module" src="/assets/club-load.js?v=1a689d6bb8"></script>
+<script src="/assets/carve-site.js?v=a6e69b647c" defer></script>
+<script type="module">
+  // Signed in, 2.0's page. Opened from the app (#h=, 0186): signed in first,
+  // then the page again as that; else For Clubs.
+  if (document.documentElement.classList.contains("app")) import("/assets/app-start.js?v=5bb3bfb75f");
+  else {
+    import("/assets/site-bar.js?v=c14147a8ac");
+    const { takeHandoff } = await import("/assets/handoff.js?v=4dc8a8998d");
+    if (await takeHandoff()) location.reload();
+    else import("/assets/app-start-out.js?v=1622b7a4d5").then((m) => m.start());
+  }
+</script>
 </body>
 </html>

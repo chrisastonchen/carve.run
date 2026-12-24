@@ -259,9 +259,12 @@ export function startTour(h) {
 /// last. Marked seen as it shows (as the planner's tour). `steps`: [{ title,
 /// body, target() → Element | null }]. → { end() }, or null when it's been
 /// seen (unless `force`), or a dialog is open, or storage won't keep it.
-export function showTips(name, steps, { storage = globalThis.localStorage, onEnd = null, force = false } = {}) {
+/// `host`: an open dialog the tips belong to (the Groups sheet, 12/09): they
+/// show in it, over it, and it doesn't count as one in the way.
+export function showTips(name, steps, { storage = globalThis.localStorage, onEnd = null, force = false, host = null } = {}) {
   // `force`: Show me how, again whether seen or not.
-  if (!steps?.length || (!force && !unseen(name, storage)) || document.querySelector("dialog[open], .tour-card")) return null;
+  const inWay = [...document.querySelectorAll("dialog[open]")].some((d) => d !== host);
+  if (!steps?.length || (!force && !unseen(name, storage)) || inWay || document.querySelector(".tour-card")) return null;
   if (!markSeen(storage, tipKey(name))) return null;
   const visible = (n) => !!n && !n.hidden && n.getClientRects().length > 0 && n.getBoundingClientRect().width > 0;
   const single = steps.length === 1;
@@ -282,7 +285,7 @@ export function showTips(name, steps, { storage = globalThis.localStorage, onEnd
   if (single) row.classList.add("single");
   row.append(...(single ? [next] : [skip, next]));
   card.append(...(single ? [] : [count]), title, body, row);
-  document.body.append(ring, card);
+  (host || document.body).append(ring, card);
   let at = 0, frame = 0, lastKey = "";
 
   function fill() {

@@ -4,9 +4,9 @@
 // Support); this draws it from who-words.js navFor for whoever's looking,
 // signed out too (Plan ▾, Chris 11/12): Plan ▾ and My Clubs ▾ menus,
 // Saved, Upgrade.
-import { SESSION_CHANGED, who, whoHint, whoNow } from "/assets/who.js?v=814f91f535";
+import { SESSION_CHANGED, who, whoHint, whoNow } from "/assets/who.js?v=776469678f";
 import { SESSION_KEY } from "/assets/carve-session.js?v=9a2cb34985";
-import { currentKey, navFor } from "/assets/who-words.js?v=898f216c89";
+import { ADD_CLUB, currentKey, navFor } from "/assets/who-words.js?v=db39e61f9e";
 
 const CSS = `
 .bar .links .nav-m { position: relative; display: inline-flex; }
@@ -55,6 +55,45 @@ const CSS = `
   .bar .links .nav-pop a:hover, .bar .links .nav-pop a:focus-visible { background: #EEF5F0; }
   .bar .links .nav-pop a span { color: #5D636C; }
   .bar .links .nav-pop hr { background: #E4E3DE; }
+}
+/* + Add a club's dialog (board 7c): the planner's dialog (Start over?,
+   Account; plan.css .sheet-dialog) in size, corners, title and close, written
+   out here since every page has this file and not all have plan.css. */
+.add-club { width: min(480px, calc(100vw - 32px)); box-sizing: border-box; padding: 40px 36px 30px; border: none; border-radius: 28px;
+  background: #161B18; color: #EEF1EE; box-shadow: 0 30px 80px rgba(0,0,0,.5); font-family: "Figtree", -apple-system, system-ui, sans-serif; line-height: 1.4; }
+.add-club[open] { display: flex; flex-direction: column; gap: 14px; }
+.add-club::backdrop { background: rgba(10,28,19,.6); }
+.add-club:focus { outline: none; }
+.add-club h2 { margin: 0; padding-right: 40px; font-size: 30px; font-weight: 900; line-height: 1.1; }
+.add-club p { margin: 0; font-size: 18px; color: #A3ACA6; }
+.add-club .ac-x { position: absolute; right: 22px; top: 22px; width: 40px; height: 40px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: #24302A; color: inherit; cursor: pointer; }
+.add-club .ac-x svg { width: 14px; height: 14px; }
+.add-club .ac-opt { display: flex; align-items: center; gap: 14px; padding: 16px 16px 16px 14px; border: 1px solid #2A332E; border-radius: 18px; background: #1D2420; color: inherit; text-decoration: none; }
+.add-club .ac-opt:hover { border-color: #3B4A41; }
+.add-club .ac-opt:focus-visible, .add-club .ac-x:focus-visible { outline: 3px solid #6FD39A; outline-offset: 2px; }
+.add-club .ac-ic { width: 44px; height: 44px; flex: none; display: grid; place-items: center; border-radius: 12px; background: #1D2A22; color: #6FD39A; }
+.add-club .ac-ic svg { width: 20px; height: 20px; }
+.add-club .ac-t { flex: 1; display: flex; flex-direction: column; gap: 3px; }
+.add-club .ac-t b { font-size: 18px; font-weight: 800; }
+.add-club .ac-t span { font-size: 15px; color: #A3ACA6; line-height: 1.35; }
+.add-club .ac-ch { width: 9px; height: 15px; flex: none; color: #8B9098; }
+@media (max-width: 559px) {
+  .add-club { padding: 32px 22px 24px; border-radius: 24px; }
+  .add-club h2 { font-size: 26px; }
+  .add-club p { font-size: 16px; }
+  .add-club .ac-t b { font-size: 17px; }
+  .add-club .ac-t span { font-size: 14px; }
+  .add-club .ac-ch { display: none; }
+}
+@media not all and (prefers-color-scheme: dark) {
+  .add-club { background: #FBF8EF; color: #15181C; box-shadow: 0 30px 80px rgba(0,0,0,.3); }
+  .add-club::backdrop { background: rgba(10,28,19,.48); }
+  .add-club p, .add-club .ac-t span { color: #5D636C; }
+  .add-club .ac-x { background: #F3EEE1; }
+  .add-club .ac-opt { background: #fff; border-color: #E2DCCC; }
+  .add-club .ac-opt:hover { border-color: #C9C2AF; }
+  .add-club .ac-opt:focus-visible, .add-club .ac-x:focus-visible { outline-color: #1D5B3A; }
+  .add-club .ac-ic { background: #E9F6EE; color: #1D5B3A; }
 }`;
 
 const CHEV = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>';
@@ -69,7 +108,77 @@ function menuLink(item) {
   a.setAttribute("role", "menuitem");
   a.append(item.label);
   if (item.note) a.append(el("span", "", item.note));
+  if (item.add) addClubOpens(a);
   return a;
+}
+
+const SEARCH = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m20 20-4-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
+const PLUS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
+const X = '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="m2 2 10 10M12 2 2 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
+const CH = '<svg class="ac-ch" viewBox="0 0 8 14" aria-hidden="true"><path d="m1 1 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+/// + Add a club (board 7c): opens the dialog rather than Start a club; a
+/// new tab or a page without <dialog> follows its href as before.
+function addClubOpens(a) {
+  a.addEventListener("click", (e) => {
+    if (typeof HTMLDialogElement === "undefined" || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    const back = openMenu?.button || document.getElementById("menu-btn");
+    close();
+    // From the phone's menu: shut it (as a link would), the dialog over the page.
+    const sheet = document.getElementById("sheet");
+    if (sheet && sheet.contains(a)) {
+      sheet.hidden = true;
+      document.getElementById("menu-btn")?.setAttribute("aria-expanded", "false");
+    }
+    openAddClub(back);
+  });
+}
+
+/// Find your club (/clubs/) or Start a club (/club/?add=1). Close, Escape or
+/// a press outside it: back to the page, the focus where it was.
+export function openAddClub(back = null) {
+  let dlg = document.getElementById("add-club");
+  if (!dlg) {
+    dlg = el("dialog", "add-club");
+    dlg.id = "add-club";
+    dlg.setAttribute("aria-labelledby", "add-club-h");
+    dlg.setAttribute("aria-describedby", "add-club-p");
+    const x = el("button", "ac-x");
+    x.type = "button";
+    x.setAttribute("aria-label", ADD_CLUB.close);
+    x.innerHTML = X;
+    x.addEventListener("click", () => dlg.close());
+    const h = el("h2", "", ADD_CLUB.title);
+    h.id = "add-club-h";
+    const p = el("p", "", ADD_CLUB.lede);
+    p.id = "add-club-p";
+    const opt = (o, icon, id) => {
+      const a = el("a", "ac-opt");
+      a.id = id;
+      a.href = o.href;
+      const ic = el("span", "ac-ic");
+      ic.innerHTML = icon;
+      const t = el("span", "ac-t");
+      t.append(el("b", "", o.label), el("span", "", o.note));
+      a.append(ic, t);
+      a.insertAdjacentHTML("beforeend", CH);
+      return a;
+    };
+    dlg.append(x, h, p, opt(ADD_CLUB.find, SEARCH, "add-club-find"), opt(ADD_CLUB.start, PLUS, "add-club-start"));
+    // A press on the backdrop (outside the box) closes it.
+    dlg.addEventListener("click", (e) => {
+      if (e.target !== dlg) return;
+      const r = dlg.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dlg.close();
+    });
+    dlg.addEventListener("close", () => { dlg.__back?.focus?.(); dlg.__back = null; });
+    document.body.append(dlg);
+  }
+  dlg.__back = back;
+  if (!dlg.open) dlg.showModal();
+  dlg.querySelector("#add-club-find").focus();
+  return dlg;
 }
 
 let openMenu = null;
@@ -163,6 +272,7 @@ function sheetItems(items, cur) {
       if (m.note) a.append(el("span", "sheet-note", m.note));
       a.href = m.href;
       a.dataset.nav = item.key;
+      if (m.add) addClubOpens(a);
       return a;
     }));
     top.push(open);

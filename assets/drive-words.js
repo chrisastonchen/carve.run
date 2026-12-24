@@ -1,14 +1,11 @@
 /// A route's time (Product's E6-4; as time-words.js driveTime): "42 min",
 /// from an hour "9h 24m" / "1h".
 const driveTime = (minutes) => { const m = Math.max(0, Math.round(Number(minutes) || 0)); return m < 60 ? `${m} min` : m % 60 ? `${Math.floor(m / 60)}h ${m % 60}m` : `${Math.floor(m / 60)}h`; };
-// The drive page's words and links (carve.run/drive/<token>; Chris, 11/30:
-// one link per drive, the app's drive page on the web). Pure, for the tests
-// (scripts/plan-tests/drive-words.test.mjs).
+// A club drive's words and links (the drive page they began on is gone,
+// Chris 12/08: a drive's link is its days' club route pages). Pure, for the
+// tests (scripts/plan-tests/drive-words.test.mjs).
 
-/// The drive's link, as shared: QR, link text, Copy and Share (Chris, 11/30:
-/// never a day's route link).
-export const driveLink = (token) => `https://carve.run/drive/${token}`;
-export const driveLinkText = (token) => `carve.run/drive/${token}`;
+/// A club's link, as shared.
 export const clubLink = (token) => `https://carve.run/club/${token}`;
 /// A day's route link, as a club drive shares it again (Chris, 12/05): the route page's own.
 export const routeLink = (dayToken) => `https://carve.run/${dayToken}`;
@@ -20,29 +17,56 @@ export const dayShareLabel = (n, iso) => (dayLabel(iso) ? `Day ${n} · ${dayLabe
 export const CLUB_WORDS = {
   join: (club) => `Sign up or log in to join ${club} and see each drive's route, meet time and album.`,
   button: "Sign up or Log in",
-  joining: (club) => `Signing up joins ${club}. Its organizers will see your name.`,
+  joining: (club) => `Signing up joins ${club}. Its members and organizers will see your name.`,
   // Signed in already, not a member (QA S3, 11/30: they were asked to sign up).
   joinIn: (club) => `Join ${club} to see each drive's route, meet time and album.`,
   buttonIn: "Join Club",
-  joiningIn: "Its organizers will see your name.",
+  joiningIn: "Its members and organizers will see your name.",
   share: "Share club",
   shareTitle: (club) => `Share ${club}`,
   shareLine: "Anyone with this link can join your club, and see past drives.",
   leave: (club) => `Leave ${club}`,
 };
 
+/// The route page's one join control (Product 12/11, Chris on the app: "keep it to the small one only"; Club-Drawer-
+/// Join §2): the pill at the club row's end, and the one line under the row for non-members (Legal: ML-1 to ML-3).
+export const PILL_WORDS = {
+  join: "+ Join",
+  // ML-1: an Open club, signed in.
+  openIn: "Joining shows your name to the club's members and organizers.",
+  // ML-2: an Approval club, signed in or not.
+  approval: "Only members can see this drive's album. Asking to join shows your name to the club's members and organizers.",
+  // ML-3: an Open club, signed out.
+  openGuest: "Sign in to see this drive's album.",
+};
+
+/// Request to Join (1.7.10; Club-Search-Join §2–§3, Product's pre-approved
+/// drafts and 12/08 lines): the club page opened from search (club_page).
+export const REQUEST_WORDS = {
+  line: "Members see the club's photo albums.",
+  button: "Request to Join",
+  fine: "Its members and organizers will see your name.",
+  // JM-6 (§8b): signed out, on an Approval club (signing up sends the request).
+  askingUp: (club) => `Signing up asks to join ${club}. Its members and organizers will see your name.`,
+  requested: "Requested",
+  requestedLine: "The club's organizers have your request. We'll let you know when they answer.",
+  cancel: "Cancel Request",
+  again: (date) => `You can ask again after ${date}.`,
+  none: (club) => `${club} hasn't shared any drives yet.`,
+  invite: "Accept invite",
+  inviteLine: (club) => `${club} invited you to join.`,
+  sending: "Sending…",
+  tooMany: "You've asked to join 10 clubs today. Try again tomorrow.",
+  failed: "Couldn't send it. Try again.",
+  verified: "Verified",
+};
+
 /// Share club's sheet, for the club page and Club home.
 export const clubShare = (club, token) => ({ title: CLUB_WORDS.shareTitle(club), line: CLUB_WORDS.shareLine, link: clubLink(token), label: "The club's link", name: club });
 
-/// The drive page's own address: /drive/?t=<token> (GitHub Pages has no
-/// rewrites; 404.html sends /drive/<token> here), with the day picked.
-// The path form (Chris 12/02 demo): the Worker serves /drive/<token> as the drive page, and reads a
-// ?t= on any other path as a route link, so /drive/?t= showed "This route couldn't be loaded".
-export const drivePath = (token, day = null) => `/drive/${encodeURIComponent(token)}${day ? `?day=${day}` : ""}`;
-
-/// A day's route page, never sent on to the drive page (the Worker's and
-/// the page's redirect skip &route): the turns, the map, print.
-export const routePage = (dayToken, print = false) => `/r/?t=${encodeURIComponent(dayToken)}&route=1${print ? "&print" : ""}`;
+/// A day's route: its club route page, carve.run/<code> (the drive page and
+/// its &route=1 view are gone, Chris 12/08); `print` opens Print directions.
+export const routePage = (dayToken, print = false) => `/${encodeURIComponent(dayToken)}${print ? "?print" : ""}`;
 
 /// Which kind of device: "ios" (iPhone, iPad, an iPad saying it's a Mac),
 /// "android", or "computer".
@@ -150,14 +174,18 @@ export const WORDS = {
   /** Not in the club: the album's place, locked (Chris's app change, 12/01). */
   albumMembers: "You need to be a member to view and add photos to this drive.",
   guest: "Continue as Guest",
-  joining: (club) => `Signing up joins ${club}. Its organizers will see your name.`,
+  joining: (club) => `Signing up joins ${club}. Its members and organizers will see your name.`,
   // Signed in already, not a member (QA S3, 11/30: they were asked to sign up).
   // (Product's Final words, 11/30: "Not Now", they're no guest.)
   coverLineIn: (club) => `Join ${club} for its photo albums, past drives and upcoming drives.`,
   joinIn: "Join Club",
   notNow: "Not Now",
-  joiningIn: "Its organizers will see your name.",
+  joiningIn: "Its members and organizers will see your name.",
   joinFailed: "Couldn't join. Try again.",
+  // JM-10 (§8b): a signed-in non-member on an Open club who hasn't driven enough of the route, in Add Photos' place.
+  addOrJoin: "Drive this route or join the club to add photos.",
+  // The same while the route is held back: nobody can drive it.
+  joinToAdd: "Join the club to add photos.",
   // Not in Product's list: the organizer's way to the drive's tools page.
   tools: "Groups and pre-drive",
 };

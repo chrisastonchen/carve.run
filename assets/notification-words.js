@@ -58,7 +58,8 @@ const soloPrice = (plans = []) => {
 
 /// An item's words: { title, detail, answer } where `answer` is true when
 /// Going? can be answered here (one day, not yet answered, still ahead);
-/// `join` when it's a club invitation with Join and Ignore.
+/// `join` when it's a club invitation with Join and Ignore; `request` when
+/// it's an open join request with Approve and Decline (0204).
 export function itemWords(item, { plans = [] } = {}) {
   const d = item.drive || {};
   const data = item.data || {};
@@ -134,6 +135,23 @@ export function itemWords(item, { plans = [] } = {}) {
       if (!data.accepted) return { title: `${who} declined your invitation to ${name}.`, detail: "" };
       return { title: data.role === "organizer" ? `${who} is now an organizer of ${name}.` : `${who} joined ${name}.`, detail: "" };
     }
+    // 0204: someone asked to join a club this account organizes (Club-Search-Join §4): Approve | Decline
+    // here while it's open; once answered (here or by another organizer), who answered. The name as the
+    // member list shows it, never an address.
+    case "join_request": {
+      const name = item.org?.name || "your club";
+      const title = `${data.name || "Someone"} asked to join ${name}.`;
+      if (data.status === "pending") return { title, detail: "", request: true };
+      const by = data.answered_by || "an organizer";
+      return { title, detail: data.status === "approved" ? `Approved by ${by}` : data.status === "declined" ? `Declined by ${by}` : "" };
+    }
+    // 0204: the answer to this account's request (Product's words, §3).
+    case "join_answer": {
+      const name = item.org?.name || "the club";
+      if (data.approved) return { title: `You're in ${name}`, detail: "Its upcoming drives and albums are in My Clubs." };
+      const again = data.again_after ? new Date(data.again_after).toLocaleDateString("en-US", { month: "short", day: "numeric" }) : "";
+      return { title: `${name} didn't accept your request`, detail: again ? `You can ask again after ${again}.` : "" };
+    }
     case "trial_ending":
       return {
         title: `Your free trial ends ${new Date(data.ends_at).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })}`,
@@ -157,6 +175,13 @@ export function itemWords(item, { plans = [] } = {}) {
       return { title: `You're now ${item.org?.name || "your club"}'s contact. Its receipts go to ${data.email || "your email"}. You can change it in Club settings.`, detail: "" };
     case "contact_needed":
       return { title: `${item.org?.name || "Your club"} needs a contact email. Add one so its receipts reach you.`, detail: "" };
+    // 0223 (§8b; Legal N-9 (b)): once, at release, to each organizer of each club: JM-7 and JM-8. The row opens
+    // Club settings at Joining.
+    case "join_model":
+      return {
+        title: "Your club is Open: any signed-in person can join and see its albums. To approve each person, choose Approval in Club settings › Joining.",
+        detail: "Your upcoming drives now show on your club's public page. Use Route Visibility to lock a route until the drive.",
+      };
     default:
       return null;
   }
@@ -166,6 +191,12 @@ export function itemWords(item, { plans = [] } = {}) {
 export function joinedText(item) {
   const name = item.org?.name || "the club";
   return item.data?.role === "organizer" ? `You're an organizer of ${name}.` : `You joined ${name}.`;
+}
+/// A join request's row after Approve or Decline here (club_request_answer):
+/// the first answer stands, so another organizer's comes back as already.
+export function requestAnsweredText(answer) {
+  if (answer?.already) return answer.status === "approved" ? `Approved by ${answer.answered_by || "an organizer"}.` : `Declined by ${answer.answered_by || "an organizer"}.`;
+  return answer?.status === "approved" ? "Approved." : "Declined.";
 }
 export function inviteRefusalText(code) {
   if (code === "invite_expired") return "This invitation has expired.";

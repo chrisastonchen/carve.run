@@ -84,7 +84,8 @@ a { color: var(--green-ink); }
 .pill.white { background: #161B18; color: var(--ink); }
 .pill.grey { background: var(--fill); color: var(--ink); }
 .pill.grey:hover, .pill.white:hover { background: #242C27; }
-.pill.black { background: #000; color: #fff; }
+.pill.black { background: #fff; color: #000; }
+.pill[aria-disabled="true"] { opacity: .6; }
 .pill.outline { background: #161B18; color: var(--ink); box-shadow: inset 0 0 0 1.5px #2A332E; }
 .round {
   width: 44px; height: 44px; border: none; border-radius: 999px; background: var(--fill);
@@ -145,11 +146,6 @@ a { color: var(--green-ink); }
 .who-menu button:hover { background: var(--fill); }
 .menu-btn { width: 44px; height: 44px; border: none; border-radius: 999px; background: rgba(255,255,255,.14); color: #fff; display: flex; align-items: center; justify-content: center; }
 .menu-btn svg { width: 20px; height: 20px; }
-/* Notifications (notify-bell.js): a bell with the unread count, signed in */
-.bar .bell { position: relative; flex: none; border: none; padding: 0; width: 44px; height: 44px; border-radius: 999px; background: rgba(255,255,255,.14); color: #fff; display: flex; align-items: center; justify-content: center; }
-.bar .bell:hover, .bar .bell[aria-current] { background: rgba(255,255,255,.24); }
-.bar .bell svg { width: 22px; height: 22px; }
-.bar .bell .bell-count { position: absolute; top: -3px; right: -5px; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: #F2C94C; color: #15181C; font-size: 12px; font-weight: 800; line-height: 20px; text-align: center; }
 .sheet {
   position: fixed; inset: var(--bar) 0 0 0; z-index: 19; padding: 8px 20px 24px;
   background: var(--green); display: flex; flex-direction: column;
@@ -236,6 +232,7 @@ a { color: var(--green-ink); }
 .row.searching { z-index: 6; background: #161B18; }
 .row.dragging { opacity: .5; }
 .row.drop-before { box-shadow: inset 0 3px 0 var(--green); }
+.row.drop-after { box-shadow: inset 0 -3px 0 var(--green); }
 .badge { width: 22px; height: 22px; border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 12px; font-weight: 800; }
 .badge.start { background: var(--start); }
 .badge.dest { background: #15181C; }
@@ -1430,16 +1427,6 @@ body.gshell .layers:not([hidden]) ~ .legend { left: 868px; }
 
 /* A club drive's day: dark in either device setting (club flow mock v11), the device's dark rules too. */
 
-:where(html.night) .maplibregl-ctrl-group { background: #161B18 !important; box-shadow: 0 6px 18px rgba(0,0,0,.4), inset 0 0 0 1px #2A332E !important; }
-:where(html.night) .maplibregl-ctrl-group button + button { border-top: 1px solid #2A332E !important; }
-:where(html.night) .maplibregl-ctrl-group button:hover { background-color: #1D2420 !important; }
-:where(html.night) .maplibregl-ctrl button .maplibregl-ctrl-icon { filter: invert(1) brightness(.92); }
-:where(html.night) .whole-route { color: #EEF1EE; }
-:where(html.night) .maplibregl-ctrl-attrib, :where(html.night) .maplibregl-ctrl.maplibregl-ctrl-attrib { background: rgba(14, 18, 16, .78) !important; color: #9AA39D; }
-:where(html.night) .maplibregl-ctrl-attrib a { color: #C3CAC5 !important; }
-:where(html.night) .maplibregl-ctrl-attrib-button { filter: invert(1); background-color: transparent !important; }
-:where(html.night) .maplibregl-popup-content { background: #161B18 !important; color: #EEF1EE; }
-:where(html.night) .maplibregl-popup-tip { border-top-color: #161B18 !important; border-bottom-color: #161B18 !important; }
 
 /* A club drive's day (club flow mock v11, Chris 11/13): the night drive bar
    across the top, the day as a schedule (clock times, each leg, the
@@ -1466,6 +1453,18 @@ body.drive-day .app { top: calc(var(--bar) + var(--drive-bar)); }
 /* A club drive's day: Save route is the panel's own primary button, as
    everywhere (Chris, 11/30); the bar keeps the day switch, no Save of its own. */
 .drive-bar .db-done { display: none; }
+/* A club drive's day on a light device (Chris 12/11: the device's theme, as the route page): the bar and its day
+   switch from the light theme's own colours. */
+@media not all and (prefers-color-scheme: dark) {
+  .drive-day .drive-bar { background: #fff; border-bottom-color: var(--line); }
+  .drive-day .db-back { color: var(--green-ink); }
+  .drive-day .db-title { color: var(--ink); }
+  .drive-day .db-title span { color: var(--ink-3); }
+  .drive-day .db-days { background: var(--fill); }
+  .drive-day .db-day { color: var(--ink-2); }
+  #db-days.in-panel .db-day { border-color: #C9CDC8; color: var(--ink-2); }
+  #db-days.in-panel .db-day:hover { border-color: var(--green-ink); color: var(--ink); }
+}
 .drive-day .panel { top: 16px; }
 @media (max-width: 760px) { .db-title span { display: none; } }
 
@@ -1539,8 +1538,11 @@ body.drive-day .app { top: calc(var(--bar) + var(--drive-bar)); }
 .suggest-item .suggest-pick { flex: none; }
 .suggest-item-go:focus-visible { outline: 3px solid var(--green-ink); outline-offset: 3px; border-radius: 10px; }
 /* The dark club planner's picks (Chris, 11/13): mint for every action, #0E1210 on it; the light /plan/ keeps its green. */
-html.night .pill.green.suggest-pick { background: #6FD39A; color: #0E1210; }
-html.night .pill.green.suggest-pick:hover:not(:disabled) { background: #8BDDAE; }
+/* A club drive's day on a dark device (it follows the device now; Chris 12/11): the mint pick, as it was. */
+@media (prefers-color-scheme: dark) {
+  .drive-day .pill.green.suggest-pick { background: #6FD39A; color: #0E1210; }
+  .drive-day .pill.green.suggest-pick:hover:not(:disabled) { background: #8BDDAE; }
+}
 
 /* Photos for suggested places (Chris approved Product's mock v4, 11/13;
    then all three lists alike): rows 104 px and up with an 80 px tile, the
@@ -1636,6 +1638,11 @@ body.sv-open { overflow: hidden; }
 
   html.phone .no-map { left: 0; }
   html.phone .panel { position: fixed; left: 0; right: 0; bottom: 0; top: 50%; width: auto; z-index: 20; border-radius: 22px 22px 0 0; box-shadow: 0 -6px 24px rgba(0,0,0,.22); }
+  /* Options and Leave Now open over the sheet, not behind it. */
+  html.phone .pop { z-index: 30; }
+  /* Three buttons don't fit side by side. */
+  #details-dialog .dialog-actions { flex-direction: column-reverse; }
+  #details-dialog .pill { justify-content: center; }
   html.phone .panel > .view { top: 22px; }
   html.phone .sheet-grab { display: block; position: absolute; z-index: 2; top: 0; left: 0; right: 0; height: 24px; padding: 0; border: 0; background: none; cursor: grab; touch-action: none; }
   html.phone .sheet-grab i { display: block; width: 38px; height: 5px; margin: 8px auto 0; border-radius: 3px; background: var(--line); }
@@ -1686,11 +1693,17 @@ body.sv-open { overflow: hidden; }
   html.phone .panel.drive-mode .db-when-short.no-date > .dw-date { display: none; }
   html.phone .db-when-short.no-date .dw-date + span::before { content: none; }
   html.phone .db-when-short .num { display: inline; font-size: inherit; font-family: var(--num); font-weight: 500; color: #C3CAC5; }
+  /* Light: the line in the bar's secondary text colour and its meet / leave times with it (Product S3, 12/11:
+     #9AA39D and #C3CAC5 on white were pale). */
+  @media not all and (prefers-color-scheme: dark) {
+    html.phone .panel.drive-mode .db-when-short { color: var(--ink-3); }
+    html.phone .panel.drive-mode .db-when-short .num { color: inherit; }
+  }
   html.phone .panel.drive-mode .db-days { flex: none; flex-basis: auto; gap: 0; padding: 3px; border-radius: 17px; background: #1D2420; }
   html.phone .panel.drive-mode .db-day { height: 28px; padding: 0 10px; border: 0; border-radius: 14px; font-size: 13.5px; font-weight: 800; }
   html.phone .panel.drive-mode .db-day[aria-pressed="true"] { background: #6FD39A; color: #0E1210; }
   /* Mint on the night ground, like Done was (the mock's screen 7). */
-  html.phone.night #save { background: #6FD39A; color: #0E1210; }
+  @media (prefers-color-scheme: dark) { html.phone .drive-day #save { background: #6FD39A; color: #0E1210; } }
   html.phone .panel.drive-mode > .view { top: auto; }
   html.phone:has(#panel.drive-mode) .legend { top: calc(var(--bar) + 64px); }
   html.phone .app:has(.panel.drive-mode) .maplibregl-ctrl-top-right { top: 52px; }
@@ -1701,6 +1714,8 @@ body.sv-open { overflow: hidden; }
      handle (a long press drags), no ✕, no Suggest rows (in the sheets). */
   html.phone .rows .row { display: grid; grid-template-columns: 24px minmax(0, 1fr) 32px; column-gap: 12px; row-gap: 2px; align-items: center; padding: 10px 10px 10px 12px; }
   html.phone .rows.timed-rows .row { grid-template-columns: 52px 24px minmax(0, 1fr) 32px; column-gap: 10px; padding: 10px 10px 10px 4px; align-items: center; }
+  /* No clock (a waypoint, the + row): its column stays empty. */
+  html.phone .rows.timed-rows .row:not(:has(> .clock)) > .badge { grid-column: 2; }
   html.phone .rows .row > :is(.grip, .clear) { display: none; }
   html.phone .rows .row > .badge { width: 24px; height: 24px; margin: 0; }
   html.phone .rows.timed-rows .row > .clock { width: 52px; margin: 0; font-size: 17px; }
@@ -1845,7 +1860,29 @@ html.library-refused #bring, html.library-refused .seg { display: none !importan
    44px button, so a row with Add note stays compact (E3-5); its words under
    the name's (12px in). */
 .row-sub { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 6px; margin: -2px 0 0 12px; min-width: 0; }
-.row-mile { flex: none; color: var(--ink-3); font-size: 13.5px; font-weight: 600; white-space: nowrap; }
+/* "Mile 6" and a leg's "3h 3m · 61 mi" beside Add note: its box (top-aligned, 2px padding, 1.35 line height),
+   so their text sits on the note's baseline (Chris 12/11). */
+.row-leg.line-start > .row-dot { display: none; }
+/* A club day with no route yet: Your routes (day-pick.js; Club-Drive-Drafts-Web §2). */
+.day-pick { display: flex; flex-direction: column; gap: 10px; margin: 0 0 18px; }
+.day-pick .dp-box { display: flex; flex-direction: column; gap: 10px; }
+.day-pick .dp-lead { margin: 0; color: var(--ink-2); font-size: 14.5px; }
+.day-pick .dp-head { margin-top: 6px; }
+.day-pick .dp-q { min-height: 44px; }
+.day-pick .dp-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.day-pick .dp-row { width: 100%; min-height: 64px; display: flex; align-items: center; gap: 12px; padding: 8px 10px; border: 0; border-radius: 14px; background: var(--fill); color: var(--ink); text-align: left; cursor: pointer; font: inherit; }
+.day-pick .dp-row:hover:not(:disabled) { background: var(--fill-2, var(--fill)); box-shadow: inset 0 0 0 1.5px var(--green-ink); }
+.day-pick .dp-row:disabled { opacity: .6; cursor: default; }
+.day-pick .dp-pic { width: 64px; height: 48px; border-radius: 8px; flex: none; overflow: hidden; background: var(--map, #EFEDE6); }
+.day-pick .dp-pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.day-pick .dp-words { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.day-pick .dp-name { font-size: 15px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.day-pick .dp-stats { font-size: 13px; color: var(--ink-3); }
+.day-pick .dp-why { font-size: 12.5px; color: var(--ink-3); }
+.day-pick .dp-none { color: var(--ink-3); font-size: 14px; padding: 6px 2px; }
+.day-pick .dp-picked { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.day-pick .dp-note { margin: 0; color: var(--ink-2); }
+.row-mile { flex: none; align-self: flex-start; padding: 2px 0; color: var(--ink-3); font-size: 13.5px; line-height: 1.35; font-weight: 600; white-space: nowrap; }
 .row-note { display: block; align-self: flex-start; justify-self: start; width: auto; min-height: 0; margin: 0; padding: 2px 0; font-size: 13.5px; line-height: 1.35; text-align: left; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
 /* A row with a note line: the badge, ✕ and handle on the name's line, not
    centred on the name and its note together (E3-3). */
@@ -1858,6 +1895,8 @@ html.library-refused #bring, html.library-refused .seg { display: none !importan
   html.phone .rows .row:has(> .cell > .row-sub) > .badge { margin-top: 11px; }
   html.phone .rows .row:has(> .cell > .row-sub) > .row-more { margin-top: 7px; }
   html.phone .row-note { min-height: 30px; }
+  /* …on a phone the note is a 30px target: the line beside it centred the same way. */
+  html.phone .row-sub .row-mile { min-height: 30px; padding: 0; display: inline-flex; align-items: center; }
 }
 .row-note.has { color: var(--ink-2, #B9C4BD); }
 .pin-note { position: absolute; top: -3px; right: -3px; width: 10px; height: 10px; border-radius: 999px; background: #14A39A; border: 1.5px solid #fff; box-sizing: content-box; pointer-events: none; } /* a plain teal dot, as the route page's (Chris, 12/01) */

@@ -1,0 +1,86 @@
+/* Groups, from the club route page (groups-modal.js; board 15, mobile board
+   16). Today's run groups board (run-groups.css, club-refresh.css) in a
+   dialog. The tokens those sheets use, set here: the route page loads
+   plan.css, not styles.css or club-v2.css.
+   Dark in both themes (DevOps 12/08, option A): the board's own styles
+   (run-groups.css) are the club pages' dark ones, so the sheet and its small
+   dialogs keep the dark tokens on a light route page too, as the drive
+   page's Groups. */
+
+dialog.gm, dialog.gm-sheet, dialog.gm-ask { color-scheme: dark; --ink: #EEF1EE; --ink-2: #C3CAC5; --ink-3: #9AA39D; --fill: #1D2420; --fill-2: #161B18;
+  --field: #232A26; --field-line: inset 0 0 0 1px rgba(255,255,255,.06); --line: #2A332E; --map: #0E1210; --green-ink: #6FD39A; --green-tint: #14301F; }
+
+dialog.gm { --rule: #2A332E; --act: #6FD39A; --act-ink: #0E1210; --ink-4: #79827C;
+  --num: "Oxanium", "Figtree", -apple-system, system-ui, sans-serif;
+  position: fixed; inset: 24px; width: auto; height: auto; max-width: none; max-height: none; margin: 0; padding: 0;
+  display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 22px; background: var(--fill-2); color: var(--ink);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .6); overflow: hidden; }
+dialog.gm:not([open]) { display: none; }
+dialog.gm::backdrop { background: rgba(0, 0, 0, .62); }
+
+.gm-head { display: flex; align-items: flex-start; gap: 16px; padding: 20px 24px 12px; border-bottom: 1px solid var(--line); }
+.gm-titles { flex: 1; min-width: 0; }
+.gm-head h2 { margin: 0; font-size: 24px; font-weight: 800; }
+.gm-line { margin: 2px 0 0; color: var(--ink-2); font-size: 15px; }
+.gm-x { width: 44px; height: 44px; border: 0; border-radius: 22px; background: none; color: var(--ink); cursor: pointer; flex: none; }
+.gm-x:hover { background: rgba(255, 255, 255, .06); }
+
+.gm-body { flex: 1; min-height: 0; overflow: auto; padding: 14px 24px; display: flex; flex-direction: column; gap: 12px; }
+.gm-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.gm-btn { min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); background: #232B26; color: var(--ink); font: inherit; font-weight: 700; cursor: pointer; }
+.gm-btn:hover:not(:disabled) { border-color: var(--ink-3); }
+.gm-btn:disabled { opacity: .45; cursor: default; }
+.gm-why { font-size: 14px; color: var(--ink-3); }
+.gm-pop { position: relative; }
+.gm-menu { position: absolute; top: calc(100% + 6px); left: 0; z-index: 5; min-width: 220px; display: flex; flex-direction: column; padding: 6px; border-radius: 14px;
+  background: #1D2420; border: 1px solid var(--line); box-shadow: 0 12px 32px rgba(0, 0, 0, .5); }
+.gm-menu[hidden] { display: none; }
+.gm-mi { text-align: left; min-height: 44px; padding: 0 12px; border: 0; border-radius: 10px; background: none; color: var(--ink); font: inherit; cursor: pointer; }
+.gm-mi:hover, .gm-mi:focus-visible { background: rgba(255, 255, 255, .06); outline: none; }
+.gm-link { min-height: 44px; border: 0; background: none; color: var(--ink-2); font: inherit; font-weight: 700; cursor: pointer; text-decoration: underline; }
+.gm-link.danger { color: #FF8A80; }
+
+.gm-sel { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 14px; background: #14301F; border: 1px solid #2E5A3F; }
+.gm-sel[hidden] { display: none; }
+.gm-how { color: var(--ink-2); font-size: 15px; }
+
+.gm-board .rg-cols-board { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(220px, 1fr); gap: 12px; overflow-x: auto; padding-bottom: 6px; align-items: start; }
+.gm-board .rg-gt { font-weight: 800; }
+.gm-board .rg-group[data-group="0"] { background: rgba(255, 255, 255, .02); }
+.gm-board .rg-pick { width: 20px; height: 20px; margin: 0 4px 0 0; accent-color: var(--green-ink); flex: none; cursor: pointer; }
+.gm-board .rg-p.picked { outline: 2px solid var(--green-ink); outline-offset: -2px; border-radius: 10px; }
+.gm-board .rg-slot.over, .gm-board .rg-group.over { outline: 2px dashed var(--green-ink); outline-offset: 2px; }
+.gm-board .rg-move { display: none; }
+
+.gm-foot { display: flex; align-items: center; gap: 14px; padding: 14px 24px; border-top: 1px solid var(--line); }
+.gm-note { flex: 1; margin: 0; color: var(--ink-2); font-size: 14px; line-height: 1.45; }
+.gm-done { min-height: 48px; padding: 0 26px; border-radius: 999px; border: 0; background: var(--green); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+/* On a club's pages (club-look.js), Done and the focus ring in the club's colour, its ink on Done (DevOps 12/08); Carve green clubs keep Carve's. */
+html.club-look .gm-done { background: var(--club); color: var(--club-ink); }
+html.club-look #gm :focus-visible { outline-color: var(--club-text); }
+
+/* Move <name> to… (a sheet) and Remove groups' question. */
+dialog.gm-sheet, dialog.gm-ask { border: 1px solid var(--line); border-radius: 20px; background: #1D2420; color: var(--ink); padding: 18px; width: min(420px, calc(100vw - 32px)); box-shadow: 0 20px 50px rgba(0, 0, 0, .6); }
+dialog.gm-sheet::backdrop, dialog.gm-ask::backdrop { background: rgba(0, 0, 0, .55); }
+.gm-sheet h3 { margin: 0 0 10px; font-size: 18px; }
+.gm-opt { display: block; width: 100%; text-align: left; min-height: 48px; padding: 0 14px; border: 0; border-radius: 12px; background: none; color: var(--ink); font: inherit; font-size: 16px; cursor: pointer; }
+.gm-opt:hover, .gm-opt:focus-visible { background: rgba(255, 255, 255, .06); outline: none; }
+.gm-opt.on { color: var(--green-ink); font-weight: 700; }
+.gm-opt-n { margin-left: 10px; font-size: 14px; font-weight: 500; color: var(--ink-3); }
+.gm-ask p { margin: 0 0 14px; line-height: 1.45; }
+.gm-ask-row { display: flex; gap: 12px; align-items: center; }
+.gm-ask .go.danger { min-height: 44px; padding: 0 18px; border-radius: 999px; border: 0; background: #8E2B24; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+
+/* A phone: full screen, the groups one under another, each name's Move. */
+@media (max-width: 699px) {
+  dialog.gm { inset: 0; border-radius: 0; border: 0; }
+  .gm-head, .gm-body, .gm-foot { padding-left: 16px; padding-right: 16px; }
+  .gm-board .rg-cols-board { grid-auto-flow: row; grid-auto-columns: auto; overflow-x: visible; }
+  .gm-board .rg-move { display: inline-flex; align-items: center; justify-content: center; margin-left: auto; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: #232B26; color: var(--ink); font: inherit; font-weight: 700; cursor: pointer; }
+  .gm-board .rg-grip { display: none; }
+  .gm-how { display: none; }
+  .gm-foot { flex-wrap: wrap; }
+  .gm-note { flex-basis: 100%; }
+  .gm-done { flex: 1; }
+  dialog.gm-sheet { margin: auto 0 0; width: 100%; max-width: none; border-radius: 20px 20px 0 0; padding-bottom: calc(18px + env(safe-area-inset-bottom)); }
+}

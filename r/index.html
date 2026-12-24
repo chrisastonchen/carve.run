@@ -6,6 +6,11 @@
 <!-- The address is the route: pages it links to (and the site's counting)
      get carve.run, never the token (docs/Attribution.md). -->
 <meta name="referrer" content="strict-origin">
+<!-- The app's hand-off (web-handoff; Groups and the organizer's tools open
+     carve.run/<day link>?groups#h=<one-time code>, DevOps 12/08): the code
+     out of the address at once, then traded for this browser's session
+     (handoff.js) before the page asks who's signed in. -->
+<script>(function(){if(!/(^#|&)h=/.test(location.hash))return;var m=/(?:^#|&)h=([A-Za-z0-9_-]{43})(?:&|$)/.exec(location.hash);try{var rest=location.hash.replace(/(^#|&)h=[^&]*/,"").replace(/^&/,"").replace(/^#?/,"");history.replaceState(null,"",location.pathname+location.search+(rest?"#"+rest:""))}catch(e){location.hash=""}window.carveFromApp=true;if(!m)return;window.__carveHandoff=m[1];window.carveHandoffDone=import("/assets/handoff.js?v=4dc8a8998d").then(function(x){return x.takeHandoff()}).catch(function(){return false});})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A Carve route</title>
 <meta name="description" content="A driving route on Carve. Drive it turn by turn on the exact roads.">
@@ -26,8 +31,8 @@
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=7ff55aa7d9">
 <link rel="preload" href="/assets/fonts/figtree.woff2?v=eddba2ef40" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/plan/vendor/maplibre-gl.css?v=471" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="/plan/plan.css?v=86">
-<link rel="stylesheet" href="/assets/route-view.css?v=97030edddd">
+<link rel="stylesheet" href="/plan/plan.css?v=98">
+<link rel="stylesheet" href="/assets/route-view.css?v=d6979b1b04">
 <link rel="stylesheet" href="/assets/explore.css?v=a34a32d6e4">
 <link rel="stylesheet" href="/assets/share-plan.css?v=161a310cc6">
 <!-- Written by scripts/drives/build_share_page.py: edit share_page.js,
@@ -53,7 +58,16 @@
 }
 /* end light theme */
 </style>
-<script type="module" src="/assets/day-link.js?v=2aa3251938"></script>
+<style>
+  html.day-wait body > :not(dialog) { visibility: hidden; }
+  html.day-wait, html.day-wait body { background: #F7F6F2; }
+  html.day-wait body::after { content: "Loading…"; position: fixed; left: 0; right: 0; top: 45%; text-align: center; font: 500 16px/1.4 "Figtree", system-ui, sans-serif; color: #5F5F64; opacity: 0; animation: day-wait 0s .9s forwards; }
+  @keyframes day-wait { to { opacity: 1; } }
+  @media (prefers-color-scheme: dark) { html.day-wait, html.day-wait body { background: #0E1210; } html.day-wait body::after { color: #A3ACA6; } }
+  @media (min-width: 768px) { html.day-wait:not(.shell) body > header.bar { visibility: visible; } }
+</style>
+<script>(function(){var p=location.pathname.split("/").filter(Boolean),q=new URLSearchParams(location.search),t=[p[0]==="r"?p[1]:p.length===1?p[0]:null,q.get("t"),q.get("k")].filter(function(x){return/^[A-Za-z0-9]{10}$/.test(x||"")})[0];if(!t||q.get("d"))return;var r=document.documentElement;r.classList.add("day-wait");window.carveClubDay=import("/assets/app-drive-gate.js?v=10248c7ba2").then(function(m){return m.clubDay(t)}).catch(function(){return false}).then(function(on){r.classList.remove("day-wait");return on})})()</script>
+<script>try{if(JSON.parse(localStorage.getItem("carve.plan.session")).refresh_token){document.documentElement.classList.add("shell");document.write('<link rel="stylesheet" href="/assets/app-shell.css?v=5ba31954a6">')}}catch(e){}</script>
 </head>
 <body>
 <svg style="display:none" aria-hidden="true">
@@ -336,8 +350,14 @@ const RouteProfile = (() => {
   // Worker didn't hand the page its route (an old ?d= link, or the Worker
   // down): row-level security is the boundary, and the only thing it can
   // reach without a session is redeeming a share token.
-  const SUPABASE_URL = "https://uvaabajzkzupecemzsug.supabase.co";
-  const SUPABASE_ANON_KEY = "sb_publishable_06nXswMcxyIj4PwTOb_0pg_3_IB5r0U";
+  // A local preview may point at a test backend (carve.dev.backend, as
+  // carve-session.js; only on localhost, never on carve.run): QA's app→web
+  // hops on biav (12/09) found this page asking production for a biav link.
+  const DEV_BACKEND = (() => {
+    try { return /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? JSON.parse(localStorage.getItem("carve.dev.backend") || "null") : null; } catch (e) { return null; }
+  })();
+  const SUPABASE_URL = (DEV_BACKEND && DEV_BACKEND.url) || "https://uvaabajzkzupecemzsug.supabase.co";
+  const SUPABASE_ANON_KEY = (DEV_BACKEND && DEV_BACKEND.key) || "sb_publishable_06nXswMcxyIj4PwTOb_0pg_3_IB5r0U";
 
   {
     const dialog = document.getElementById("gmaps-warning");
@@ -355,18 +375,9 @@ const RouteProfile = (() => {
   // the 404 page forwarded it. ?d= is the old self-contained link.
   const params = new URLSearchParams(location.search);
   const segments = location.pathname.split("/").filter(Boolean);
-  // ?k= too, as day-extras.js reads it (QA, 11/11).
+  // ?k= too (QA, 11/11).
   const token = (segments[0] === "r" ? segments[1] : segments[0]) || params.get("t") || params.get("k");
   const payload = params.get("d");
-  // A club drive's day, as its organizer shares it (club v2's O7, O6):
-  // ?club=<drive id>&day=<n>[&prerun]. The same page with the QR's own
-  // line; for the club's organizers, the drive's bar on top (club-share.js)
-  // and no app pitch (club-open.js).
-  // Only what shows changes; the link to copy is the route's own.
-  const CLUB = /^[0-9a-f-]{36}$/i.test(params.get("club") || "") ? params.get("club") : null;
-  // An organizer's view keeps no pitch: held hidden while club-open.js
-  // checks a signed-in visitor on the club's own link.
-  try { if (CLUB && localStorage.getItem("carve.plan.session")) document.documentElement.classList.add("club-wait"); } catch (e) {}
 
   if (APP_STORE_ID && isApple) {
     const meta = document.createElement("meta");
@@ -531,7 +542,7 @@ const RouteProfile = (() => {
     const words = curvesSummary(profile.curves || {}, stretches);
     const plain = words.replace(/<\/?em>/g, "");
     return `<div class="unit"><div class="ut">Curves</div><div class="us">${words}</div>
-      <div class="bar" role="img" aria-label="Curves along the drive: ${escapeHTML(plain)}" style="background:linear-gradient(90deg, ${stops})">${marks}</div>
+      <div class="cbar" role="img" aria-label="Curves along the drive: ${escapeHTML(plain)}" style="background:linear-gradient(90deg, ${stops})">${marks}</div>
       <div class="ends"><span>${escapeHTML(start)}</span><span>${escapeHTML(end)}</span></div>
       <div class="key"><span>Gentle</span><i></i><span>Hairpins</span></div></div>`;
   }
@@ -570,12 +581,14 @@ const RouteProfile = (() => {
     const place = info.place ? (info.place.long || info.place.short) : null;
     const roads = (info.roads || []).slice(0, 3).join(", ");
     const by = info.author ? "A drive by @" + info.author : null;
+    const subText = [roads, by].filter(Boolean).join(" · ").trim();
     const edit = el("a", { class: "pill grey edit", id: "rv-edit", href: "/plan/", hidden: "" }, icon("i-edit"), "Edit");
     add(el("div", { class: "rv-head" }, edit,
       el("p", { class: "crumbs" }, el("a", { href: "/drives/" }, "Drives"),
         place ? [" ", el("span", { "aria-hidden": "true" }, "›"), " ", place] : null),
       el("h1", {}, name),
-      roads || by ? el("p", { class: "sub" }, [roads, by].filter(Boolean).join(" · ")) : null));
+      // No subtitle that only says the title again (Product 12/08, gate 2).
+      subText && subText.toLowerCase() !== name.trim().toLowerCase() ? el("p", { class: "sub" }, subText) : null));
 
     // The facts in one line, as on a drive's page.
     const stat = (kind) => (info.stats || []).find((s) => s && s.kind === kind);
@@ -607,17 +620,14 @@ const RouteProfile = (() => {
     add(el("div", { class: "scan" },
       el("div", { class: "scan-top" },
         el("div", { class: "qr", id: "rv-qr", role: "img", "aria-label": "QR code for " + link }, code),
-        el("div", {}, CLUB ? el("b", {}, "Scan this QR code or open the link on your phone to drive this route in the App.")
-          : [el("b", {}, "Scan to drive it in Carve"), el("span", { class: "dim" }, "Point a phone's camera here. It opens ready to drive.")])),
+        el("div", {}, el("b", {}, "Scan to drive it in Carve"), el("span", { class: "dim" }, "Point a phone's camera here. It opens ready to drive."))),
       el("div", { class: "two" },
         el("button", { type: "button", class: "pill white", id: "rv-download" }, icon("i-download"), "Download"),
         el("button", { type: "button", class: "pill white", id: "rv-print", hidden: "" }, icon("i-print"), "Print directions"))));
     add(el("div", { class: "paste link" },
       el("input", { id: "rv-link", readonly: "", "aria-label": "The route's link", value: link.replace("https://", "") }),
       el("button", { type: "button", class: "pill green", id: "rv-copy" }, "Copy link")));
-    // The app's pitch, for everyone; on a club drive's own link the
-    // club's organizers don't get it (club-open.js takes it out for them;
-    // Chris, 11/18: a driver given that link got no way into the app).
+    // The app's pitch, for everyone.
     {
       const store = isAndroid ? ANDROID_URL : APP_STORE_URL;
       const button = el("a", { href: store }, icon(isAndroid ? "android" : "apple"), "Drive it in Carve");
@@ -699,8 +709,6 @@ const RouteProfile = (() => {
   // whether an app is installed: on iPhone and iPad the store answers it
   // (Get or Open); on Android an intent link names the app and its own
   // fallback.
-  // For club-open.js's Open in Carve (the sheet and the button under the title).
-  window.carveOpenInApp = openInApp;
   function openInApp(event) {
     if (!token && !payload) return;   // nothing to open: let the store link work
     if (!isAndroid && !isApple) return;
@@ -983,11 +991,18 @@ const RouteProfile = (() => {
   async function fromBackend() {
     if (!token) return null;
     try {
-      const response = await fetch(SUPABASE_URL + "/rest/v1/rpc/redeem_share_token", {
+      // As whoever's signed in (QA 12/09): a club route locked for drivers is
+      // still open to its organizers, leads and sweeps (0198's early access),
+      // and asked as nobody it came back empty, then "couldn't be loaded".
+      // Signed out, or a sign-in Carve refuses: as before, as nobody.
+      const ask = (bearer) => fetch(SUPABASE_URL + "/rest/v1/rpc/redeem_share_token", {
         method: "POST",
-        headers: { apikey: SUPABASE_ANON_KEY, Authorization: "Bearer " + SUPABASE_ANON_KEY, "content-type": "application/json" },
+        headers: { apikey: SUPABASE_ANON_KEY, Authorization: "Bearer " + (bearer || SUPABASE_ANON_KEY), "content-type": "application/json" },
         body: JSON.stringify({ share_token: token }),
       });
+      const bearer = await import("/assets/carve-session.js?v=9a2cb34985").then((m) => m.accessToken()).catch(() => null);
+      let response = await ask(bearer);
+      if (bearer && response.status === 401) response = await ask(null);
       if (!response.ok) return response.status >= 500 ? BROKEN : null;
       const row = (await response.json())[0];
       if (!row) return null;
@@ -1017,10 +1032,12 @@ const RouteProfile = (() => {
     } catch (e) { return null; }
   }
 
+  const missing = () => { document.getElementById("missing").textContent = "This route couldn’t be loaded. The link may have been removed, or you may be offline."; };
+
   /// A short link shared the moment its route was saved: the phone sends
   /// the route up as the link goes out (2026-10-16), so for a second or two
-  /// the backend may not have it yet. Asked again for a few seconds before
-  /// saying it's missing.
+  /// the backend may not have it yet. Said to be missing after the second
+  /// empty answer, and still asked for a few seconds: render() takes that away.
   async function fromBackendWaiting() {
     for (let attempt = 0; attempt < 5; attempt++) {
       if (attempt) await new Promise((resolve) => setTimeout(resolve, 1500));
@@ -1028,6 +1045,7 @@ const RouteProfile = (() => {
       // A server error isn't a route on its way: no point waiting for it.
       if (info === BROKEN) return null;
       if (info) return info;
+      if (attempt === 1) missing();
     }
     return null;
   }
@@ -1066,7 +1084,11 @@ const RouteProfile = (() => {
   }
 
   (async function () {
-    const page = await drivePage();
+    // Signed in by the app's hand-off first, when there's one (the head's script).
+    await (window.carveHandoffDone || null);
+    // A club drive's day is the 2.0 drive page (app-drive.js): nothing of this one's.
+    const [club, page] = await Promise.all([window.carveClubDay, drivePage()]);
+    if (club) return;
     if (page) { location.replace(page); return; }
     // The Worker's route has no elevation line or curves before it's
     // redeployed (2026-10-24): then the backend's, measured here.
@@ -1085,22 +1107,10 @@ const RouteProfile = (() => {
         if (Number.isFinite(row.start_lat) && Number.isFinite(row.start_lon)) drivesNear(nearby, { lat: row.start_lat, lon: row.start_lon });
       }, { once: true });
       ready();
-      // A club drive's day: its weather and road conditions (day-extras.js),
-      // only with CLUB_V2 on: the live site, without club-flags.js or with it
-      // off, asks route_drive nothing.
-      import("/plan/club-flags.js?v=6").then((f) => { if (f.CLUB_V2) import("/assets/day-extras.js?v=1e20b920fc"); }).catch(() => {});
-      if (CLUB) import("/assets/club-share.js?v=7a1880c972");
-      // A club drive's day, to a driver: the drive pass (P1).
-      else import("/assets/route-pass.js?v=63043f3762");
-      // Open in Carve on a club drive's day, on a phone (club-open.js).
-      import("/assets/club-open.js?v=fd6e8bcfc2").catch(() => document.documentElement.classList.remove("club-wait"));
-    } else {
-      document.getElementById("missing").textContent =
-        "This route couldn’t be loaded. The link may have been removed, or you may be offline.";
-    }
+    } else missing();
   })();
 </script>
-<script type="module" src="/assets/route-view.js?v=7e87564923"></script>
+<script type="module" src="/assets/route-view.js?v=e79034308b"></script>
 <script type="module" src="/assets/share-plan.js?v=493ac6c3a4"></script>
 <script src="/plan/vendor/qrcode.js?v=144" defer></script>
 <script src="/plan/vendor/maplibre-gl.js?v=471" defer></script>
@@ -1142,6 +1152,6 @@ const RouteProfile = (() => {
     return true;
   }
 </script>
-<script src="/assets/carve-site.js?v=0801f4438b" defer></script>
+<script src="/assets/carve-site.js?v=a6e69b647c" defer></script>
 </body>
 </html>

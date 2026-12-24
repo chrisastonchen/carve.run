@@ -5,7 +5,7 @@
 // inline; the posters alone for reduced motion or Save-Data.
 
 import { BY_TIER } from "/assets/plans.js?v=b09e29c7f1";
-import { FREE_DRIVE_WORDS, priceText } from "/assets/club-words.js?v=faa9a64a58";
+import { FREE_DRIVE_WORDS, priceText } from "/assets/club-words.js?v=1a3ce6bfeb";
 
 const $ = (id) => document.getElementById(id);
 
@@ -56,16 +56,15 @@ function pins() {
   seen.observe(map);
 }
 
-/// Shows the page. `start`: the trial buttons (sign-in first, or O1);
-/// `login`: Log in, or null when signed in (hidden).
-export function showIntro({ start, login = null }) {
+/// Shows the page. `start`: the trial buttons (sign-in first, or O1). Its
+/// Log in line gave way to Find Your Club (board 7b, Chris 12/08): a link,
+/// nothing to wire; signing in is the bar's.
+export function showIntro({ start }) {
   const n = introNumbers();
   for (const [id, text] of [["f1-price", n.price], ["f1-trial", n.trial], ["fc-then", n.then], ["f1-many", n.many], ["f1-club", n.club], ["o-signin-go", n.go], ["o-signin-go2", n.go]]) if (text && $(id)) $(id).textContent = text;
   if (!n.trial && $("f1-trial")) $("f1-trial").hidden = true;
   $("o-signin").hidden = false;
   for (const id of ["o-signin-go", "o-signin-go2"]) $(id).onclick = start;
-  $("o-login").hidden = !login;
-  $("o-login").onclick = login;
   clips();
   pins();
 }

@@ -54,6 +54,11 @@
 /* Modals (Import a list, the person panel, the picker). */
 .rg-modal { width: min(940px, calc(100vw - 32px)); max-height: calc(100vh - 48px); padding: 0; border: 1px solid #2A332D; border-radius: 20px; background: #161B18; color: #EEF1EE; box-shadow: 0 30px 80px rgba(0, 0, 0, .6); font-family: inherit; color-scheme: dark; }
 .rg-modal.rg-person, .rg-modal.rg-picker { width: min(560px, calc(100vw - 32px)); }
+/* + Add a person (Chris 12/09): the person panel's rows, a column; Add under them. */
+.rg-add-person .rg-pbody { display: flex; flex-direction: column; gap: 6px; }
+.rg-add-person .rg-pbody > input { width: 100%; box-sizing: border-box; }
+.rg-add-person #rg-add-go { align-self: flex-start; margin-top: 16px; }
+.rg-add-person .rg-note { margin: 0; }
 .rg-modal::backdrop { background: rgba(5, 7, 6, .62); }
 .rg-mhead { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 22px 26px 0; }
 .rg-mhead h2 { margin: 0; font-size: 22px; font-weight: 800; overflow-wrap: anywhere; }
@@ -64,8 +69,9 @@
 .rg-mbody .go { height: 42px; padding: 0 20px; font-size: 15px; border-radius: 999px; border: 0; font-weight: 700; cursor: pointer; background: #6FD39A; color: #0C2016; display: inline-flex; align-items: center; justify-content: center; }
 .rg-mbody .go.ghost { background: transparent; color: #EEF1EE; box-shadow: inset 0 0 0 1.5px #3B443E; }
 .rg-mbody .go.danger { background: #B3261E; color: #fff; }
+.rg-mbody .o-row { display: flex; flex-wrap: wrap; gap: 12px; }
 .rg-mbody .go:disabled { background: #1F2622; color: #A3ACA6; box-shadow: none; cursor: not-allowed; }
-.rg-mbody input[type="email"], .rg-mbody input[type="search"], .rg-mbody textarea, .rg-mbody select { font: inherit; font-size: 15px; color: #EEF1EE; background: #0E1210; border: 1px solid #2F3832; border-radius: 10px; padding: 9px 12px; min-width: 0; }
+.rg-mbody input[type="email"], .rg-mbody input[type="search"], .rg-mbody input[type="text"], .rg-mbody textarea, .rg-mbody select { font: inherit; font-size: 15px; color: #EEF1EE; background: #0E1210; border: 1px solid #2F3832; border-radius: 10px; padding: 9px 12px; min-width: 0; }
 .rg-mbody textarea { resize: vertical; }
 .rg-note { margin: 0; color: #9AA39C; font-size: 13.5px; }
 .rg-said { margin: 4px 0 0; color: #D3D9D5; font-size: 14px; min-height: 1em; }
@@ -129,7 +135,14 @@
 .rg-gn { font: 700 30px var(--num); }
 .rg-group[data-group="0"] .rg-gn { font: 800 18px Figtree, system-ui, sans-serif; }
 .rg-gc { color: #8F978F; font-size: 14px; }
-.rg-slot { display: flex; align-items: center; gap: 8px; font-size: 14px; margin-top: 8px; padding: 8px 10px; border-radius: 10px; background: #1C231F; }
+/* A Lead or Sweep row reads like a person's (Chris 12/09): its name where names start, the role on the right. */
+.rg-slot { display: flex; align-items: center; gap: 8px; min-height: 34px; border-bottom: 1px solid #1E2420; font-size: 14.5px; }
+.rg-slot .rg-role { flex: none; }
+/* A Passenger's status gives way only when the name would be cut short (fitSlots, run-groups.js). */
+.rg-slot .rg-st[hidden] { display: none; }
+/* One rule between the slots and the names, not two. */
+.rg-slot + .rg-people { border-top: 0; margin-top: 0; }
+.rg-pick-sp { width: 20px; margin: 0 4px 0 0; flex: none; }
 .rg-sr { width: 52px; flex: none; color: #8F978F; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
 .rg-add { border: 0; background: transparent; font: inherit; font-weight: 700; cursor: pointer; padding: 0; }
 .rg-people { list-style: none; margin: 10px 0 0; padding: 0; border-top: 1px solid #232A25; }
@@ -160,9 +173,11 @@
 
 /* The printed sheet (Print): only on paper. */
 .rg-print { display: none; }
+@media print { html:not(.rg-printing) .rg-print { display: none !important; } }
 @media print {
   @page { size: letter portrait; margin: 0.65in 0.5in 0.5in; @top-left { font: 600 10pt Figtree, system-ui, sans-serif; } @top-right { font: 600 10pt Figtree, system-ui, sans-serif; } }
-  body > *:not(#rg-print) { display: none !important; }
+  /* Only while the groups print (run-groups.js startPrint): any other print, the page as it is. */
+  html.rg-printing body > *:not(#rg-print) { display: none !important; }
   html, body { background: #fff !important; color: #000 !important; }
   .rg-print { display: block; color: #000; font: 13pt/1.35 Figtree, system-ui, sans-serif; }
   .rg-ptop { padding: 0 0 12pt; }

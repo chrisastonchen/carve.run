@@ -1,0 +1,20 @@
+/* Notifications (boards Notifications, PhoneNotifications). */
+.nt-in { max-width: 680px; }
+#nt-list { margin-top: 20px; display: flex; flex-direction: column; gap: 24px; }
+#nt-list .lst-none { margin-top: 0; }
+.nt-g { display: flex; flex-direction: column; gap: 8px; }
+.nt-c { margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .06em; color: var(--a-sec); }
+.nt-r { display: flex; align-items: flex-start; gap: 12px; }
+.nt-dot { flex: none; width: 8px; height: 8px; margin-top: 18px; border-radius: 4px; }
+.nt-dot.on { background: var(--a-acc); }
+.nt-p { flex: none; width: 44px; height: 44px; border-radius: 10px; overflow: hidden; background: var(--a-soft); }
+.nt-p img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.nt-w { flex: 1; min-width: 0; font-size: 15px; line-height: 1.4; overflow-wrap: anywhere; }
+.nt-s { font-size: 14px; }
+.nt-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.nt-b { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0 76px; }
+html.app .nt-b .btn { height: 38px; font-size: 14px; }
+.nt-e { margin: 8px 0 0 76px; font-size: 14px; line-height: 1.4; color: var(--a-red); }
+#nt-said { margin: 0; text-align: center; }
+html.app .btn.nt-more { align-self: center; }
+@media (max-width: 767px) { .nt-in .h1 { font-size: 26px; } #nt-list { margin-top: 18px; } }

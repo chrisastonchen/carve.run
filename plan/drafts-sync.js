@@ -5,12 +5,19 @@
 // to delete (drafts-list.js), and nothing goes without asking. Signed out,
 // the one draft in this browser stays as it was. The group and drive-day
 // planners have no drafts here (club drives in Draft live on Club home).
-import { DRAFT_LIMIT, WORDS, draftShape, draftable } from "/assets/drafts-words.js?v=45d294d9b7";
-import { DRAFT_CSS, drawDrafts, draftsMine } from "/assets/drafts-list.js?v=de9c13fd58";
+import { DRAFT_LIMIT, WORDS, draftShape, draftable } from "/assets/drafts-words.js?v=8a9e34de7b";
+import { DRAFT_CSS, drawDrafts, draftsMine } from "/assets/drafts-list.js?v=4210e86134";
 
 const WAIT_MS = 1500;
 
-/// `h` from plan.js: { rest, plan(), saved(), signedIn(), id(), setId(id), toast, el }.
+/// `h` from plan.js: { rest, plan(), saved(), signedIn(), id(), setId(id), toast, el,
+/// ensureProfile(), askName(), failed(failure) }.
+///
+/// A draft belongs to the account's profile (route_drafts.owner_id → profiles, as a route's): an account that
+/// never claimed a username has none, and draft_save refused it (prod, 12/12: a foreign-key 409, dropped
+/// silently). So, as Save Route does (E3-0, Chris 11/30; Product 12/12): the profile made first, no question
+/// asked (ensureProfile), then the draft; the name form only if that couldn't be done, and then the plan stays
+/// in this browser. Other failures are logged and said.
 /// → { changed(), saved(), startOver(), open(id) }
 export function initDraftsSync(h) {
   let timer = 0;
@@ -25,6 +32,12 @@ export function initDraftsSync(h) {
     }
     const plan = h.plan();
     if (!h.signedIn() || !draftable(plan, h.saved()) || h.untouched?.()) return;
+    // No profile yet: one made, no question asked, as Save does; couldn't be: kept here only, and the name
+    // form when the planner says it's time (askName: a drawn route, nothing being typed; once a page).
+    if (!(await h.ensureProfile?.())) {
+      h.askName?.();
+      return;
+    }
     const { name, roads } = draftShape(plan);
     pushing = h.rest("/rest/v1/rpc/draft_save", { method: "POST", body: { p_id: h.id() || null, p_name: name, p_roads: roads, p_plan: plan } })
       .then((answer) => {
@@ -38,7 +51,11 @@ export function initDraftsSync(h) {
         if (code === "not_found") {
           h.setId(null);
           again = true;
+          return;
         }
+        // Anything else: logged, and said as Save says it (the plan is still in this browser).
+        console.warn("draft_save failed", failure?.status, code || failure?.message);
+        h.failed?.(failure);
       })
       .finally(() => {
         pushing = null;

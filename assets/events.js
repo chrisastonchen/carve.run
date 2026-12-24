@@ -69,9 +69,9 @@ function oneEach(events, now = new Date()) {
 let loading = null;
 /** The events, once per page, repeats folded; an empty list if the file can't be had. */
 export function loadEvents() {
-  loading ||= fetch(EVENTS_URL).then((r) => (r.ok ? r.json() : { events: [] }))
+  loading ||= fetch(EVENTS_URL).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
     .then((d) => oneEach((Array.isArray(d?.events) ? d.events : []).filter((ev) => Number.isFinite(ev.lat) && Number.isFinite(ev.lon) && ev.token)))
-    .catch(() => []);
+    .catch(() => { loading = null; return []; }); // asked again next time
   return loading;
 }
 
