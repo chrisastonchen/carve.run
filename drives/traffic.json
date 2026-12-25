@@ -112,13 +112,13 @@
    "coverage": 0.63,
    "since": "2026-10-29"
   },
+  "lobethal-road-norton-summit": {
+   "coverage": 0.33,
+   "since": "2026-12-24"
+  },
   "looking-glass-road": {
    "coverage": 0.6,
    "since": "2026-11-06"
-  },
-  "macquarie-pass": {
-   "coverage": 0.15,
-   "since": "2026-12-20"
   },
   "mckenzie-pass": {
    "coverage": 0.01,
@@ -141,7 +141,7 @@
    "since": "2026-12-05"
   },
   "north-cape-coastal-drive": {
-   "coverage": 0.71,
+   "coverage": 0.61,
    "since": "2026-11-06"
   },
   "north-cascades-highway": {
@@ -214,5 +214,5 @@
   }
  },
  "format": 1,
- "updated": "2026-12-24T14:09:37Z"
+ "updated": "2026-12-25T14:08:25Z"
 }
