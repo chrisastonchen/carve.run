@@ -19,14 +19,14 @@ import { SESSION_KEY, SUPABASE_KEY, SUPABASE_URL, accessToken, store } from "/as
 import { signAlbum, uploadPhoto } from "/assets/photo-upload.js?v=9e5622b6f2";
 import { dayLinkOf } from "/assets/day-one-link.js?v=a104e5f826";
 import { REG_WORDS, regProblem } from "/assets/registration-link.js?v=9e3fc1b900";
-import { FREE_DRIVE_WORDS, lookColors } from "/assets/club-words.js?v=1a3ce6bfeb";
+import { FREE_DRIVE_WORDS, lookColors } from "/assets/club-words.js?v=e72691bedb";
 import { routeMap } from "/assets/app-new-drive-map.js?v=2f945b6267";
-import { copyNotes, copyOk, dropRoute, makeReady, nameRoutes, readRoutes, retimeRoutes, routesOnDrives, idOf } from "/assets/app-new-drive-routes.js?v=cc9cf9e027";
-import { askKeep, chooseRoute, chooseVisibility, refuse, sayWrong } from "/assets/app-new-drive-windows.js?v=5e24cafcfd";
+import { copyNotes, copyOk, dropRoute, makeReady, nameRoutes, readRoutes, retimeRoutes, routesOnDrives, idOf } from "/assets/app-new-drive-routes.js?v=0fe48cd55e";
+import { askKeep, chooseRoute, chooseVisibility, refuse, sayWrong } from "/assets/app-new-drive-windows.js?v=f8914b8b2f";
 import {
   WORDS, addDay, addRouteLine, blankDrive, copyOfSaved, dayChanges, driveBody, driveOfPlan, driveOfSaved, endsText, goesAtOnce, lineOf, newDriveHref, patchOf, planOf,
   problemOf, ready, refusedRoute, removeDay, roadsOf, routeNameFor, sameDrive, setDate, setLeave, setMeet, statsOf, tintOf, townOf, visibilityLine, whenWords,
-} from "/assets/new-drive-words.js?v=af1bb2bad8";
+} from "/assets/new-drive-words.js?v=437b907757";
 
 const q = new URLSearchParams(location.search);
 const MODE = q.get("drive") ? "edit" : q.get("copy") ? "copy" : "new";

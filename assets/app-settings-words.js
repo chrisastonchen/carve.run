@@ -2,7 +2,7 @@
 // PhoneSettings; the 2.0 app's garage and Club settings): which section an
 // address asks for, a car's name and what's wrong with it, the plan's row and
 // an organizer's. No page here: scripts/plan-tests/app-settings-words.test.mjs.
-import { billingLine, freeDrivePanel, onFreeDrive, trialStatus } from "/assets/club-words.js?v=1a3ce6bfeb";
+import { billingLine, freeDrivePanel, onFreeDrive, trialStatus } from "/assets/club-words.js?v=e72691bedb";
 import { APPS_2_0 } from "/plan/club-flags.js?v=8";
 import { BY_TIER } from "/assets/plans.js?v=b09e29c7f1";
 

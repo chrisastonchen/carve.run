@@ -14,10 +14,10 @@
 // and defaults (club-words.js), photo-upload.js.
 
 import { timeSelects } from "/assets/club-time.js?v=02f4200f94";
-import { DEFAULT_MEET, FREE_DRIVE, FREE_DRIVE_WORDS, TIME_MISSING, addDays, dayWhenProblem, formProblemAt, leaveAfter, lookColors, lookSrc, zoneNow } from "/assets/club-words.js?v=1a3ce6bfeb";
+import { DEFAULT_MEET, FREE_DRIVE, FREE_DRIVE_WORDS, TIME_MISSING, addDays, dayWhenProblem, formProblemAt, leaveAfter, lookColors, lookSrc, zoneNow } from "/assets/club-words.js?v=e72691bedb";
 import { uploadPhoto } from "/assets/photo-upload.js?v=9e5622b6f2";
 import { REG_WORDS, regProblem } from "/assets/registration-link.js?v=9e3fc1b900";
-import { visibilityLine } from "/assets/new-drive-words.js?v=af1bb2bad8";
+import { visibilityLine } from "/assets/new-drive-words.js?v=437b907757";
 import { zonedInstant } from "/assets/drive-calendar.js?v=84996ad47c";
 
 export const WORDS = {

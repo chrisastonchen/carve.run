@@ -5,14 +5,14 @@ import { avatar, clubMark, draw, html, icon, onColor } from "/assets/app-ui.js?v
 import { field, lead, toggle } from "/assets/app-cards.js?v=2c6cf1135a";
 import { ask, openWindow, toast, toggleMenu } from "/assets/app-window.js?v=566a3b8cff";
 import { billing, inviteSend, rpc, WORDS } from "/assets/club-api.js?v=7bd1db9778";
-import { inviteWords, organizerLabel } from "/assets/club-organizers.js?v=51d64f03be";
-import { emailsIn, inviteSummary } from "/assets/club-members.js?v=9be862be81";
-import { clubDeleteWords, lookColors } from "/assets/club-words.js?v=1a3ce6bfeb";
+import { inviteWords, organizerLabel } from "/assets/club-organizers.js?v=45aa42c2e3";
+import { emailsIn, inviteSummary } from "/assets/club-members.js?v=8ff30c3080";
+import { clubDeleteWords, lookColors } from "/assets/club-words.js?v=e72691bedb";
 import { forgetWho } from "/assets/who.js?v=776469678f";
-import { part, switchRow } from "/assets/app-settings-account.js?v=1d29e0cf1a";
+import { part, switchRow } from "/assets/app-settings-account.js?v=12bb6ff180";
 import { emailProblem } from "/assets/app-start-words.js?v=2b7b7e4c49";
-import { clubPrice, openReady } from "/assets/app-start-ready.js?v=c1f8f174b1";
-import { CLUB_SET, curly, deleteStop, isOwner, neverPaid, onPlan, organizersFull, organizersHead, organizerState, planRow, SETTINGS } from "/assets/app-settings-words.js?v=a52befe051";
+import { clubPrice, openReady } from "/assets/app-start-ready.js?v=ca9363675c";
+import { CLUB_SET, curly, deleteStop, isOwner, neverPaid, onPlan, organizersFull, organizersHead, organizerState, planRow, SETTINGS } from "/assets/app-settings-words.js?v=da60ada205";
 
 const SHOWN = 3; // members before "Show all"
 const failedWords = (failure) => curly(WORDS[failure?.code] || failure?.message || SETTINGS.notSaved);
@@ -207,7 +207,7 @@ ${owner ? html`<div class="set-del" data-part="delete"><button type="button" cla
 
   drawPeople(); drawCrew(); drawPlan();
   const customize = async () => {
-    const { editLook } = await import("/assets/app-settings-look.js?v=ebda4d7b56");
+    const { editLook } = await import("/assets/app-settings-look.js?v=963ea81133");
     await editLook(org, save);
     if (alive()) drawLook();
   };

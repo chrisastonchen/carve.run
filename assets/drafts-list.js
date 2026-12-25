@@ -5,7 +5,7 @@
 // what it still needs (its plan, 0238) and opens on the New Drive page.
 import { SUPABASE_KEY, SUPABASE_URL, accessToken } from "/assets/carve-session.js?v=9a2cb34985";
 import { WORDS, changedText, deletesText, factsText, nameText } from "/assets/drafts-words.js?v=8a9e34de7b";
-import { firstMissing, needsText, newDriveHref } from "/assets/new-drive-words.js?v=af1bb2bad8";
+import { firstMissing, needsText, newDriveHref } from "/assets/new-drive-words.js?v=437b907757";
 
 async function rpc(name, body = {}) {
   const token = await accessToken();

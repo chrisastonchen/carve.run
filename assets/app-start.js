@@ -11,15 +11,15 @@ import { billing, ensureProfile, inviteSend, myOrgs, rpc, select, sessionEmail, 
 import { BY_TIER } from "/assets/plans.js?v=b09e29c7f1";
 import { loadDirectory } from "/assets/club-names.js?v=72347666d4";
 import { clubSearch } from "/assets/club-search.js?v=21b4a0c1f1";
-import { lookColors, lookSrc, onFreeDrive } from "/assets/club-words.js?v=1a3ce6bfeb";
+import { lookColors, lookSrc, onFreeDrive } from "/assets/club-words.js?v=e72691bedb";
 import { payingEntry, tidyReturn } from "/assets/club-checkout.js?v=13a12b323e";
-import { checkoutOff } from "/assets/club-pay.js?v=dce37ff336";
+import { checkoutOff } from "/assets/club-pay.js?v=eabdbf5be5";
 import { uploadPhoto } from "/assets/photo-upload.js?v=9e5622b6f2";
 import { forgetWho } from "/assets/who.js?v=776469678f";
 import { count, from as eventsFrom } from "/assets/site-events.js?v=a350325606";
 import { SESSION_KEY } from "/assets/carve-session.js?v=9a2cb34985";
 import { takeHandoff } from "/assets/handoff.js?v=4dc8a8998d";
-import { clubPrice, isOwner, openReady, startCheckout } from "/assets/app-start-ready.js?v=c1f8f174b1";
+import { clubPrice, isOwner, openReady, startCheckout } from "/assets/app-start-ready.js?v=ca9363675c";
 import { checkInk, clubRoute, COLORS, createArgs, emailProblem, isSlug, longEnough, lookPatch, matchLine, matchName, readyKind, sameColor, START } from "/assets/app-start-words.js?v=2b7b7e4c49";
 import { forgetInvite, inviteText, INVITE_WORDS, switchAccount, takeInvite } from "/assets/app-start-invite.js?v=ef4e002f24";
 
@@ -215,7 +215,7 @@ async function startPage({ claim, login }) {
 async function clubPage(id, then) {
   mountShell({ key: "clubs", club: id });
   if (then) address(orgPage(id) + location.hash);
-  const page = import("/assets/app-club.js?v=6f3d997a38").then((m) => { box.remove(); return m.mountClub({ org: id }); });
+  const page = import("/assets/app-club.js?v=8671b80113").then((m) => { box.remove(); return m.mountClub({ org: id }); });
   page.catch(() => { document.body.append(box); note("Couldn’t open this club. Check your connection and try again.", { again: () => location.reload() }); });
   if (!then) return;
   const org = (await myOrgs().catch(() => [])).find((o) => o.id === id);

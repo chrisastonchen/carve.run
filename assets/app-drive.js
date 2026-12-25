@@ -12,8 +12,8 @@ import { ask, toast } from "/assets/app-window.js?v=566a3b8cff";
 import { mountShell } from "/assets/app-shell.js?v=d61f8dbeff";
 import { linkRpc, rpc, sessionUserId } from "/assets/club-api.js?v=7bd1db9778";
 import { SUPABASE_KEY, SUPABASE_URL, accessToken } from "/assets/carve-session.js?v=9a2cb34985";
-import { coverOf } from "/assets/cover-album.js?v=d83ef35792";
-import { drawMosaic, viewCover } from "/assets/drive-album.js?v=7f4714679f";
+import { coverOf } from "/assets/cover-album.js?v=fe479cb015";
+import { drawMosaic, viewCover } from "/assets/drive-album.js?v=fe8f665518";
 import { PILL_WORDS, REQUEST_WORDS, WORDS as DRIVE_WORDS, deviceOf, openInCarve } from "/assets/drive-words.js?v=3e0361e00e";
 import { JOIN_WORDS, cancelRequest, joinOrSignIn, takePendingJoin } from "/assets/join-step.js?v=323f75c673";
 import { aboutWords, alongRows, awayWords, between, byline, daysOf, droveOn, forecastWords, heldBack, isMember, isOrganizer, lengthOf, lineOf, lockOf, metersBetween, notesShown, roadWords, shades, shareOf, skyOf, times } from "/assets/app-drive-words.js?v=c99447175f";
@@ -210,7 +210,7 @@ async function album() {
   if (S.cover) box.replaceChildren(...[drawMosaic({ cover: S.cover, layout: { big: "cover", side: [], more: 0 }, onCover: () => viewCover(S.cover) })].filter(Boolean));
   own();
   tidy(box);
-  const { renderAlbum } = await import("/assets/drive-album.js?v=7f4714679f");
+  const { renderAlbum } = await import("/assets/drive-album.js?v=fe8f665518");
   const page_ = S;
   watching?.disconnect();
   watching = new MutationObserver(() => tidy(box));
@@ -547,7 +547,7 @@ async function groups() {
   try { await openedGroups(); } catch { clean("groups"); toast("Couldn’t open Groups. Try again."); } finally { grouping = false; }
 }
 async function openedGroups() {
-  const { openGroups } = await import("/assets/groups-modal.js?v=aa27d19b90");
+  const { openGroups } = await import("/assets/groups-modal.js?v=289ba2510b");
   const at = new URL(location.href);
   if (!at.searchParams.has("groups")) { at.searchParams.set("groups", ""); history.replaceState(null, "", at.toString().replace("groups=", "groups")); }
   const page_ = S;

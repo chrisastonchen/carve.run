@@ -155,7 +155,7 @@ async function needRoutes(items) {
   const bare = items.filter((d) => !d.route && !d.unlocks_at && !d.access);
   const mine = bare.length ? await clubsMine() : null;
   await Promise.all(bare.filter((d) => mine?.some((c) => c.id === d.club?.org_id && c.role === "organizer")).map(async (d) => {
-    const [got, look] = await Promise.all([rpc("drive_get", { p_drive_id: d.drive.id }), import("/assets/club-look.js?v=330d5446f2")]).catch(() => []);
+    const [got, look] = await Promise.all([rpc("drive_get", { p_drive_id: d.drive.id }), import("/assets/club-look.js?v=ef886fc90c")]).catch(() => []);
     const day = (got?.days || []).map((x) => x.date).sort().indexOf(d.drive.date) + 1;
     if (day && !got.days.find((x) => x.date === d.drive.date).routes?.length) d.needs = { day, cover: look.coverOf(mine.find((c) => c.id === d.club.org_id)) };
   }));

@@ -7,7 +7,7 @@ import { lead } from "/assets/app-cards.js?v=2c6cf1135a";
 import { ask, openWindow } from "/assets/app-window.js?v=566a3b8cff";
 import { select, sessionUserId } from "/assets/club-api.js?v=7bd1db9778";
 import { jpegOf } from "/assets/photo-upload.js?v=9e5622b6f2";
-import { carName, carProblem, carRow, freeSpot, GARAGE, MAKES, years } from "/assets/app-settings-words.js?v=a52befe051";
+import { carName, carProblem, carRow, freeSpot, GARAGE, MAKES, years } from "/assets/app-settings-words.js?v=da60ada205";
 
 const LOST = "Couldn’t reach Carve. Check your connection and try again.";
 /// The table and the bucket want headers of their own (upsert, a JPEG).

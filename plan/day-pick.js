@@ -6,7 +6,7 @@
 // another drive, or saved from someone's link, opens as their copy (the drive page's words say which). The
 // planner shows it; Choose another goes back to the list.
 
-import { libraryRows } from "/assets/club-words.js?v=1a3ce6bfeb";
+import { libraryRows } from "/assets/club-words.js?v=e72691bedb";
 
 export const PICK_WORDS = {
   lead: "Plan it on the map, or start from one of your routes.",

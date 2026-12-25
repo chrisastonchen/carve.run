@@ -5,9 +5,9 @@
 import { draw, html } from "/assets/app-ui.js?v=2f69c64595";
 import { myOrgs } from "/assets/club-api.js?v=7bd1db9778";
 import { enter, none, signIn } from "/assets/app-saved-in.js?v=8eeeba4472";
-import { accountTab } from "/assets/app-settings-account.js?v=1d29e0cf1a";
-import { clubTab } from "/assets/app-settings-club.js?v=c5f4a83471";
-import { settingsRoute, SETTINGS } from "/assets/app-settings-words.js?v=a52befe051";
+import { accountTab } from "/assets/app-settings-account.js?v=12bb6ff180";
+import { clubTab } from "/assets/app-settings-club.js?v=d354253088";
+import { settingsRoute, SETTINGS } from "/assets/app-settings-words.js?v=da60ada205";
 
 const box = document.getElementById("settings");
 const state = { orgs: null, tab: "account", org: "", section: "", turn: 0 };

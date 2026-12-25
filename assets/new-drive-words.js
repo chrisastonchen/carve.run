@@ -4,7 +4,7 @@
 // app-new-drive.js draws them; drafts-list.js and /plan/plan.js use a few.
 // Pure, for node: scripts/plan-tests/new-drive-words.test.mjs.
 import { climb, climbOf, clock, dayWords, distance, duration, inMiles, line } from "/assets/app-data.js?v=e7a0bda6f4";
-import { addDays, dayWhenProblem } from "/assets/club-words.js?v=1a3ce6bfeb";
+import { addDays, dayWhenProblem } from "/assets/club-words.js?v=e72691bedb";
 import { APPS_2_0 } from "/plan/club-flags.js?v=8";
 
 export const WORDS = {

@@ -6,8 +6,8 @@ import { clubMark, html, icon, url } from "/assets/app-ui.js?v=2f69c64595";
 import { openWindow } from "/assets/app-window.js?v=566a3b8cff";
 import { circle } from "/assets/app-cards.js?v=2c6cf1135a";
 import { BY_TIER } from "/assets/plans.js?v=b09e29c7f1";
-import { DEFAULT_COVER, lookSrc } from "/assets/club-words.js?v=1a3ce6bfeb";
-import { checkoutOff, payClub } from "/assets/club-pay.js?v=dce37ff336";
+import { DEFAULT_COVER, lookSrc } from "/assets/club-words.js?v=e72691bedb";
+import { checkoutOff, payClub } from "/assets/club-pay.js?v=eabdbf5be5";
 import { FEATURES, priceWords, readyKind, readySheet } from "/assets/app-start-words.js?v=2b7b7e4c49";
 
 export const isOwner = (o) => (typeof o?.owner === "boolean" ? o.owner : o?.role === "admin");

@@ -11,10 +11,10 @@ import { daySpan, decode, distance, line } from "/assets/app-data.js?v=e7a0bda6f
 import { clubsMine, mountShell, shellClub } from "/assets/app-shell.js?v=d61f8dbeff";
 import { ask, toggleMenu } from "/assets/app-window.js?v=566a3b8cff";
 import { inviteSend, linkRpc, rpc, select } from "/assets/club-api.js?v=7bd1db9778";
-import { coverOf, coverYOf } from "/assets/club-look.js?v=330d5446f2";
-import { lookSrc } from "/assets/club-words.js?v=1a3ce6bfeb";
+import { coverOf, coverYOf } from "/assets/club-look.js?v=ef886fc90c";
+import { lookSrc } from "/assets/club-words.js?v=e72691bedb";
 import { JOIN_WORDS, joinOrSignIn, takePendingJoin } from "/assets/join-step.js?v=323f75c673";
-import { newDriveHref } from "/assets/new-drive-words.js?v=af1bb2bad8";
+import { newDriveHref } from "/assets/new-drive-words.js?v=437b907757";
 import { BY_TIER } from "/assets/plans.js?v=b09e29c7f1";
 import { signAlbum } from "/assets/photo-upload.js?v=9e5622b6f2";
 import { count } from "/assets/site-events.js?v=a350325606";
@@ -318,7 +318,7 @@ export function mountClub({ token = "", org = "" } = {}) {
   }
   /// The free drive is made and there's no plan: said before the form, not after it.
   let asking = null; // one window, however often it's pressed
-  const upgrade = () => (asking ??= import("/assets/app-start-ready.js?v=c1f8f174b1").then((m) => m.openReady(s.plan)).catch(() => { location.href = newDriveHref(id()); }).finally(() => { asking = null; }));
+  const upgrade = () => (asking ??= import("/assets/app-start-ready.js?v=ca9363675c").then((m) => m.openReady(s.plan)).catch(() => { location.href = newDriveHref(id()); }).finally(() => { asking = null; }));
   const needsClub = () => !!s.plan && BY_TIER[s.plan.tier]?.for !== "organizers" && !!s.plan.free_drive_state && s.plan.free_drive_state !== "open";
 
   main.addEventListener("click", (e) => {

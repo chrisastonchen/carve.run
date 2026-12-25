@@ -10,7 +10,7 @@
 import { linkRpc, rpc, signedIn } from "/assets/club-api.js?v=7bd1db9778";
 import { draw, html } from "/assets/app-ui.js?v=2f69c64595";
 import { mountShell } from "/assets/app-shell.js?v=d61f8dbeff";
-import { newDriveHref } from "/assets/new-drive-words.js?v=af1bb2bad8";
+import { newDriveHref } from "/assets/new-drive-words.js?v=437b907757";
 
 const q = new URLSearchParams(location.search);
 const uuid = (v) => (/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(v || "") ? v.toLowerCase() : "");

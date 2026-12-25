@@ -2,7 +2,7 @@
 // straight to the sign-in for what only makes sense signed in (a claim, a
 // club's own page from an email). Signed in, app-start.js has the page.
 import { publicRpc } from "/assets/club-api.js?v=7bd1db9778";
-import { showIntro } from "/assets/club-intro.js?v=678ec7a317";
+import { showIntro } from "/assets/club-intro.js?v=b0a7c68337";
 import { takeInvite, forgetInvite, INVITE_WORDS, inviteText } from "/assets/app-start-invite.js?v=ef4e002f24";
 
 const $ = (id) => document.getElementById(id);

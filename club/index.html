@@ -317,12 +317,12 @@
 <script type="module">
   // Signed in, 2.0's page. Opened from the app (#h=, 0186): signed in first,
   // then the page again as that; else For Clubs.
-  if (document.documentElement.classList.contains("app")) import("/assets/app-start.js?v=5bb3bfb75f");
+  if (document.documentElement.classList.contains("app")) import("/assets/app-start.js?v=577f22fd96");
   else {
     import("/assets/site-bar.js?v=c14147a8ac");
     const { takeHandoff } = await import("/assets/handoff.js?v=4dc8a8998d");
     if (await takeHandoff()) location.reload();
-    else import("/assets/app-start-out.js?v=1622b7a4d5").then((m) => m.start());
+    else import("/assets/app-start-out.js?v=19d42ac16c").then((m) => m.start());
   }
 </script>
 </body>

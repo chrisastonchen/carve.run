@@ -7,7 +7,7 @@
 
 import { $, el, inviteSend, rpc } from "/assets/club-api.js?v=7bd1db9778";
 import { BY_TIER } from "/assets/plans.js?v=b09e29c7f1";
-import { NO_NAME } from "/assets/club-words.js?v=1a3ce6bfeb";
+import { NO_NAME } from "/assets/club-words.js?v=e72691bedb";
 
 
 /// `p` is the box's id prefix: <p>-list, <p>-h, <p>-add, <p>-full,

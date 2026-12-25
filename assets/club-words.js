@@ -672,9 +672,21 @@ export function darken(color, t) {
   return "#" + channels(h).map((v) => Math.round(v * (1 - t)).toString(16).padStart(2, "0")).join("").toUpperCase();
 }
 
+/// The stock covers as the site shows them, 2,400 px wide (Chris, 12/24: the
+/// JPEGs behind desert and forest are 768 and 540, a blur across a page).
+/// Same framing, so a club's cover_y still fits. Clubs store, and the apps
+/// load, the JPEG.
+const SHARP = {
+  "band-coast": "/assets/club/band-coast.w2400.avif?v=33daca3744",
+  desert: "/assets/club/desert.w2400.avif?v=4b3f3509eb",
+  forest: "/assets/club/forest.w2400.avif?v=677f49ce05",
+};
 /// A stored picture as the page loads it: carve.run's own by its path (so a
-/// local preview shows them too), anything else as it is.
-export const lookSrc = (url) => (typeof url === "string" ? url.replace(/^https:\/\/carve\.run(?=\/)/, "") : "");
+/// local preview shows them too) and a stock cover sharp, anything else as it is.
+export function lookSrc(url) {
+  const src = typeof url === "string" ? url.replace(/^https:\/\/carve\.run(?=\/)/, "") : "";
+  return SHARP[/^\/assets\/club\/([\w-]+)\.jpg$/.exec(src)?.[1]] || src;
+}
 
 /// The club's line over its name: the parent club when it's on the list and
 /// a region is linked; the name large: the region's, else the club's own.

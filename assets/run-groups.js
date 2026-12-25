@@ -13,7 +13,7 @@ import {
   COLUMNS, MOST_GROUPS, REFUSAL, ROLE_WORD, STATUS, applyPatch, boardLine, findPeople, guessColumns, importRows, initials, linkWords,
   lastWordKey, looksLikeHeader, nameKey, notSavedLine, peopleLine, printGroups, removingLine, repeatLine, summaryParts, whereText,
 } from "/assets/run-groups-words.js?v=e73409786f";
-import { dayText, meetLeave } from "/assets/club-words.js?v=1a3ce6bfeb";
+import { dayText, meetLeave } from "/assets/club-words.js?v=e72691bedb";
 
 /// Someone else took them off the list meanwhile.
 const gone = (failure) => (failure?.code === "not_found" ? "That name isn't on the list any more." : undefined);

@@ -11,8 +11,8 @@ import { foldCopies } from "/assets/saved-words.js?v=051c975fdd";
 import { feed, known } from "/assets/app-activity-words.js?v=f1784fc870";
 import { cardOf, shareFor } from "/assets/app-saved-words.js?v=f1daffab90";
 import { closedCard, closedOf, enter, none, signIn } from "/assets/app-saved-in.js?v=8eeeba4472";
-import { carLead, carLine, loadGarage } from "/assets/app-settings-garage.js?v=26c32f5080";
-import { carName, GARAGE } from "/assets/app-settings-words.js?v=a52befe051";
+import { carLead, carLine, loadGarage } from "/assets/app-settings-garage.js?v=03287079a6";
+import { carName, GARAGE } from "/assets/app-settings-words.js?v=da60ada205";
 import { figures, ME, nameOf, since, theirs } from "/assets/app-me-words.js?v=75dc194052";
 
 const box = document.getElementById("me");

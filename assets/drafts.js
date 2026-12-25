@@ -1,7 +1,7 @@
 // carve.run/drafts/ (board N6, Chris 11/11): the account's drafts, the
 // routes being planned and not yet saved, newest first. Open goes back to
 // the planner with it; Delete asks twice.
-import { DRAFT_CSS, drawDrafts, draftsAll, routesCopyOk } from "/assets/drafts-list.js?v=4210e86134";
+import { DRAFT_CSS, drawDrafts, draftsAll, routesCopyOk } from "/assets/drafts-list.js?v=3fec33c3f6";
 import { SUPABASE_KEY, SUPABASE_URL, accessToken } from "/assets/carve-session.js?v=9a2cb34985";
 import { WORDS, countText } from "/assets/drafts-words.js?v=8a9e34de7b";
 import { SESSION_KEY, store } from "/assets/carve-session.js?v=9a2cb34985";

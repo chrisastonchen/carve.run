@@ -12,7 +12,7 @@
 //   - Remove groups (asks), Done.
 
 import { el, rpc } from "/assets/club-api.js?v=7bd1db9778";
-import { renderBoard, openImport, openAddPerson, moveTo, ticked, clearTicks, autoArrange, arrangePlan, placedLine, boardShown, removeGroups, setGroups, settled } from "/assets/run-groups.js?v=063462687b";
+import { renderBoard, openImport, openAddPerson, moveTo, ticked, clearTicks, autoArrange, arrangePlan, placedLine, boardShown, removeGroups, setGroups, settled } from "/assets/run-groups.js?v=2715e6738c";
 import { GROUPS_TOUR } from "/assets/run-groups-words.js?v=e73409786f";
 
 const MOST_GROUPS = 15;

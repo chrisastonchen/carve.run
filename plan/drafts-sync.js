@@ -6,7 +6,7 @@
 // the one draft in this browser stays as it was. The group and drive-day
 // planners have no drafts here (club drives in Draft live on Club home).
 import { DRAFT_LIMIT, WORDS, draftShape, draftable } from "/assets/drafts-words.js?v=8a9e34de7b";
-import { DRAFT_CSS, drawDrafts, draftsMine } from "/assets/drafts-list.js?v=4210e86134";
+import { DRAFT_CSS, drawDrafts, draftsMine } from "/assets/drafts-list.js?v=3fec33c3f6";
 
 const WAIT_MS = 1500;
 

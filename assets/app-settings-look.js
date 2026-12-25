@@ -3,11 +3,11 @@
 import { draw, html, icon } from "/assets/app-ui.js?v=2f69c64595";
 import { openWindow } from "/assets/app-window.js?v=566a3b8cff";
 import { rpc, select } from "/assets/club-api.js?v=7bd1db9778";
-import { drawCover, drawCoverPosition, drawLogo, picker } from "/assets/club-look-edit.js?v=b9aefd27ce";
+import { drawCover, drawCoverPosition, drawLogo, picker } from "/assets/club-look-edit.js?v=0469627c50";
 import { loadDirectory } from "/assets/club-names.js?v=72347666d4";
-import { STOCK_COVERS } from "/assets/club-words.js?v=1a3ce6bfeb";
+import { STOCK_COVERS } from "/assets/club-words.js?v=e72691bedb";
 import { checkInk, COLORS, sameColor } from "/assets/app-start-words.js?v=2b7b7e4c49";
-import { curly, SETTINGS } from "/assets/app-settings-words.js?v=a52befe051";
+import { curly, SETTINGS } from "/assets/app-settings-words.js?v=da60ada205";
 
 /// The club's own route photos for the cover (a few drives' routes).
 const photosOf = async (id) => {

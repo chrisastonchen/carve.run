@@ -16,7 +16,7 @@ export async function clubDay(token) {
   await parsed();
   document.documentElement.classList.add("app");
   await dress();
-  const { openDrive } = await import("/assets/app-drive.js?v=71c750de8e");
+  const { openDrive } = await import("/assets/app-drive.js?v=dc636cbe12");
   await openDrive({ token, day });
   return true;
 }

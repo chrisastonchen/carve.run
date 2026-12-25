@@ -4,7 +4,7 @@
 // org-billing's preview, following a promo code. Back leaves everything as
 // it was; paid, Stripe brings the page back with ?paid=1.
 import { billing } from "/assets/club-api.js?v=7bd1db9778";
-import { UPGRADE_WORDS, clubPayButton, clubTerms } from "/assets/club-words.js?v=1a3ce6bfeb";
+import { UPGRADE_WORDS, clubPayButton, clubTerms } from "/assets/club-words.js?v=e72691bedb";
 import { openCheckout } from "/assets/club-checkout.js?v=13a12b323e";
 import { forgetWho } from "/assets/who.js?v=776469678f";
 import { BY_TIER } from "/assets/plans.js?v=b09e29c7f1";

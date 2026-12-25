@@ -6,9 +6,9 @@ import { field, toggle } from "/assets/app-cards.js?v=2c6cf1135a";
 import { ask, toast } from "/assets/app-window.js?v=566a3b8cff";
 import { ensureProfile, rpc, select, sessionUserId, update } from "/assets/club-api.js?v=7bd1db9778";
 import { jpegOf } from "/assets/photo-upload.js?v=9e5622b6f2";
-import { carLine, editCar, loadGarage } from "/assets/app-settings-garage.js?v=26c32f5080";
+import { carLine, editCar, loadGarage } from "/assets/app-settings-garage.js?v=03287079a6";
 import { signOut } from "/assets/app-settings-signout.js?v=60698ef99b";
-import { CARS_MOST, EMAILS, GARAGE, SETTINGS } from "/assets/app-settings-words.js?v=a52befe051";
+import { CARS_MOST, EMAILS, GARAGE, SETTINGS } from "/assets/app-settings-words.js?v=da60ada205";
 
 export const part = (key, title, body) => html`<section class="set-s"${key ? html` data-part="${key}"` : ""}>${title ? html`<h2 class="caps">${title}</h2>` : ""}${body}</section>`;
 export const switchRow = (name, line, sw) => html`<div class="set-sw"><span><b>${name}</b>${line ? html`<span>${line}</span>` : ""}</span>${sw}</div>`;

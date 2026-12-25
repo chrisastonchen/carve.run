@@ -8,7 +8,7 @@
 import { armReset, el, publicRpc, rpc, sessionUserId, signedIn, WORDS } from "/assets/club-api.js?v=7bd1db9778";
 import { removePhoto, signAlbum, uploadPhoto } from "/assets/photo-upload.js?v=9e5622b6f2";
 import { openImageView } from "/plan/street-view.js?v=8";
-import { albumWords } from "/assets/club-words.js?v=1a3ce6bfeb";
+import { albumWords } from "/assets/club-words.js?v=e72691bedb";
 import { count } from "/assets/site-events.js?v=a350325606";
 import { WORDS as DRIVE_WORDS } from "/assets/drive-words.js?v=3e0361e00e";
 

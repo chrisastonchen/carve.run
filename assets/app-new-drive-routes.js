@@ -6,7 +6,7 @@ import { closedOf } from "/assets/app-saved-in.js?v=8eeeba4472";
 import { appleDate, newShareToken, routeCopy, routeRow } from "/plan/route-wire.js?v=11";
 import { SUPABASE_KEY, SUPABASE_URL, accessToken } from "/assets/carve-session.js?v=9a2cb34985";
 import { sameRoad, timeAsks, withTime } from "/assets/route-retime.js?v=74343aa4fc";
-import { WORDS, copyReason, renames } from "/assets/new-drive-words.js?v=af1bb2bad8";
+import { WORDS, copyReason, renames } from "/assets/new-drive-words.js?v=437b907757";
 
 export const idOf = (v) => String(v || "").toLowerCase();
 const PICK = "id,name,origin_route_id,payload";

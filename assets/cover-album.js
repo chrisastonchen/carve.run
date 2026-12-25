@@ -71,7 +71,7 @@ export async function fillCoverAlbum(sec, { token, drive, cover, signedIn, joinM
   const again = { token, drive, cover, joinMode, orgId, onAlbum, onNothing };
   // Signed out: the album's join row (Club-Search-Join §8).
   if (!signedIn) return joinRow(sec, body, again, false);
-  const { renderAlbum } = await import("/assets/drive-album.js?v=7f4714679f");
+  const { renderAlbum } = await import("/assets/drive-album.js?v=fe8f665518");
   let read = false;
   let latest = null;
   await renderAlbum({ box: body, add, file, where: { token }, layout: "mosaic", cover,
@@ -185,7 +185,7 @@ async function drawPill(sec, again, signedIn) {
 /// club row's pill (Product 12/11); the pill and its line are the only join control.
 async function joinRow(sec, body, again, signedIn) {
   const { cover } = again;
-  const { drawMosaic, mosaicLayout } = await import("/assets/drive-album.js?v=7f4714679f");
+  const { drawMosaic, mosaicLayout } = await import("/assets/drive-album.js?v=fe8f665518");
   const pill = await drawPill(sec, again, signedIn);
   const mosaic = cover?.url ? drawMosaic({ cover, layout: mosaicLayout(true, []), locked: true, onLocked: () => pill.press(), lockedLabel: pill.label(),
     onCover: () => import("/plan/street-view.js?v=8").then((m) => m.openImageView({ src: cover.url, alt: "", credit: cover.credit ? `Photo: ${cover.credit}` : "" })) }) : null;
