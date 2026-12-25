@@ -5271,7 +5271,7 @@ async function loadYourRoutes() {
     rest(`/rest/v1/routes?select=id,name,distance_meters,duration_seconds,updated_at,origin_route_id,copied_from,follows:payload->>followsShareToken&owner_id=eq.${encodeURIComponent(me)}&deleted_at=is.null&order=updated_at.desc&limit=500`),
     rpc("orgs_mine").then((x) => (x || []).filter((o) => o.role !== "member")).catch(() => []),
     rpc("routes_drives").catch(() => null),
-    import("/assets/app-saved-in.js?v=8eeeba4472"),
+    import("/assets/app-saved-in.js?v=5a04824947"),
   ]);
   // Not another club's that's closed to them, or may be (Carve didn't say).
   const closed = await closedOf(all, on), routes = (all || []).filter((r) => !closed.has(r.id));

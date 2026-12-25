@@ -6,7 +6,7 @@
 import { clubMark, draw, html, icon, onColor, url } from "/assets/app-ui.js?v=2f69c64595";
 import { clubHref, mountShell } from "/assets/app-shell.js?v=d61f8dbeff";
 import { toast } from "/assets/app-window.js?v=566a3b8cff";
-import { field } from "/assets/app-cards.js?v=2c6cf1135a";
+import { field } from "/assets/app-cards.js?v=5e60585eac";
 import { billing, ensureProfile, inviteSend, myOrgs, rpc, select, sessionEmail, sessionUserId, signedIn } from "/assets/club-api.js?v=7bd1db9778";
 import { BY_TIER } from "/assets/plans.js?v=b09e29c7f1";
 import { loadDirectory } from "/assets/club-names.js?v=72347666d4";
@@ -19,7 +19,7 @@ import { forgetWho } from "/assets/who.js?v=776469678f";
 import { count, from as eventsFrom } from "/assets/site-events.js?v=a350325606";
 import { SESSION_KEY } from "/assets/carve-session.js?v=9a2cb34985";
 import { takeHandoff } from "/assets/handoff.js?v=4dc8a8998d";
-import { clubPrice, isOwner, openReady, startCheckout } from "/assets/app-start-ready.js?v=ca9363675c";
+import { clubPrice, isOwner, openReady, startCheckout } from "/assets/app-start-ready.js?v=005dbf1a43";
 import { checkInk, clubRoute, COLORS, createArgs, emailProblem, isSlug, longEnough, lookPatch, matchLine, matchName, readyKind, sameColor, START } from "/assets/app-start-words.js?v=2b7b7e4c49";
 import { forgetInvite, inviteText, INVITE_WORDS, switchAccount, takeInvite } from "/assets/app-start-invite.js?v=ef4e002f24";
 
@@ -215,7 +215,7 @@ async function startPage({ claim, login }) {
 async function clubPage(id, then) {
   mountShell({ key: "clubs", club: id });
   if (then) address(orgPage(id) + location.hash);
-  const page = import("/assets/app-club.js?v=8671b80113").then((m) => { box.remove(); return m.mountClub({ org: id }); });
+  const page = import("/assets/app-club.js?v=3294f5bbf6").then((m) => { box.remove(); return m.mountClub({ org: id }); });
   page.catch(() => { document.body.append(box); note("Couldn’t open this club. Check your connection and try again.", { again: () => location.reload() }); });
   if (!then) return;
   const org = (await myOrgs().catch(() => [])).find((o) => o.id === id);

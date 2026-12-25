@@ -66,7 +66,7 @@
   @media (prefers-color-scheme: dark) { html.day-wait, html.day-wait body { background: #0E1210; } html.day-wait body::after { color: #A3ACA6; } }
   @media (min-width: 768px) { html.day-wait:not(.shell) body > header.bar { visibility: visible; } }
 </style>
-<script>(function(){var p=location.pathname.split("/").filter(Boolean),q=new URLSearchParams(location.search),t=[p[0]==="r"?p[1]:p.length===1?p[0]:null,q.get("t"),q.get("k")].filter(function(x){return/^[A-Za-z0-9]{10}$/.test(x||"")})[0];if(!t||q.get("d"))return;var r=document.documentElement;r.classList.add("day-wait");window.carveClubDay=import("/assets/app-drive-gate.js?v=ee54bafe3e").then(function(m){return m.clubDay(t)}).catch(function(){return false}).then(function(on){r.classList.remove("day-wait");return on})})()</script>
+<script>(function(){var p=location.pathname.split("/").filter(Boolean),q=new URLSearchParams(location.search),t=[p[0]==="r"?p[1]:p.length===1?p[0]:null,q.get("t"),q.get("k")].filter(function(x){return/^[A-Za-z0-9]{10}$/.test(x||"")})[0];if(!t||q.get("d"))return;var r=document.documentElement;r.classList.add("day-wait");window.carveClubDay=import("/assets/app-drive-gate.js?v=2522873e54").then(function(m){return m.clubDay(t)}).catch(function(){return false}).then(function(on){r.classList.remove("day-wait");return on})})()</script>
 <script>try{if(JSON.parse(localStorage.getItem("carve.plan.session")).refresh_token){document.documentElement.classList.add("shell");document.write('<link rel="stylesheet" href="/assets/app-shell.css?v=5ba31954a6">')}}catch(e){}</script>
 </head>
 <body>

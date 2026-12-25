@@ -5,9 +5,9 @@
 // places are asked for once the typing stops, as the app does.
 import { SESSION_KEY, SUPABASE_KEY, SUPABASE_URL, accessToken, store } from "/assets/carve-session.js?v=9a2cb34985";
 import { clubMark, draw, html, icon, url } from "/assets/app-ui.js?v=2f69c64595";
-import { circle, lead } from "/assets/app-cards.js?v=2c6cf1135a";
+import { circle, lead } from "/assets/app-cards.js?v=5e60585eac";
 import { distance, dropSearch, inMiles, keepSearch, line, meters, roads, searched } from "/assets/app-data.js?v=e7a0bda6f4";
-import { eventWhen } from "/assets/app-home-words.js?v=4783075a75";
+import { eventWhen } from "/assets/app-home-words.js?v=115ffc6480";
 import { anchor, knownPlace } from "/assets/app-place.js?v=f230148140";
 import { linkRpc } from "/assets/club-api.js?v=7bd1db9778";
 import { clubSearch } from "/assets/club-search.js?v=21b4a0c1f1";

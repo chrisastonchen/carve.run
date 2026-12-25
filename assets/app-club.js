@@ -6,7 +6,7 @@
 // for a club without one (/club/?org=).
 import { SESSION_KEY, store } from "/assets/carve-session.js?v=9a2cb34985";
 import { clubMark, draw, html, icon, onColor, url } from "/assets/app-ui.js?v=2f69c64595";
-import { circle, driveCard, routePoints, wireCards } from "/assets/app-cards.js?v=2c6cf1135a";
+import { circle, driveCard, routePoints, wireCards } from "/assets/app-cards.js?v=5e60585eac";
 import { daySpan, decode, distance, line } from "/assets/app-data.js?v=e7a0bda6f4";
 import { clubsMine, mountShell, shellClub } from "/assets/app-shell.js?v=d61f8dbeff";
 import { ask, toggleMenu } from "/assets/app-window.js?v=566a3b8cff";
@@ -158,7 +158,7 @@ export function mountClub({ token = "", org = "" } = {}) {
   function drawDraftRoads() {
     const boxes = [...pageBox.querySelectorAll("[data-road]")];
     if (!boxes.length) return;
-    Promise.all([import("/assets/app-mini.js?v=42f68c7f9d"), import("/assets/app-data.js?v=e7a0bda6f4")]).then(([{ miniMap }, { pathOf }]) => {
+    Promise.all([import("/assets/app-mini.js?v=27ebe396dd"), import("/assets/app-data.js?v=e7a0bda6f4")]).then(([{ miniMap }, { pathOf }]) => {
       for (const b of boxes) miniMap(b, `route:${b.dataset.road}`, async () => pathOf((await select("routes", `id=eq.${encodeURIComponent(b.dataset.road)}&select=payload`).catch(() => []))?.[0]?.payload));
     }).catch(() => {});
   }
@@ -318,7 +318,7 @@ export function mountClub({ token = "", org = "" } = {}) {
   }
   /// The free drive is made and there's no plan: said before the form, not after it.
   let asking = null; // one window, however often it's pressed
-  const upgrade = () => (asking ??= import("/assets/app-start-ready.js?v=ca9363675c").then((m) => m.openReady(s.plan)).catch(() => { location.href = newDriveHref(id()); }).finally(() => { asking = null; }));
+  const upgrade = () => (asking ??= import("/assets/app-start-ready.js?v=005dbf1a43").then((m) => m.openReady(s.plan)).catch(() => { location.href = newDriveHref(id()); }).finally(() => { asking = null; }));
   const needsClub = () => !!s.plan && BY_TIER[s.plan.tier]?.for !== "organizers" && !!s.plan.free_drive_state && s.plan.free_drive_state !== "open";
 
   main.addEventListener("click", (e) => {

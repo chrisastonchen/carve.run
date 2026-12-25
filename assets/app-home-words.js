@@ -1,6 +1,7 @@
 // Home's order and words (the app's HomeRows.rows and HomeFrontWords; the
 // mockups' words where they differ). No page here: app-home-words.test.mjs.
-import { countdown, clock, dayWords, distance, drivenDay, isoToday, line, othersShown } from "/assets/app-data.js?v=e7a0bda6f4";
+import { countdown, clock, dayWords, decode, distance, drivenDay, isoToday, line, othersShown } from "/assets/app-data.js?v=e7a0bda6f4";
+import { km } from "/assets/where.js?v=5c9e34f7e8";
 
 export const HOME = {
   today: "Happening today", nearToday: "Near you today", upcoming: "Upcoming drives", clubs: "From your clubs", drives: "From your drives",
@@ -32,7 +33,7 @@ export function order({ home, roads = [], near = null, events = [], place = fals
   if (prompt?.placement === "after_upcoming") out.push({ kind: "prompt", prompt });
   if (activity.length) out.push({ kind: "activity", title: home.activity.heading === "drives" ? HOME.drives : HOME.clubs, items: activity });
   if (!clubsFirst && clubs.length) out.push({ kind: "clubs", items: clubs });
-  const nearby = roads.filter((r) => r.section !== "further"), further = place ? roads.filter((r) => r.section === "further") : [];
+  const nearby = roads.filter((r) => r.section !== "further"), further = roads.filter((r) => r.section === "further");
   // Events after the 2nd road, Apex after the 3rd, then "A little further".
   if (nearby.length || further.length) {
     const all = [...nearby, ...further];
@@ -49,6 +50,20 @@ export function order({ home, roads = [], near = null, events = [], place = fals
     if (all.length > 3) run(3, all.length);
   }
   return out;
+}
+
+/// The roads after home_roads' last (it stops 30 past the radius): the catalog's (`list`), nearest first, so the feed
+/// keeps going (Chris 12/24). `roads`: those shown; `at`: where from; `radius`: the server's, in miles; `cut`: its pages
+/// broke off, so roads nearby may be missing. Only past those shown: the ones it left out (driven, saved) stay out.
+export function onward(list, { roads, at, radius, cut = false }) {
+  if (!roads.length || !at) return []; // none within reach: no list from another continent
+  const near = (radius || 50) * 1.609344, had = new Set(roads.map((r) => r.route.token));
+  const far = roads.filter((r) => r.section === "further").map((r) => r.route.km || 0);
+  const past = far.length ? Math.max(near, ...far) - 1 : cut ? -1 : near; // the server's are whole kilometers
+  return list.filter((r) => r.token && r.road && !had.has(r.token))
+    .map((r) => ({ r, away: km([at.lon, at.lat], decode(r.road.slice(0, 12))[0]) }))
+    .filter((x) => x.away > past).sort((a, b) => a.away - b.away)
+    .map(({ r, away }) => ({ key: `road:${r.token}`, section: away > near ? "further" : "nearby", route: { token: r.token, name: r.name, km: Math.round(away) } }));
 }
 
 /// "28 mi · Sat, Dec 26 · Meet 8:00 AM"; on the day "28 mi · Today · Meet 8:00 AM".

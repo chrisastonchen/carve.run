@@ -6,7 +6,7 @@
 // app-drive-notes.js, organizers' notes on the map, plugs into `here` and
 // whenMap (app-drive-map.js): imported once the page is up, for organizers.
 import { clubMark, draw, html, icon, onColor, url } from "/assets/app-ui.js?v=2f69c64595";
-import { circle } from "/assets/app-cards.js?v=2c6cf1135a";
+import { circle } from "/assets/app-cards.js?v=5e60585eac";
 import { climb, climbOf, countdown, dayWords, duration, isoToday, line, othersShown, sawPage } from "/assets/app-data.js?v=e7a0bda6f4";
 import { ask, toast } from "/assets/app-window.js?v=566a3b8cff";
 import { mountShell } from "/assets/app-shell.js?v=d61f8dbeff";
@@ -402,16 +402,16 @@ async function reviews() {
 let sheet = null;
 const reviewParts = () => {
   sheet ||= new Promise((done) => { if (document.querySelector('link[href*="app-reviews.css"]')) return done(); document.head.append(Object.assign(document.createElement("link"), { rel: "stylesheet", href: "/assets/app-reviews.css?v=6549c4be51", onload: done, onerror: done })); });
-  return Promise.all([import("/assets/app-review-list.js?v=a6c9144888"), sheet]).then(([m]) => m);
+  return Promise.all([import("/assets/app-review-list.js?v=42716590f7"), sheet]).then(([m]) => m);
 };
 async function mine() {
   if (!S.signedIn || S.locked || !S.row?.id) return;
-  const { myReview } = await import("/assets/app-review.js?v=53bf39e0a0");
+  const { myReview } = await import("/assets/app-review.js?v=0b97ff5c21");
   S.mine = await myReview({ id: S.row.id, token: S.token }).catch(() => null);
   own();
 }
 async function review(rating) {
-  const { openReview } = await import("/assets/app-review.js?v=53bf39e0a0");
+  const { openReview } = await import("/assets/app-review.js?v=0b97ff5c21");
   const page_ = S;
   openReview({
     drive: S.mine?.drive || undefined, existing: S.mine ? S.mine.existing : undefined, rating,

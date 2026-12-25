@@ -3,7 +3,7 @@
 // Saved, Me, Activity and New Drive's routes share: which kept club routes are closed.
 import { SESSION_KEY, store } from "/assets/carve-session.js?v=9a2cb34985";
 import { draw, html } from "/assets/app-ui.js?v=2f69c64595";
-import { driveCard } from "/assets/app-cards.js?v=2c6cf1135a";
+import { driveCard } from "/assets/app-cards.js?v=5e60585eac";
 import { daySpan, dayWords, isoToday, line, roads } from "/assets/app-data.js?v=e7a0bda6f4";
 import { mountShell } from "/assets/app-shell.js?v=d61f8dbeff";
 import { rpc } from "/assets/club-api.js?v=7bd1db9778";

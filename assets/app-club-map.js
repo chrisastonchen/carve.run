@@ -4,8 +4,8 @@
 // open it; point at one and it lights up on the map and in the list.
 import { clubMark, draw, html, icon, onColor, url } from "/assets/app-ui.js?v=2f69c64595";
 import { decode } from "/assets/app-data.js?v=e7a0bda6f4";
-import { miniMap } from "/assets/app-mini.js?v=42f68c7f9d";
-import { routePoints } from "/assets/app-cards.js?v=2c6cf1135a";
+import { miniMap } from "/assets/app-mini.js?v=27ebe396dd";
+import { routePoints } from "/assets/app-cards.js?v=5e60585eac";
 import { CLUB, badgeColor, boundsOf, clusters, mapRows, phoneFrame } from "./app-club-words.js";
 
 const LIGHT = "https://tiles.openfreemap.org/styles/liberty", DARK = "/assets/map-dark.json?v=a36458fffd";

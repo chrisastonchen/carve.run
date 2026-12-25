@@ -2,9 +2,9 @@
 // ChooseRoute, RouteVisibility, PhoneRouteVisibility), and the ask before
 // leaving with something typed.
 import { draw, html, icon } from "/assets/app-ui.js?v=2f69c64595";
-import { miniMap } from "/assets/app-mini.js?v=42f68c7f9d";
+import { miniMap } from "/assets/app-mini.js?v=27ebe396dd";
 import { openWindow } from "/assets/app-window.js?v=566a3b8cff";
-import { copyOk, idOf, lineFor, readRoutes, routesOnDrives, savedRows } from "/assets/app-new-drive-routes.js?v=0fe48cd55e";
+import { copyOk, idOf, lineFor, readRoutes, routesOnDrives, savedRows } from "/assets/app-new-drive-routes.js?v=9dba1fb13e";
 import { AUDIENCES, HOURS, WORDS, appSays, copyReason, copyWords, lockOption, routeFacts, savedRoutes, unlockOption, visibilityHelp } from "/assets/new-drive-words.js?v=437b907757";
 
 /// Over the map and the panel, beside the menu: a click on the menu shuts it too.

@@ -79,9 +79,11 @@ const near = typeof IntersectionObserver === "undefined" ? null : new Intersecti
 export function miniMap(box, key, points) {
   // Its card is watched, since the box is hidden until its picture is in.
   const card = box.parentElement;
-  waiting.set(card, () => {
+  const turn = () => {
     queue = queue.then(async () => {
       if (!box.isConnected) return;
+      const at = card.getBoundingClientRect();
+      if (near && (at.bottom < -400 || at.top > innerHeight + 400)) { waiting.set(card, turn); return near.observe(card); } // scrolled past: those in sight first
       const line = done.has(key) ? [] : typeof points === "function" ? await points() : points;
       const src = done.get(key) || (line?.length > 1 ? await render(key, line) : "");
       if (!src) return box.remove();
@@ -91,6 +93,7 @@ export function miniMap(box, key, points) {
       box.replaceChildren(img);
       box.hidden = false;
     }).catch(() => box.remove());
-  });
+  };
+  waiting.set(card, turn);
   near ? near.observe(card) : waiting.get(card)();
 }

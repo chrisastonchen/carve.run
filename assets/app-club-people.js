@@ -2,7 +2,7 @@
 // (mockups Members, Profile) and the requests to join, for organizers.
 import { SUPABASE_KEY, SUPABASE_URL, accessToken } from "/assets/carve-session.js?v=9a2cb34985";
 import { avatar, draw, html, icon, url } from "/assets/app-ui.js?v=2f69c64595";
-import { list, verdict } from "/assets/app-cards.js?v=2c6cf1135a";
+import { list, verdict } from "/assets/app-cards.js?v=5e60585eac";
 import { inMiles, isoToday, othersShown, shortDay } from "/assets/app-data.js?v=e7a0bda6f4";
 import { rpc } from "/assets/club-api.js?v=7bd1db9778";
 import { signAlbum } from "/assets/photo-upload.js?v=9e5622b6f2";

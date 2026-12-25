@@ -1,13 +1,13 @@
 // Saved, carve.run/saved/ (board Saved): the routes this account made or
 // kept, newest first, and the events it set reminders for (as the app's).
 import { draw, html, icon } from "/assets/app-ui.js?v=2f69c64595";
-import { driveCard, lead, list, roadCard, row, search, wireCards } from "/assets/app-cards.js?v=2c6cf1135a";
+import { driveCard, lead, list, roadCard, row, search, wireCards } from "/assets/app-cards.js?v=5e60585eac";
 import { line, pathOf, roads } from "/assets/app-data.js?v=e7a0bda6f4";
-import { eventWhen } from "/assets/app-home-words.js?v=4783075a75";
+import { eventWhen } from "/assets/app-home-words.js?v=115ffc6480";
 import { rpc, select } from "/assets/club-api.js?v=7bd1db9778";
 import { dayLinkOf } from "/assets/day-one-link.js?v=a104e5f826";
 import { foldCopies } from "/assets/saved-words.js?v=051c975fdd";
-import { closedCard, closedOf, enter, none, signIn } from "/assets/app-saved-in.js?v=8eeeba4472";
+import { closedCard, closedOf, enter, none, signIn } from "/assets/app-saved-in.js?v=5a04824947";
 import { SAVED, cardOf, matches, shareFor } from "/assets/app-saved-words.js?v=f1daffab90";
 
 const box = document.getElementById("saved");

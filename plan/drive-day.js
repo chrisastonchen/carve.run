@@ -112,7 +112,7 @@ export function initDriveDay({ ids, $, el, rpc, userId, planFromPayload, loadPla
     const mine = fresh ? null : routeOf(drive.days[n - 1].id);
     const others = mine ? routes.filter((x) => dayNo(x) > n - 1 && x.route_id === mine.route_id) : [];
     if (!others.length) return;
-    const { copyNotes, makeReady } = await import("/assets/app-new-drive-routes.js?v=0fe48cd55e");
+    const { copyNotes, makeReady } = await import("/assets/app-new-drive-routes.js?v=9dba1fb13e");
     for (const x of others) {
       const one = await makeReady({ id: x.route_id, payload: x.payload, from: true }, new Set(), "");
       await rpc("drive_day_routes_set", { p_day_id: x.day_id, p_routes: routes.filter((y) => y.day_id === x.day_id).sort((a, b) => a.position - b.position).map((y) => (y === x ? { route_id: one.rid, share_token: one.token, label: x.label || "" } : { route_id: y.route_id, share_token: y.share_token, label: y.label || "" })) });

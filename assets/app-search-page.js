@@ -4,9 +4,9 @@
 // app-search.js's; the words, the kind and a road picked are in the address.
 import { SESSION_KEY, store } from "/assets/carve-session.js?v=9a2cb34985";
 import { draw, html, icon, url } from "/assets/app-ui.js?v=2f69c64595";
-import { list, pills, roadCard, search, wireCards } from "/assets/app-cards.js?v=2c6cf1135a";
+import { list, pills, roadCard, search, wireCards } from "/assets/app-cards.js?v=5e60585eac";
 import { mountShell } from "/assets/app-shell.js?v=d61f8dbeff";
-import { ITEM, address, findClubs, findHere, findPlaces, load, soon, wireOpens, wireSearch } from "/assets/app-search.js?v=92bf90e58f";
+import { ITEM, address, findClubs, findHere, findPlaces, load, soon, wireOpens, wireSearch } from "/assets/app-search.js?v=113dcf8b71";
 import { correction } from "/assets/app-search-words.js?v=9af6719355";
 
 const KINDS = [["places", "Places"], ["clubs", "Clubs"], ["routes", "Routes"], ["events", "Events"], ["roads", "Roads"]];

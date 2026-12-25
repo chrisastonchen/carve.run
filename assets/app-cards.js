@@ -3,7 +3,7 @@
 // html`` piece; wireCards(root) gives the buttons in it their work once.
 import { avatar, clubMark, draw, html, icon, url } from "/assets/app-ui.js?v=2f69c64595";
 import { climb, clock, countdown, dayWords, decode, distance, duration, line, meters, pathOf } from "/assets/app-data.js?v=e7a0bda6f4";
-import { miniMap } from "/assets/app-mini.js?v=42f68c7f9d";
+import { miniMap } from "/assets/app-mini.js?v=27ebe396dd";
 
 export const circle = (name, label, attrs = "", size = 40) => html`<button type="button" class="circ" aria-label="${label}"${size === 40 ? "" : html` style="width:${size}px;height:${size}px"`} ${attrs}>${icon(name, Math.round(size * 0.48))}</button>`;
 

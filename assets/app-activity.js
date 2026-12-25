@@ -2,10 +2,10 @@
 // reviews, newest first, as the apps' Activity. No maps, and the line that
 // was driven is never asked for.
 import { draw, html, icon, url } from "/assets/app-ui.js?v=2f69c64595";
-import { list, pills, row } from "/assets/app-cards.js?v=2c6cf1135a";
+import { list, pills, row } from "/assets/app-cards.js?v=5e60585eac";
 import { roads } from "/assets/app-data.js?v=e7a0bda6f4";
 import { rpc, select, sessionUserId } from "/assets/club-api.js?v=7bd1db9778";
-import { closedOf, enter, none, signIn } from "/assets/app-saved-in.js?v=8eeeba4472";
+import { closedOf, enter, none, signIn } from "/assets/app-saved-in.js?v=5a04824947";
 import { ACTIVITY, PICKS, feed, known, picked } from "/assets/app-activity-words.js?v=f1784fc870";
 
 const box = document.getElementById("activity");

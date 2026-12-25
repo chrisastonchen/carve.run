@@ -1,6 +1,6 @@
 // Join a Club's chips, words and links (board JoinClub). No page here:
 // scripts/plan-tests/app-join-words.test.mjs.
-import { clubLine } from "/assets/app-home-words.js?v=4783075a75";
+import { clubLine } from "/assets/app-home-words.js?v=115ffc6480";
 import { line } from "/assets/app-data.js?v=e7a0bda6f4";
 
 export const JOIN = {

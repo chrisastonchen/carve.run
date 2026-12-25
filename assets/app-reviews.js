@@ -9,8 +9,8 @@ import { coverOf } from "/assets/cover-album.js?v=fe479cb015";
 import { signAlbum } from "/assets/photo-upload.js?v=9e5622b6f2";
 import { linkRpc } from "/assets/club-api.js?v=7bd1db9778";
 import { isOrganizer } from "/assets/app-drive-words.js?v=c99447175f";
-import { NOT_YET, reviewCount } from "/assets/app-review-words.js?v=339fc5627a";
-import { reviewBars, reviewItem } from "/assets/app-review-list.js?v=a6c9144888";
+import { NOT_YET, reviewCount } from "/assets/app-review-words.js?v=b7628f6979";
+import { reviewBars, reviewItem } from "/assets/app-review-list.js?v=42716590f7";
 
 const token = /^[0-9A-Za-z]{10}$/.exec(new URLSearchParams(location.search).get("r") || "")?.[0];
 const box = document.getElementById("reviews");

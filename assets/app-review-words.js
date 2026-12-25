@@ -1,7 +1,7 @@
 // What a review is made of and how it's said, as the app's ReviewFlowView,
 // RouteReview, ReviewRoads and DriveReviewWords (iOS 2.0). Nothing here
 // touches a page (scripts/plan-tests/app-review-words.test.mjs).
-import { REASONS } from "/assets/app-cards.js?v=2c6cf1135a";
+import { REASONS } from "/assets/app-cards.js?v=5e60585eac";
 import { inMiles, line, shortDay } from "/assets/app-data.js?v=e7a0bda6f4";
 import { APPS_2_0 } from "/plan/club-flags.js?v=8";
 import { roadName } from "/assets/road-names.js?v=40bfb5a67b";

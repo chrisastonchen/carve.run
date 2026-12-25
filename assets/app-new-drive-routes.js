@@ -2,7 +2,7 @@
 // may use, a route made ready for a day (itself, or the organizer's copy), and
 // the names of the ones planned for a drive.
 import { insert, myOrgs, rpc, select, sessionUserId, update } from "/assets/club-api.js?v=7bd1db9778";
-import { closedOf } from "/assets/app-saved-in.js?v=8eeeba4472";
+import { closedOf } from "/assets/app-saved-in.js?v=5a04824947";
 import { appleDate, newShareToken, routeCopy, routeRow } from "/plan/route-wire.js?v=11";
 import { SUPABASE_KEY, SUPABASE_URL, accessToken } from "/assets/carve-session.js?v=9a2cb34985";
 import { sameRoad, timeAsks, withTime } from "/assets/route-retime.js?v=74343aa4fc";

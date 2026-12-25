@@ -2,8 +2,8 @@
 // own section): the share that liked it with its bars, and a review's card.
 // Styles: app-reviews.css.
 import { html, icon } from "/assets/app-ui.js?v=2f69c64595";
-import { reviewCard } from "/assets/app-cards.js?v=2c6cf1135a";
-import { bars, reviewCount, seenBy, whenOf, wordsOf } from "/assets/app-review-words.js?v=339fc5627a";
+import { reviewCard } from "/assets/app-cards.js?v=5e60585eac";
+import { bars, reviewCount, seenBy, whenOf, wordsOf } from "/assets/app-review-words.js?v=b7628f6979";
 
 const barRow = (cls) => ([words, pct]) => html`<span class="rb-row"><span>${words}</span><span class="rb-line"><span class="${cls}" style="width:${pct}%"></span></span><span class="fig">${pct}%</span></span>`;
 /// drive_route_reviews' summary: nothing under three reviews.

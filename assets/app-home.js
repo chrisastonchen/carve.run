@@ -3,15 +3,15 @@
 // decides before anything draws (index.html); signed out, the marketing page.
 import { SESSION_KEY } from "/assets/carve-session.js?v=9a2cb34985";
 import { avatar, clubMark, draw, html, icon, url } from "/assets/app-ui.js?v=2f69c64595";
-import { chip, clubCard, driveCard, REASONS, roadCard, routePoints, search, verdict, wireCards } from "/assets/app-cards.js?v=2c6cf1135a";
+import { chip, clubCard, driveCard, REASONS, roadCard, routePoints, search, verdict, wireCards } from "/assets/app-cards.js?v=5e60585eac";
 import { ago, climb, dayWords, distance, isoToday, line, meters, othersShown, pictureFrom, roads as catalog, viewed } from "/assets/app-data.js?v=e7a0bda6f4";
-import { activityFor, clubLine, driveFacts, eventWhen, firstName, going, HOME, liked, order, others, promptWords } from "/assets/app-home-words.js?v=4783075a75";
+import { activityFor, clubLine, driveFacts, eventWhen, firstName, going, HOME, liked, onward, order, others, promptWords } from "/assets/app-home-words.js?v=115ffc6480";
 import { anchor, askPlace, knownPlace } from "/assets/app-place.js?v=f230148140";
 import { clubsMine, mountShell } from "/assets/app-shell.js?v=d61f8dbeff";
 import { linkRpc, rpc } from "/assets/club-api.js?v=7bd1db9778";
 import { toast } from "/assets/app-window.js?v=566a3b8cff";
 
-const state = { place: null, from: null, home: null, roads: [], near: null, events: [], next: null, apex: false, more: true };
+const state = { place: null, from: null, home: null, roads: [], near: null, events: [], next: null, radius: null, cut: false, apex: false };
 const zone = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone; } catch { return null; } })();
 const session = () => { try { return JSON.parse(localStorage.getItem(SESSION_KEY) || "null"); } catch { return null; } };
 // The clubs hidden with ×, for this account in this browser (the app keeps them on the phone too).
@@ -89,7 +89,7 @@ const furtherLine = () => html`<div class="hm-far"><h2>${HOME.further}</h2></div
 let evs = null;
 const eventCard = (e) => html`<a class="card hm-ev" href="${evs.pageOf(e)}" data-ev="${e.token}"><span class="hm-evp" data-pic="${e.token}"></span><span class="hm-evw"><b>${e.name}</b><span>${eventWhen(e, evs.nextOn(e)?.start)}</span><span>${distance(evs.distanceKm(e, state.place) * 1000)} away</span></span></a>`;
 
-let known = { byToken: new Map() };
+let known = { list: [], byToken: new Map() };
 function roadItem(r) {
   const found = known.byToken.get(r.route.token);
   const said = liked(r.route);
@@ -128,6 +128,7 @@ function paint() {
   }
   wireCards(box);
   signPhotos();
+  watch();
 }
 async function sign(paths) {
   const waiting = [...new Set(paths)].filter((path) => path && !album.has(path));
@@ -184,12 +185,53 @@ async function loadHome() {
   }
   loaded.home = true;
 }
-async function loadRoads(more = false) {
-  const at = state.place || state.from;
-  if (!at || (more && !state.next)) { loaded.roads = true; return; }
-  const answer = await linkRpc("home_roads", { p_lat: tenth(at.lat), p_lon: tenth(at.lon), p_cursor: more ? state.next : null, p_limit: 20, p_time_zone: zone }).catch(() => null);
-  if (answer) { state.roads = more ? [...state.roads, ...answer.roads] : answer.roads; state.next = answer.next_cursor || null; }
+const from = () => state.place || state.from;
+const askRoads = (at, cursor) => linkRpc("home_roads", { p_lat: tenth(at.lat), p_lon: tenth(at.lon), p_cursor: cursor, p_limit: 20, p_time_zone: zone }).catch(() => null);
+let rest = null; // the catalog's roads after the server's last, once it's reached
+async function loadRoads() {
+  const at = from(), answer = at && await askRoads(at, null);
+  if (answer) { Object.assign(state, { roads: answer.roads || [], next: answer.next_cursor || null, radius: answer.radius_miles, cut: false }); rest = null; }
   loaded.roads = true;
+}
+/// → the next roads, none at the catalog's end. A page that doesn't come (its place is kept 30 minutes) is the catalog's too.
+async function nextRoads() {
+  const at = from(), was = state.roads;
+  while (state.next) {
+    const answer = await askRoads(at, state.next);
+    if (state.roads !== was) return []; // they've turned on location: another list
+    state.next = answer?.next_cursor || null;
+    state.cut = !answer;
+    const had = new Set(state.roads.map((r) => r.route.token)), fresh = (answer?.roads || []).filter((r) => !had.has(r.route.token));
+    if (fresh.length) return fresh;
+  }
+  if (!known.list.length) known = await catalog(); // it didn't come before
+  if (state.roads !== was) return [];
+  rest ||= known.list.length ? onward(known.list, { ...state, at: { lat: tenth(at.lat), lon: tenth(at.lon) } }) : null; // from where the server measures
+  return rest?.splice(0, 20) || [];
+}
+/// More roads: under the last ones when they go on from them, so what's drawn stays as it is.
+function addRoads(fresh) {
+  const last = state.roads.at(-1)?.section, apart = state.roads.length > 3; // the first three are in lists of their own (order)
+  state.roads = [...state.roads, ...fresh];
+  if (!apart || fresh.some((r) => r.section !== last)) return paint();
+  [...box.querySelectorAll(".feed .dcs")].at(-1).append(...draw(document.createElement("div"), html`${fresh.map(roadItem)}`).children);
+  wireCards(box);
+  watch();
+}
+// Before the end is in sight. Watched afresh after each drawing: a tall window,
+// or a page put back far down, may still show the end, and that's no change to
+// an observer. Not before the feed is drawn: until then the end is in sight on
+// every page.
+const foot = document.createElement("div");
+const ahead = new IntersectionObserver(() => more(), { rootMargin: "1200px" });
+const watch = () => { ahead.unobserve(foot); ahead.observe(foot); };
+let busy = false;
+async function more() {
+  if (busy || box.getAttribute("aria-busy") !== "false" || !state.roads.length || foot.getBoundingClientRect().top > innerHeight + 1200) return;
+  busy = true;
+  const fresh = await nextRoads();
+  busy = false;
+  if (fresh.length) addRoads(fresh);
 }
 async function loadNear() {
   const at = state.place;
@@ -267,24 +309,9 @@ function start() {
   draw(box.querySelector("aside"), recentSide());
   signPhotos();
   box.addEventListener("click", onClick);
-  // The next roads, before the end is in sight; asked again after each, since
-  // a tall window may still show the end. Not before the feed is drawn: until
-  // then the end is in sight on every page.
-  const foot = document.createElement("div");
   box.append(foot);
-  let busy = false;
-  const more = async () => {
-    if (busy || box.getAttribute("aria-busy") !== "false" || !state.next || !state.place || foot.getBoundingClientRect().top > innerHeight + 1200) return;
-    busy = true;
-    const was = state.next;
-    await loadRoads(true);
-    paint();
-    busy = false;
-    if (state.next !== was) more();
-  };
-  new IntersectionObserver(more, { rootMargin: "1200px" }).observe(foot);
   document.addEventListener("carve:route-out", () => loadHome().then(paint));
-  load().then(more);
-  import("/assets/app-search.js?v=92bf90e58f").then((m) => m.wireSearch(box.querySelector("[data-search]"))).catch(() => {});
+  load();
+  import("/assets/app-search.js?v=113dcf8b71").then((m) => m.wireSearch(box.querySelector("[data-search]"))).catch(() => {});
 }
 start();
