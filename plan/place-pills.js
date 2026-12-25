@@ -9,7 +9,7 @@
 // pill-words.js.
 
 import { PILLS, WORDS, labelOf, noneText, pathKey, pillItems, viewBox, waitFor } from "./pill-words.js?v=3";
-import { icon } from "./suggest.js?v=21";
+import { icon } from "./suggest.js?v=22";
 import { mapsUrl } from "./suggest-words.js?v=10";
 import { askPhotos, cardPhoto, openPhoto } from "./pin-photo.js?v=6";
 

@@ -221,8 +221,8 @@ export function initRowDrag(list, { canDrag, drop, slots }) {
   list.addEventListener("touchstart", (event) => {
     if (!document.documentElement.classList.contains("phone") || event.touches.length > 1) return;
     const li = event.target.closest("li");
-    // The name too (text on a phone, it's most of the row).
-    if (!li || event.target.closest("button:not(.row-name), select, a, input, textarea")) return;
+    // The name too (text on a phone, it's most of the row), and the number beside it.
+    if (!li || event.target.closest("button:not(.row-name, .badge), select, a, input, textarea")) return;
     const from = canDrag(li);
     if (from == null) return;
     const t = event.touches[0];

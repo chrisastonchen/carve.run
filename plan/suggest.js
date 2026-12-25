@@ -8,7 +8,7 @@
 // the upsell (no label beside it); the planner's 403 says the same.
 
 import { SOLO, SUGGEST, alongSuggestions, mapsUrl, meetDay, meetSaid, meetSuggestions, needsFirst } from "./suggest-words.js?v=10";
-import { fitTo } from "./fit.js?v=1";
+import { fitTo } from "./fit.js?v=2";
 import { askPhotos as askPinPhotos, cardPhoto as pinCardPhoto, openPhoto as openPinPhoto, photoInto } from "./pin-photo.js?v=6";
 
 /// Each kind's icon (24 px, stroked in the pin's colour; no emoji).

@@ -33,14 +33,14 @@ import { breakLine, clock, legLine, scheduleOf, stayChoices } from "./schedule.j
 import { figureNodes } from "./figures.js?v=1";
 import { CLUB_V2 } from "./club-flags.js?v=8";
 import { ALONG_TABS, alongCard } from "./stops.js?v=3";
-import { initSuggest } from "./suggest.js?v=21";
+import { initSuggest } from "./suggest.js?v=22";
 import { WORDS as NOTE_WORDS, editNote, markerKey, markerNotesOf, mergeNotes, notesToSend, presentKeys, reversedNotes } from "./marker-notes.js?v=4";
-import { fitTo } from "./fit.js?v=1";
+import { clearOf, fitTo } from "./fit.js?v=2";
 import { drawRoadNames, stretches } from "/assets/road-names.js?v=40bfb5a67b";
 import { foldCopies, partOf } from "/assets/saved-words.js?v=051c975fdd";
 import { driveOfPlan as driveInDraft, newDriveHref, routeNameFor, visibilityOf, visibilityOfDrive } from "/assets/new-drive-words.js?v=af1bb2bad8";
 import { dayLinkOf } from "/assets/day-one-link.js?v=a104e5f826";
-import { initPills } from "./place-pills.js?v=19";
+import { initPills } from "./place-pills.js?v=20";
 import { initLayers } from "./layers.js?v=2";
 import { addArrows, asideAt, drawLine, sideBy } from "./route-direction.js?v=1";
 import { lookedAt, spokenTurns } from "/assets/spoken-turns.js?v=1250fdb9f3";
@@ -49,7 +49,7 @@ import { initDraftsSync } from "./drafts-sync.js?v=8";
 import { addedWords, gapWords, inOrder, likeliest, meters, placeWords, shortName, slotsFor, waysToAdd, waysWords } from "./slots.js?v=5";
 import { gapNow, icon, initGapPlus, initLineDot, metresPerPixel, wayChoice } from "./add-points.js?v=2";
 import { climbText } from "/assets/time-words.js?v=051422b3e1";
-import { PHONE, actionSheet, initPhoneChoice, initPhoneSheet, initRowDrag } from "./phone.js?v=8";
+import { PHONE, actionSheet, initPhoneChoice, initPhoneSheet, initRowDrag } from "./phone.js?v=9";
 import { CLUB_STEPS, STEPS, TOUR_KEY, showTips, tipKey, unseen } from "./tour.js?v=6";
 import { climbOf, isHouse, isOnlyTown, movedOnto, placed, shortAddress, townOf, underLine, wantsLookup } from "./exact-places.js?v=3";
 
@@ -2484,6 +2484,42 @@ function markBadge(kind) {
   return badge;
 }
 
+/// A point's number, letter, dot or flag in a list: a button that takes the map
+/// to it (Chris, 12/24). `name`: "stop B".
+function placeBadge(kind, point, name, label = "") {
+  const badge = el("button", `badge ${kind}`);
+  badge.type = "button";
+  if (MARKS[kind]) badge.innerHTML = MARKS[kind];
+  else badge.textContent = label;
+  badge.title = "Show on the map";
+  badge.setAttribute("aria-label", `Show ${name} on the map`);
+  // A field being typed in is left at the click, not the press: leaving it draws
+  // the rows again, and a slow click would have nothing under it.
+  badge.addEventListener("mousedown", (event) => { if (event.button === 0) event.preventDefault(); });
+  badge.addEventListener("click", () => {
+    if (document.activeElement?.matches("input, textarea")) document.activeElement.blur();
+    showPoint(point);
+  });
+  return badge;
+}
+
+const waypointBadge = (w, label) => (w.type === "stop" ? placeBadge("stop", w, `stop ${label}`, label) : placeBadge("wp", w, `waypoint ${label}`, label));
+
+/// The map on a point, a few blocks around it, or closer where it's closer already.
+/// flyTo forgets the room for the panel with reduced motion.
+function showPoint(point, tries = 20) {
+  if (!mapReady) return;
+  // A phone's keyboard on its way out: the sheet isn't where it'll be yet.
+  if (document.documentElement.classList.contains("keyboard") && tries) return void setTimeout(() => showPoint(point, tries - 1), 50);
+  closeClickMenu();
+  hidePinTip();
+  // A phone's sheet all the way up covers the map.
+  if (onAPhone() && sheet?.height() === "full") sheet.set("half", { animate: false });
+  const to = { center: [point.lon, point.lat], zoom: Math.max(map.getZoom(), START_ZOOM), ...clearOf(fitPadding(), onAPhone()) };
+  if (STILL?.matches) map.easeTo({ ...to, duration: 0 });
+  else map.flyTo({ ...to, duration: 800 });
+}
+
 // The map shows the whole route only for a plan's first road (a new plan,
 // an import, a shared link, Start over) and when asked, with the Whole
 // route button. Adding, moving or removing a point, or changing the roads,
@@ -2951,7 +2987,8 @@ function gapRow() {
   return { row, input, close };
 }
 
-/// Its row in the list, where the gap is now; gone when there's no such gap.
+/// Its row in the list, where the gap is now; gone when there's no such gap. A dot,
+/// not the number it'll have: the row under it still has that one (Chris, 12/24).
 function putGap() {
   if (!gap?.row) return;
   const index = gapNow(gapKeys(), gap), list = $("rows");
@@ -2959,7 +2996,6 @@ function putGap() {
   const under = index < plan.waypoints.length ? list.querySelector(`li[data-role="waypoint"][data-index="${index}"]`)
     : gap.low ? list.querySelector("li.dest") : list.querySelector('li[data-role="add"]');
   list.insertBefore(gap.row, under);
-  gap.row.querySelector(".badge").textContent = markerLabels([...plan.waypoints.slice(0, index), { type: "marker" }])[index];
   gap.input.setAttribute("aria-label", gapWords({ route: routeNow(), index, marks: marksNow() }));
 }
 
@@ -3468,7 +3504,7 @@ async function openTurns() {
   if (!turns) {
     let made;
     try {
-      made = await import("./preview-turns.js?v=4");
+      made = await import("./preview-turns.js?v=5");
     } catch {
       return toast("Preview Turns didn't load. Try again.", true);
     }
@@ -3837,7 +3873,7 @@ function renderRows() {
   list.append(adder);
   if (loops()) {
     const li = el("li", "row dest");
-    li.append(markBadge("dest"), textCell(plan.trip === "outAndBack" ? "Back the same way to the start" : "Back to the start"));
+    li.append(plan.start ? placeBadge("dest", plan.start, "the end") : markBadge("dest"), textCell(plan.trip === "outAndBack" ? "Back the same way to the start" : "Back to the start"));
     acceptDrops(li, plan.waypoints.length);
     list.append(li);
   } else {
@@ -4074,9 +4110,11 @@ function placeRow({ role, point, index, label, placeholder, meters }) {
   const li = el("li", `row${role === "end" ? " dest" : ""}`);
   li.dataset.role = role;
   if (index !== undefined) li.dataset.index = String(index);
-  if (role === "start") li.append(markBadge("start"));
-  else if (role === "end") li.append(markBadge("dest"));
-  else li.append(el("span", `badge ${point.type === "stop" ? "stop" : "wp"}`, label));
+  if (role === "waypoint") li.append(waypointBadge(point, label));
+  else {
+    const kind = role === "end" ? "dest" : "start";
+    li.append(point ? placeBadge(kind, point, role === "end" ? "the destination" : "the start") : markBadge(kind));
+  }
 
   const cell = el("div", "cell");
   const wrap = el("span", "input-wrap");
@@ -5483,10 +5521,11 @@ function renderAlong() {
     li.append(badge, el("span", "", name));
     list.append(li);
   };
-  if (plan.start) row(markBadge("start"), plan.start.label || "Start");
-  plan.waypoints.forEach((w, i) => row(el("span", `badge ${w.type === "stop" ? "stop" : "wp"}`, labels[i]), w.label || (w.type === "stop" ? `Stop ${labels[i]}` : w.road || `Waypoint ${labels[i]}`)));
-  if (loops()) row(markBadge("dest"), "Back to the start");
-  else if (plan.end) row(markBadge("dest"), plan.end.label || "Destination");
+  if (plan.start) row(placeBadge("start", plan.start, "the start"), plan.start.label || "Start");
+  plan.waypoints.forEach((w, i) => row(waypointBadge(w, labels[i]), w.label || (w.type === "stop" ? `Stop ${labels[i]}` : w.road || `Waypoint ${labels[i]}`)));
+  if (loops() && plan.start) row(placeBadge("dest", plan.start, "the end"), "Back to the start");
+  else if (loops()) row(markBadge("dest"), "Back to the start");
+  else if (plan.end) row(placeBadge("dest", plan.end, "the destination"), plan.end.label || "Destination");
   $("along-unit").hidden = list.childElementCount < 2;
 }
 

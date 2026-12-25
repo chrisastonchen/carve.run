@@ -24,6 +24,8 @@
 /* ── the field in the gap ── */
 .rows .row.between, html.plan2 .rows .row.between { align-items: center; background: var(--ap-tint); }
 .rows .row.between > .badge, .rows.timed-rows .row.between > .badge { margin-top: 0; margin-bottom: 0; }
+/* A club drive's day too: a dot, in the middle of the numbers' column. */
+html:not(.plan2) .rows .row.between > .badge { width: 14px; height: 14px; margin-left: 4px; margin-right: 4px; }
 .rows .between .cell { flex: 1 1 0; min-width: 0; }
 .rows .between .input-wrap { display: block; }
 .rows .between .gap-input { display: block; width: 100%; height: 40px; margin: 0; padding: 0 14px; border: 0; border-radius: 12px; background: var(--ap-card); color: var(--ap-ink); font: inherit; font-size: 16px; font-weight: 500; line-height: normal; box-shadow: inset 0 0 0 2px var(--ap-acc); outline: 0; }

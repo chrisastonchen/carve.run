@@ -20,6 +20,15 @@ export function fitRoom(want, now, width, height, least = 80) {
   return { top, bottom, left, right };
 }
 
+/// For an easeTo or flyTo: its centre in the middle of what `room` leaves open,
+/// whatever padding the map had. The room stays as the map's padding, so its + and
+/// − zoom about that place; not on a phone, which has no such buttons and whose
+/// sheet moves (turned on its side, the room could be more than the map).
+export function clearOf(room, phone) {
+  if (!phone) return { padding: { ...room }, offset: [0, 0] };
+  return { padding: { top: 0, bottom: 0, left: 0, right: 0 }, offset: [(room.left - room.right) / 2, (room.top - room.bottom) / 2] };
+}
+
 export function fitTo(map, bounds, want, options = {}) {
   const box = map.getContainer().getBoundingClientRect();
   map.fitBounds(bounds, { ...options, padding: fitRoom(want, map.getPadding(), box.width, box.height) });

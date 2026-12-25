@@ -239,6 +239,9 @@ a { color: var(--green-ink); }
 .badge svg, .pin svg, .legend i svg { width: 62%; height: 62%; }
 .badge.stop { background: var(--stop); font-size: 13px; }
 .badge.wp { background: var(--wp); }
+/* A point's own takes the map to it (Chris, 12/24): easier to hit than it looks. */
+button.badge { position: relative; padding: 0; border: none; }
+button.badge::after { content: ""; position: absolute; inset: -8px; border-radius: 50%; }
 .badge.new { box-shadow: inset 0 0 0 2px #2A332E; color: #737C76; font-size: 16px; font-weight: 700; }
 .cell { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
 .field-line { display: flex; align-items: center; gap: 8px; }

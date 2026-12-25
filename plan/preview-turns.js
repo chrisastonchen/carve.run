@@ -5,6 +5,7 @@
 // it from the row over Save Route and loads this then.
 // Pure parts for the tests (scripts/plan-tests/preview-turns.test.mjs).
 import { heardLines, Road } from "/assets/spoken-turns.js?v=1250fdb9f3";
+import { clearOf } from "./fit.js?v=2";
 import { asideAt, bothWays, sideAt } from "./route-direction.js?v=1";
 
 // ── the turn on its road ─────────────────────────────────────────────
@@ -497,7 +498,7 @@ export function initPreview(h) {
     const map = h.map();
     if (!map) return;
     const [a, b = a] = spots;
-    move({ center: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], zoom, bearing: 0, padding: before?.padding || map.getPadding(), offset: [(padding.left - padding.right) / 2, (padding.top - padding.bottom) / 2] });
+    move({ center: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], zoom, bearing: 0, ...clearOf(padding, phone()) });
     before = null;
     ring(a);
   }
