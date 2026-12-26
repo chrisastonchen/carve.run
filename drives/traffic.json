@@ -29,7 +29,7 @@
    "since": "2026-11-30"
   },
   "cayuse-pass-highway-123": {
-   "coverage": 0.16,
+   "coverage": 0.03,
    "since": "2026-11-19"
   },
   "chinook-pass": {
@@ -76,12 +76,16 @@
    "coverage": 0.27,
    "since": "2026-11-01"
   },
+  "highway-1-malibu-point-mugu": {
+   "coverage": 0.54,
+   "since": "2026-12-25"
+  },
   "highway-120-east": {
    "coverage": 0.17,
    "since": "2026-11-14"
   },
   "highway-260-ohio": {
-   "coverage": 0.39,
+   "coverage": 0.38,
    "since": "2026-12-05"
   },
   "highwood-pass": {
@@ -104,9 +108,9 @@
    "coverage": 0.48,
    "since": "2026-12-22"
   },
-  "larch-mountain-road": {
-   "coverage": 0.67,
-   "since": "2026-12-21"
+  "la-rumorosa-grade-baja": {
+   "coverage": 0.22,
+   "since": "2026-12-02"
   },
   "little-tujunga-canyon-road": {
    "coverage": 0.63,
@@ -124,6 +128,10 @@
    "coverage": 0.01,
    "since": "2026-11-01"
   },
+  "md-36-georges-creek": {
+   "coverage": 0.66,
+   "since": "2026-12-25"
+  },
   "monitor-pass": {
    "coverage": 0.03,
    "since": "2026-11-14"
@@ -136,12 +144,16 @@
    "coverage": 0.45,
    "since": "2026-12-01"
   },
+  "newfound-gap-road": {
+   "coverage": 0.44,
+   "since": "2026-12-25"
+  },
   "norris-madison-gibbon-canyon": {
    "coverage": 0.0,
    "since": "2026-12-05"
   },
   "north-cape-coastal-drive": {
-   "coverage": 0.61,
+   "coverage": 0.29,
    "since": "2026-11-06"
   },
   "north-cascades-highway": {
@@ -168,10 +180,6 @@
    "coverage": 0.53,
    "since": "2026-11-30"
   },
-  "qu-appelle-highway-56": {
-   "coverage": 0.61,
-   "since": "2026-12-21"
-  },
   "rockefeller-parkway-west-thumb": {
    "coverage": 0.01,
    "since": "2026-11-02"
@@ -187,10 +195,6 @@
   "sonora-pass": {
    "coverage": 0.69,
    "since": "2026-11-13"
-  },
-  "stevens-canyon-road": {
-   "coverage": 0.2,
-   "since": "2026-12-21"
   },
   "storm-king-highway": {
    "coverage": 0.57,
@@ -214,5 +218,5 @@
   }
  },
  "format": 1,
- "updated": "2026-12-25T14:08:25Z"
+ "updated": "2026-12-26T14:08:06Z"
 }
