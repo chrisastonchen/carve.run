@@ -21,7 +21,7 @@ html.newdrive:is(.plan2, .phone) :is(.opt-name, .phone-name, .pd-group) { displa
   html.phone.plan2.no-bar .legend { left: 62px !important; top: 15px; }
   html.phone.keyboard .p-back-map, html.phone.adding-stop[data-sheet="full"] .p-back-map { display: none !important; }
   html.phone .rows .row .row-under { margin-top: -5px; }
-  html.phone.plan2 .rows .row .row-sub { margin-left: 0; }
+  html.phone .rows .row .row-sub { margin-left: 0; }
   html.phone .rows .row.editing .row-under { margin-top: 4px; }
 }
 /* A note with no address beside it: "Waypoint · “…”" in one line, or as many as

@@ -1503,7 +1503,13 @@ body.drive-day .app { top: calc(var(--bar) + var(--drive-bar)); }
    drive's, changed in Edit details. */
 .drive-mode #leave-btn { display: none; }
 .rows.timed-rows .row { gap: 6px; padding-left: 8px; padding-right: 6px; }
-.rows.timed-rows .row > .clock { width: 40px; }
+/* No column for the times (Chris, 12/26: the start and the stops stood in from the waypoints): the time leads the
+   line under the name, .row-when. A phone has the column, and every row leaves it room. */
+.rows.timed-rows .row > .clock { display: none; }
+/* "Back to the start" has no field: its words stand where a field's do. */
+html:not(.phone) .rows.timed-rows .cell:has(> .only-when) > .dim { margin-left: 12px; line-height: 46px; }
+.row-dot { white-space: pre; }
+.row-when .num { font-weight: 500; line-height: 1; color: var(--ink); }
 .rows.timed-rows .row .field-line { gap: 6px; }
 .rows.timed-rows .row .row-input { font-size: 15.5px; padding-left: 12px; }
 .rows.timed-rows .row .row-input.timed { padding-right: 42px; }
@@ -1512,10 +1518,10 @@ body.drive-day .app { top: calc(var(--bar) + var(--drive-bar)); }
 .rows.timed-rows .kind svg { right: 10px; }
 .rows.timed-rows .row > .grip { width: 26px; margin-top: 1px; }
 .rows.timed-rows .row > .clear { margin-top: 8px; margin-left: -2px; }
-.rows.timed-rows .leg-next { padding-left: 72px; }
-.rows.timed-rows .brk { margin-left: 68px; }
-/* The suggest lines and what they say: on the fields' left edge (8 + 40 - 2 + 6 + 22 + 6). */
-.rows.timed-rows .suggest-row { padding-left: 80px; }
+.rows.timed-rows .leg-next { padding-left: 28px; }
+.rows.timed-rows .brk { margin-left: 28px; }
+/* The suggest lines and what they say: on the fields' left edge (8 + 22 + 6). */
+.rows.timed-rows .suggest-row { padding-left: 36px; }
 /* The + in its circle, drawn, so it sits in the middle whatever the font. */
 .badge.new { font-size: 0; }
 .badge.new::before { content: ""; width: 10px; height: 10px; background: linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat, linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat; }
@@ -1721,7 +1727,8 @@ body.sv-open { overflow: hidden; }
   html.phone .rows.timed-rows .row:not(:has(> .clock)) > .badge { grid-column: 2; }
   html.phone .rows .row > :is(.grip, .clear) { display: none; }
   html.phone .rows .row > .badge { width: 24px; height: 24px; margin: 0; }
-  html.phone .rows.timed-rows .row > .clock { width: 52px; margin: 0; font-size: 17px; }
+  html.phone .rows .row .row-when, html.phone .rows .row-under.only-when { display: none; }
+  html.phone .rows.timed-rows .row > .clock { display: flex; width: 52px; margin: 0; font-size: 17px; }
   html.phone .rows .row > .cell { grid-column: auto / span 1; }
   html.phone .rows .row[data-role="add"] > .cell, html.phone .rows .row:not(:has(.row-more)) > .cell { grid-column: span 2; }
   html.phone .rows .row :is(.kind, .stay) { display: none; }

@@ -3923,6 +3923,21 @@ function scheduleRows(list) {
     t.append(el("small", "", word));
     return t;
   };
+  // A computer has no column for the times, or the rows with one stood 44 px in from the waypoints (Chris, 12/26):
+  // the time leads the line under the name ("Leave 8:45 · Start · Sonoma"). A phone keeps its column (plan.css).
+  const timed = (li, minutes, word) => {
+    li.prepend(time(minutes, word));
+    const cell = li.querySelector(":scope > .cell");
+    let under = cell.querySelector(":scope > .row-under");
+    const when = el("span", "row-when", `${word[0].toUpperCase()}${word.slice(1)} `);
+    when.append(el("b", "num", clock(minutes)));
+    if (under) when.append(" · ");
+    else {
+      under = el("span", "row-under only-when");
+      cell.append(under);
+    }
+    under.prepend(when);
+  };
   const legNote = (li, i, lead = "") => {
     const leg = plan_.legs[i];
     if (!leg) return;
@@ -3964,17 +3979,17 @@ function scheduleRows(list) {
     const role = li.dataset.role;
     const index = Number(li.dataset.index);
     if (role === "start") {
-      li.prepend(time(plan_.leave, "leave"));
+      timed(li, plan_.leave, "leave");
       legNote(li, 0);
     } else if (role === "waypoint" && plan.waypoints[index]?.type === "stop") {
       const s = plan_.stops[stop];
-      li.prepend(time(s.arrive, "arrive"));
+      timed(li, s.arrive, "arrive");
       stop += 1;
       legNote(li, stop, s.stay ? `Leave ${clock(s.leave)} · ` : "");
     } else if (role === "end" || (li.classList.contains("dest") && !role)) {
-      li.prepend(time(plan_.arrive, "arrive"));
+      timed(li, plan_.arrive, "arrive");
     } else if (role !== "waypoint" && !li.classList.contains("suggest-row")) {
-      // The add row keeps the column; a suggest line lines up with the fields by its own indent.
+      // On a phone the add row keeps the column; a suggest line lines up with the fields by its own indent.
       // A waypoint has no clock and no empty column either (Chris, 12/02: no extra left indent).
       li.prepend(el("span", "clock"));
     }
