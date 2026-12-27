@@ -1,0 +1,54 @@
+/* A locked Club tool's window (club-lock.js; boards LockTurnsNoClub …
+   PhoneLockTurns), on the planner and the 2.0 pages alike. */
+dialog.dlg.cl {
+  --c: #161C19; --ink: #EEF2EF; --sec: #A3ACA6; --acc: #6FD39A; --onacc: #0E1210; --tint: #1B3125; --line: #26302B;
+  width: 580px; max-width: calc(100vw - 32px); max-height: calc(100dvh - 32px); box-sizing: border-box; margin: auto; padding: 0; overflow: auto; overscroll-behavior: contain;
+  border: 0; border-radius: 24px; background: var(--c); color: var(--ink); box-shadow: 0 20px 60px rgba(0,0,0,.4);
+  font: 400 16px/1.4 Figtree, system-ui, sans-serif; letter-spacing: 0; text-align: left;
+}
+@media not all and (prefers-color-scheme: dark) { dialog.dlg.cl { --c: #fff; --ink: #1C1C1E; --sec: #5F5F64; --acc: #1D5B3A; --onacc: #fff; --tint: #E4F0E8; --line: #E4E2DB; } }
+dialog.dlg.cl::backdrop { background: rgba(0,0,0,.5); }
+dialog.dlg.cl:focus { outline: none; }
+.cl :is(h2, p) { margin: 0; color: inherit; font-family: inherit; letter-spacing: 0; text-transform: none; }
+.cl-pic { position: relative; height: 180px; overflow: hidden; background: var(--tint); }
+.cl-pic > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.cl-shade { position: absolute; inset: 0; background: linear-gradient(rgba(0,0,0,0) 35%, rgba(0,0,0,.65)); }
+.cl-club { position: absolute; left: 24px; right: 24px; bottom: 16px; display: flex; align-items: center; gap: 12px; color: #fff; font-size: 20px; font-weight: 800; }
+.cl-club > :last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cl-note { position: absolute; left: 50%; bottom: 72px; transform: translateX(-50%); padding: 10px 14px; border-radius: 14px; background: #fff; color: #1C1C1E; box-shadow: 0 2px 12px rgba(0,0,0,.22); font-size: 15px; font-weight: 600; line-height: 1.3; white-space: nowrap; }
+.cl .cl-x { position: absolute; top: 14px; right: 14px; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; min-height: 0; padding: 0; border: 0; border-radius: 50%; background: var(--c); color: var(--ink); box-shadow: 0 1px 5px rgba(0,0,0,.18); cursor: pointer; }
+.cl-in { padding: 22px 24px 24px; }
+.cl .cl-eye { font-size: 13px; font-weight: 800; line-height: 1.4; letter-spacing: .06em; color: var(--acc); overflow-wrap: anywhere; }
+.cl h2 { margin-top: 4px; font-size: 28px; font-weight: 800; line-height: 1.2; letter-spacing: -.01em; }
+.cl .cl-sub { margin-top: 4px; color: var(--sec); }
+.cl-how { display: flex; flex-direction: column; gap: 8px; margin: 18px 0; padding: 16px 18px; border-radius: 16px; background: var(--tint); }
+.cl-how > b { font-size: 16px; font-weight: 800; }
+.cl-row { display: grid; grid-template-columns: 96px 1fr; font-size: 15px; }
+.cl-get { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.cl-get > div { display: flex; align-items: flex-start; gap: 10px; }
+.cl-i { flex: none; display: flex; color: var(--acc); }
+.cl-get > div > span:last-child { min-width: 0; display: flex; flex-direction: column; }
+.cl-get b { font-size: 15px; font-weight: 700; line-height: 1.3; }
+.cl-get small { font-size: 13px; line-height: 1.4; color: var(--sec); }
+.cl .cl-line { margin-top: 18px; text-align: center; font-size: 15px; font-weight: 700; }
+.cl-go { display: flex; gap: 10px; margin-top: 22px; }
+.cl .cl-line + .cl-go { margin-top: 14px; }
+.cl .cl-go button { flex: 1; height: 50px; min-height: 0; margin: 0; padding: 0 12px; border: 1px solid var(--line); border-radius: 25px; background: var(--c); color: var(--ink); font: 700 15px/1 Figtree, system-ui, sans-serif; cursor: pointer; }
+.cl .cl-go button.on { border-color: var(--acc); background: var(--acc); color: var(--onacc); }
+.cl button:focus-visible { outline: 3px solid var(--acc); outline-offset: 2px; }
+.cl .cl-fine { margin-top: 12px; text-align: center; font-size: 13px; line-height: normal; color: var(--sec); }
+@media (max-width: 767px) {
+  dialog.dlg.cl { width: 100%; max-width: none; margin: auto 0 0; border-radius: 20px 20px 0 0; }
+  .cl-pic { height: 150px; }
+  .cl-note { bottom: 64px; }
+  .cl-club { left: 16px; right: 16px; }
+  .cl-in { padding: 18px 16px max(18px, env(safe-area-inset-bottom)); }
+  .cl h2 { font-size: 25px; }
+  .cl-how { margin: 14px 0; }
+  .cl-row { grid-template-columns: 84px 1fr; }
+  .cl-go { margin-top: 18px; }
+}
+@media (max-width: 479px) {
+  .cl-get { grid-template-columns: 1fr; gap: 10px; }
+  .cl-get > :nth-child(n + 5) { display: none; } /* the board's four on a phone */
+}

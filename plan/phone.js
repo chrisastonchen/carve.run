@@ -199,6 +199,7 @@ export function actionSheet({ title, sub = "", items, label = title }) {
     b.type = "button";
     b.className = `act${item.danger ? " danger" : ""}`;
     b.textContent = item.label;
+    if (item.icon) b.insertAdjacentHTML("beforeend", item.icon); // our own markup
     if (item.sub) { const s = document.createElement("span"); s.className = "sub"; s.textContent = item.sub; b.append(s); }
     b.addEventListener("click", () => { d.close(); item.run(); });
     d.append(b);

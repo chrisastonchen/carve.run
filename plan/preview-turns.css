@@ -240,3 +240,11 @@ html .rows .row.turn-fix > .clear { visibility: visible; display: flex; align-it
   html.phone .rows.timed-rows .row.turn-fix :is(.turn-why, .turn-move) { grid-column: 3 / -1; }
   html.phone .rows .row.turn-fix > .row-more, html.phone .rows .row.turn-fix .row-sub:not(:has(.has)) { display: none; }
 }
+
+/* ── locked: Club's, after a club's first drive (Chris 12/26; club-lock.js) ── */
+.turns-club { display: none; flex: none; align-items: center; gap: 5px; height: 26px; padding: 0 10px 0 8px; border-radius: 13px; background: var(--t-tint); color: var(--t-acc); font-size: 13px; font-weight: 800; }
+.turns-go.locked .turns-club { display: inline-flex; }
+.turns-go.locked button > svg { display: none; }
+.note-lock.note-lock { flex: none; display: inline-block; width: 12px; height: 12px; margin-left: 5px; vertical-align: -1px; color: var(--t-sec); }
+.click-menu .note-lock { margin-left: auto; }
+.act-sheet .act:has(.note-lock) { flex-direction: row; justify-content: flex-start; align-items: center; }

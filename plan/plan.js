@@ -48,8 +48,9 @@ import { printRows } from "/assets/print-rows.js?v=7d27d9a249";
 import { initDraftsSync } from "./drafts-sync.js?v=9";
 import { addedWords, gapWords, inOrder, likeliest, meters, placeWords, shortName, slotsFor, waysToAdd, waysWords } from "./slots.js?v=5";
 import { gapNow, icon, initGapPlus, initLineDot, metresPerPixel, wayChoice } from "./add-points.js?v=2";
+import { lockOf } from "/assets/club-lock-words.js?v=1550b22aff";
 import { climbText } from "/assets/time-words.js?v=051422b3e1";
-import { PHONE, actionSheet, initPhoneChoice, initPhoneSheet, initRowDrag } from "./phone.js?v=9";
+import { PHONE, actionSheet, initPhoneChoice, initPhoneSheet, initRowDrag } from "./phone.js?v=10";
 import { CLUB_STEPS, STEPS, TOUR_KEY, showTips, tipKey, unseen } from "./tour.js?v=6";
 import { climbOf, isHouse, isOnlyTown, movedOnto, placed, shortAddress, townOf, underLine, wantsLookup } from "./exact-places.js?v=3";
 
@@ -1940,6 +1941,52 @@ let smart = null;
 let smartFor; // the account `smart` is for (null: a guest)
 let suggest = null;
 
+// ── Club's tools (Chris, 12/26): Preview Turns and new notes are Club's after
+// the club's first drive (club-lock-words.js). Asked once an account; till
+// it's known, or when it can't be, nothing's locked. ──
+let toolOrgs = null; // the clubs they organize (a guest's: none)
+let toolsFor; // the account they're for
+let toolsAsked = Promise.resolve();
+function checkTools() {
+  const id = session?.user?.id || null;
+  if (id === toolsFor) return;
+  toolsFor = id;
+  toolOrgs = id ? null : [];
+  drawTools();
+  if (id) askTools(id);
+}
+function askTools(id) {
+  toolsAsked = rpc("orgs_mine", {}).then((orgs) => {
+    if (toolsFor !== id || !Array.isArray(orgs)) return;
+    toolOrgs = orgs;
+    drawTools();
+  }).catch(() => { if (toolsFor === id) { toolsFor = undefined; toolOrgs = null; } }); // asked again at the next look
+}
+/// The page drawn again when that changes what's locked on it.
+const drawTools = () => { if ($("turns-go").classList.contains("locked") !== !!toolsLock()) render({ keepTyping: true }); };
+/// → null when they're theirs; else { org }, the club to upgrade, or none yet.
+function toolsLock() {
+  if (!toolOrgs || GROUP) return null;
+  const club = DRIVE ? DRIVE.org || driveDay?.drive()?.org_id : NEWDRIVE?.org || LIBRARY;
+  return DRIVE && !club ? null : lockOf(toolOrgs, club || "");
+}
+/// Locked: its window instead, and true.
+async function lockedOut(tool) {
+  checkTools();
+  // Locked when last asked: the club may have its plan by now, paid for in another tab or by its owner.
+  const again = !!session && !!toolsLock();
+  if (again) askTools(session.user.id);
+  if (again || !toolOrgs) await Promise.race([toolsAsked, new Promise((done) => setTimeout(done, 3000))]);
+  const lock = toolsLock();
+  if (!lock) return false;
+  try {
+    await (await import("/assets/club-lock.js?v=b855f6c731")).openLock(tool, lock.org);
+  } catch {
+    toast("That didn't open. Check your connection and try again.", true);
+  }
+  return true;
+}
+
 function checkSmart() {
   const id = session?.user?.id || null;
   if (id === smartFor) return;
@@ -2833,10 +2880,10 @@ function openPointMenu(role, point, at, { keys = false } = {}) {
   menu.append(title);
   const id = point.id;
   const indexNow = () => (role === "start" ? -1 : role === "end" ? plan.waypoints.length : plan.waypoints.findIndex((w) => w.id === id));
-  const item = (glyph, label, run, className) => menuItem(menu, `<span class="cm-ic">${icon(glyph, 18)}</span><span>${label}</span>`, run, className);
+  const item = (glyph, label, run, className, lock = false) => menuItem(menu, `<span class="cm-ic">${icon(glyph, 18)}</span><span>${label}</span>${lock ? LOCK_ICON : ""}`, run, className);
   if (role !== "start") item("before", "Add before", (event) => openGap(indexNow(), { keys: event.detail === 0 }));
   if (role !== "end") item("after", "Add after", (event) => openGap(indexNow() + 1, { keys: event.detail === 0 }));
-  item("note", plan.markerNotes?.[markerKey(role, point)] ? "Edit note" : NOTE_WORDS.add, () => openMarkerNote(role, point));
+  item("note", plan.markerNotes?.[markerKey(role, point)] ? "Edit note" : NOTE_WORDS.add, () => openMarkerNote(role, point), "", !plan.markerNotes?.[markerKey(role, point)] && !!toolsLock());
   item("remove", "Remove", (event) => {
     // From the keyboard: on to the row that's there now.
     const index = Math.min(indexNow(), plan.waypoints.length - 2);
@@ -3495,12 +3542,15 @@ function renderTurnsRow() {
   const was = $("turns-go").hidden;
   $("turns-go").hidden = !cards.length;
   $("turns-said").replaceChildren(`${cards.length} turn${cards.length === 1 ? "" : "s"}`, ...(issues.length ? [el("em", "", ` · ${issues.length} possible issue${issues.length === 1 ? "" : "s"}`)] : []));
+  $("turns-go").classList.toggle("locked", !!toolsLock());
   // A phone's low sheet is as tall as what's at its foot.
   if (was === cards.length > 0 && document.documentElement.classList.contains("phone")) sheet?.set(sheet.height(), { animate: false });
 }
 
 async function openTurns() {
   if (turns?.open || saved || !heardNow().cards.length) return;
+  if (await lockedOut("turns")) return;
+  if (turns?.open) return;
   if (!turns) {
     let made;
     try {
@@ -4048,6 +4098,7 @@ function rowName(point, role) {
   return role === "start" ? "Start" : "Destination";
 }
 
+const LOCK_ICON = '<svg class="note-lock" width="12" height="12" role="img" aria-label="Club"><use href="#i-lock"/></svg>';
 /// Under a marker's row: its note, or Add note (Chris, 11/30), then "• Mile N"
 /// where it is on the route (Chris, 12/02; none for the start).
 function noteLine(role, point, meters) {
@@ -4057,6 +4108,7 @@ function noteLine(role, point, meters) {
   b.addEventListener("click", () => openMarkerNote(role, point));
   const sub = el("div", "row-sub");
   sub.append(b);
+  if (!text && toolsLock()) b.insertAdjacentHTML("beforeend", LOCK_ICON);
   if (Number.isFinite(meters)) sub.append(el("span", "row-mile", `• ${mileWords(meters)}`));
   return sub;
 }
@@ -4068,10 +4120,15 @@ function mileWords(meters) {
 
 /// A marker's note, in its window; kept on the plan (Undo has it), sent when
 /// the route is saved.
+let noteAsked = false; // one window, however often it's pressed on a slow line
 async function openMarkerNote(role, point) {
-  if (!point) return;
+  if (!point || noteAsked) return;
   const key = markerKey(role, point);
   if (!key) return;
+  if (!plan.markerNotes?.[key]) {
+    noteAsked = true;
+    try { if (await lockedOut("notes")) return; } finally { noteAsked = false; }
+  }
   const text = await editNote({ title: rowName(point, role), text: plan.markerNotes?.[key] || "" });
   if (text === null || text === (plan.markerNotes?.[key] || "")) return;
   edit(() => {
@@ -4269,7 +4326,7 @@ function rowSheet(role, index) {
     if (index < plan.waypoints.length - 1) items.push({ label: "Move down", run: () => move(index, index + 1) });
   }
   // Its note too: nothing's shown by pointing at the row here.
-  if (OWN) items.push({ label: NOTE_WORDS.add, run: () => openMarkerNote(role, point) });
+  if (OWN) items.push({ label: NOTE_WORDS.add, icon: !plan.markerNotes?.[markerKey(role, point)] && toolsLock() ? LOCK_ICON : "", run: () => openMarkerNote(role, point) });
   items.push({ label: role === "waypoint" ? `Remove this ${point.type === "stop" ? "stop" : "waypoint"}` : role === "start" ? "Remove the start" : "Remove the destination", run: () => removePoint(role, index) });
   const sheetNode = actionSheet({ title: rowName(point, role), items });
 }
@@ -5974,6 +6031,7 @@ async function afterSignIn() {
 function renderWho() {
   const signedIn = !!session;
   checkSmart();
+  checkTools();
   $("sign-in").hidden = signedIn;
   $("who").hidden = !signedIn;
   // Signed in, no bar and no menu (Chris 12/21): ‹ in the panel goes back.
@@ -6661,8 +6719,8 @@ function tipsSetup({ arrived, narrow, dayOpened }) {
     roads: () => seen(DRIVE ? "map" : "pills") && greatRoadOnScreen() && {
       target: () => { const p = greatRoadOnScreen(); if (!p) return null; anchor.style.left = `${p.x - 2}px`; anchor.style.top = `${p.y - 2}px`; if (!anchor.isConnected) document.body.append(anchor); return anchor; },
     },
-    note: () => plan.waypoints.length > 0 && $("rows").querySelector('li[data-role="waypoint"] .row-note') && { target: () => $("rows").querySelector('li[data-role="waypoint"] .row-note') },
-    save: () => plan.waypoints.length > 0 && !!plan.path && seen(DRIVE ? "note" : "pills") && { target: () => [$("save"), $("db-done")].find(shown) || null },
+    note: () => plan.waypoints.length > 0 && !toolsLock() && $("rows").querySelector('li[data-role="waypoint"] .row-note') && { target: () => $("rows").querySelector('li[data-role="waypoint"] .row-note') },
+    save: () => plan.waypoints.length > 0 && !!plan.path && (DRIVE ? seen("note") || !!toolsLock() : seen("pills")) && { target: () => [$("save"), $("db-done")].find(shown) || null },
   };
   const quiet = () => Date.now() - tipsBusyAt >= TIP_IDLE && !shown($("click-menu")) && !turns?.open && !document.querySelector("ul.suggest, dialog[open], .tour-card");
   let timer = 0;

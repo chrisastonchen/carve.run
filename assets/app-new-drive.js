@@ -19,6 +19,7 @@ import { SESSION_KEY, SUPABASE_KEY, SUPABASE_URL, accessToken, store } from "/as
 import { signAlbum, uploadPhoto } from "/assets/photo-upload.js?v=9e5622b6f2";
 import { dayLinkOf } from "/assets/day-one-link.js?v=a104e5f826";
 import { REG_WORDS, regProblem } from "/assets/registration-link.js?v=9e3fc1b900";
+import { lockOf } from "/assets/club-lock-words.js?v=1550b22aff";
 import { FREE_DRIVE_WORDS, lookColors } from "/assets/club-words.js?v=e72691bedb";
 import { routeMap } from "/assets/app-new-drive-map.js?v=2f945b6267";
 import { copyNotes, copyOk, dropRoute, makeReady, nameRoutes, readRoutes, retimeRoutes, routesOnDrives, idOf } from "/assets/app-new-drive-routes.js?v=9dba1fb13e";
@@ -323,6 +324,7 @@ async function onPlan(at) {
     if (sameForm()) return go(to(at));
     // Not saved, only a day the drive has already can be planned for.
     const there = was.days.findIndex((d) => d.id && d.id === drive.days[at].id);
+    if (await dateLocked()) return;
     const did = await askKeep({ title: WORDS.saveFirst, line: WORDS.saveFirstLine, keep: WORDS.save, drop: there < 0 ? null : "Don’t Save", save: saveEdits });
     if (did) go(to(did === "save" ? at : there));
     return;
@@ -557,10 +559,27 @@ function wrongWith() {
   const link = regProblem(drive.link);
   return problemOf(drive, { zone, saved: was?.days }) || (link ? { text: String(link).replace("'", "’") } : null);
 }
+/// A drive that's over, given a new date or another day: planning a new one,
+/// which is Club's (Chris 12/26). Everything else on it stays theirs to change.
+const newlyDated = () => MODE === "edit" && was.days.every((d) => d.date < isoToday(zone)) && dayChanges(was, drive).put.some((d) => savedDay(d)?.date !== d.date);
+/// Locked: its window instead, and true. Asked again first, as the club may
+/// have its plan since this page opened. The checkout opens in its own tab:
+/// what's typed here isn't kept anywhere else.
+async function dateLocked() {
+  if (!newlyDated() || !lockOf([org], org.id)) return false;
+  setBusy("save");
+  try {
+    org = (await myOrgs().catch(() => [])).find((o) => o.id === org.id) || org;
+    if (!lockOf([org], org.id)) return false;
+    await (await import("/assets/club-lock.js?v=b855f6c731")).openLock("reuse", org, { drive: was.name, tab: true });
+  } catch { say(WORDS.saveFailed); } finally { setBusy(""); }
+  return true;
+}
 async function onSave() {
   const wrong = wrongWith();
   if (wrong) return say(wrong.text, wrong.day ?? null);
   say("");
+  if (await dateLocked()) return;
   setBusy("save");
   try {
     if (MODE === "edit") { await saveEdits(); return back(); }

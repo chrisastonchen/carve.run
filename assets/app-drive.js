@@ -113,8 +113,8 @@ async function show() {
   draw(main, page());
   (document.querySelector("body > .sheet") || document.querySelector("body > header.bar") || document.body.lastElementChild).after(main);
   wire();
-  Object.assign(here, { items: [], notes: [], token: S.token, driveId: S.id, organizer: S.organizer, color, line: null, editor: null, typing: null, redraw, drop: dropNote });
-  if (!S.locked) { const line_ = lineOf(S.payload); here.line = line_; along(); drawMap($(".dp-mapbox"), line_).then((drawn) => { if (!drawn && !here.map?.drawn) noMap(); }); fillRoad(); if (S.organizer) import("/assets/app-drive-notes.js?v=3c8b1ca46d").then((m) => whenMap(m.wireNotes)).catch(() => {}); }
+  Object.assign(here, { items: [], notes: [], token: S.token, driveId: S.id, organizer: S.organizer, clubLock, color, line: null, editor: null, typing: null, redraw, drop: dropNote });
+  if (!S.locked) { const line_ = lineOf(S.payload); here.line = line_; along(); drawMap($(".dp-mapbox"), line_).then((drawn) => { if (!drawn && !here.map?.drawn) noMap(); }); fillRoad(); if (S.organizer) import("/assets/app-drive-notes.js?v=a68249ada3").then((m) => whenMap(m.wireNotes)).catch(() => {}); }
   code();
   await album();
   later();
@@ -546,7 +546,29 @@ async function groups() {
   grouping = true;
   try { await openedGroups(); } catch { clean("groups"); toast("Couldn’t open Groups. Try again."); } finally { grouping = false; }
 }
+/// Whether this club's tools need its plan (Chris 12/26, club-lock-words.js):
+/// → { org }, or null, theirs or not known. Asked once a club; `again`: now,
+/// as when it was locked and may have its plan since.
+let lockFor = null, lockAsked = null;
+function clubLock(again = false) {
+  if (!S.organizer) return Promise.resolve(null);
+  if (again || lockFor !== S.orgId) {
+    const id = (lockFor = S.orgId);
+    lockAsked = Promise.all([import("/assets/club-lock-words.js?v=1550b22aff"), import("/assets/club-api.js?v=7bd1db9778").then((m) => m.myOrgs())])
+      .then(([m, orgs]) => (id ? m.lockOf(orgs, id) : null)).catch(() => { lockFor = null; return null; });
+  }
+  return lockAsked;
+}
 async function openedGroups() {
+  // Groups not set up yet are Club's; ones that are stay theirs to change.
+  const lock = S.groups ? null : (await clubLock()) && (await clubLock(true));
+  if (lock) {
+    const board = await rpc("run_group_board", { p_drive_id: S.id }).catch(() => null);
+    if (board && !Number(board.group_count)) {
+      clean("groups");
+      return (await import("/assets/club-lock.js?v=b855f6c731")).openLock("groups", lock.org);
+    }
+  }
   const { openGroups } = await import("/assets/groups-modal.js?v=289ba2510b");
   const at = new URL(location.href);
   if (!at.searchParams.has("groups")) { at.searchParams.set("groups", ""); history.replaceState(null, "", at.toString().replace("groups=", "groups")); }

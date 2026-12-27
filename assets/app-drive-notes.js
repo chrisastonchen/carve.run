@@ -97,6 +97,9 @@ export async function wireNotes() {
   let near = null; // the place under the pointer
   let shown = null; // { at, dot, pill }: the one drawn, a moment longer so the pointer can reach its button
   let leaving = 0;
+  // A new note is Club's after the club's first drive (Chris 12/26).
+  let lock = null;
+  here.clubLock?.().then((found) => { lock = found; });
   const stay = () => { clearTimeout(leaving); leaving = 0; };
   const hide = () => { stay(); near = null; canvas.style.cursor = ""; shown?.pill.remove(); shown?.dot.remove(); shown = null; };
   const leave = () => { near = null; canvas.style.cursor = ""; if (shown && !leaving) leaving = setTimeout(hide, 400); };
@@ -112,7 +115,7 @@ export async function wireNotes() {
       const node = document.createElement("button");
       node.type = "button";
       node.className = "dn-add";
-      draw(node, html`${icon("plus", 18)}Add a note <span></span>`);
+      draw(node, html`${icon("plus", 18)}Add a note <span></span>${lock ? icon("lock", 14) : ""}`);
       node.addEventListener("click", () => write());
       shown = { dot: new here.maplibregl.Marker({ element: spot }).setLngLat([at.lon, at.lat]).addTo(map), pill: here.card(node, at, { cls: "add" }) };
     }
@@ -123,7 +126,17 @@ export async function wireNotes() {
     here.tuck(shown.pill);
   }
   /// The form in the button's place; the dot stays under it.
-  function write() {
+  async function write() {
+    if (lock) {
+      const spot = shown;
+      stay();
+      lock = await here.clubLock(true); // it may have its plan by now
+      if (shown !== spot) return;
+    }
+    if (lock) {
+      hide();
+      return void import("/assets/club-lock.js?v=b855f6c731").then((m) => m.openLock("notes", lock.org)).catch(() => toast("That didn’t open. Check your connection and try again."));
+    }
     const { at, dot, pill } = shown;
     pill.remove();
     shown = null;
