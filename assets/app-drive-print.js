@@ -1,6 +1,6 @@
 // The drive page's code to scan and its printed directions, as the route page
 // has them (route-view.js): two pages, the code and then every turn.
-import { draw, html, wordmark } from "/assets/app-ui.js?v=2f69c64595";
+import { draw, html, wordmark } from "/assets/app-ui.js?v=6229a69078";
 import { distance, duration, inMiles } from "/assets/app-data.js?v=e7a0bda6f4";
 import { SUPABASE_KEY, SUPABASE_URL, accessToken } from "/assets/carve-session.js?v=9a2cb34985";
 import { lettered } from "/assets/app-drive-words.js?v=c99447175f";

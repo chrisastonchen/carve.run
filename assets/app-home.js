@@ -2,14 +2,14 @@
 // HomeNoLocation, HomeRail, HomeDark, PhoneHome). The page's own head
 // decides before anything draws (index.html); signed out, the marketing page.
 import { SESSION_KEY } from "/assets/carve-session.js?v=9a2cb34985";
-import { avatar, clubMark, draw, html, icon, url } from "/assets/app-ui.js?v=2f69c64595";
-import { chip, clubCard, driveCard, REASONS, roadCard, routePoints, search, verdict, wireCards } from "/assets/app-cards.js?v=5e60585eac";
+import { avatar, clubMark, draw, html, icon, url } from "/assets/app-ui.js?v=6229a69078";
+import { chip, clubCard, driveCard, REASONS, roadCard, routePoints, search, verdict, wireCards } from "/assets/app-cards.js?v=66424f04db";
 import { ago, climb, dayWords, distance, isoToday, line, meters, othersShown, pictureFrom, roads as catalog, viewed } from "/assets/app-data.js?v=e7a0bda6f4";
 import { activityFor, clubLine, driveFacts, eventWhen, firstName, going, HOME, liked, onward, order, others, promptWords } from "/assets/app-home-words.js?v=115ffc6480";
 import { anchor, askPlace, knownPlace } from "/assets/app-place.js?v=f230148140";
-import { clubsMine, mountShell } from "/assets/app-shell.js?v=d61f8dbeff";
+import { clubsMine, mountShell } from "/assets/app-shell.js?v=718ddeb0bd";
 import { linkRpc, rpc } from "/assets/club-api.js?v=7bd1db9778";
-import { toast } from "/assets/app-window.js?v=566a3b8cff";
+import { toast } from "/assets/app-window.js?v=dc81af1be9";
 
 const state = { place: null, from: null, home: null, roads: [], near: null, events: [], next: null, radius: null, cut: false, apex: false };
 const zone = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone; } catch { return null; } })();
@@ -312,6 +312,6 @@ function start() {
   box.append(foot);
   document.addEventListener("carve:route-out", () => loadHome().then(paint));
   load();
-  import("/assets/app-search.js?v=113dcf8b71").then((m) => m.wireSearch(box.querySelector("[data-search]"))).catch(() => {});
+  import("/assets/app-search.js?v=53925e7857").then((m) => m.wireSearch(box.querySelector("[data-search]"))).catch(() => {});
 }
 start();

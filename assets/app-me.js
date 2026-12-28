@@ -2,16 +2,16 @@
 // driven, saved drives, garage, clubs and activity. ?u=<username>: someone
 // you've been on a drive with, as profile_view (0047) shows them.
 import { SUPABASE_KEY, SUPABASE_URL, accessToken } from "/assets/carve-session.js?v=9a2cb34985";
-import { avatar, clubMark, draw, html, icon, url } from "/assets/app-ui.js?v=2f69c64595";
-import { driveCard, lead, list, roadCard, row, wireCards } from "/assets/app-cards.js?v=5e60585eac";
+import { avatar, clubMark, draw, html, icon, url } from "/assets/app-ui.js?v=6229a69078";
+import { driveCard, lead, list, roadCard, row, wireCards } from "/assets/app-cards.js?v=66424f04db";
 import { pathOf, roads } from "/assets/app-data.js?v=e7a0bda6f4";
-import { clubHref, clubsMine } from "/assets/app-shell.js?v=d61f8dbeff";
+import { clubHref, clubsMine } from "/assets/app-shell.js?v=718ddeb0bd";
 import { rpc, select, sessionUserId } from "/assets/club-api.js?v=7bd1db9778";
 import { foldCopies } from "/assets/saved-words.js?v=051c975fdd";
 import { feed, known } from "/assets/app-activity-words.js?v=f1784fc870";
 import { cardOf, shareFor } from "/assets/app-saved-words.js?v=f1daffab90";
-import { closedCard, closedOf, enter, none, signIn } from "/assets/app-saved-in.js?v=5a04824947";
-import { carLead, carLine, loadGarage } from "/assets/app-settings-garage.js?v=0955b7bbb7";
+import { closedCard, closedOf, enter, none, signIn } from "/assets/app-saved-in.js?v=de375ef1d3";
+import { carLead, carLine, loadGarage } from "/assets/app-settings-garage.js?v=d6e1ac3f32";
 import { carName, GARAGE } from "/assets/app-settings-words.js?v=da60ada205";
 import { figures, ME, nameOf, since, theirs } from "/assets/app-me-words.js?v=75dc194052";
 

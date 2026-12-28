@@ -2,10 +2,10 @@
 // this person may open, with a list beside them, or on a phone one card at
 // a time. Click a route and its line turns solid, with a small window to
 // open it; point at one and it lights up on the map and in the list.
-import { clubMark, draw, html, icon, onColor, url } from "/assets/app-ui.js?v=2f69c64595";
+import { clubMark, draw, html, icon, onColor, url } from "/assets/app-ui.js?v=6229a69078";
 import { decode } from "/assets/app-data.js?v=e7a0bda6f4";
 import { miniMap } from "/assets/app-mini.js?v=27ebe396dd";
-import { routePoints } from "/assets/app-cards.js?v=5e60585eac";
+import { routePoints } from "/assets/app-cards.js?v=66424f04db";
 import { CLUB, badgeColor, boundsOf, clusters, mapRows, phoneFrame } from "./app-club-words.js";
 
 const LIGHT = "https://tiles.openfreemap.org/styles/liberty", DARK = "/assets/map-dark.json?v=a36458fffd";

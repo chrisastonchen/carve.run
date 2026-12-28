@@ -2,9 +2,9 @@
 // ClubReady), and the same window wherever a club needs its plan ("Keep
 // planning drives"): the owner's Upgrade opens the checkout on the page
 // (club-pay.js); another organizer is told to ask the owner.
-import { clubMark, html, icon, url } from "/assets/app-ui.js?v=2f69c64595";
-import { openWindow } from "/assets/app-window.js?v=566a3b8cff";
-import { circle } from "/assets/app-cards.js?v=5e60585eac";
+import { clubMark, html, icon, url } from "/assets/app-ui.js?v=6229a69078";
+import { openWindow } from "/assets/app-window.js?v=dc81af1be9";
+import { circle } from "/assets/app-cards.js?v=66424f04db";
 import { BY_TIER } from "/assets/plans.js?v=b09e29c7f1";
 import { DEFAULT_COVER, lookSrc } from "/assets/club-words.js?v=e72691bedb";
 import { checkoutOff, payClub } from "/assets/club-pay.js?v=eabdbf5be5";

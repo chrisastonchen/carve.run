@@ -8,8 +8,8 @@
 //   ?org=<club>           New Drive
 // The rest of the address goes along (?groups, #album).
 import { linkRpc, rpc, signedIn } from "/assets/club-api.js?v=7bd1db9778";
-import { draw, html } from "/assets/app-ui.js?v=2f69c64595";
-import { mountShell } from "/assets/app-shell.js?v=d61f8dbeff";
+import { draw, html } from "/assets/app-ui.js?v=6229a69078";
+import { mountShell } from "/assets/app-shell.js?v=718ddeb0bd";
 import { newDriveHref } from "/assets/new-drive-words.js?v=437b907757";
 
 const q = new URLSearchParams(location.search);

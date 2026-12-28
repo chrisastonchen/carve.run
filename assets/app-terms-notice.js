@@ -2,7 +2,7 @@
 // of a 2.0 page, in the page's own flow so it covers nothing, until it's
 // closed, once in a browser (app-shell.js; its styles are app-shell.css's).
 import { SESSION_KEY, store } from "/assets/carve-session.js?v=9a2cb34985";
-import { draw, html, icon } from "/assets/app-ui.js?v=2f69c64595";
+import { draw, html, icon } from "/assets/app-ui.js?v=6229a69078";
 import { APPS_2_0 } from "/plan/club-flags.js?v=8";
 
 export const SEEN = "carve.terms.seen";

@@ -1,7 +1,7 @@
 // carve.run/drive/<drive token>[?day=N]: on to the day's own page at its
 // route link, when it has one that opens; else the day's page here.
 import { linkRpc } from "/assets/club-api.js?v=7bd1db9778";
-import { draw, html } from "/assets/app-ui.js?v=2f69c64595";
+import { draw, html } from "/assets/app-ui.js?v=6229a69078";
 
 const params = new URLSearchParams(location.search);
 const token = [location.pathname.split("/").filter(Boolean)[1], params.get("t"), params.get("k")].find((t) => /^[A-Za-z0-9]{10,12}$/.test(t || "")) || "";
@@ -29,12 +29,12 @@ async function open() {
   const link = await linkRpc("drive_link_route", { p_token: token, p_day: n || null });
   // A later day asked for with no route of its own answers the first that has one.
   if (link?.share_token && (!n || Number(link.day) === n)) return location.replace(`/${encodeURIComponent(link.share_token)}${rest()}`);
-  const { openDrive } = await import("/assets/app-drive.js?v=ce9bc38f12");
+  const { openDrive } = await import("/assets/app-drive.js?v=e7a3310efc");
   await openDrive({ driveToken: token, n });
 }
 open().catch(async (e) => {
   const gone = e?.message === "no drive";
-  const { mountShell } = await import("/assets/app-shell.js?v=d61f8dbeff");
+  const { mountShell } = await import("/assets/app-shell.js?v=718ddeb0bd");
   if (document.documentElement.classList.contains("shell")) mountShell({ key: "clubs", rail: true });
   gone ? say("This drive isn’t here", "Its link may have changed, or the drive was deleted.") : say("The drive couldn’t be loaded", "Check your connection and try again.", true);
 });

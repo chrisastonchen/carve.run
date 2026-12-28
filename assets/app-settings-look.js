@@ -1,7 +1,7 @@
 // Settings › Club settings › Customize: the club's cover and where it sits,
 // its logo and its color, in a window; Save keeps them all.
-import { draw, html, icon } from "/assets/app-ui.js?v=2f69c64595";
-import { openWindow } from "/assets/app-window.js?v=566a3b8cff";
+import { draw, html, icon } from "/assets/app-ui.js?v=6229a69078";
+import { openWindow } from "/assets/app-window.js?v=dc81af1be9";
 import { rpc, select } from "/assets/club-api.js?v=7bd1db9778";
 import { drawCover, drawCoverPosition, drawLogo, picker } from "/assets/club-look-edit.js?v=0469627c50";
 import { loadDirectory } from "/assets/club-names.js?v=72347666d4";

@@ -1,7 +1,7 @@
 // Share, from any card or a drive's page (mockups ShareDrive, ShareLocked,
 // PhoneShare): its picture and dates, a code to scan, the link.
-import { draw, html, icon, onColor, url } from "/assets/app-ui.js?v=2f69c64595";
-import { openWindow } from "/assets/app-window.js?v=566a3b8cff";
+import { draw, html, icon, onColor, url } from "/assets/app-ui.js?v=6229a69078";
+import { openWindow } from "/assets/app-window.js?v=dc81af1be9";
 import { linkRpc } from "/assets/club-api.js?v=7bd1db9778";
 import { daysOf, shareOf } from "/assets/app-drive-words.js?v=c99447175f";
 
@@ -58,6 +58,6 @@ export async function shareCard({ club, driveToken, ...share }) {
   const rd = club && share.token ? await linkRpc("route_drive", { p_share_token: share.token }).catch(() => null) : null;
   if (!rd?.days?.length) return openShare(share);
   // A kept route's club comes without its page: its members' menu has that.
-  if (!club.share_token) club = (await (await import("/assets/app-shell.js?v=d61f8dbeff")).clubsMine())?.find((c) => c.id === club.id) || club;
+  if (!club.share_token) club = (await (await import("/assets/app-shell.js?v=718ddeb0bd")).clubsMine())?.find((c) => c.id === club.id) || club;
   return openShare(shareOf({ name: rd.drive_name || share.name, dates: rd.days.map((d) => d.date), photo: share.photo, token: share.token, driveToken: driveToken || share.token, days: daysOf(rd, null, { token: share.token }), open: true, access: rd.access, role: rd.role, club }));
 }

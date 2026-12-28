@@ -1,9 +1,9 @@
 // Everyone's reviews as the mockups draw them (Reviews, and the drive page's
 // own section): the share that liked it with its bars, and a review's card.
 // Styles: app-reviews.css.
-import { html, icon } from "/assets/app-ui.js?v=2f69c64595";
-import { reviewCard } from "/assets/app-cards.js?v=5e60585eac";
-import { bars, reviewCount, seenBy, whenOf, wordsOf } from "/assets/app-review-words.js?v=b7628f6979";
+import { html, icon } from "/assets/app-ui.js?v=6229a69078";
+import { reviewCard } from "/assets/app-cards.js?v=66424f04db";
+import { bars, reviewCount, seenBy, whenOf, wordsOf } from "/assets/app-review-words.js?v=c1fadc3bb7";
 
 const barRow = (cls) => ([words, pct]) => html`<span class="rb-row"><span>${words}</span><span class="rb-line"><span class="${cls}" style="width:${pct}%"></span></span><span class="fig">${pct}%</span></span>`;
 /// drive_route_reviews' summary: nothing under three reviews.

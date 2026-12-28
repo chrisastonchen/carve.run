@@ -1980,7 +1980,7 @@ async function lockedOut(tool) {
   const lock = toolsLock();
   if (!lock) return false;
   try {
-    await (await import("/assets/club-lock.js?v=b855f6c731")).openLock(tool, lock.org);
+    await (await import("/assets/club-lock.js?v=1f08f15bd4")).openLock(tool, lock.org);
   } catch {
     toast("That didn't open. Check your connection and try again.", true);
   }
@@ -5343,7 +5343,7 @@ async function loadYourRoutes() {
     rest(`/rest/v1/routes?select=id,name,distance_meters,duration_seconds,updated_at,origin_route_id,copied_from,follows:payload->>followsShareToken&owner_id=eq.${encodeURIComponent(me)}&deleted_at=is.null&order=updated_at.desc&limit=500`),
     rpc("orgs_mine").then((x) => (x || []).filter((o) => o.role !== "member")).catch(() => []),
     rpc("routes_drives").catch(() => null),
-    import("/assets/app-saved-in.js?v=5a04824947"),
+    import("/assets/app-saved-in.js?v=de375ef1d3"),
   ]);
   // Not another club's that's closed to them, or may be (Carve didn't say).
   const closed = await closedOf(all, on), routes = (all || []).filter((r) => !closed.has(r.id));

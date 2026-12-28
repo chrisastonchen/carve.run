@@ -1,5 +1,5 @@
 // The 2.0 pages' windows, small menus and one-line messages.
-import { draw, html, icon } from "/assets/app-ui.js?v=2f69c64595";
+import { draw, html, icon } from "/assets/app-ui.js?v=6229a69078";
 
 /// A window over the page: `body` an html`` piece. Esc, a click outside and
 /// anything with data-close shut it. → { box, close }. `alert`: a question

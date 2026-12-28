@@ -2,10 +2,10 @@
 // planner's, the drive page's and Edit Details'. It has its own stylesheet,
 // since the planner hasn't the 2.0 pages'. Upgrade opens the checkout on the
 // club's page (/club/?org=…&pay), Start a Club its first step.
-import { clubMark, html, icon, url } from "/assets/app-ui.js?v=2f69c64595";
-import { openWindow } from "/assets/app-window.js?v=566a3b8cff";
+import { clubMark, html, icon, url } from "/assets/app-ui.js?v=6229a69078";
+import { openWindow } from "/assets/app-window.js?v=dc81af1be9";
 import { DEFAULT_COVER, lookSrc } from "/assets/club-words.js?v=e72691bedb";
-import { clubPrice, isOwner } from "/assets/app-start-ready.js?v=005dbf1a43";
+import { clubPrice, isOwner } from "/assets/app-start-ready.js?v=3b89bb437d";
 import { checkoutOff } from "/assets/club-pay.js?v=eabdbf5be5";
 import { TOOLS, lockSheet } from "/assets/club-lock-words.js?v=1550b22aff";
 

@@ -5,11 +5,11 @@
 // mountClub({ token, org }) fills a page: by the club's link, or by its id
 // for a club without one (/club/?org=).
 import { SESSION_KEY, store } from "/assets/carve-session.js?v=9a2cb34985";
-import { clubMark, draw, html, icon, onColor, url } from "/assets/app-ui.js?v=2f69c64595";
-import { circle, driveCard, routePoints, wireCards } from "/assets/app-cards.js?v=5e60585eac";
+import { clubMark, draw, html, icon, onColor, url } from "/assets/app-ui.js?v=6229a69078";
+import { circle, driveCard, routePoints, wireCards } from "/assets/app-cards.js?v=66424f04db";
 import { daySpan, decode, distance, line } from "/assets/app-data.js?v=e7a0bda6f4";
-import { clubsMine, mountShell, shellClub } from "/assets/app-shell.js?v=d61f8dbeff";
-import { ask, toggleMenu } from "/assets/app-window.js?v=566a3b8cff";
+import { clubsMine, mountShell, shellClub } from "/assets/app-shell.js?v=718ddeb0bd";
+import { ask, toggleMenu } from "/assets/app-window.js?v=dc81af1be9";
 import { inviteSend, linkRpc, rpc, select } from "/assets/club-api.js?v=7bd1db9778";
 import { coverOf, coverYOf } from "/assets/club-look.js?v=ef886fc90c";
 import { lookSrc } from "/assets/club-words.js?v=e72691bedb";
@@ -294,7 +294,7 @@ export function mountClub({ token = "", org = "" } = {}) {
   // ── Menus and presses ──
   const goTo = (href) => () => { location.href = href; };
   async function share() {
-    const { openShare } = await import("/assets/app-share.js?v=27a8dc9706");
+    const { openShare } = await import("/assets/app-share.js?v=b3aef486d8");
     openShare({ kind: "club", name: name(), line: underName(club()), photo: url(cover()), link: clubLink() });
   }
   function clubMenu(button) {
@@ -318,7 +318,7 @@ export function mountClub({ token = "", org = "" } = {}) {
   }
   /// The free drive is made and there's no plan: said before the form, not after it.
   let asking = null; // one window, however often it's pressed
-  const upgrade = () => (asking ??= import("/assets/app-start-ready.js?v=005dbf1a43").then((m) => m.openReady(s.plan)).catch(() => { location.href = newDriveHref(id()); }).finally(() => { asking = null; }));
+  const upgrade = () => (asking ??= import("/assets/app-start-ready.js?v=3b89bb437d").then((m) => m.openReady(s.plan)).catch(() => { location.href = newDriveHref(id()); }).finally(() => { asking = null; }));
   const needsClub = () => !!s.plan && BY_TIER[s.plan.tier]?.for !== "organizers" && !!s.plan.free_drive_state && s.plan.free_drive_state !== "open";
 
   main.addEventListener("click", (e) => {

@@ -3,7 +3,7 @@
 // desktop width: html.rail), a bar and a drawer on phones. carve-site.js
 // mounts it over a page's own bar; a page of the 2.0 set has none.
 import { SESSION_KEY, SUPABASE_KEY, SUPABASE_URL, accessToken, store } from "/assets/carve-session.js?v=9a2cb34985";
-import { avatar, clubMark, draw, html, icon, wordmark } from "/assets/app-ui.js?v=2f69c64595";
+import { avatar, clubMark, draw, html, icon, wordmark } from "/assets/app-ui.js?v=6229a69078";
 
 /// The menu as this browser last drew it, for the account it was drawn for:
 /// drawn at once on the next page, then confirmed (as who.js's hint).
@@ -289,7 +289,7 @@ function load() {
 /// That the Terms and Privacy Policy changed: once in this browser, on the 2.0 pages.
 function terms() {
   if (!document.documentElement.classList.contains("app") || document.querySelector(".sh-terms")) return;
-  import("/assets/app-terms-notice.js?v=160d866ea7").then((m) => m.termsNotice()).catch(() => {});
+  import("/assets/app-terms-notice.js?v=0038bb947f").then((m) => m.termsNotice()).catch(() => {});
 }
 /// Puts the menu on the page. `club`: the club it's about, by id or link.
 export function mountShell({ key = pageKey(), rail: narrow = false, club = null } = {}) {

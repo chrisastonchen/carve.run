@@ -20,7 +20,7 @@
 //                                 read card's place in the same dialog
 //   here.typing = () => bool      whether it has words not saved yet: only its
 //                                 own Close and Esc shut it then
-import { draw, html, icon } from "/assets/app-ui.js?v=2f69c64595";
+import { draw, html, icon } from "/assets/app-ui.js?v=6229a69078";
 import { byline } from "/assets/app-drive-words.js?v=c99447175f";
 
 export const here = { map: null, maplibregl: null, line: null, items: [], notes: [], token: "", driveId: "", organizer: false, color: "", editor: null, typing: null, redraw() {}, drop() {}, open, shut, show, card, tuck, isOpen: () => (opened ? opened.key || "new" : "") };

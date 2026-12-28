@@ -11,10 +11,10 @@
 // (drive_create_with_routes, 0239); refused, everything typed stays and only
 // this try's copies are undone.
 import { myOrgs, rpc, sessionUserId, signedIn } from "/assets/club-api.js?v=7bd1db9778";
-import { clubMark, draw, html, icon, onColor, url } from "/assets/app-ui.js?v=2f69c64595";
+import { clubMark, draw, html, icon, onColor, url } from "/assets/app-ui.js?v=6229a69078";
 import { isoToday } from "/assets/app-data.js?v=e7a0bda6f4";
-import { ask, toggleMenu, toast } from "/assets/app-window.js?v=566a3b8cff";
-import { clubsMine, mountShell, shellClub } from "/assets/app-shell.js?v=d61f8dbeff";
+import { ask, toggleMenu, toast } from "/assets/app-window.js?v=dc81af1be9";
+import { clubsMine, mountShell, shellClub } from "/assets/app-shell.js?v=718ddeb0bd";
 import { SESSION_KEY, SUPABASE_KEY, SUPABASE_URL, accessToken, store } from "/assets/carve-session.js?v=9a2cb34985";
 import { signAlbum, uploadPhoto } from "/assets/photo-upload.js?v=9e5622b6f2";
 import { dayLinkOf } from "/assets/day-one-link.js?v=a104e5f826";
@@ -22,8 +22,8 @@ import { REG_WORDS, regProblem } from "/assets/registration-link.js?v=9e3fc1b900
 import { lockOf } from "/assets/club-lock-words.js?v=1550b22aff";
 import { FREE_DRIVE_WORDS, lookColors } from "/assets/club-words.js?v=e72691bedb";
 import { routeMap } from "/assets/app-new-drive-map.js?v=2f945b6267";
-import { copyNotes, copyOk, dropRoute, makeReady, nameRoutes, readRoutes, retimeRoutes, routesOnDrives, idOf } from "/assets/app-new-drive-routes.js?v=9dba1fb13e";
-import { askKeep, chooseRoute, chooseVisibility, refuse, sayWrong } from "/assets/app-new-drive-windows.js?v=855b60c186";
+import { copyNotes, copyOk, dropRoute, makeReady, nameRoutes, readRoutes, retimeRoutes, routesOnDrives, idOf } from "/assets/app-new-drive-routes.js?v=528b9a278c";
+import { askKeep, chooseRoute, chooseVisibility, refuse, sayWrong } from "/assets/app-new-drive-windows.js?v=6e1ff75e94";
 import {
   WORDS, addDay, addRouteLine, blankDrive, copyOfSaved, dayChanges, driveBody, driveOfPlan, driveOfSaved, endsText, goesAtOnce, lineOf, newDriveHref, patchOf, planOf,
   problemOf, ready, refusedRoute, removeDay, roadsOf, routeNameFor, sameDrive, setDate, setLeave, setMeet, statsOf, tintOf, townOf, visibilityLine, whenWords,
@@ -571,7 +571,7 @@ async function dateLocked() {
   try {
     org = (await myOrgs().catch(() => [])).find((o) => o.id === org.id) || org;
     if (!lockOf([org], org.id)) return false;
-    await (await import("/assets/club-lock.js?v=b855f6c731")).openLock("reuse", org, { drive: was.name, tab: true });
+    await (await import("/assets/club-lock.js?v=1f08f15bd4")).openLock("reuse", org, { drive: was.name, tab: true });
   } catch { say(WORDS.saveFailed); } finally { setBusy(""); }
   return true;
 }

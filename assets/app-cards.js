@@ -1,7 +1,7 @@
 // The cards the 2.0 pages share: a drive's, a road's, a club's, a person's
 // review; exactly the mockups' ("Carve web 2.0", lib.mjs). Each returns an
 // html`` piece; wireCards(root) gives the buttons in it their work once.
-import { avatar, clubMark, draw, html, icon, url } from "/assets/app-ui.js?v=2f69c64595";
+import { avatar, clubMark, draw, html, icon, url } from "/assets/app-ui.js?v=6229a69078";
 import { climb, clock, countdown, dayWords, decode, distance, duration, line, meters, pathOf } from "/assets/app-data.js?v=e7a0bda6f4";
 import { miniMap } from "/assets/app-mini.js?v=27ebe396dd";
 
@@ -98,7 +98,7 @@ async function onClick(e) {
   const share = e.target.closest?.("[data-share]");
   const save = e.target.closest?.("[data-save]");
   const card = e.target.closest?.("[data-card]");
-  if (share && card) { const { shareCard } = await import("/assets/app-share.js?v=27a8dc9706"); return shareCard(kept.get(card.dataset.card).share); }
+  if (share && card) { const { shareCard } = await import("/assets/app-share.js?v=b3aef486d8"); return shareCard(kept.get(card.dataset.card).share); }
   if (!save) return;
   const { heart, signedIn, unheart } = await import("/assets/hearts.js?v=459befcfe4");
   if (!signedIn()) { if (!window.carveSignIn?.({ join: true, returnTo: location.pathname + location.search })) location.href = "/plan/#sign-in"; return; }
@@ -107,7 +107,7 @@ async function onClick(e) {
   save.disabled = true;
   try { await (on ? heart : unheart)(save.dataset.save); } catch (failure) {
     setSaved(save, !on);
-    const { toast } = await import("/assets/app-window.js?v=566a3b8cff");
+    const { toast } = await import("/assets/app-window.js?v=dc81af1be9");
     toast(failure.status || failure.plain ? failure.message : "Couldn't save that. Try again.");
   }
   save.disabled = false;

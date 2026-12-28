@@ -789,7 +789,7 @@
       css.href = "/assets/app-shell.css?v=5ba31954a6";
       document.head.append(css);
     }
-    safe(function () { import("/assets/app-shell.js?v=d61f8dbeff").then(function (m) { m.mountShell(); }).catch(function () { document.documentElement.classList.remove("shell"); }); });
+    safe(function () { import("/assets/app-shell.js?v=718ddeb0bd").then(function (m) { m.mountShell(); }).catch(function () { document.documentElement.classList.remove("shell"); }); });
     return true;
   }
   // What this browser kept for the account that was signed in: gone with it.

@@ -2,10 +2,10 @@
 // Notifications): signed out, today's bar and what to sign in for. And what
 // Saved, Me, Activity and New Drive's routes share: which kept club routes are closed.
 import { SESSION_KEY, store } from "/assets/carve-session.js?v=9a2cb34985";
-import { draw, html } from "/assets/app-ui.js?v=2f69c64595";
-import { driveCard } from "/assets/app-cards.js?v=5e60585eac";
+import { draw, html } from "/assets/app-ui.js?v=6229a69078";
+import { driveCard } from "/assets/app-cards.js?v=66424f04db";
 import { daySpan, dayWords, isoToday, line, roads } from "/assets/app-data.js?v=e7a0bda6f4";
-import { mountShell } from "/assets/app-shell.js?v=d61f8dbeff";
+import { mountShell } from "/assets/app-shell.js?v=718ddeb0bd";
 import { rpc } from "/assets/club-api.js?v=7bd1db9778";
 
 /// The sign-in's own words, over `box`'s list or in the page's place.

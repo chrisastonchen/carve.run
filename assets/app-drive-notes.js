@@ -3,11 +3,11 @@
 // where a note would go, a click writes it; a note's pin or row opens it to
 // change or delete. app-drive.js brings this in for organizers and draws the
 // rows and pins; app-drive-map.js holds the dialog they share.
-import { draw, html, icon } from "/assets/app-ui.js?v=2f69c64595";
-import { toast } from "/assets/app-window.js?v=566a3b8cff";
+import { draw, html, icon } from "/assets/app-ui.js?v=6229a69078";
+import { toast } from "/assets/app-window.js?v=dc81af1be9";
 import { linkRpc, rpc } from "/assets/club-api.js?v=7bd1db9778";
 import { byline, mileWords } from "/assets/app-drive-words.js?v=c99447175f";
-import { here } from "/assets/app-drive-map.js?v=ccc050a934";
+import { here } from "/assets/app-drive-map.js?v=8f83a11a3e";
 import { LONGEST, WHERE, failedWords, lengthOf, nearestOn, noteTitle } from "/assets/app-drive-notes-words.js?v=2fcd08d8a4";
 
 const sheet = new Promise((done) => document.head.append(Object.assign(document.createElement("link"), { rel: "stylesheet", href: "/assets/app-drive-notes.css?v=de493377c5", onload: done, onerror: done })));
@@ -135,7 +135,7 @@ export async function wireNotes() {
     }
     if (lock) {
       hide();
-      return void import("/assets/club-lock.js?v=b855f6c731").then((m) => m.openLock("notes", lock.org)).catch(() => toast("That didn’t open. Check your connection and try again."));
+      return void import("/assets/club-lock.js?v=1f08f15bd4").then((m) => m.openLock("notes", lock.org)).catch(() => toast("That didn’t open. Check your connection and try again."));
     }
     const { at, dot, pill } = shown;
     pill.remove();
