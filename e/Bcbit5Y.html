@@ -12,13 +12,13 @@
 <meta property="og:image" content="https://carve.run/events/media/82a79e584478b8585759.png">
 <meta name="twitter:card" content="summary_large_image">
 
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0E1210"><meta name="theme-color" content="#1D5B3A">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0E1210"><meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="/assets/favicon-64.png?v=aabafaa3c5" type="image/png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=7ff55aa7d9">
 <link rel="preload" href="/assets/fonts/figtree.woff2?v=eddba2ef40" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/plan/vendor/maplibre-gl.css?v=471" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="/plan/plan.css?v=100">
-<link rel="stylesheet" href="/assets/route-view.css?v=d6979b1b04">
+<link rel="stylesheet" href="/plan/plan.css?v=101">
+<link rel="stylesheet" href="/assets/route-view.css?v=4cc64e22c9">
 <link rel="stylesheet" href="/assets/explore.css?v=a34a32d6e4">
 <link rel="stylesheet" href="/assets/events.css?v=fa1fbe7f62">
 <script>try{if(JSON.parse(localStorage.getItem("carve.plan.session")).refresh_token){document.documentElement.classList.add("shell");document.write('<link rel="stylesheet" href="/assets/app-shell.css?v=5ba31954a6">')}}catch(e){}</script>
@@ -59,18 +59,13 @@
   <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
   <symbol id="i-car" viewBox="0 0 24 24"><path d="M4 15l1.6-4.2A2 2 0 0 1 7.5 9.5h9a2 2 0 0 1 1.9 1.3L20 15v3h-2.2M6.2 18H4v-3h16M8.5 18h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="7.3" cy="18" r="1.6" fill="currentColor"/><circle cx="16.7" cy="18" r="1.6" fill="currentColor"/></symbol>
 </svg>
-<header class="bar">
+<header class="bar out">
   <a class="brand" href="/" aria-label="Carve home"><svg class="wordmark" aria-hidden="true"><use href="#i-wordmark"/></svg></a>
-  <nav class="links" aria-label="Site">
-    <a href="/plan/" class="wide-only">Plan</a>
-    <a href="/car-clubs/" class="wide-only">For Clubs</a>
-    <a href="/drives/">Explore</a>
-    <a href="/events/" class="wide-only" aria-current="page">Events</a>
-    <a href="/pricing/">Pricing</a>
-    <a href="/support/">Support</a>
-  </nav>
   <span class="grow"></span>
-  <a class="pill white wide-only" id="sign-in" href="/plan/#sign-in" hidden>Sign in</a>
+  <a id="sign-in" href="/plan/#sign-in" hidden>Sign in</a>
+  <a class="out-only wide-only" href="/car-clubs/">How it Works</a>
+  <a class="out-only wide-only go" href="/demo/">Schedule a demo</a>
+  <a class="out-only narrow-only go" href="/get/" aria-label="Get the free app">Get</a>
   <div class="who wide-only" id="who" hidden>
     <button type="button" class="who-btn" id="who-btn" aria-haspopup="menu" aria-expanded="false">
       <span class="avatar" id="avatar"><svg aria-hidden="true"><use href="#i-car"/></svg></span>
@@ -81,17 +76,7 @@
       <button type="button" role="menuitem" id="sign-out">Sign out</button>
     </div>
   </div>
-  <button type="button" class="menu-btn narrow-only" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="sheet"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
 </header>
-<nav class="sheet" id="sheet" aria-label="Site" hidden>
-  <a href="/plan/">Plan</a>
-  <a href="/car-clubs/">For Clubs</a>
-  <a href="/drives/">Explore</a>
-  <a href="/events/" aria-current="page">Events</a>
-  <a href="/pricing/">Pricing</a>
-  <a href="/support/">Support</a>
-  <a href="/plan/#sign-in" id="sheet-sign-in">Sign in</a>
-</nav>
 <div class="rv">
 <main class="panel" aria-label="The route">
 <a class="rv-back" href="/drives/" onclick="return carveBack()"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Back</a>
@@ -111,14 +96,15 @@
 </article>
 <p class="evx-more"><a href="/events/atlanta/">More car events in the Atlanta area</a></p>
 <nav class="rv-links" aria-label="More">
-  <a href="/drives/">Drives</a><a href="/car-clubs/">For Clubs</a><a href="/events/">Events</a><a href="/pricing/">Pricing</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/support/">Support</a>
+  <a href="/plan/">Plan</a>
+  <a href="/drives/">Explore</a><a href="/car-clubs/">For Clubs</a><a href="/events/">Events</a><a href="/pricing/">Pricing</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/support/">Support</a>
 </nav>
 </div>
 </main>
 <div class="rv-map" id="rv-map" role="region" aria-label="Map of where it is"></div>
 </div>
 <script id="event-data" type="application/json">{"id": "9054339a-baef-58af-bba9-6a8de824aa1c", "token": "Bcbit5Y", "kind": "track", "name": "Xtreme Xperience @ Atlanta Motorsports Park #1", "venue": "Atlanta Motorsports Park", "address": null, "locality": "Dawsonville, GA", "lat": 34.42119, "lon": -84.1188, "timeZone": "America/New_York", "next": [{"start": "2027-03-11T13:00:00Z", "end": "2027-03-11T22:00:00Z"}, {"start": "2027-03-12T13:00:00Z", "end": "2027-03-12T22:00:00Z"}, {"start": "2027-03-13T13:00:00Z", "end": "2027-03-13T22:00:00Z"}, {"start": "2027-03-14T12:00:00Z", "end": "2027-03-14T21:00:00Z"}], "repeats": null, "cars": null, "cost": null, "organizer": "Xtreme Xperience", "sourceUrl": "https://www.motorsportreg.com/events/xtreme-xperience-atlanta-motorsports-park-1-335194", "registerUrl": "https://www.motorsportreg.com/events/xtreme-xperience-atlanta-motorsports-park-1-335194", "lastConfirmed": "2026-12-28", "timeUnknown": true, "image": {"url": "https://carve.run/events/media/82a79e584478b8585759.png", "credit": "Xtreme Xperience via MotorsportReg", "page": "https://www.motorsportreg.com/events/xtreme-xperience-atlanta-motorsports-park-1-335194"}, "logo": null, "circuit": null, "about": {"text": "Xtreme Xperience Worker Registration -Atlanta Motorsports Park #1\n\n***DUAL EVENT***\n\nAirport is Hartsfield-Jackson Atlanta International (ATL)\n\nThis registration is for staff and volunteers. If you are not an existing member of our staff and would like to join us for one or more of our tour stops this year, please reach out to info@xxspeed.com. Please reference motorsportreg.com and list the position you are interested in. We are currently looking for local help for the following areas: Professional Driving Instructor, and Guest Service Associate. Please check other events for other available positions.\n\nThis registration is for workers only. If you are a participant, please visit out website xxspeed.com.\n\nAnyone attending our event not as a participant will be requested to register here.", "source": "organizer", "page": "https://www.motorsportreg.com/events/xtreme-xperience-atlanta-motorsports-park-1-335194"}, "notes": null, "membersOnly": false, "series": "f0f6bb7a03", "summary": "Xtreme Xperience runs a track day at Atlanta Motorsports Park in Dawsonville, GA on Thursday, March 11, 2027.", "near": "About 50 miles north of Atlanta, as the crow flies.", "roads": [{"n": "Highway 60: Dahlonega to Morganton", "s": "ga-60-woody-gap-suches", "m": 33.5, "d": 17}, {"n": "Wolf Pen Gap Road: GA 180", "s": "wolf-pen-gap-road", "m": 11.0, "d": 19}, {"n": "Neels Gap: US 129", "s": "neels-gap-us-129", "m": 10.4, "d": 21}], "otherDates": []}</script>
-<script type="module" src="/assets/event-page.js?v=b239cc96e6"></script>
+<script type="module" src="/assets/event-page.js?v=fecf6d11ad"></script>
 <script src="/plan/vendor/maplibre-gl.js?v=471" defer></script>
 <script>
   (function () {
@@ -158,6 +144,6 @@
     return true;
   }
 </script>
-<script src="/assets/carve-site.js?v=92ec47c713" defer></script>
+<script src="/assets/carve-site.js?v=70feb5812a" defer></script>
 </body>
 </html>

@@ -12,13 +12,13 @@
 <meta property="og:image" content="https://carve.run/events/media/f2604000faea7965bc9d.jpg">
 <meta name="twitter:card" content="summary_large_image">
 
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0E1210"><meta name="theme-color" content="#1D5B3A">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0E1210"><meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="/assets/favicon-64.png?v=aabafaa3c5" type="image/png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=7ff55aa7d9">
 <link rel="preload" href="/assets/fonts/figtree.woff2?v=eddba2ef40" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/plan/vendor/maplibre-gl.css?v=471" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="/plan/plan.css?v=100">
-<link rel="stylesheet" href="/assets/route-view.css?v=d6979b1b04">
+<link rel="stylesheet" href="/plan/plan.css?v=101">
+<link rel="stylesheet" href="/assets/route-view.css?v=4cc64e22c9">
 <link rel="stylesheet" href="/assets/explore.css?v=a34a32d6e4">
 <link rel="stylesheet" href="/assets/events.css?v=fa1fbe7f62">
 <script>try{if(JSON.parse(localStorage.getItem("carve.plan.session")).refresh_token){document.documentElement.classList.add("shell");document.write('<link rel="stylesheet" href="/assets/app-shell.css?v=5ba31954a6">')}}catch(e){}</script>
@@ -59,18 +59,13 @@
   <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
   <symbol id="i-car" viewBox="0 0 24 24"><path d="M4 15l1.6-4.2A2 2 0 0 1 7.5 9.5h9a2 2 0 0 1 1.9 1.3L20 15v3h-2.2M6.2 18H4v-3h16M8.5 18h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="7.3" cy="18" r="1.6" fill="currentColor"/><circle cx="16.7" cy="18" r="1.6" fill="currentColor"/></symbol>
 </svg>
-<header class="bar">
+<header class="bar out">
   <a class="brand" href="/" aria-label="Carve home"><svg class="wordmark" aria-hidden="true"><use href="#i-wordmark"/></svg></a>
-  <nav class="links" aria-label="Site">
-    <a href="/plan/" class="wide-only">Plan</a>
-    <a href="/car-clubs/" class="wide-only">For Clubs</a>
-    <a href="/drives/">Explore</a>
-    <a href="/events/" class="wide-only" aria-current="page">Events</a>
-    <a href="/pricing/">Pricing</a>
-    <a href="/support/">Support</a>
-  </nav>
   <span class="grow"></span>
-  <a class="pill white wide-only" id="sign-in" href="/plan/#sign-in" hidden>Sign in</a>
+  <a id="sign-in" href="/plan/#sign-in" hidden>Sign in</a>
+  <a class="out-only wide-only" href="/car-clubs/">How it Works</a>
+  <a class="out-only wide-only go" href="/demo/">Schedule a demo</a>
+  <a class="out-only narrow-only go" href="/get/" aria-label="Get the free app">Get</a>
   <div class="who wide-only" id="who" hidden>
     <button type="button" class="who-btn" id="who-btn" aria-haspopup="menu" aria-expanded="false">
       <span class="avatar" id="avatar"><svg aria-hidden="true"><use href="#i-car"/></svg></span>
@@ -81,17 +76,7 @@
       <button type="button" role="menuitem" id="sign-out">Sign out</button>
     </div>
   </div>
-  <button type="button" class="menu-btn narrow-only" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="sheet"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
 </header>
-<nav class="sheet" id="sheet" aria-label="Site" hidden>
-  <a href="/plan/">Plan</a>
-  <a href="/car-clubs/">For Clubs</a>
-  <a href="/drives/">Explore</a>
-  <a href="/events/" aria-current="page">Events</a>
-  <a href="/pricing/">Pricing</a>
-  <a href="/support/">Support</a>
-  <a href="/plan/#sign-in" id="sheet-sign-in">Sign in</a>
-</nav>
 <div class="rv">
 <main class="panel" aria-label="The route">
 <a class="rv-back" href="/drives/" onclick="return carveBack()"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Back</a>
@@ -111,14 +96,15 @@
 </article>
 <p class="evx-more"><a href="/events/socal/">More car events in Southern California</a></p>
 <nav class="rv-links" aria-label="More">
-  <a href="/drives/">Drives</a><a href="/car-clubs/">For Clubs</a><a href="/events/">Events</a><a href="/pricing/">Pricing</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/support/">Support</a>
+  <a href="/plan/">Plan</a>
+  <a href="/drives/">Explore</a><a href="/car-clubs/">For Clubs</a><a href="/events/">Events</a><a href="/pricing/">Pricing</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/support/">Support</a>
 </nav>
 </div>
 </main>
 <div class="rv-map" id="rv-map" role="region" aria-label="Map of where it is"></div>
 </div>
 <script id="event-data" type="application/json">{"id": "9aef332b-527a-5055-a4c3-fbbd9f185dff", "token": "TJZmj3d", "kind": "cruise", "name": "PSR Driving Tour to Borrego Springs", "venue": "The Shops at Palm Desert", "address": null, "locality": "Palm Desert, CA", "lat": 33.72309, "lon": -116.39536, "timeZone": "America/Los_Angeles", "next": [{"start": "2027-01-31T16:00:00Z", "end": "2027-02-01T01:00:00Z"}], "repeats": null, "cars": null, "cost": null, "organizer": "PCA - Palm Springs Region", "sourceUrl": "https://www.motorsportreg.com/events/psr-driving-tour-to-borrego-springs-shops-at-palm-desert-pca-976103", "registerUrl": "https://www.motorsportreg.com/events/psr-driving-tour-to-borrego-springs-shops-at-palm-desert-pca-976103", "lastConfirmed": "2026-12-28", "timeUnknown": true, "image": {"url": "https://carve.run/events/media/f2604000faea7965bc9d.jpg", "credit": "PCA - Palm Springs Region via MotorsportReg", "page": "https://www.motorsportreg.com/events/psr-driving-tour-to-borrego-springs-shops-at-palm-desert-pca-976103"}, "logo": null, "circuit": null, "about": {"text": "Join us for our first PSR Driving Tour of 2026. We will enjoy a scenic drive on Sunday, January 31st, 2027, to Borrego Springs and Lunch at TBA. Our driving tour will start with a get-together in parking lot at the Shops at Palm Desert (The former Westfield Shopping Mall), at Hwy 111 and Monterey, nearby Buffalo Wild Wings. Arrive with a full tank and an empty bladder. We meet and “Kick Tires” at 8:30AM and we depart for Borrego Springs at 9:00AM. We should be arriving at Borrego Springs around 11:30AM..\n\nAfter lunch, you will be on your own to explore the Borrego Springs area, including the Anza-Borrego Desert State Park, the metal sculptures at Galleta Meadows, Hellhole Canyon Trail, and more. Click to following link to the Anza-Borrego Desert State Park web site:\n\nhttps://www.parks.ca.gov/?page_id=638\n\nView and download flyer: https://app.box.com/s/20pljqdmjkbmcahg65j5iimesk2zaav2\n\nView and download driving directions: https://app.box.com/s/o9g7t6spryc63poqey8caynkzuguw7lt\n\nQuestions?", "source": "organizer", "page": "https://www.motorsportreg.com/events/psr-driving-tour-to-borrego-springs-shops-at-palm-desert-pca-976103"}, "notes": null, "membersOnly": false, "series": "1e61346d3a", "summary": "PCA - Palm Springs Region runs a cruise at The Shops at Palm Desert in Palm Desert, CA on Sunday, January 31, 2027.", "near": "About 110 miles east of Los Angeles, as the crow flies.", "roads": [{"n": "Pines to Palms Highway", "s": "pines-to-palms-highway", "m": 33.7, "d": 3}, {"n": "Highway 243: Banning to Idyllwild", "s": "highway-243-banning-idyllwild", "m": 23.4, "d": 19}, {"n": "Highway 74: Hemet to Mountain Center", "s": "highway-74-hemet-mountain-center", "m": 12.2, "d": 20}], "otherDates": []}</script>
-<script type="module" src="/assets/event-page.js?v=b239cc96e6"></script>
+<script type="module" src="/assets/event-page.js?v=fecf6d11ad"></script>
 <script src="/plan/vendor/maplibre-gl.js?v=471" defer></script>
 <script>
   (function () {
@@ -158,6 +144,6 @@
     return true;
   }
 </script>
-<script src="/assets/carve-site.js?v=92ec47c713" defer></script>
+<script src="/assets/carve-site.js?v=70feb5812a" defer></script>
 </body>
 </html>

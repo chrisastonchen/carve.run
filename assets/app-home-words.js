@@ -1,7 +1,7 @@
 // Home's order and words (the app's HomeRows.rows and HomeFrontWords; the
 // mockups' words where they differ). No page here: app-home-words.test.mjs.
 import { countdown, clock, dayWords, decode, distance, drivenDay, isoToday, line, othersShown } from "/assets/app-data.js?v=e7a0bda6f4";
-import { km } from "/assets/where.js?v=5c9e34f7e8";
+import { km } from "/assets/where.js?v=4f0d709413";
 
 export const HOME = {
   today: "Happening today", nearToday: "Near you today", upcoming: "Upcoming drives", clubs: "From your clubs", drives: "From your drives",
@@ -50,6 +50,21 @@ export function order({ home, roads = [], near = null, events = [], place = fals
     if (all.length > 3) run(3, all.length);
   }
   return out;
+}
+
+/// A new account, in no club yet (`clubs`: clubs_mine's, null when it didn't come): Home starts with a call with Chris,
+/// Import and Plan (Chris, 12/27). For their first 30 days.
+export const isNewcomer = (user, clubs, now = Date.now()) => Array.isArray(clubs) && !clubs.length && now - Date.parse(user?.created_at || "") < 30 * 864e5;
+/// The first opening on each of the next three days with one, in this browser's own time. `days`: Cal.com's /v2/slots, day → [{ start }].
+export function openTimes(days, { now = Date.now(), zone } = {}) {
+  const day = (t) => new Intl.DateTimeFormat("en-CA", { timeZone: zone, year: "numeric", month: "2-digit", day: "2-digit" }).format(t);
+  const first = new Map();
+  for (const at of Object.values(days || {}).flat().map((s) => Date.parse(s?.start)).filter((t) => t > now).sort((a, b) => a - b)) if (!first.has(day(at))) first.set(day(at), at);
+  return [...first].slice(0, 3).map(([date, at]) => ({
+    at: new Date(at).toISOString(),
+    day: `${date === day(now) ? "Today" : new Intl.DateTimeFormat("en-US", { timeZone: zone, weekday: "short" }).format(at)}, ${new Intl.DateTimeFormat("en-US", { timeZone: zone, month: "short", day: "numeric" }).format(at)}`,
+    time: new Intl.DateTimeFormat("en-US", { timeZone: zone, hour: "numeric", minute: "2-digit" }).format(at).replace(/\s/g, " "),
+  }));
 }
 
 /// The roads after home_roads' last (it stops 30 past the radius): the catalog's (`list`), nearest first, so the feed

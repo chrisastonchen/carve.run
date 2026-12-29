@@ -3,7 +3,7 @@
 import { draw, html, icon } from "/assets/app-ui.js?v=6229a69078";
 import { driveCard, lead, list, roadCard, row, search, wireCards } from "/assets/app-cards.js?v=66424f04db";
 import { line, pathOf, roads } from "/assets/app-data.js?v=e7a0bda6f4";
-import { eventWhen } from "/assets/app-home-words.js?v=115ffc6480";
+import { eventWhen } from "/assets/app-home-words.js?v=8991a62a6c";
 import { rpc, select } from "/assets/club-api.js?v=7bd1db9778";
 import { dayLinkOf } from "/assets/day-one-link.js?v=a104e5f826";
 import { foldCopies } from "/assets/saved-words.js?v=051c975fdd";
@@ -47,7 +47,7 @@ function paint() {
 async function reminders() {
   const [saved, lib] = await Promise.all([
     select("event_saves", `select=event_id,name,kind,place,starts_at&hidden=is.false&starts_at=gt.${encodeURIComponent(new Date().toISOString())}&order=starts_at.asc`).catch(() => []),
-    import("/assets/events.js?v=ff25c2786f").catch(() => null),
+    import("/assets/events.js?v=875a2cf41c").catch(() => null),
   ]);
   if (!saved?.length) return;
   const all = lib ? await fetch(lib.EVENTS_URL).then((r) => (r.ok ? r.json() : null)).catch(() => null) : null;

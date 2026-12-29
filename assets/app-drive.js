@@ -430,7 +430,7 @@ function later() {
   weather().catch(() => {});
   if (S.locked) return;
   linkRpc("route_notes_list", { p_share_token: S.token }).then((got) => along(notesShown((Array.isArray(got) ? got : got?.notes) || [], S.organizer))).catch(() => {});
-  if (!S.after) import("/assets/app-place.js?v=f230148140").then((m) => m.knownPlace()).then((p) => {
+  if (!S.after) import("/assets/app-place.js?v=37c46ea096").then((m) => m.knownPlace()).then((p) => {
     const [lon, lat] = here.line?.points[0] || [];
     if (p && Number.isFinite(lat)) { S.away = metersBetween(p, { lat, lon }); redrawHead(); }
   }).catch(() => {});

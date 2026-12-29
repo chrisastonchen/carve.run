@@ -1,0 +1,66 @@
+/* carve.run/pricing/ (the approved mock: Pricing on the landing canvas, Chris 12/27), over front.css: one
+   panel with Free, Apex and Club; on a phone, cards that swipe, Club first. */
+.pg .btn.oln{color:#15181C}
+.pg .ptop{padding:clamp(40px,5.4cqw,88px) 20px 0}
+.pg .ptop h1{font-size:clamp(40px,5.6cqw,84px)}
+.pg .ptop>p{font-size:clamp(18px,1.7cqw,25px);margin:clamp(14px,1.5cqw,24px) auto 0;max-width:800px;text-wrap:balance}
+.pls{display:grid;grid-template-columns:repeat(3,1fr);max-width:1080px;margin:clamp(40px,4.4cqw,68px) auto 0;border-radius:28px;background:#fff;box-shadow:0 0 0 1px #E1E4DE,0 18px 50px rgba(20,50,35,.08);text-align:left;overflow:hidden}
+.pg .pl{color:#15181C;display:flex;flex-direction:column;padding:34px 32px 32px;text-align:left}
+.pl+.pl{border-left:1px solid #E1E4DE}
+.pg .pl h2{font-size:24px;font-weight:600;letter-spacing:-.02em;line-height:1.2}
+.pg .pl .wh{margin-top:2px;font-size:16px;color:#5D636C}
+.pg .pl .pr{display:flex;align-items:baseline;gap:8px;margin-top:22px;font-size:16px;color:#5D636C}
+.pr b{font:500 42px/1.1 Oxanium,sans-serif;letter-spacing:-.02em;color:#15181C}
+.pg .pl .no{margin-top:6px;font-size:15px;color:#5D636C}
+.pl ul{list-style:none;margin:24px 0 30px;padding:0;font-size:16px;line-height:1.4}
+.pl li{display:flex;gap:10px}
+.pl li+li{margin-top:11px}
+.pl small{display:block;font-size:14px;color:#D3E3D9}
+.pl li svg{flex:none;width:20px;height:20px;margin-top:1px;color:#2E9E57}
+.do{margin-top:auto;min-height:84px;text-align:center}
+.do .btn{width:100%;min-height:50px;padding:0 18px;font-size:17px}
+.btn.oln{background:none;box-shadow:inset 0 0 0 1.5px #C9CEC7;color:#15181C}
+.btn.oln:hover{background:#F3F5F1;color:#15181C}
+.pg .cl{border-left:0;background:#1D5B3A;color:#fff}
+.pg .cl :is(.wh,.pr,.no){color:#D3E3D9}
+.cl .pr b{color:#fff}
+.cl li svg{color:#A5E8BF}
+.pg .al{display:inline-block;margin-top:10px;color:#fff;font-size:15px;font-weight:500}
+.pg .fi{margin:18px auto 0;font-size:14px!important;color:#DCE7E0!important;max-width:760px!important}
+.pg .faq{padding-top:clamp(64px,6.6cqw,104px);padding-bottom:clamp(64px,6.6cqw,104px)}
+.pg .faq h2{font-size:clamp(32px,3.2cqw,48px);margin-bottom:clamp(24px,2.6cqw,40px)}
+.qa{padding:22px 0}
+.qa h3{font-size:clamp(18px,1.5cqw,21px)}
+.pg .qa p{margin-top:6px;font-size:17px}
+.ft nav{margin-top:0}
+@container (min-width:701px){.ptop::before{bottom:auto;height:760px}}
+@container (min-width:701px) and (max-width:1000px){.pg .pl{padding:26px 20px}
+.pr b{font-size:34px}}
+@container (max-width:700px){.pls{display:flex;gap:12px;max-width:none;margin:28px -20px 0;padding:1px 20px;border-radius:0;background:none;box-shadow:none;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 20px;scrollbar-width:none}
+.pls::-webkit-scrollbar{display:none}
+.pg .pl{flex:0 0 88%;scroll-snap-align:start;scroll-snap-stop:always;padding:24px 18px;border:0;border-radius:24px;background:#fff;box-shadow:inset 0 0 0 1px #DADDD8;order:2}
+.pg .pl:first-child{order:3}
+.pg .cl{order:1;background:#1D5B3A;box-shadow:none}
+.pg .pl .pr{margin-top:14px}
+.pr b{font-size:36px}
+.pl ul{margin:16px 0 20px}
+.pl li+li{margin-top:8px}
+.pg .al{margin-top:12px}}
+
+@media (prefers-color-scheme: dark) {
+  .pls { background:#161B18; box-shadow:0 0 0 1px #2A332E }
+  .pg .pl { color:#EEF1EE }
+  .pl+.pl { border-color:#2A332E }
+  .pg .pl :is(.wh,.pr,.no), .pg .fi { color:#A9B1AB }
+  .pr b { color:#EEF1EE }
+  .pl li svg { color:#6FD39A }
+  .pg .btn.oln { color:#EEF1EE; box-shadow:inset 0 0 0 1.5px #5F6A63 }
+  .pg .btn.oln:hover { background:#1D2420; color:#EEF1EE }
+  .pg .cl { background:#1D5B3A; color:#fff }
+  .pg .cl :is(.wh,.pr,.no) { color:#D3E3D9 }
+  @container (max-width:700px) {
+    .pls { background:none; box-shadow:none }
+    .pg .pl { background:#161B18; box-shadow:inset 0 0 0 1px #2A332E }
+    .pg .cl { background:#1D5B3A; box-shadow:none }
+  }
+}

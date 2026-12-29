@@ -29,7 +29,7 @@ async function open() {
   const link = await linkRpc("drive_link_route", { p_token: token, p_day: n || null });
   // A later day asked for with no route of its own answers the first that has one.
   if (link?.share_token && (!n || Number(link.day) === n)) return location.replace(`/${encodeURIComponent(link.share_token)}${rest()}`);
-  const { openDrive } = await import("/assets/app-drive.js?v=e7a3310efc");
+  const { openDrive } = await import("/assets/app-drive.js?v=2464cdd0c6");
   await openDrive({ driveToken: token, n });
 }
 open().catch(async (e) => {

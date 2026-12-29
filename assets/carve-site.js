@@ -27,6 +27,8 @@
  * link" shows the provider token (pt). Until it is set below, store links go
  * out untagged; Plausible counts either way.
  */
+/* Signed out, a phone's strip above the page is the bar's green (Chris, 12/28). */
+if (document.querySelector("header.bar.out") && !document.documentElement.classList.contains("shell")) document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.content = "#123524"; });
 (function () {
   "use strict";
 
@@ -315,30 +317,23 @@
     ".cs-signin .go{background:#1D5B3A;color:#fff}" +
     ".cs-signin label{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#5D636C}" +
     ".cs-signin input{height:52px;padding:0 16px;border:1.5px solid #D9D6CC;border-radius:14px;box-sizing:border-box;background:#fff;color:inherit;font:inherit;font-size:17px}" +
-    ".cs-signin input.code{font-size:26px;font-weight:800;letter-spacing:.4em;text-align:center}" +
     ".cs-signin .links{display:flex;justify-content:space-between}" +
     ".cs-signin .link{padding:6px 2px;border:0;background:none;color:#1D5B3A;font:inherit;font-size:15px;font-weight:700;cursor:pointer}" +
     ".cs-signin .small{font-size:14px;text-align:center;color:#5D636C}" +
-    ".cs-signin form .small{text-align:left;margin-top:-4px}" +
-    ".cs-signin .intents{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}" +
-    ".cs-signin .intent{display:flex;align-items:center;gap:14px;min-height:56px;padding:10px 14px;border-radius:14px;border:1.5px solid #D9D2C0;font-size:16px;font-weight:700;letter-spacing:0;text-transform:none;color:inherit;cursor:pointer}" +
-    ".cs-signin .intent input{flex:none;width:22px;height:22px;margin:0;accent-color:#1D5B3A}" +
-    ".cs-signin .intent:has(input:checked){border-color:#1D5B3A;box-shadow:inset 0 0 0 1px #1D5B3A}" +
-    ".cs-signin .cs-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}" +
     ".cs-signin .x{position:absolute;right:14px;top:14px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;border:0;border-radius:50%;background:#F1EEE5;color:#3D434B;cursor:pointer}" +
     ".cs-signin .x svg{width:18px;height:18px}" +
-    ".cs-signin [data-intents-skip]{display:block;margin:12px auto 0;font-size:16px;color:#5D636C}.cs-signin h2:focus,.cs-signin:focus{outline:none}" +
+    ".cs-signin h2:focus,.cs-signin:focus{outline:none}" +
     ".cs-signin .go:disabled{opacity:.45;cursor:default}.cs-signin .b[aria-disabled=true]{opacity:.6;cursor:default}" +
     ".cs-signin .err{margin-top:12px;padding:12px 14px;border-radius:12px;background:#FBE9E7;color:#B0352B;font-size:15px;font-weight:600}" +
     // On a phone, sign-in and sign-up are full-screen pages, not a pop-up (the user, 2026-11-04).
     "@media (max-width:699px){.cs-signin{width:100%;max-width:none;height:100%;max-height:none;margin:0;border-radius:0;box-shadow:none;" +
     "padding:calc(env(safe-area-inset-top) + 72px) 22px calc(env(safe-area-inset-bottom) + 28px)}" +
-    ".cs-signin::backdrop{background:Canvas}.cs-signin .x{top:calc(env(safe-area-inset-top) + 14px)}.cs-signin [data-intents-skip]{position:absolute;right:18px;top:calc(env(safe-area-inset-top) + 18px);margin:0;font-size:17px}.cs-signin h2{font-size:30px}}" +
+    ".cs-signin::backdrop{background:Canvas}.cs-signin .x{top:calc(env(safe-area-inset-top) + 14px)}.cs-signin h2{font-size:30px}}" +
     "@media (prefers-color-scheme: dark){" +
     ".cs-signin{background:#161B18;color:#EEF1EE}.cs-signin p{color:#C3CAC5}.cs-signin label,.cs-signin .small{color:#9AA39D}" +
     ".cs-signin .apple{background:#fff;color:#000}.cs-signin .google{background:#1D2420;color:#EEF1EE;box-shadow:inset 0 0 0 1.5px #2A332E}" +
     ".cs-signin .email,.cs-signin .x{background:#242C27;color:#EEF1EE}.cs-signin input{background:#1D2420;border-color:#2A332E}" +
-    ".cs-signin .link{color:#6FD39A}.cs-signin [data-intents-skip]{color:#9AA39D}.cs-signin .err{background:#371715;color:#EC796F}}";
+    ".cs-signin .link{color:#6FD39A}.cs-signin .err{background:#371715;color:#EC796F}}";
   var SIGN_IN_HTML =
     '<button type="button" class="x" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>' +
     '<div data-step="choose"><h2 id="cs-signin-title">Sign in</h2>' +
@@ -351,22 +346,47 @@
     '<label for="cs-email">Email</label><input id="cs-email" type="email" autocomplete="email" required>' +
     '<button type="submit" class="b go">Send the code</button><button type="button" class="link" data-to="choose">Back</button></form>' +
     '<form data-step="code" hidden><h2>Check your email</h2><p>We sent a 6-digit code to <strong data-code-to></strong>.</p>' +
-    '<label for="cs-code">Code</label><input class="code" id="cs-code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required>' +
+    '<label for="cs-code">Code</label><input class="code" id="cs-code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" required>' +
     '<button type="submit" class="b go">Continue</button>' +
     '<div class="links"><button type="button" class="link" data-resend>Send a new code</button><button type="button" class="link" data-to="email">Use another email</button></div></form>' +
-    '<form data-step="intents" hidden><h2 tabindex="-1">What brings you to Carve?</h2><p>Pick any.</p>' +
-    '<fieldset class="intents"><legend class="cs-vh">What brings you to Carve?</legend>' +
-    '<label class="intent"><input type="checkbox" value="invited"><span>Someone invited me to a drive</span></label>' +
-    '<label class="intent"><input type="checkbox" value="organize"><span>I organize drives for a club or group</span></label>' +
-    '<label class="intent"><input type="checkbox" value="roads"><span>I\'m looking for new roads to drive</span></label>' +
-    '<label class="intent"><input type="checkbox" value="events"><span>I\'m looking for car events near me</span></label></fieldset>' +
-    '<button type="submit" class="b go" data-intents-go disabled>Continue</button><button type="button" class="link" data-intents-skip>Skip</button></form>' +
-    '<form data-step="username" hidden><h2>Your name on Carve</h2><p>It\'s shown on the routes you share and the drives you join.</p>' +
-    '<label for="cs-name">Name (optional)</label><input id="cs-name" autocomplete="name" maxlength="40">' +
-    '<label for="cs-username">Username</label><input id="cs-username" autocomplete="username" pattern="[A-Za-z0-9_]{3,20}" maxlength="20" required>' +
-    '<p class="small">Letters, numbers and _, 3 to 20 characters.</p>' +
-    '<button type="submit" class="b go">Continue</button></form>' +
     '<p class="err" role="alert" hidden></p>';
+
+  // The emailed code, a box for each number (Chris, 12/27): one field still, unseen over
+  // six drawn boxes, so a pasted code and the phone's own suggestion fill them all.
+  var CODE_CSS = ".cs-code{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(6px,2vw,10px);height:60px;font:600 26px/1 Figtree,system-ui,sans-serif}" +
+    ".cs-code b{display:grid;place-items:center;border:1.5px solid #8A938D;border-radius:14px;background:#fff;color:#15181C;font-weight:600}" +
+    ".cs-code:focus-within b.at{border-color:#1D5B3A;box-shadow:0 0 0 1.5px #1D5B3A}" +
+    ".cs-code input.code{position:absolute;inset:0;z-index:1;width:100%;height:100%;margin:0;padding:0;border:0;outline:0;background:none;opacity:0;font-size:16px;cursor:text}" +
+    "@media (prefers-color-scheme: dark){.cs-code b{background:#1D2420;border-color:#5F6A63;color:#EEF1EE}.cs-code:focus-within b.at{border-color:#6FD39A;box-shadow:0 0 0 1.5px #6FD39A}}";
+  function codeBoxes(input) {
+    if (!document.getElementById("cs-code-css")) {
+      var style = document.createElement("style");
+      style.id = "cs-code-css";
+      style.textContent = CODE_CSS;
+      document.head.append(style);
+    }
+    var row = document.createElement("div");
+    row.className = "cs-code";
+    input.replaceWith(row);
+    row.append(input);
+    for (var i = 0; i < 6; i++) row.append(document.createElement("b"));
+    var boxes = row.querySelectorAll("b");
+    boxes.forEach(function (box) { box.setAttribute("aria-hidden", "true"); });
+    var draw = function () {
+      var code = input.value.replace(/\D/g, "").slice(0, 6); // "123 456", pasted
+      if (code !== input.value) input.value = code;
+      boxes.forEach(function (box, n) {
+        box.textContent = code[n] || "";
+        box.className = n === Math.min(code.length, 5) ? "at" : "";
+      });
+    };
+    // Typing goes on at the end, wherever they tap.
+    var toEnd = function () { draw(); input.setSelectionRange(input.value.length, input.value.length); };
+    input.addEventListener("input", draw);
+    input.addEventListener("focus", toEnd);
+    input.addEventListener("click", toEnd);
+    draw();
+  }
 
   function storageWorks() {
     return safe(function () {
@@ -391,22 +411,6 @@
     });
   }
 
-  // Sign-up's answer, kept in this browser as { id, intents } (plan.js keepIntents is the
-  // same): the signed-in home orders itself by it. It's the account's, so another account
-  // made here (or this one deleted and made again) is asked afresh (the user, 2026-11-04).
-  var INTENTS_KEY = "carve.intents";
-  function keepIntents(id, list) { safe(function () { localStorage.setItem(INTENTS_KEY, JSON.stringify({ id: String(id).toLowerCase(), intents: list })); }); }
-  function storedIntents(id) {
-    var kept = safe(function () { return JSON.parse(localStorage.getItem(INTENTS_KEY) || "null"); }, null);
-    return kept && kept.id === String(id).toLowerCase() && Array.isArray(kept.intents) ? kept.intents : null;
-  }
-
-  // "Ray Chen" → "raychen" (plan.js usernameFrom is the same); "" without 3 letters or numbers.
-  function usernameFrom(name) {
-    var plain = String(name || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
-    return plain.length >= 3 ? plain.slice(0, 18) : "";
-  }
-
   var signInDialog = null;
   // Where a sign-in goes on to: My Drives, or back to the page that asked
   // (window.carveSignIn, a route plan's buttons). Apple and Google come
@@ -424,6 +428,13 @@
     } catch (e) { return null; }
   }
   window.carveSameSitePath = sameSitePath;
+  /// Signing up is a page of its own (Chris, 12/27), join.js: the email, what
+  /// brings them, their name; then on to `to`.
+  var JOIN_KEY = "carve.join.return";
+  function goJoin(to) {
+    safe(function () { sessionStorage.setItem(JOIN_KEY, sameSitePath(to) || "/"); });
+    location.href = "/join/";
+  }
   function openSignIn(options) {
     signInThen = sameSitePath(options && options.returnTo);
     if (!signInDialog) {
@@ -436,10 +447,12 @@
       signInDialog.tabIndex = -1;
       signInDialog.innerHTML = SIGN_IN_HTML;
       document.body.append(signInDialog);
-      wireSignIn(signInDialog);
+      codeBoxes(signInDialog.querySelector("#cs-code"));
+      wireSignIn(signInDialog, {
+        sent: function (step) { step("code"); },
+        fresh: function () { goJoin(signInThen); }
+      });
     }
-    // Join free (the home page's) and Sign in open the same choices under their own name.
-    signInDialog.querySelector("#cs-signin-title").textContent = options && options.join ? "Join for free" : "Sign in";
     signInDialog.step("choose");
     if (!signInDialog.open) {
       signInDialog.showModal();
@@ -447,7 +460,9 @@
     }
   }
 
-  function wireSignIn(dialog) {
+  /// The email, its code, Apple and Google, on the popup or on /join/ (`on`:
+  /// sent(step), once a code is on its way; fresh(session), a new account).
+  function wireSignIn(dialog, on) {
     var q = function (selector) { return dialog.querySelector(selector); };
     var email = "";
     var session = null;
@@ -457,18 +472,15 @@
     };
     dialog.step = function (step) {
       dialog.querySelectorAll("[data-step]").forEach(function (node) { node.hidden = node.getAttribute("data-step") !== step; });
-      // The question has Skip at the top right instead of a close (the user, 2026-11-04).
-      q(".x").hidden = step === "intents";
       q(".err").hidden = true;
-      var field = { email: "#cs-email", code: "#cs-code", username: "#cs-name" }[step];
-      if (field) setTimeout(function () { q(field).focus(); }, 30);
-      // The question opens on its heading, not on its first choice (the user, 2026-11-04).
-      if (step === "intents") setTimeout(function () { q('[data-step="intents"] h2').focus(); }, 30);
+      if (step === "email" || step === "code") setTimeout(function () { q('[data-step="' + step + '"] input').focus(); }, 30);
+      if (on.step) on.step(step);
     };
     // Signed in, the home page is theirs (the user, 2026-11-04; was My Drives).
     // Club invitations waiting for this email join first (account_claim,
     // App Dev's contract 1a), never holding the sign-in up past 3 s.
-    var signedIn = function () {
+    var signedIn = dialog.signedIn = function (made) {
+      session = made || session;
       var go = function () {
         var to = signInThen || "/";
         // This page at a part of it: the address alone would change, so it's loaded again.
@@ -484,8 +496,10 @@
       }).catch(function () {});
       Promise.race([claim, new Promise(function (done) { setTimeout(done, 3000); })]).then(go, go);
     };
-    q("[data-close]").addEventListener("click", function () { dialog.close(); });
-    dialog.addEventListener("click", function (event) { if (event.target === dialog) dialog.close(); });
+    if (dialog === signInDialog) {
+      q("[data-close]").addEventListener("click", function () { dialog.close(); });
+      dialog.addEventListener("click", function (event) { if (event.target === dialog) dialog.close(); });
+    }
     dialog.querySelectorAll("[data-to]").forEach(function (button) {
       button.addEventListener("click", function () { dialog.step(button.getAttribute("data-to")); });
     });
@@ -530,11 +544,11 @@
     q('[data-step="email"]').addEventListener("submit", function (event) {
       event.preventDefault();
       if (!storageWorks()) return error("This browser isn't keeping data, so a sign-in wouldn't stay. Turn off private browsing and try again.");
-      email = q("#cs-email").value.trim().toLowerCase();
+      email = q('[data-step="email"] input').value.trim().toLowerCase();
       sendCode().then(function () {
         q("[data-code-to]").textContent = email;
-        q("#cs-code").value = "";
-        dialog.step("code");
+        q('[data-step="code"] input').value = "";
+        on.sent(dialog.step);
       }, function (failure) { error(failure.message); });
     });
     q("[data-resend]").addEventListener("click", function () {
@@ -548,7 +562,7 @@
       event.preventDefault();
       if (verifying) return;
       verifying = true;
-      auth("verify", { type: "email", email: email, token: q("#cs-code").value.trim() }).then(function (data) {
+      auth("verify", { type: "email", email: email, token: q('[data-step="code"] input').value.trim() }).then(function (data) {
         if (!data.access_token) throw new Error("That code didn't work. Check it, or send a new one.");
         // The planner's session, as plan.js keepSession writes it.
         session = {
@@ -567,77 +581,9 @@
         }).then(function (response) { return response.ok ? response.json() : []; });
       }).then(function (rows) {
         verifying = false;
-        if (rows && rows.length) return signedIn();
-        // A new account: the one question, then its name (the user, 2026-11-04).
-        dialog.step(storedIntents(session.user.id) ? "username" : "intents");
+        if (rows && rows.length) return on.back ? on.back(session) : signedIn();
+        on.fresh(session);
       }, function (failure) { verifying = false; error(failure.message); });
-    });
-    // What brings you to Carve? Pick any, or skip; then the name.
-    var intentsForm = q('[data-step="intents"]');
-    var picks = function () { return Array.prototype.map.call(intentsForm.querySelectorAll("input:checked"), function (box) { return box.value; }); };
-    intentsForm.addEventListener("change", function () { q("[data-intents-go]").disabled = !picks().length; });
-    intentsForm.addEventListener("submit", function (event) { event.preventDefault(); keepIntents(session.user.id, picks()); dialog.step("username"); });
-    q("[data-intents-skip]").addEventListener("click", function () { keepIntents(session.user.id, []); dialog.step("username"); });
-    // The answer goes on the account too, once there's a profile (profile_intents, 0053);
-    // until that table is live the browser's copy is all there is.
-    var saveIntents = function () {
-      var list = session && storedIntents(session.user.id);
-      if (!list) return;
-      // Their own table (0053), not a profiles column: profiles are readable by every account.
-      fetch(SUPABASE_URL + "/rest/v1/profile_intents", {
-        method: "POST",
-        headers: {
-          apikey: SUPABASE_KEY, Authorization: "Bearer " + session.access_token, "content-type": "application/json",
-          Prefer: "resolution=merge-duplicates,return=minimal"
-        },
-        body: JSON.stringify({ id: String(session.user.id).toLowerCase(), intents: list })
-      }).catch(function () {});
-    };
-    // The username follows the name as it's typed ("Ray Chen" → raychen) until they change it
-    // themselves (the user, 2026-11-04: one field to fill in, not three).
-    var suggested = "";
-    q("#cs-name").addEventListener("input", function () {
-      var field = q("#cs-username");
-      if (field.value && field.value !== suggested) return;
-      suggested = usernameFrom(q("#cs-name").value);
-      field.value = suggested;
-    });
-    q('[data-step="username"]').addEventListener("submit", function (event) {
-      event.preventDefault();
-      var username = q("#cs-username").value.trim();
-      var name = q("#cs-name").value.trim().slice(0, 40);
-      var headers = { apikey: SUPABASE_KEY, Authorization: "Bearer " + session.access_token, "content-type": "application/json" };
-      var body = { id: String(session.user.id).toLowerCase(), username: username };
-      if (name) body.display_name = name;
-      // A taken username is said, with a free one like it to pick; never changed
-      // for them (the user, 2026-11-04: chris became chris2 unasked).
-      fetch(SUPABASE_URL + "/rest/v1/profiles", {
-        method: "POST",
-        headers: Object.assign({ Prefer: "return=representation" }, headers),
-        body: JSON.stringify(body)
-      }).then(function (response) {
-        if (response.ok) {
-          saveIntents();
-          // The home page's greeting has the name at once (home.js greet).
-          safe(function () { localStorage.setItem("carve.first-name", JSON.stringify({ id: body.id, name: name.split(/\s+/)[0] || "" })); });
-          return signedIn();
-        }
-        if (response.status !== 409) return error("Couldn't save that. Try again.");
-        // Usernames are unique whatever their case: ilike without wildcards.
-        var base = username.replace(/\d+$/, "").slice(0, 18) || username.slice(0, 18);
-        var options = [];
-        for (var n = 2; n <= 9; n++) options.push(base + n);
-        var filter = options.map(function (o) { return "username.ilike." + o; }).join(",");
-        return fetch(SUPABASE_URL + "/rest/v1/profiles?select=username&or=(" + filter + ")", { headers: headers })
-          .then(function (r) { return r.ok ? r.json() : null; })
-          .catch(function () { return null; })
-          .then(function (rows) {
-            var taken = (rows || []).map(function (r) { return String(r.username).toLowerCase(); });
-            var free = rows ? options.filter(function (o) { return taken.indexOf(o.toLowerCase()) < 0; })[0] : null;
-            error("@" + username + " is taken. Try another" + (free ? ", like @" + free : "") + ".");
-            q("#cs-username").focus();
-          });
-      }).catch(function () { error("Couldn't save that. Check the connection and try again."); });
     });
   }
 
@@ -666,15 +612,34 @@
         sheet.hidden = true;
         if (menu) menu.setAttribute("aria-expanded", "false");
       }
-      openSignIn({ returnTo: signInBack(), join: /join/i.test(link.textContent || "") });
+      window.carveSignIn({ returnTo: signInBack(), join: /join/i.test(link.textContent || "") });
     });
   }
 
-  /// Sign in over the page and come back to it: { returnTo: "/<token>?a=yes" }.
+  /// Sign in over the page and come back to it: { returnTo: "/<token>?a=yes" }; `join`: sign up, on its own page.
   window.carveSignIn = function (options) {
+    if (options && options.join) { goJoin(options.returnTo); return true; }
     if (typeof HTMLDialogElement === "undefined") return false;
     openSignIn(options);
     return true;
+  };
+
+  /// /join/'s own sign-up (join.js), with the popup's ways in: `node` holds the steps.
+  window.carveSignUp = function (node, on) {
+    signInThen = safe(function () { return sameSitePath(sessionStorage.getItem(JOIN_KEY)); }, null);
+    wireSignIn(node, on);
+    return {
+      then: signInThen || "/",
+      finish: function (made) { safe(function () { sessionStorage.removeItem(JOIN_KEY); }); node.signedIn(made); },
+      rest: function (path, body, prefer) {
+        var kept = safe(function () { return JSON.parse(localStorage.getItem(SESSION_KEY) || "null"); }, null);
+        return fetch(SUPABASE_URL + "/rest/v1/" + path, {
+          method: body ? "POST" : "GET",
+          headers: Object.assign({ apikey: SUPABASE_KEY, Authorization: "Bearer " + (kept && kept.access_token), "content-type": "application/json" }, prefer ? { Prefer: prefer } : {}),
+          body: body && JSON.stringify(body)
+        });
+      }
+    };
   };
 
   // The phone menu's first thing, under the logo: Continue in app, full
@@ -777,8 +742,8 @@
   // N3–N5; Plan ▾ for everyone, Chris 11/12): site-nav.js draws them.
   // Signed in, the 2.0 menu takes the bar's place (Chris 12/21): the page's
   // head has already made room (stamp-site.py), or a sign-in just arrived.
-  // Not in the planner or on the ads' pages.
-  var SHELL_OFF = /^\/(plan|go)(\/|$)/;
+  // Not in the planner, on the ads' pages, or while signing up.
+  var SHELL_OFF = /^\/(plan|go|join)(\/|$)/;
   function signedIn() { var kept = safe(function () { return JSON.parse(localStorage.getItem("carve.plan.session") || "null"); }, null); return !!(kept && kept.refresh_token); }
   function siteShell() {
     if (document.documentElement.classList.contains("app") || SHELL_OFF.test(location.pathname) || !document.querySelector("header.bar")) return false;
@@ -826,7 +791,7 @@
     }, true);
   }
 
-  function ready() { holdPage(); tagLinks(); tagBanner(); myDrivesLink(); siteNav(); phoneSignIn(); sheetApp(); whoProfile(); }
+  function ready() { document.querySelectorAll('input.code[autocomplete="one-time-code"]').forEach(codeBoxes); holdPage(); tagLinks(); tagBanner(); myDrivesLink(); siteNav(); phoneSignIn(); sheetApp(); whoProfile(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ready);
   else ready();
 

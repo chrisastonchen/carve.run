@@ -1915,3 +1915,16 @@ html.library-refused #bring, html.library-refused .seg { display: none !importan
 /* A point just added, lit up where it landed (E3-6). */
 .row.just-added { background: rgba(111, 211, 154, .18); border-radius: 12px; transition: background .4s; }
 /* A repeated name told apart (E3-14b). */
+
+/* Signed out, the home page's bar (front.css .bar; Chris, 12/26, 12/28): deep green, no tabs, a way
+   to a demo; a phone's has Sign in and Get. The site's other pages are in the footer.
+   The same rules in /plan/plan.css and /assets/site-bar.css: keep them in step. */
+.bar:not(.out) .out-only { display: none !important; }
+.bar.out { gap: clamp(14px, 2vw, 30px); padding: 0 clamp(20px, 2.8vw, 44px); background: #123524; color: #fff; box-shadow: none; }
+.bar.out .brand { color: inherit; }
+.bar.out :is(.links, .menu-btn) { display: none !important; }
+.bar.out #sign-in, .bar.out .out-only { height: 44px; align-items: center; padding: 0; background: none; color: inherit; font-size: 16px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.bar.out :is(#sign-in, .out-only):not([hidden]) { display: inline-flex; }
+.bar.out .out-only.go { padding: 0 20px; border-radius: 999px; background: #FFB13B; color: #15181C; }
+.bar.out .out-only.go:hover { background: #F7A022; }
+.bar.out :focus-visible { outline-color: #fff; }

@@ -12,13 +12,13 @@
 <meta property="og:image" content="https://carve.run/events/media/a750ec882def5f97a4c1.jpg">
 <meta name="twitter:card" content="summary_large_image">
 
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0E1210"><meta name="theme-color" content="#1D5B3A">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0E1210"><meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="/assets/favicon-64.png?v=aabafaa3c5" type="image/png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=7ff55aa7d9">
 <link rel="preload" href="/assets/fonts/figtree.woff2?v=eddba2ef40" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/plan/vendor/maplibre-gl.css?v=471" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="/plan/plan.css?v=100">
-<link rel="stylesheet" href="/assets/route-view.css?v=d6979b1b04">
+<link rel="stylesheet" href="/plan/plan.css?v=101">
+<link rel="stylesheet" href="/assets/route-view.css?v=4cc64e22c9">
 <link rel="stylesheet" href="/assets/explore.css?v=a34a32d6e4">
 <link rel="stylesheet" href="/assets/events.css?v=fa1fbe7f62">
 <script>try{if(JSON.parse(localStorage.getItem("carve.plan.session")).refresh_token){document.documentElement.classList.add("shell");document.write('<link rel="stylesheet" href="/assets/app-shell.css?v=5ba31954a6">')}}catch(e){}</script>
@@ -59,18 +59,13 @@
   <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
   <symbol id="i-car" viewBox="0 0 24 24"><path d="M4 15l1.6-4.2A2 2 0 0 1 7.5 9.5h9a2 2 0 0 1 1.9 1.3L20 15v3h-2.2M6.2 18H4v-3h16M8.5 18h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="7.3" cy="18" r="1.6" fill="currentColor"/><circle cx="16.7" cy="18" r="1.6" fill="currentColor"/></symbol>
 </svg>
-<header class="bar">
+<header class="bar out">
   <a class="brand" href="/" aria-label="Carve home"><svg class="wordmark" aria-hidden="true"><use href="#i-wordmark"/></svg></a>
-  <nav class="links" aria-label="Site">
-    <a href="/plan/" class="wide-only">Plan</a>
-    <a href="/car-clubs/" class="wide-only">For Clubs</a>
-    <a href="/drives/">Explore</a>
-    <a href="/events/" class="wide-only" aria-current="page">Events</a>
-    <a href="/pricing/">Pricing</a>
-    <a href="/support/">Support</a>
-  </nav>
   <span class="grow"></span>
-  <a class="pill white wide-only" id="sign-in" href="/plan/#sign-in" hidden>Sign in</a>
+  <a id="sign-in" href="/plan/#sign-in" hidden>Sign in</a>
+  <a class="out-only wide-only" href="/car-clubs/">How it Works</a>
+  <a class="out-only wide-only go" href="/demo/">Schedule a demo</a>
+  <a class="out-only narrow-only go" href="/get/" aria-label="Get the free app">Get</a>
   <div class="who wide-only" id="who" hidden>
     <button type="button" class="who-btn" id="who-btn" aria-haspopup="menu" aria-expanded="false">
       <span class="avatar" id="avatar"><svg aria-hidden="true"><use href="#i-car"/></svg></span>
@@ -81,17 +76,7 @@
       <button type="button" role="menuitem" id="sign-out">Sign out</button>
     </div>
   </div>
-  <button type="button" class="menu-btn narrow-only" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="sheet"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
 </header>
-<nav class="sheet" id="sheet" aria-label="Site" hidden>
-  <a href="/plan/">Plan</a>
-  <a href="/car-clubs/">For Clubs</a>
-  <a href="/drives/">Explore</a>
-  <a href="/events/" aria-current="page">Events</a>
-  <a href="/pricing/">Pricing</a>
-  <a href="/support/">Support</a>
-  <a href="/plan/#sign-in" id="sheet-sign-in">Sign in</a>
-</nav>
 <div class="rv">
 <main class="panel" aria-label="The route">
 <a class="rv-back" href="/drives/" onclick="return carveBack()"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Back</a>
@@ -111,14 +96,15 @@
 </article>
 <p class="evx-more"><a href="/events/new-jersey/">More car events in New Jersey</a></p>
 <nav class="rv-links" aria-label="More">
-  <a href="/drives/">Drives</a><a href="/car-clubs/">For Clubs</a><a href="/events/">Events</a><a href="/pricing/">Pricing</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/support/">Support</a>
+  <a href="/plan/">Plan</a>
+  <a href="/drives/">Explore</a><a href="/car-clubs/">For Clubs</a><a href="/events/">Events</a><a href="/pricing/">Pricing</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/support/">Support</a>
 </nav>
 </div>
 </main>
 <div class="rv-map" id="rv-map" role="region" aria-label="Map of where it is"></div>
 </div>
 <script id="event-data" type="application/json">{"id": "6cc3abd5-aa7f-547d-8089-486220940b23", "token": "92kUKRA", "kind": "autocross", "name": "Winter Series Event 4 - SJR SCCA 2027", "venue": "NJMP Lightning", "address": null, "locality": "Millville, NJ", "lat": 39.35491, "lon": -75.05743, "timeZone": "America/New_York", "next": [{"start": "2027-03-14T12:00:00Z", "end": "2027-03-14T21:00:00Z"}], "repeats": null, "cars": null, "cost": null, "organizer": "SCCA - South Jersey Region (SJR) - Solo", "sourceUrl": "https://www.motorsportreg.com/events/winter-series-event-4-sjr-scca-2027-njmp-lightning-south-jersey-solo-791410", "registerUrl": "https://www.motorsportreg.com/events/winter-series-event-4-sjr-scca-2027-njmp-lightning-south-jersey-solo-791410", "lastConfirmed": "2026-12-28", "timeUnknown": true, "image": {"url": "https://carve.run/events/media/a750ec882def5f97a4c1.jpg", "credit": "SCCA - South Jersey Region (SJR) - Solo via MotorsportReg", "page": "https://www.motorsportreg.com/events/winter-series-event-4-sjr-scca-2027-njmp-lightning-south-jersey-solo-791410"}, "logo": null, "circuit": null, "about": {"text": "Join us for the Winter Series Event 4 - SJR SCCA 2027\n\nPlease note: this event is held on the NJMP Lightning skid pad (formerly the paddock area), not on the race track.\n\nSubscribe to all SJR Solo dates (date changes and cancellations update on your calendar)\n\nGoogle Calendar: Click here to add\n\niPhone: Click here to add. On the TinyURL page, tap \"Continue to destination\", then subscribe.\n\nEvent Schedule\n\n• 7:30 Set Up\n\n• 8:00 - 9:00 Mandatory Tech inspection for vehicles WITHOUT annual SJR tech inspection\n\n• 8:00 - 9:30 Course Walks\n\n• 9:00 Novice Course Walk (Meet at Timing Truck)\n\n• 9:30 Mandatory Driver's Meeting\n\n• 10:00 First Car Off\n\n• Completion of Event Clean Up\n\n• End Of Clean Up Trophies\n\n*Approximate\n\nFees for Early Registration (w/ included $5 discount)\n\nSCCA Member Entry Fee: $58\n\nNon-SCCA Member Entry Fee: $78\n\n* A $5 discount applies to online registrations placed more than 24 hours before online registration closes.", "source": "organizer", "page": "https://www.motorsportreg.com/events/winter-series-event-4-sjr-scca-2027-njmp-lightning-south-jersey-solo-791410"}, "notes": null, "membersOnly": false, "series": "cf64892b75", "summary": "SCCA - South Jersey Region (SJR) - Solo runs an autocross at NJMP Lightning in Millville, NJ on Sunday, March 14, 2027.", "near": "About 110 miles southwest of New York, as the crow flies.", "roads": [{"n": "Pine Barrens: Batsto to Chatsworth", "s": "pine-barrens-batsto-chatsworth", "m": 19.1, "d": 29}], "otherDates": []}</script>
-<script type="module" src="/assets/event-page.js?v=b239cc96e6"></script>
+<script type="module" src="/assets/event-page.js?v=fecf6d11ad"></script>
 <script src="/plan/vendor/maplibre-gl.js?v=471" defer></script>
 <script>
   (function () {
@@ -158,6 +144,6 @@
     return true;
   }
 </script>
-<script src="/assets/carve-site.js?v=92ec47c713" defer></script>
+<script src="/assets/carve-site.js?v=70feb5812a" defer></script>
 </body>
 </html>

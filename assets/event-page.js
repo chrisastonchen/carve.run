@@ -2,11 +2,11 @@
 // page holds the event's data; this draws the picture, the map with its pin,
 // how far it is, the dates still to come, and the buttons.
 import "/assets/site-bar.js?v=c14147a8ac";
-import { guessPlace } from "/assets/where.js?v=5c9e34f7e8";
+import { guessPlace } from "/assets/where.js?v=4f0d709413";
 import {
   distanceText, escapeHTML, finishPictures, icon, kindOf, membersOnly, nextOn, onAndroid, onPhone, openInApp, pictureHTML, pinElement, planThere, safeURL,
   spanText, whenText,
-} from "/assets/events.js?v=ff25c2786f";
+} from "/assets/events.js?v=875a2cf41c";
 
 const LIGHT_DEVICE = !window.matchMedia("(prefers-color-scheme: dark)").matches;
 const MAP_STYLE = LIGHT_DEVICE ? "https://tiles.openfreemap.org/styles/liberty" : "/assets/map-dark.json?v=a36458fffd";

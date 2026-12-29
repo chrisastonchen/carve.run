@@ -15,11 +15,11 @@ if (/android/i.test(navigator.userAgent || "")) {
 }
 import { level, lineOf } from "/plan/good-roads.js";
 import { usesMiles } from "/plan/route-wire.js";
-import { PLACE_KEY, guessPlace, km, store } from "/assets/where.js?v=5c9e34f7e8";
+import { PLACE_KEY, guessPlace, km, store } from "/assets/where.js?v=4f0d709413";
 import { attachPlaceSearch, placeOf } from "/assets/home-search.js?v=1c76766389";
 import { heartButton, wireHearts } from "/assets/hearts.js?v=459befcfe4";
 import { SESSION_KEY, SUPABASE_KEY, SUPABASE_URL, accessToken } from "/assets/carve-session.js?v=9a2cb34985";
-import { addPins, cardHTML as eventCard, finishPictures, loadEvents, nearby } from "/assets/events.js?v=ff25c2786f";
+import { addPins, cardHTML as eventCard, finishPictures, loadEvents, nearby } from "/assets/events.js?v=875a2cf41c";
 
 // The map follows the device's theme, light unless it's set to dark (the
 // user, 2026-11-02); map-dark.json is scripts/map_dark_style.py's.

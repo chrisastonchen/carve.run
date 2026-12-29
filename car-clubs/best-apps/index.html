@@ -16,11 +16,11 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "@id": "https://carve.run/car-clubs/best-apps/#article", "headline": "The best apps for car club drive organizers", "description": "Carve, Ride with GPS, Road & Rally, REVER, Roadtrippers and Google My Maps for planning and leading a club drive, side by side, with sources.", "url": "https://carve.run/car-clubs/best-apps/", "mainEntityOfPage": "https://carve.run/car-clubs/best-apps/", "image": "https://carve.run/assets/club/hero.jpg?v=1d4b57032a", "author": {"@type": "Person", "@id": "https://carve.run/about/#founder", "name": "Chris Aston Chen", "url": "https://carve.run/about/"}, "publisher": {"@id": "https://carve.run/#org"}, "isPartOf": {"@id": "https://carve.run/#site"}, "about": {"@id": "https://carve.run/#app"}, "datePublished": "2026-11-17", "dateModified": "2026-12-24", "inLanguage": "en-US"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Carve", "item": "https://carve.run/"}, {"@type": "ListItem", "position": 2, "name": "For Clubs", "item": "https://carve.run/car-clubs/"}, {"@type": "ListItem", "position": 3, "name": "Best apps for club organizers", "item": "https://carve.run/car-clubs/best-apps/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "@id": "https://carve.run/car-clubs/best-apps/#faq", "mainEntity": [{"@type": "Question", "name": "What's the best app for a car club drive?", "acceptedAnswer": {"@type": "Answer", "text": "For planning the route and guiding every car along it, Carve: you plan the route in the app or on a computer and share one link, drivers get spoken turn-by-turn on CarPlay and Android Auto, the route works offline with Apex (free to drivers on Club routes), and the group shows on one map. It doesn't take sign-ups."}}, {"@type": "Question", "name": "Which app handles RSVPs and registration?", "acceptedAnswer": {"@type": "Answer", "text": "Road & Rally lists RSVPs with a live headcount and paid registration; Ride with GPS's club and event accounts list RSVPs and waivers. Carve doesn't take sign-ups."}}, {"@type": "Question", "name": "Is Google My Maps enough for a club drive?", "acceptedAnswer": {"@type": "Answer", "text": "It draws and shares the map well, but Google says it can't be used offline, and its help doesn't describe following a drawn route turn by turn."}}]}</script>
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0E1210"><meta name="theme-color" content="#1D5B3A">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0E1210"><meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="/assets/favicon-64.png?v=aabafaa3c5" type="image/png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=7ff55aa7d9">
-<link rel="stylesheet" href="/styles.css?v=d7edf0bbe4">
-<link rel="stylesheet" href="/assets/site-bar.css?v=3b7c6ea404">
+<link rel="stylesheet" href="/styles.css?v=6cdb0d5876">
+<link rel="stylesheet" href="/assets/site-bar.css?v=f4eff8f3cd">
 <link rel="stylesheet" href="/assets/club-guides.css?v=92eed3ee59">
 <script>try{if(JSON.parse(localStorage.getItem("carve.plan.session")).refresh_token){document.documentElement.classList.add("shell");document.write('<link rel="stylesheet" href="/assets/app-shell.css?v=5ba31954a6">')}}catch(e){}</script>
 </head>
@@ -35,18 +35,13 @@
   <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></symbol>
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
 </svg>
-<header class="bar">
+<header class="bar out">
   <a class="brand" href="/" aria-label="Carve home"><svg class="wordmark" aria-hidden="true"><use href="#i-wordmark"/></svg></a>
-  <nav class="links" aria-label="Site">
-    <a href="/plan/" class="wide-only">Plan</a>
-    <a href="/car-clubs/" class="wide-only">For Clubs</a>
-    <a href="/drives/">Explore</a>
-    <a href="/events/" class="wide-only">Events</a>
-    <a href="/pricing/">Pricing</a>
-    <a href="/support/">Support</a>
-  </nav>
   <span class="grow"></span>
-  <a class="pill white wide-only" id="sign-in" href="/plan/#sign-in" hidden>Sign in</a>
+  <a id="sign-in" href="/plan/#sign-in" hidden>Sign in</a>
+  <a class="out-only wide-only" href="/car-clubs/">How it Works</a>
+  <a class="out-only wide-only go" href="/demo/">Schedule a demo</a>
+  <a class="out-only narrow-only go" href="/get/" aria-label="Get the free app">Get</a>
   <div class="who wide-only" id="who" hidden>
     <button type="button" class="who-btn" id="who-btn" aria-haspopup="menu" aria-expanded="false">
       <span class="avatar" id="avatar"><svg aria-hidden="true"><use href="#i-car"/></svg></span>
@@ -57,17 +52,7 @@
       <button type="button" role="menuitem" id="sign-out">Sign out</button>
     </div>
   </div>
-  <button type="button" class="menu-btn narrow-only" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="sheet"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
 </header>
-<nav class="sheet" id="sheet" aria-label="Site" hidden>
-  <a href="/plan/">Plan</a>
-  <a href="/car-clubs/">For Clubs</a>
-  <a href="/drives/">Explore</a>
-  <a href="/events/">Events</a>
-  <a href="/pricing/">Pricing</a>
-  <a href="/support/">Support</a>
-  <a href="/plan/#sign-in" id="sheet-sign-in">Sign in</a>
-</nav>
 
 <main class="doc cmp guide club-guide">
   <p class="eyebrow"><a href="/car-clubs/">For Clubs</a> · Guide</p>
@@ -88,7 +73,7 @@
       <tr><th scope="row">Event days with meet times</th><td class="c-yes"><span class="mk" aria-hidden="true">✓</span><span class="sr">Yes. </span>With Club: each day of a drive gets its own route, date, meet time, link and QR code. Planned on the web.</td><td class="c-yes"><span class="mk" aria-hidden="true">✓</span><span class="sr">Yes. </span>Paid club and event accounts for organizers: event pages with route options and reminders.</td><td class="c-yes"><span class="mk" aria-hidden="true">✓</span><span class="sr">Yes. </span>Hosted meets, and multi-day rallies with VIP.</td><td class="c-part"><span class="mk" aria-hidden="true">◐</span><span class="sr">Partly. </span>Communities with featured rides; events through Knuckle HQ.</td><td class="c-unk"><span class="mk" aria-hidden="true">–</span><span class="sr">Not listed. </span>Not listed</td><td class="c-unk"><span class="mk" aria-hidden="true">–</span><span class="sr">Not listed. </span>Not listed</td></tr>
       <tr><th scope="row">Sign-ups / RSVPs</th><td class="c-no"><span class="mk" aria-hidden="true">✕</span><span class="sr">No. </span>No. A club drive can link to your club's own registration page.</td><td class="c-yes"><span class="mk" aria-hidden="true">✓</span><span class="sr">Yes. </span>RSVPs and waivers on event pages, with a paid club or event account.</td><td class="c-yes"><span class="mk" aria-hidden="true">✓</span><span class="sr">Yes. </span>RSVPs with a live headcount, free; paid registration through Stripe, with a flat fee per ticket.</td><td class="c-unk"><span class="mk" aria-hidden="true">–</span><span class="sr">Not listed. </span>Not listed</td><td class="c-unk"><span class="mk" aria-hidden="true">–</span><span class="sr">Not listed. </span>Not listed</td><td class="c-unk"><span class="mk" aria-hidden="true">–</span><span class="sr">Not listed. </span>Not listed</td></tr>
       <tr><th scope="row">Platforms</th><td class="c-yes"><span class="mk" aria-hidden="true">✓</span><span class="sr">Yes. </span>iPhone (iOS 26+) with CarPlay; Android 10+ with Android Auto; route planning on the web.</td><td class="c-yes"><span class="mk" aria-hidden="true">✓</span><span class="sr">Yes. </span>iPhone (iOS 17+), Apple Watch, Android, web.</td><td class="c-yes"><span class="mk" aria-hidden="true">✓</span><span class="sr">Yes. </span>iPhone and iPad (iOS 17+), Android.</td><td class="c-yes"><span class="mk" aria-hidden="true">✓</span><span class="sr">Yes. </span>iPhone (iOS 17.6+), Android, web.</td><td class="c-yes"><span class="mk" aria-hidden="true">✓</span><span class="sr">Yes. </span>iPhone, Android, web.</td><td class="c-part"><span class="mk" aria-hidden="true">◐</span><span class="sr">Partly. </span>Made on the web; opened in Google Maps on phones. The My Maps Android app shut down on October 15, 2021.</td></tr>
-      <tr><th scope="row">Price</th><td class="c-yes"><span class="mk" aria-hidden="true">✓</span><span class="sr">Yes. </span>Free. Individual (Apex for one driver): $49.99 a year with a 14-day free trial, or $5.99 a month. Club: $499 a year after your first drive, which is free. Apex is free for every driver on the club's routes.</td><td class="c-yes"><span class="mk" aria-hidden="true">✓</span><span class="sr">Yes. </span>Starter is free. Premium is monthly or yearly after a 7-day free trial; its pricing page doesn't show the amounts.</td><td class="c-yes"><span class="mk" aria-hidden="true">✓</span><span class="sr">Yes. </span>Free. VIP in-app purchases are listed at $4.99, $7.99 a week, $29.99 for 6 months and $49.99.</td><td class="c-yes"><span class="mk" aria-hidden="true">✓</span><span class="sr">Yes. </span>Free; Pro $39.99 a year after a 14-day trial.</td><td class="c-yes"><span class="mk" aria-hidden="true">✓</span><span class="sr">Yes. </span>Free (1 trip, 3 stops); Basic $35.99, Pro $49.99, Premium $59.99 a year.</td><td class="c-unk"><span class="mk" aria-hidden="true">–</span><span class="sr">Not listed. </span>No price listed by Google.</td></tr>
+      <tr><th scope="row">Price</th><td class="c-yes"><span class="mk" aria-hidden="true">✓</span><span class="sr">Yes. </span>Free. Apex (for one driver): $49.99 a year with a 14-day free trial, or $5.99 a month. Club: $499 a year after your first drive, which is free. Apex is free for every driver on the club's routes.</td><td class="c-yes"><span class="mk" aria-hidden="true">✓</span><span class="sr">Yes. </span>Starter is free. Premium is monthly or yearly after a 7-day free trial; its pricing page doesn't show the amounts.</td><td class="c-yes"><span class="mk" aria-hidden="true">✓</span><span class="sr">Yes. </span>Free. VIP in-app purchases are listed at $4.99, $7.99 a week, $29.99 for 6 months and $49.99.</td><td class="c-yes"><span class="mk" aria-hidden="true">✓</span><span class="sr">Yes. </span>Free; Pro $39.99 a year after a 14-day trial.</td><td class="c-yes"><span class="mk" aria-hidden="true">✓</span><span class="sr">Yes. </span>Free (1 trip, 3 stops); Basic $35.99, Pro $49.99, Premium $59.99 a year.</td><td class="c-unk"><span class="mk" aria-hidden="true">–</span><span class="sr">Not listed. </span>No price listed by Google.</td></tr>
     </tbody>
   </table>
   </div>
@@ -163,8 +148,10 @@
   <div class="wrap">
     <span>Carve — for the roads worth driving.</span>
     <div class="links">
-      <a href="/drives/">Drives</a>
+      <a href="/plan/">Plan</a>
+      <a href="/drives/">Explore</a>
       <a href="/car-clubs/">For Clubs</a>
+      <a href="/events/">Events</a>
       <a href="/compare/">Compare</a>
       <a href="/pricing/">Pricing</a>
       <a href="/about/">About</a>
@@ -172,11 +159,12 @@
       <a href="/terms/">Terms</a>
       <a href="/support/">Support</a>
     </div>
+    <span class="soc"><a href="https://www.instagram.com/carve.run/" target="_blank" rel="noopener" aria-label="Carve on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor" stroke="none"/></svg></a><a href="https://www.tiktok.com/@carve.run" target="_blank" rel="noopener" aria-label="Carve on TikTok"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a></span>
     <span>© 2026 Carve</span>
   </div>
 </footer>
-<script src="/assets/carve-site.js?v=92ec47c713" defer></script>
+<script src="/assets/carve-site.js?v=70feb5812a" defer></script>
 <script type="module" src="/assets/site-bar.js?v=c14147a8ac"></script>
-<script type="module" src="/assets/club-try.js?v=c6e2192f54"></script>
+<script type="module" src="/assets/club-try.js?v=8a0e847797"></script>
 </body>
 </html>

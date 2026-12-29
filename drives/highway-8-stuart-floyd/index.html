@@ -16,13 +16,13 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TouristTrip", "name": "Highway 8: Stuart to Floyd", "description": "VA-8 north from near Stuart through Woolwine and up the Blue Ridge escarpment to Tuggle Gap and the Parkway, then across the plateau to the town of Floyd. Long linked curves below the gap and a twisting climb near the top.", "url": "https://carve.run/drives/highway-8-stuart-floyd/", "image": ["https://carve.run/assets/drives/area/photos/highway-8-stuart-floyd.jpg?v=3c1908da45", "https://carve.run/map/jXpcjZyZvK"], "touristType": "Scenic drive by car", "additionalProperty": {"@type": "PropertyValue", "name": "Intensity", "value": "Sweeping", "description": "Long, flowing bends"}, "provider": {"@id": "https://carve.run/#org"}, "publisher": {"@id": "https://carve.run/#org"}, "isPartOf": {"@id": "https://carve.run/#site"}, "inLanguage": "en-US", "itinerary": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": 1, "item": {"@type": "Place", "name": "Stuart (Cruzes Store)"}}, {"@type": "ListItem", "position": 2, "item": {"@type": "Place", "name": "Woolwine"}}, {"@type": "ListItem", "position": 3, "item": {"@type": "Place", "name": "Floyd"}}]}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Carve", "item": "https://carve.run/"}, {"@type": "ListItem", "position": 2, "name": "Drives", "item": "https://carve.run/drives/"}, {"@type": "ListItem", "position": 3, "name": "Virginia", "item": "https://carve.run/drives/virginia/"}, {"@type": "ListItem", "position": 4, "name": "Highway 8: Stuart to Floyd", "item": "https://carve.run/drives/highway-8-stuart-floyd/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How long does Highway 8 from Stuart to Floyd take?", "acceptedAnswer": {"@type": "Answer", "text": "Virginia Route 8 from Cruzes Store to Floyd is 22.4 miles and takes about 30 minutes."}}, {"@type": "Question", "name": "Does Route 8 meet the Blue Ridge Parkway?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Route 8 has an interchange with the Blue Ridge Parkway at Tuggle Gap."}}, {"@type": "Question", "name": "Is there construction on Route 8 near Stuart?", "acceptedAnswer": {"@type": "Answer", "text": "It can slow or close for weather or road work, so check VDOT's status before you go."}}]}</script>
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0E1210"><meta name="theme-color" content="#1D5B3A">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0E1210"><meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="/assets/favicon-64.png?v=aabafaa3c5" type="image/png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=7ff55aa7d9">
 <link rel="preload" href="/assets/fonts/figtree.woff2?v=eddba2ef40" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/plan/vendor/maplibre-gl.css?v=471" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="/plan/plan.css?v=100">
-<link rel="stylesheet" href="/assets/route-view.css?v=d6979b1b04">
+<link rel="stylesheet" href="/plan/plan.css?v=101">
+<link rel="stylesheet" href="/assets/route-view.css?v=4cc64e22c9">
 <link rel="stylesheet" href="/assets/explore.css?v=a34a32d6e4">
 <meta name="apple-itunes-app" content="app-id=6808087716, app-argument=https://carve.run/jXpcjZyZvK">
 <script>try{if(JSON.parse(localStorage.getItem("carve.plan.session")).refresh_token){document.documentElement.classList.add("shell");document.write('<link rel="stylesheet" href="/assets/app-shell.css?v=5ba31954a6">')}}catch(e){}</script>
@@ -43,6 +43,7 @@
   <symbol id="i-grip" viewBox="0 0 24 24"><path d="M5 8h14M5 12h14M5 16h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
   <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-redo" viewBox="0 0 24 24"><path d="M15 14l5-5-5-5M20 9H9.5a5.5 5.5 0 0 0 0 11H13" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><path d="M7 10V7.5a5 5 0 0110 0V10h.5A1.5 1.5 0 0119 11.5v8a1.5 1.5 0 01-1.5 1.5h-11A1.5 1.5 0 015 19.5v-8A1.5 1.5 0 016.5 10zm2 0h6V7.5a3 3 0 00-6 0z" fill="currentColor"/></symbol>
   <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 9v4l2.5 2M9 2h6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
   <!-- The app's start and finish marks (Material Icons, Apache 2.0, as android/…/ic_pin_flag*.xml). -->
   <symbol id="i-flag" viewBox="0 0 24 24"><path d="M14.4,6L14,4H5v17h2v-7h5.6l0.4,2h7V6z" fill="currentColor"/></symbol>
@@ -58,18 +59,13 @@
   <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
   <symbol id="i-car" viewBox="0 0 24 24"><path d="M4 15l1.6-4.2A2 2 0 0 1 7.5 9.5h9a2 2 0 0 1 1.9 1.3L20 15v3h-2.2M6.2 18H4v-3h16M8.5 18h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="7.3" cy="18" r="1.6" fill="currentColor"/><circle cx="16.7" cy="18" r="1.6" fill="currentColor"/></symbol>
 </svg>
-<header class="bar">
+<header class="bar out">
   <a class="brand" href="/" aria-label="Carve home"><svg class="wordmark" aria-hidden="true"><use href="#i-wordmark"/></svg></a>
-  <nav class="links" aria-label="Site">
-    <a href="/plan/" class="wide-only">Plan</a>
-    <a href="/car-clubs/" class="wide-only">For Clubs</a>
-    <a href="/drives/" aria-current="page">Explore</a>
-    <a href="/events/" class="wide-only">Events</a>
-    <a href="/pricing/">Pricing</a>
-    <a href="/support/">Support</a>
-  </nav>
   <span class="grow"></span>
-  <a class="pill white wide-only" id="sign-in" href="/plan/#sign-in" hidden>Sign in</a>
+  <a id="sign-in" href="/plan/#sign-in" hidden>Sign in</a>
+  <a class="out-only wide-only" href="/car-clubs/">How it Works</a>
+  <a class="out-only wide-only go" href="/demo/">Schedule a demo</a>
+  <a class="out-only narrow-only go" href="/get/" aria-label="Get the free app">Get</a>
   <div class="who wide-only" id="who" hidden>
     <button type="button" class="who-btn" id="who-btn" aria-haspopup="menu" aria-expanded="false">
       <span class="avatar" id="avatar"><svg aria-hidden="true"><use href="#i-car"/></svg></span>
@@ -80,17 +76,7 @@
       <button type="button" role="menuitem" id="sign-out">Sign out</button>
     </div>
   </div>
-  <button type="button" class="menu-btn narrow-only" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="sheet"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
 </header>
-<nav class="sheet" id="sheet" aria-label="Site" hidden>
-  <a href="/plan/">Plan</a>
-  <a href="/car-clubs/">For Clubs</a>
-  <a href="/drives/" aria-current="page">Explore</a>
-  <a href="/events/">Events</a>
-  <a href="/pricing/">Pricing</a>
-  <a href="/support/">Support</a>
-  <a href="/plan/#sign-in" id="sheet-sign-in">Sign in</a>
-</nav>
 
 <div class="rv">
 <main class="panel" aria-label="The route">
@@ -158,7 +144,8 @@
   </section>
   <p class="rv-sources">Distance, time, elevation, curves and intensity are from Carve's route. Checked 2026-10-28.</p>
 <nav class="rv-links" aria-label="More">
-  <a href="/drives/">Drives</a><a href="/car-clubs/">For Clubs</a><a href="/events/">Events</a><a href="/pricing/">Pricing</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/support/">Support</a>
+  <a href="/plan/">Plan</a>
+  <a href="/drives/">Explore</a><a href="/car-clubs/">For Clubs</a><a href="/events/">Events</a><a href="/pricing/">Pricing</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/support/">Support</a><span class="soc"><a href="https://www.instagram.com/carve.run/" target="_blank" rel="noopener" aria-label="Carve on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor" stroke="none"/></svg></a><a href="https://www.tiktok.com/@carve.run" target="_blank" rel="noopener" aria-label="Carve on TikTok"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a></span>
 </nav>
 </div>
 <div class="foot road"><a href="/plan/" data-plan-road="highway-8-stuart-floyd">Plan a drive on this road</a></div>
@@ -210,6 +197,6 @@
     return true;
   }
 </script>
-<script src="/assets/carve-site.js?v=92ec47c713" defer></script>
+<script src="/assets/carve-site.js?v=70feb5812a" defer></script>
 </body>
 </html>

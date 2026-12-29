@@ -31,8 +31,8 @@
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=7ff55aa7d9">
 <link rel="preload" href="/assets/fonts/figtree.woff2?v=eddba2ef40" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/plan/vendor/maplibre-gl.css?v=471" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="/plan/plan.css?v=100">
-<link rel="stylesheet" href="/assets/route-view.css?v=d6979b1b04">
+<link rel="stylesheet" href="/plan/plan.css?v=101">
+<link rel="stylesheet" href="/assets/route-view.css?v=4cc64e22c9">
 <link rel="stylesheet" href="/assets/explore.css?v=a34a32d6e4">
 <link rel="stylesheet" href="/assets/share-plan.css?v=161a310cc6">
 <!-- Written by scripts/drives/build_share_page.py: edit share_page.js,
@@ -66,7 +66,7 @@
   @media (prefers-color-scheme: dark) { html.day-wait, html.day-wait body { background: #0E1210; } html.day-wait body::after { color: #A3ACA6; } }
   @media (min-width: 768px) { html.day-wait:not(.shell) body > header.bar { visibility: visible; } }
 </style>
-<script>(function(){var p=location.pathname.split("/").filter(Boolean),q=new URLSearchParams(location.search),t=[p[0]==="r"?p[1]:p.length===1?p[0]:null,q.get("t"),q.get("k")].filter(function(x){return/^[A-Za-z0-9]{10}$/.test(x||"")})[0];if(!t||q.get("d"))return;var r=document.documentElement;r.classList.add("day-wait");window.carveClubDay=import("/assets/app-drive-gate.js?v=812eac0df7").then(function(m){return m.clubDay(t)}).catch(function(){return false}).then(function(on){r.classList.remove("day-wait");return on})})()</script>
+<script>(function(){var p=location.pathname.split("/").filter(Boolean),q=new URLSearchParams(location.search),t=[p[0]==="r"?p[1]:p.length===1?p[0]:null,q.get("t"),q.get("k")].filter(function(x){return/^[A-Za-z0-9]{10}$/.test(x||"")})[0];if(!t||q.get("d"))return;var r=document.documentElement;r.classList.add("day-wait");window.carveClubDay=import("/assets/app-drive-gate.js?v=eca8225898").then(function(m){return m.clubDay(t)}).catch(function(){return false}).then(function(on){r.classList.remove("day-wait");return on})})()</script>
 <script>try{if(JSON.parse(localStorage.getItem("carve.plan.session")).refresh_token){document.documentElement.classList.add("shell");document.write('<link rel="stylesheet" href="/assets/app-shell.css?v=5ba31954a6">')}}catch(e){}</script>
 </head>
 <body>
@@ -140,7 +140,8 @@
 <div class="scroll">
 <p class="missing" id="missing">Loading the route…</p>
 <nav class="rv-links" aria-label="More">
-  <a href="/drives/">Drives</a><a href="/car-clubs/">For Clubs</a><a href="/events/">Events</a><a href="/pricing/">Pricing</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/support/">Support</a>
+  <a href="/plan/">Plan</a>
+  <a href="/drives/">Explore</a><a href="/car-clubs/">For Clubs</a><a href="/events/">Events</a><a href="/pricing/">Pricing</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/support/">Support</a>
 </nav>
 </div>
 <div class="foot quiet"><a class="linkish grey" href="/plan/">+ Plan a new route</a></div>
@@ -1153,6 +1154,6 @@ const RouteProfile = (() => {
     return true;
   }
 </script>
-<script src="/assets/carve-site.js?v=92ec47c713" defer></script>
+<script src="/assets/carve-site.js?v=70feb5812a" defer></script>
 </body>
 </html>

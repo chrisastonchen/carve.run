@@ -4,11 +4,11 @@
 import { SESSION_KEY, store } from "/assets/carve-session.js?v=9a2cb34985";
 import { clubMark, draw, html, icon } from "/assets/app-ui.js?v=6229a69078";
 import { list, pills, row, search } from "/assets/app-cards.js?v=66424f04db";
-import { knownPlace } from "/assets/app-place.js?v=f230148140";
+import { knownPlace } from "/assets/app-place.js?v=37c46ea096";
 import { mountShell } from "/assets/app-shell.js?v=718ddeb0bd";
 import { linkRpc } from "/assets/club-api.js?v=7bd1db9778";
 import { clubSearch } from "/assets/club-search.js?v=21b4a0c1f1";
-import { JOIN, at, chipFor, chipsWith, kept, parts, question, rowHref, rowLine, uncounted } from "/assets/app-join-words.js?v=d9df22b28d";
+import { JOIN, at, chipFor, chipsWith, kept, parts, question, rowHref, rowLine, uncounted } from "/assets/app-join-words.js?v=d0802e99e0";
 
 const box = document.getElementById("jn-page"); // not "join": the bar's own button
 const state = { query: "", chip: chipFor(""), place: null, near: false, results: [], counts: new Map(), tokens: new Map() };

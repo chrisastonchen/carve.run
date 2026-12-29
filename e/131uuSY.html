@@ -12,13 +12,13 @@
 <meta property="og:image" content="https://carve.run/events/media/0da75ad721fd25d37e36.jpg">
 <meta name="twitter:card" content="summary_large_image">
 
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0E1210"><meta name="theme-color" content="#1D5B3A">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0E1210"><meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="/assets/favicon-64.png?v=aabafaa3c5" type="image/png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=7ff55aa7d9">
 <link rel="preload" href="/assets/fonts/figtree.woff2?v=eddba2ef40" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/plan/vendor/maplibre-gl.css?v=471" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="/plan/plan.css?v=100">
-<link rel="stylesheet" href="/assets/route-view.css?v=d6979b1b04">
+<link rel="stylesheet" href="/plan/plan.css?v=101">
+<link rel="stylesheet" href="/assets/route-view.css?v=4cc64e22c9">
 <link rel="stylesheet" href="/assets/explore.css?v=a34a32d6e4">
 <link rel="stylesheet" href="/assets/events.css?v=fa1fbe7f62">
 <script>try{if(JSON.parse(localStorage.getItem("carve.plan.session")).refresh_token){document.documentElement.classList.add("shell");document.write('<link rel="stylesheet" href="/assets/app-shell.css?v=5ba31954a6">')}}catch(e){}</script>
@@ -59,18 +59,13 @@
   <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
   <symbol id="i-car" viewBox="0 0 24 24"><path d="M4 15l1.6-4.2A2 2 0 0 1 7.5 9.5h9a2 2 0 0 1 1.9 1.3L20 15v3h-2.2M6.2 18H4v-3h16M8.5 18h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="7.3" cy="18" r="1.6" fill="currentColor"/><circle cx="16.7" cy="18" r="1.6" fill="currentColor"/></symbol>
 </svg>
-<header class="bar">
+<header class="bar out">
   <a class="brand" href="/" aria-label="Carve home"><svg class="wordmark" aria-hidden="true"><use href="#i-wordmark"/></svg></a>
-  <nav class="links" aria-label="Site">
-    <a href="/plan/" class="wide-only">Plan</a>
-    <a href="/car-clubs/" class="wide-only">For Clubs</a>
-    <a href="/drives/">Explore</a>
-    <a href="/events/" class="wide-only" aria-current="page">Events</a>
-    <a href="/pricing/">Pricing</a>
-    <a href="/support/">Support</a>
-  </nav>
   <span class="grow"></span>
-  <a class="pill white wide-only" id="sign-in" href="/plan/#sign-in" hidden>Sign in</a>
+  <a id="sign-in" href="/plan/#sign-in" hidden>Sign in</a>
+  <a class="out-only wide-only" href="/car-clubs/">How it Works</a>
+  <a class="out-only wide-only go" href="/demo/">Schedule a demo</a>
+  <a class="out-only narrow-only go" href="/get/" aria-label="Get the free app">Get</a>
   <div class="who wide-only" id="who" hidden>
     <button type="button" class="who-btn" id="who-btn" aria-haspopup="menu" aria-expanded="false">
       <span class="avatar" id="avatar"><svg aria-hidden="true"><use href="#i-car"/></svg></span>
@@ -81,17 +76,7 @@
       <button type="button" role="menuitem" id="sign-out">Sign out</button>
     </div>
   </div>
-  <button type="button" class="menu-btn narrow-only" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="sheet"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
 </header>
-<nav class="sheet" id="sheet" aria-label="Site" hidden>
-  <a href="/plan/">Plan</a>
-  <a href="/car-clubs/">For Clubs</a>
-  <a href="/drives/">Explore</a>
-  <a href="/events/" aria-current="page">Events</a>
-  <a href="/pricing/">Pricing</a>
-  <a href="/support/">Support</a>
-  <a href="/plan/#sign-in" id="sheet-sign-in">Sign in</a>
-</nav>
 <div class="rv">
 <main class="panel" aria-label="The route">
 <a class="rv-back" href="/drives/" onclick="return carveBack()"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Back</a>
@@ -111,14 +96,15 @@
 </article>
 <p class="evx-more"><a href="/events/new-jersey/">More car events in New Jersey</a></p>
 <nav class="rv-links" aria-label="More">
-  <a href="/drives/">Drives</a><a href="/car-clubs/">For Clubs</a><a href="/events/">Events</a><a href="/pricing/">Pricing</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/support/">Support</a>
+  <a href="/plan/">Plan</a>
+  <a href="/drives/">Explore</a><a href="/car-clubs/">For Clubs</a><a href="/events/">Events</a><a href="/pricing/">Pricing</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/support/">Support</a>
 </nav>
 </div>
 </main>
 <div class="rv-map" id="rv-map" role="region" aria-label="Map of where it is"></div>
 </div>
 <script id="event-data" type="application/json">{"id": "14e7fc49-d729-555e-9a86-aa2ac926eaf2", "token": "131uuSY", "kind": "track", "name": "SCDA NJMP - 3/12 Lightning & 3/13 Thunderbolt", "venue": "Lightning & Thunderbolt at NJMP", "address": null, "locality": "Millville, NJ", "lat": 39.40206, "lon": -75.03934, "timeZone": "America/New_York", "next": [{"start": "2027-03-12T13:00:00Z", "end": "2027-03-12T22:00:00Z"}, {"start": "2027-03-13T13:00:00Z", "end": "2027-03-13T22:00:00Z"}], "repeats": null, "cars": null, "cost": null, "organizer": "Sports Car Driving Association-SCDA", "sourceUrl": "https://www.motorsportreg.com/events/scda-njmp-3-12-lightning-13-thunderbolt-at-sports-car-driving-association-730604", "registerUrl": "https://www.motorsportreg.com/events/scda-njmp-3-12-lightning-13-thunderbolt-at-sports-car-driving-association-730604", "lastConfirmed": "2026-12-28", "timeUnknown": true, "image": {"url": "https://carve.run/events/media/0da75ad721fd25d37e36.jpg", "credit": "Sports Car Driving Association-SCDA via MotorsportReg", "page": "https://www.motorsportreg.com/events/scda-njmp-3-12-lightning-13-thunderbolt-at-sports-car-driving-association-730604"}, "logo": null, "circuit": null, "about": {"text": "SCDA HPDE Track Day Event 🏁\n\n2027 NJMP Season Opener\n\nMarch 12-13, 2027 | New Jersey Motorsports Park (NJMP)\n\nLightning & Thunderbolt 🌟\n\nExperience both tracks in 24hrs🎟️ Discounts:\n\n• $110 2-Day discount: Int & Adv drivers/ $200 2-Day discount: Nov drivers\n\n• Automatically included when signing up for 2 days\n\n• $50 off for eligible 2-day Ford entries\n\n• $60 Early Registration Discount available December 2, 2026 through January 12, 2027. Promotional discounts cannot be combined.\n\n$60 Early Registration Discount available December 2, 2026 through January 12, 2027. Promotional discounts cannot be combined.\n\n🚗💨 ABOUT THE EVENT:\n\nJoin us for our SCDA NJMP opening event of the 2027 season. This event is geared towards improving driver skills while prioritizing safety, education and quality track time.\n\n• 4-5 Sessions on track each day\n\n• Open to Novice, Intermediate, and Advanced Drivers\n\n• In-car instruction for Novice drivers\n\n• Professional classroom sessions for all groups\n\n• Track Walk\n\n• Race car rentals available\n\n• SCDA events take place in all weather conditions, subject to track management’s operating decisions. Weather conditions or forecasts do not change our cancellation policy. If SCDA cancels, the affected registration payment will be issued as full SCDA credit.\n\n📋 TRACK DETAILS:\n\nSituated in the Mid-Atlantic Region-- easy drive from NYC, Philadelphia, and DC. Both tracks are independent & provide a unique driving experience.\n\n• Lightning: 1.9m-- high speed excitement\n\n• Thunderbolt: 2.25m-- fast, flowing corners\n\nPassing Zones:\n\n• Lightning:\n\n• Thunderbolt:\n\n📅 EVENT SCHEDULE:\n\n(Subject to Change)\n\nFriday, March 12-- Lightning: 1 PM - 5 PM\n\nSaturday, March 13-- Thunderbolt: 10 AM - 2 PM\n\n✨RUN GROUPS:\n\nNovice (Green Group)\n\nFor newer track drivers (0–5 events). In-car instructor required; lead–shadow option available.\n\nIntermediate 1 (Blue Group)\n\nMust have prior experience and instructor sign off (minimum 5 events).\n\nIntermediate 2 (White Group)…", "source": "organizer", "page": "https://www.motorsportreg.com/events/scda-njmp-3-12-lightning-13-thunderbolt-at-sports-car-driving-association-730604"}, "notes": null, "membersOnly": false, "series": "ca88537fba", "summary": "Sports Car Driving Association-SCDA runs a track day at Lightning & Thunderbolt at NJMP in Millville, NJ on Friday, March 12, 2027.", "near": "About 110 miles southwest of New York, as the crow flies.", "roads": [{"n": "Pine Barrens: Batsto to Chatsworth", "s": "pine-barrens-batsto-chatsworth", "m": 19.1, "d": 27}, {"n": "Brandywine Valley: Route 100", "s": "brandywine-valley-route-100", "m": 7.4, "d": 39}], "otherDates": []}</script>
-<script type="module" src="/assets/event-page.js?v=b239cc96e6"></script>
+<script type="module" src="/assets/event-page.js?v=fecf6d11ad"></script>
 <script src="/plan/vendor/maplibre-gl.js?v=471" defer></script>
 <script>
   (function () {
@@ -158,6 +144,6 @@
     return true;
   }
 </script>
-<script src="/assets/carve-site.js?v=92ec47c713" defer></script>
+<script src="/assets/carve-site.js?v=70feb5812a" defer></script>
 </body>
 </html>

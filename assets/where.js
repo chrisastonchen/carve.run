@@ -46,7 +46,7 @@ const COLOS = {
 
 /// The countries a browser's time zone can be in, roughly enough to tell a
 /// VPN's far-off exit from the visitor's own place.
-function zoneCountries() {
+export function zoneCountries() {
   const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
   if (/^America\/(Toronto|Vancouver|Edmonton|Winnipeg|Halifax|Regina|St_Johns|Montreal|Moncton|Whitehorse|Yellowknife)/.test(zone)) return ["CA"];
   if (/^(America|Pacific\/Honolulu|US\/)/.test(zone)) return ["US", "CA"];

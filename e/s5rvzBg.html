@@ -12,13 +12,13 @@
 <meta property="og:image" content="https://carve.run/assets/og-home.jpg">
 <meta name="twitter:card" content="summary_large_image">
 
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0E1210"><meta name="theme-color" content="#1D5B3A">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0E1210"><meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="/assets/favicon-64.png?v=aabafaa3c5" type="image/png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=7ff55aa7d9">
 <link rel="preload" href="/assets/fonts/figtree.woff2?v=eddba2ef40" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/plan/vendor/maplibre-gl.css?v=471" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="/plan/plan.css?v=100">
-<link rel="stylesheet" href="/assets/route-view.css?v=d6979b1b04">
+<link rel="stylesheet" href="/plan/plan.css?v=101">
+<link rel="stylesheet" href="/assets/route-view.css?v=4cc64e22c9">
 <link rel="stylesheet" href="/assets/explore.css?v=a34a32d6e4">
 <link rel="stylesheet" href="/assets/events.css?v=fa1fbe7f62">
 <script>try{if(JSON.parse(localStorage.getItem("carve.plan.session")).refresh_token){document.documentElement.classList.add("shell");document.write('<link rel="stylesheet" href="/assets/app-shell.css?v=5ba31954a6">')}}catch(e){}</script>
@@ -59,18 +59,13 @@
   <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
   <symbol id="i-car" viewBox="0 0 24 24"><path d="M4 15l1.6-4.2A2 2 0 0 1 7.5 9.5h9a2 2 0 0 1 1.9 1.3L20 15v3h-2.2M6.2 18H4v-3h16M8.5 18h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="7.3" cy="18" r="1.6" fill="currentColor"/><circle cx="16.7" cy="18" r="1.6" fill="currentColor"/></symbol>
 </svg>
-<header class="bar">
+<header class="bar out">
   <a class="brand" href="/" aria-label="Carve home"><svg class="wordmark" aria-hidden="true"><use href="#i-wordmark"/></svg></a>
-  <nav class="links" aria-label="Site">
-    <a href="/plan/" class="wide-only">Plan</a>
-    <a href="/car-clubs/" class="wide-only">For Clubs</a>
-    <a href="/drives/">Explore</a>
-    <a href="/events/" class="wide-only" aria-current="page">Events</a>
-    <a href="/pricing/">Pricing</a>
-    <a href="/support/">Support</a>
-  </nav>
   <span class="grow"></span>
-  <a class="pill white wide-only" id="sign-in" href="/plan/#sign-in" hidden>Sign in</a>
+  <a id="sign-in" href="/plan/#sign-in" hidden>Sign in</a>
+  <a class="out-only wide-only" href="/car-clubs/">How it Works</a>
+  <a class="out-only wide-only go" href="/demo/">Schedule a demo</a>
+  <a class="out-only narrow-only go" href="/get/" aria-label="Get the free app">Get</a>
   <div class="who wide-only" id="who" hidden>
     <button type="button" class="who-btn" id="who-btn" aria-haspopup="menu" aria-expanded="false">
       <span class="avatar" id="avatar"><svg aria-hidden="true"><use href="#i-car"/></svg></span>
@@ -81,17 +76,7 @@
       <button type="button" role="menuitem" id="sign-out">Sign out</button>
     </div>
   </div>
-  <button type="button" class="menu-btn narrow-only" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="sheet"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
 </header>
-<nav class="sheet" id="sheet" aria-label="Site" hidden>
-  <a href="/plan/">Plan</a>
-  <a href="/car-clubs/">For Clubs</a>
-  <a href="/drives/">Explore</a>
-  <a href="/events/" aria-current="page">Events</a>
-  <a href="/pricing/">Pricing</a>
-  <a href="/support/">Support</a>
-  <a href="/plan/#sign-in" id="sheet-sign-in">Sign in</a>
-</nav>
 <div class="rv">
 <main class="panel" aria-label="The route">
 <a class="rv-back" href="/drives/" onclick="return carveBack()"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Back</a>
@@ -122,14 +107,15 @@ $80</p><p class="evx-about">Cancellations made via MSR before event registration
 </article>
 <p class="evx-more"><a href="/events/florida/">More car events in Florida</a></p>
 <nav class="rv-links" aria-label="More">
-  <a href="/drives/">Drives</a><a href="/car-clubs/">For Clubs</a><a href="/events/">Events</a><a href="/pricing/">Pricing</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/support/">Support</a>
+  <a href="/plan/">Plan</a>
+  <a href="/drives/">Explore</a><a href="/car-clubs/">For Clubs</a><a href="/events/">Events</a><a href="/pricing/">Pricing</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/support/">Support</a>
 </nav>
 </div>
 </main>
 <div class="rv-map" id="rv-map" role="region" aria-label="Map of where it is"></div>
 </div>
 <script id="event-data" type="application/json">{"id": "7700f6d1-db0c-50d6-a384-a03db717ba76", "token": "s5rvzBg", "kind": "autocross", "name": "Jax Solo - Autocross Event 1 - Gainesville", "venue": "Gainesville Regional Airport", "address": null, "locality": "Gainesville, FL", "lat": 29.69385, "lon": -82.26143, "timeZone": "America/New_York", "next": [{"start": "2027-01-16T13:00:00Z", "end": "2027-01-16T22:00:00Z"}], "repeats": null, "cars": null, "cost": null, "organizer": "SCCA - Buccaneer Region - Jax Solo", "sourceUrl": "https://www.motorsportreg.com/events/jax-solo-autocross-event-1-gainesville-regional-airport-scca-buccaneer-760104", "registerUrl": "https://www.motorsportreg.com/events/jax-solo-autocross-event-1-gainesville-regional-airport-scca-buccaneer-760104", "lastConfirmed": "2026-12-28", "timeUnknown": true, "image": null, "logo": {"url": "https://carve.run/events/media/46cd895ac87205b58212.png", "page": "https://buccaneerregion.org/", "background": "#1C1C1E", "crop": [0.01, 0.078, 0.974, 0.844]}, "circuit": null, "about": {"text": "AUTOCROSS EVENT PRICING:\n\nPre-registered SCCA member:\n$60\n\nPre-registered non-member:\n$80\n\nCancellations made via MSR before event registration closes will receive a full refund. Cancellations made via MSR after registration closes and no shows the day of the event will be issued a refund minus a $10 fee.\n\nEVENT SCHEDULE:\n\nThe schedule is compressed in order to minimize down time and maximize drive time. It requires every participant to focus on:\n\n• Getting to the site EARLY\n\n• Checking In IMMEDIATELY with Gate Worker - Check in CLOSES PROMPTLY AT 830AM\n\n• Getting Tech Inspection performed\n\n• Walking the Course\n\nEarly workers:\n7:00am\n\nGates open:\n7:15-8:30m\n\nTech Inspection:\n7:45-9:00am (roaming tech, ALL SCCA regional annual tech accepted)\n\nRegistration/Check-in:\n7:45-8:30am\n\nCourse open to walk:\n8:30-9:00am\n\nNovice walk:\n8:35am\n\nAll drivers meeting:\n9:00am\n\nGreen flag!\n9:30am\n\nEvent complete:\n*normally* between 3:00 - 4:00pm\n\nSITE ACCESS / LAYOUT:\n\nAddress for Google Maps is 5246 NE 43rd Ave, Gainesville, FL 32609\n\nRecommended entry from the north is off Florida State Road 24 to NE 49th Avenue around the end of the runway to NE 52nd Drive.\n\nCOURSE MAP:\n\nGRID/PADDOCK FORMAT: See diagram below.", "source": "organizer", "page": "https://www.motorsportreg.com/events/jax-solo-autocross-event-1-gainesville-regional-airport-scca-buccaneer-760104"}, "notes": null, "membersOnly": false, "series": "f167b51a67", "summary": "SCCA - Buccaneer Region - Jax Solo runs an autocross at Gainesville Regional Airport in Gainesville, FL on Saturday, January 16, 2027.", "near": "About 100 miles northwest of Orlando, as the crow flies.", "roads": [{"n": "Cross Creek: CR 346 and CR 325", "s": "cross-creek", "m": 12.8, "d": 12}, {"n": "Ocala National Forest: SR 40", "s": "ocala-national-forest-sr-40", "m": 32.6, "d": 35}], "otherDates": []}</script>
-<script type="module" src="/assets/event-page.js?v=b239cc96e6"></script>
+<script type="module" src="/assets/event-page.js?v=fecf6d11ad"></script>
 <script src="/plan/vendor/maplibre-gl.js?v=471" defer></script>
 <script>
   (function () {
@@ -169,6 +155,6 @@ $80</p><p class="evx-about">Cancellations made via MSR before event registration
     return true;
   }
 </script>
-<script src="/assets/carve-site.js?v=92ec47c713" defer></script>
+<script src="/assets/carve-site.js?v=70feb5812a" defer></script>
 </body>
 </html>

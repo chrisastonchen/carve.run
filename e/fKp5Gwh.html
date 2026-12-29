@@ -12,13 +12,13 @@
 <meta property="og:image" content="https://carve.run/events/media/53d15b24a32d7f7b82b2.png">
 <meta name="twitter:card" content="summary_large_image">
 
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0E1210"><meta name="theme-color" content="#1D5B3A">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0E1210"><meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="/assets/favicon-64.png?v=aabafaa3c5" type="image/png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=7ff55aa7d9">
 <link rel="preload" href="/assets/fonts/figtree.woff2?v=eddba2ef40" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/plan/vendor/maplibre-gl.css?v=471" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="/plan/plan.css?v=100">
-<link rel="stylesheet" href="/assets/route-view.css?v=d6979b1b04">
+<link rel="stylesheet" href="/plan/plan.css?v=101">
+<link rel="stylesheet" href="/assets/route-view.css?v=4cc64e22c9">
 <link rel="stylesheet" href="/assets/explore.css?v=a34a32d6e4">
 <link rel="stylesheet" href="/assets/events.css?v=fa1fbe7f62">
 <script>try{if(JSON.parse(localStorage.getItem("carve.plan.session")).refresh_token){document.documentElement.classList.add("shell");document.write('<link rel="stylesheet" href="/assets/app-shell.css?v=5ba31954a6">')}}catch(e){}</script>
@@ -59,18 +59,13 @@
   <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
   <symbol id="i-car" viewBox="0 0 24 24"><path d="M4 15l1.6-4.2A2 2 0 0 1 7.5 9.5h9a2 2 0 0 1 1.9 1.3L20 15v3h-2.2M6.2 18H4v-3h16M8.5 18h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="7.3" cy="18" r="1.6" fill="currentColor"/><circle cx="16.7" cy="18" r="1.6" fill="currentColor"/></symbol>
 </svg>
-<header class="bar">
+<header class="bar out">
   <a class="brand" href="/" aria-label="Carve home"><svg class="wordmark" aria-hidden="true"><use href="#i-wordmark"/></svg></a>
-  <nav class="links" aria-label="Site">
-    <a href="/plan/" class="wide-only">Plan</a>
-    <a href="/car-clubs/" class="wide-only">For Clubs</a>
-    <a href="/drives/">Explore</a>
-    <a href="/events/" class="wide-only" aria-current="page">Events</a>
-    <a href="/pricing/">Pricing</a>
-    <a href="/support/">Support</a>
-  </nav>
   <span class="grow"></span>
-  <a class="pill white wide-only" id="sign-in" href="/plan/#sign-in" hidden>Sign in</a>
+  <a id="sign-in" href="/plan/#sign-in" hidden>Sign in</a>
+  <a class="out-only wide-only" href="/car-clubs/">How it Works</a>
+  <a class="out-only wide-only go" href="/demo/">Schedule a demo</a>
+  <a class="out-only narrow-only go" href="/get/" aria-label="Get the free app">Get</a>
   <div class="who wide-only" id="who" hidden>
     <button type="button" class="who-btn" id="who-btn" aria-haspopup="menu" aria-expanded="false">
       <span class="avatar" id="avatar"><svg aria-hidden="true"><use href="#i-car"/></svg></span>
@@ -81,17 +76,7 @@
       <button type="button" role="menuitem" id="sign-out">Sign out</button>
     </div>
   </div>
-  <button type="button" class="menu-btn narrow-only" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="sheet"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
 </header>
-<nav class="sheet" id="sheet" aria-label="Site" hidden>
-  <a href="/plan/">Plan</a>
-  <a href="/car-clubs/">For Clubs</a>
-  <a href="/drives/">Explore</a>
-  <a href="/events/" aria-current="page">Events</a>
-  <a href="/pricing/">Pricing</a>
-  <a href="/support/">Support</a>
-  <a href="/plan/#sign-in" id="sheet-sign-in">Sign in</a>
-</nav>
 <div class="rv">
 <main class="panel" aria-label="The route">
 <a class="rv-back" href="/drives/" onclick="return carveBack()"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Back</a>
@@ -124,14 +109,15 @@ Track Awareness is key</p><p class="evx-about">If you&#x27;re unsure whether thi
 </article>
 <p class="evx-more"><a href="/events/california/">More car events in California</a></p>
 <nav class="rv-links" aria-label="More">
-  <a href="/drives/">Drives</a><a href="/car-clubs/">For Clubs</a><a href="/events/">Events</a><a href="/pricing/">Pricing</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/support/">Support</a>
+  <a href="/plan/">Plan</a>
+  <a href="/drives/">Explore</a><a href="/car-clubs/">For Clubs</a><a href="/events/">Events</a><a href="/pricing/">Pricing</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/support/">Support</a>
 </nav>
 </div>
 </main>
 <div class="rv-map" id="rv-map" role="region" aria-label="Map of where it is"></div>
 </div>
 <script id="event-data" type="application/json">{"id": "a426f128-0a4c-5116-994a-94ea662c16f9", "token": "fKp5Gwh", "kind": "track", "name": "SDC @ Buttonwillow CW13 Feb 13th - 40 Car Limit ", "venue": "Buttonwillow Raceway - Classic", "address": null, "locality": "Buttonwillow, CA", "lat": 35.48803, "lon": -119.54649, "timeZone": "America/Los_Angeles", "next": [{"start": "2027-02-13T16:00:00Z", "end": "2027-02-14T01:00:00Z"}], "repeats": null, "cars": null, "cost": null, "organizer": "SoCal Drivers Club", "sourceUrl": "https://www.motorsportreg.com/events/sdc-buttonwillow-cw13-feb-13th-40-car-limit-raceway-classic-socal-drivers-club-107835", "registerUrl": "https://www.motorsportreg.com/events/sdc-buttonwillow-cw13-feb-13th-40-car-limit-raceway-classic-socal-drivers-club-107835", "lastConfirmed": "2026-12-28", "timeUnknown": true, "image": {"url": "https://carve.run/events/media/53d15b24a32d7f7b82b2.png", "credit": "SoCal Drivers Club via MotorsportReg", "page": "https://www.motorsportreg.com/events/sdc-buttonwillow-cw13-feb-13th-40-car-limit-raceway-classic-socal-drivers-club-107835"}, "logo": null, "circuit": null, "about": {"text": "Become a member on OUR WEBSITE or continue here.\n\n🏁 SDC Open Track Day\n\nButtonwillow 'Classic' CW13 2/213/27 [SATURDAY]\n\n40 CAR LIMIT | ~8 HOURS OF OPEN TRACK | NO SESSIONS | NO RUN GROUPS\n\nOur Open Track Days are designed for experienced drivers looking for maximum seat time in a controlled environment. With a 40-car limit and no scheduled sessions or run groups, you'll enjoy approximately 8 hours of open track access throughout the day.\n\nSingle Driver Registration\n\nIncluded with Your Registration\n\n📸 Professional Photography by @goner.arw\n\n🥤 Refreshments\n\n🏁 SDC Stickers\n\nProfessional Coaching Available\n\nWant to improve your driving and lower your lap times? Professional coaching is available for this event.\n\nBook a coach here:\n\nhttps://www.socaldriversclub.com/coaching\n\nGarage Rentals\n\nGarage rentals are available directly through Buttonwillow Raceway:\n\nhttp://buttonwillowraceway.com/facility/garage-rentals/\n\nEvent Information\n\nA detailed event email will be sent during the week leading up to the event including:\n\n•\nSchedule\n\n•\nDriver's Meeting Information\n\n•\nTrack Rules\n\n•\nSelf Tech Form\n\n•\nEvent Logistics\n\nDoor Number Requirement\n\nDoor numbers are required for all SDC events.\n\nRequirements:\n\n•\nVinyl door numbers only\n\n•\nMinimum 8\" height\n\n•\nMust be displayed on both sides of the vehicle\n\n•\nTape numbers are not permitted\n\nAny properly displayed vinyl/magnet door numbers meeting these requirements are acceptable.\n\nDriver Experience Requirements\n\nThis event is intended for High Intermediate and Advanced drivers who are comfortable with:\n\n•\nOpen passing\n\n•\nHigh-speed track driving\n\n•\nOperating safely in an open-track environment\n\n•\nTrack Awareness is key\n\nIf you're unsure whether this event is appropriate for your experience level, please reach out and we'd be happy to help determine the best fit.\n\nWe look forward to seeing you at the track!", "source": "organizer", "page": "https://www.motorsportreg.com/events/sdc-buttonwillow-cw13-feb-13th-40-car-limit-raceway-classic-socal-drivers-club-107835"}, "notes": null, "membersOnly": false, "series": "e2d345f72b", "summary": "SoCal Drivers Club runs a track day at Buttonwillow Raceway - Classic in Buttonwillow, CA on Saturday, February 13, 2027.", "near": null, "roads": [{"n": "Highway 58: Santa Margarita to McKittrick", "s": "highway-58-carrizo-plain", "m": 68.7, "d": 14}, {"n": "Highway 166: Santa Maria to New Cuyama", "s": "highway-166-cuyama", "m": 51.9, "d": 36}], "otherDates": []}</script>
-<script type="module" src="/assets/event-page.js?v=b239cc96e6"></script>
+<script type="module" src="/assets/event-page.js?v=fecf6d11ad"></script>
 <script src="/plan/vendor/maplibre-gl.js?v=471" defer></script>
 <script>
   (function () {
@@ -171,6 +157,6 @@ Track Awareness is key</p><p class="evx-about">If you&#x27;re unsure whether thi
     return true;
   }
 </script>
-<script src="/assets/carve-site.js?v=92ec47c713" defer></script>
+<script src="/assets/carve-site.js?v=70feb5812a" defer></script>
 </body>
 </html>

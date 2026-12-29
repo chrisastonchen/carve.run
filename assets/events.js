@@ -5,7 +5,7 @@
 // reads the same file); its shape is in the app repo's docs/Events-Plan.md.
 // Kinds, colours and the picture order match the app's.
 import { usesMiles } from "/plan/route-wire.js";
-import { km } from "/assets/where.js?v=5c9e34f7e8";
+import { km } from "/assets/where.js?v=4f0d709413";
 
 export const EVENTS_URL = "/events/events.json";
 /** The maps show what's on in the next two weeks, as the app does. */

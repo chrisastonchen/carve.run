@@ -16,7 +16,7 @@ export async function clubDay(token) {
   await parsed();
   document.documentElement.classList.add("app");
   await dress();
-  const { openDrive } = await import("/assets/app-drive.js?v=e7a3310efc");
+  const { openDrive } = await import("/assets/app-drive.js?v=2464cdd0c6");
   await openDrive({ token, day });
   return true;
 }
@@ -29,8 +29,8 @@ async function dress() {
     const link = Object.assign(document.createElement("link"), { rel: "stylesheet", href, onload: done, onerror: done });
     document.head.append(link);
   }));
-  if (!had.some((l) => file(l.getAttribute("href")) === "/assets/site-bar.css?v=3b7c6ea404")) loads.push(new Promise((done) => document.head.append(Object.assign(document.createElement("link"), { rel: "stylesheet", href: "/assets/site-bar.css?v=3b7c6ea404", onload: done, onerror: done }))));
+  if (!had.some((l) => file(l.getAttribute("href")) === "/assets/site-bar.css?v=f4eff8f3cd")) loads.push(new Promise((done) => document.head.append(Object.assign(document.createElement("link"), { rel: "stylesheet", href: "/assets/site-bar.css?v=f4eff8f3cd", onload: done, onerror: done }))));
   await Promise.race([Promise.all(loads), new Promise((done) => setTimeout(done, 6000))]);
-  const keep = [...STYLES, "/assets/site-bar.css?v=3b7c6ea404", "/plan/vendor/maplibre-gl.css"].map(file);
+  const keep = [...STYLES, "/assets/site-bar.css?v=f4eff8f3cd", "/plan/vendor/maplibre-gl.css"].map(file);
   for (const link of had) if (!keep.includes(file(link.getAttribute("href")))) link.remove();
 }

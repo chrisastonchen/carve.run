@@ -95,6 +95,18 @@ img { display: block; max-width: 100%; }
    so it stays as quiet there as it is on a wide screen. */
 @media (max-width: 720px) { .terrain { opacity: .46; } }
 
+/* Marketing pages (Chris, 12/26): the home page's map lines behind the top of the page
+   (front.css), in the mesh's place, and none on a phone. Privacy and Terms keep the
+   mesh: they change once, with 2.0. */
+:root:not(:has(link[rel="canonical"]:is([href$="/privacy/"], [href$="/terms/"]))) .terrain {
+  position: absolute; inset: 64px 0 auto; height: 600px; opacity: .22; background: #1D5B3A;
+  -webkit-mask: radial-gradient(ellipse 46% 56% at 50% 45%, transparent 45%, #000 100%), linear-gradient(#000 55%, transparent), url("/assets/front/contours.svg?v=26fd283740") center / cover;
+  mask: radial-gradient(ellipse 46% 56% at 50% 45%, transparent 45%, #000 100%), linear-gradient(#000 55%, transparent), url("/assets/front/contours.svg?v=26fd283740") center / cover;
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+}
+@media (max-width: 720px) { :root:not(:has(link[rel="canonical"]:is([href$="/privacy/"], [href$="/terms/"]))) .terrain { display: none; } }
+@media (prefers-color-scheme: dark) { :root:not(:has(link[rel="canonical"]:is([href$="/privacy/"], [href$="/terms/"]))) .terrain { background: #6FD39A; opacity: .14; } }
+
 /* paper grain */
 .grain {
   position: fixed; inset: 0; z-index: 9; pointer-events: none; opacity: .05;
@@ -153,6 +165,11 @@ footer .wrap { display: flex; justify-content: space-between; align-items: cente
 footer .links { display: flex; flex-wrap: wrap; gap: 8px 20px; } /* wraps on a phone, or the page is 453 px wide (QA, 11/12) */
 footer .links a { color: var(--ink-dim); text-decoration: none; }
 footer .links a:hover { color: var(--ink); }
+footer .soc { display: flex; gap: 4px; margin: -10px -11px; }
+footer .soc a { display: grid; place-items: center; width: 44px; height: 44px; color: var(--ink-dim); }
+footer .soc a:hover { color: var(--ink); }
+footer .soc svg { width: 20px; height: 20px; }
+@media (min-width: 1000px) { footer .wrap { column-gap: 18px; } footer .links { column-gap: 14px; } } /* one line, with the icons */
 
 /* ── motion ── */
 /* Hidden only once home.js is running and has set html.rising, so a script

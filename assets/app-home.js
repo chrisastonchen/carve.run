@@ -5,19 +5,22 @@ import { SESSION_KEY } from "/assets/carve-session.js?v=9a2cb34985";
 import { avatar, clubMark, draw, html, icon, url } from "/assets/app-ui.js?v=6229a69078";
 import { chip, clubCard, driveCard, REASONS, roadCard, routePoints, search, verdict, wireCards } from "/assets/app-cards.js?v=66424f04db";
 import { ago, climb, dayWords, distance, isoToday, line, meters, othersShown, pictureFrom, roads as catalog, viewed } from "/assets/app-data.js?v=e7a0bda6f4";
-import { activityFor, clubLine, driveFacts, eventWhen, firstName, going, HOME, liked, onward, order, others, promptWords } from "/assets/app-home-words.js?v=115ffc6480";
-import { anchor, askPlace, knownPlace } from "/assets/app-place.js?v=f230148140";
+import { activityFor, clubLine, driveFacts, eventWhen, firstName, going, HOME, isNewcomer, liked, onward, openTimes, order, others, promptWords } from "/assets/app-home-words.js?v=8991a62a6c";
+import { anchor, askPlace, knownPlace } from "/assets/app-place.js?v=37c46ea096";
 import { clubsMine, mountShell } from "/assets/app-shell.js?v=718ddeb0bd";
 import { linkRpc, rpc } from "/assets/club-api.js?v=7bd1db9778";
 import { toast } from "/assets/app-window.js?v=dc81af1be9";
 
-const state = { place: null, from: null, home: null, roads: [], near: null, events: [], next: null, radius: null, cut: false, apex: false };
+const state = { place: null, from: null, home: null, roads: [], near: null, events: [], next: null, radius: null, cut: false, apex: false, fresh: false, times: null };
 const zone = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone; } catch { return null; } })();
 const session = () => { try { return JSON.parse(localStorage.getItem(SESSION_KEY) || "null"); } catch { return null; } };
 // The clubs hidden with ×, for this account in this browser (the app keeps them on the phone too).
 const HIDDEN = "carve.home.hidden";
 const hidden = () => { try { const h = JSON.parse(localStorage.getItem(HIDDEN) || "null"); return h?.id === session()?.user?.id ? h.clubs : []; } catch { return []; } };
 const hide = (key) => { try { localStorage.setItem(HIDDEN, JSON.stringify({ id: session()?.user?.id, clubs: [...new Set([...hidden(), key])].slice(-200) })); } catch { /* private mode */ } };
+
+const DEMO_OFF = "carve.home.demo"; // the account that closed the card
+const demoOff = () => { try { return localStorage.getItem(DEMO_OFF) === session()?.user?.id; } catch { return false; } };
 
 const box = document.createElement("main");
 box.id = "home";
@@ -83,6 +86,12 @@ const recentRow = () => (recentList().length ? html`<section class="part hm-rece
 
 const locationCard = () => html`<div class="card hm-loc"><span class="hm-ic big">${icon("pin", 26)}</span><span class="hm-w"><b>See what’s near you</b><span>Turn on location for roads, clubs and drives around you.</span></span><button type="button" class="btn" data-locate>Turn On Location</button></div>`;
 const apexCard = () => html`<section class="hm-apex"><div><span class="hm-k">CARVE APEX</span><h3>Drive it with no signal</h3><p>Offline maps, 3D preview, road conditions and popular times on every route.</p></div><a class="btn" href="/pricing/">Try Apex Free</a></section>`;
+// A new account's first things: a call with Chris (his next open times), a route they have, a route to plan.
+const VIDEO = html`<svg class="ic" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6h8.5A2.5 2.5 0 0 1 16 8.500v7a2.500 2.500 0 0 1-2.500 2.500H5a2.500 2.500 0 0 1-2.500-2.500v-7A2.500 2.500 0 0 1 5 6zM16 10.800l5.500-3v8.400l-5.500-3"/></svg>`;
+const timesRow = () => (state.times?.length ? html`${state.times.map((t) => html`<a href="/demo/" data-time="${t.at}"><span>${t.day}</span> <span>${t.time}</span></a>`)}<a class="mt" href="/demo/">More times</a>` : html`<a href="/demo/">Pick a Time</a>`);
+const demoCard = () => html`<div class="card hm-loc hm-demo"><span class="hm-ic big">${VIDEO}</span><div class="hm-w"><b>Plan your first club drive with Chris</b><span>A 20-minute walkthrough with Carve’s creator.</span><div class="hm-nt">${timesRow()}</div></div><button type="button" class="hm-x" data-demo-x aria-label="Dismiss">${icon("x", 16)}</button></div>`;
+const startRow = (href, glyph, title, said) => html`<a href="${href}"><span class="hm-ic">${icon(glyph, 22)}</span><span class="hm-w"><b>${title}</b><span>${said}</span></span>${icon("right", 18)}</a>`;
+const startCards = () => (state.fresh ? html`${demoOff() ? "" : demoCard()}<div class="card hm-go">${startRow("/plan/?import", "dl", "Import a route", "GPX file, or a Google Maps or Ride with GPS link")}${startRow("/plan/", "plan", "Plan a drive", "Draw your own route on the map")}</div>` : "");
 const failedCard = () => html`<div class="card hm-loc"><span class="hm-w"><b>Couldn’t load Home</b><span>Check your connection and try again.</span></span><button type="button" class="btn" data-again>Try Again</button></div>`;
 const furtherLine = () => html`<div class="hm-far"><h2>${HOME.further}</h2></div>`;
 
@@ -119,7 +128,7 @@ function paint() {
   const home = state.home && { ...state.home, clubs: { ...state.home.clubs, list: (state.home.clubs?.list || []).filter((c) => !off.has(clubKey(c))) } };
   const rows = loaded.home && loaded.roads ? order({ ...state, home, place: !!state.place, apex: state.apex }) : [];
   if (home) for (const r of rows) if (r.kind === "clubs") r.items = r.items.slice(0, matchMedia("(max-width: 767px)").matches ? 12 : 3);
-  draw(box.querySelector(".feed"), html`${recentRow()}${loaded.home && loaded.roads && !state.home && !state.roads.length ? failedCard() : rows.map((r) => PARTS[r.kind](r))}`);
+  draw(box.querySelector(".feed"), html`${recentRow()}${loaded.home && loaded.roads ? startCards() : ""}${loaded.home && loaded.roads && !state.home && !state.roads.length ? failedCard() : rows.map((r) => PARTS[r.kind](r))}`);
   draw(box.querySelector("aside"), recentSide());
   box.setAttribute("aria-busy", String(!(loaded.home && loaded.roads)));
   if (evs) {
@@ -239,18 +248,32 @@ async function loadNear() {
   await signCovers([state.near]);
 }
 async function loadEvents() {
-  evs = await import("/assets/events.js?v=ff25c2786f").catch(() => null);
+  evs = await import("/assets/events.js?v=875a2cf41c").catch(() => null);
   const all = evs ? await evs.loadEvents().catch(() => []) : [];
   state.events = state.place && evs ? evs.nearby(all, state.place, { count: 3 }) : [];
 }
 async function loadApex() { const mine = await rpc("apex_mine").catch(() => null); state.apex = !!mine && !mine.held; }
+
+/// Chris's open times, from Cal.com: asked only for a new account, and nothing about it is sent. Home doesn't wait: Pick a Time until they're in.
+const EVENT = "username=chris-aston-chen-q6edhs&eventTypeSlug=30min"; // demo.js CAL_LINK
+async function loadFresh() {
+  state.fresh = isNewcomer(session()?.user, await clubsMine());
+  if (!state.fresh || demoOff() || state.times) return;
+  const day = (n) => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);
+  fetch(`https://api.cal.com/v2/slots?${EVENT}&start=${day(0)}&end=${day(10)}`, { headers: { "cal-api-version": "2024-09-04" }, referrerPolicy: "no-referrer", signal: AbortSignal.timeout(8000) })
+    .then((r) => r.json()).then((got) => {
+      state.times = openTimes(got.data, { zone: zone || undefined });
+      const row = box.querySelector(".hm-nt");
+      if (row && !row.contains(document.activeElement)) draw(row, timesRow());
+    }).catch(() => {});
+}
 
 async function load() {
   state.place = await knownPlace();
   state.from = state.place ? null : await anchor();
   known = await catalog();
   // The feed draws once, whole: nothing jumps as answers come in.
-  await Promise.all([loadHome(), loadRoads(), loadNear(), loadEvents(), loadApex()]);
+  await Promise.all([loadHome(), loadRoads(), loadNear(), loadEvents(), loadApex(), loadFresh()]);
   paint();
 }
 
@@ -263,6 +286,11 @@ async function onClick(e) {
       button.disabled = false;
       toast(failure?.code === 1 ? "Location is off for carve.run. Turn it on in your browser’s settings." : "Couldn't find where you are. Try again.");
     }
+  } else if (at("[data-time]")) {
+    try { sessionStorage.setItem("carve.demo.time", at("[data-time]").dataset.time); } catch { /* private mode: it opens on the calendar */ }
+  } else if (at("[data-demo-x]")) {
+    try { localStorage.setItem(DEMO_OFF, session()?.user?.id || ""); } catch { /* private mode */ }
+    at(".hm-demo").remove();
   } else if (at("[data-again]")) {
     at("[data-again]").disabled = true;
     load();
@@ -312,6 +340,6 @@ function start() {
   box.append(foot);
   document.addEventListener("carve:route-out", () => loadHome().then(paint));
   load();
-  import("/assets/app-search.js?v=53925e7857").then((m) => m.wireSearch(box.querySelector("[data-search]"))).catch(() => {});
+  import("/assets/app-search.js?v=b508a40d8a").then((m) => m.wireSearch(box.querySelector("[data-search]"))).catch(() => {});
 }
 start();

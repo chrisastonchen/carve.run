@@ -281,3 +281,10 @@ html.plan2 .pin-wrap .pin.wp { box-sizing: border-box; width: 18px; height: 18px
   html.plan2 .layers:not([hidden]) ~ .legend { left: var(--p-beside); }
   @media (min-width: 1024px) { html.plan2 .layers:not([hidden]) ~ .legend { left: calc(var(--p-beside) + 100px); } }
 }
+
+/* Signed out, the site's other pages: a quiet row at the foot of the panel (the bar: plan.css .bar.out). */
+@media (max-width: 699px) { .bar:not(.out) #sign-in { display: none; } }
+.site-links { flex: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 22px; padding: 0 16px 8px; }
+.site-links[hidden] { display: none; }
+.site-links a { padding: 8px 0; color: var(--ink-3); font-size: 14px; font-weight: 500; text-decoration: none; }
+.site-links a:hover { color: var(--ink); text-decoration: underline; }

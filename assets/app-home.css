@@ -35,6 +35,32 @@ html.app .hm-x { width: 36px; height: 36px; padding: 0; border: 0; background: t
   .hm-loc .btn { width: 100%; }
 }
 
+/* A new account's first things: the call with Chris, green in light and dark; Import and Plan */
+.hm-demo { position: relative; background: #1D5B3A; border-color: transparent; color: #fff; }
+.hm-demo .hm-ic { background: #fff; color: #1D5B3A; }
+.hm-loc.hm-demo .hm-w > span { color: rgba(255, 255, 255, .86); }
+html.app .hm-demo .hm-x { position: absolute; top: 8px; right: 8px; display: flex; align-items: center; justify-content: center; color: #fff; }
+.hm-nt { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+html.app .hm-nt a { display: flex; align-items: center; box-sizing: border-box; height: 40px; padding: 0 11px; gap: 5px; border-radius: 24px; background: rgba(255, 255, 255, .16); color: #fff; font-size: 14px; font-weight: 700; white-space: nowrap; text-decoration: none; }
+@media (hover: hover) { html.app .hm-nt a:hover { background: rgba(255, 255, 255, .24); } }
+.hm-loc.hm-demo .hm-nt span { display: inline; margin: 0; color: inherit; font-size: 14px; }
+.hm-loc.hm-demo .hm-nt span:first-child { font-size: 13px; font-weight: 500; }
+@media (max-width: 1023px) { html.app .hm-nt a:nth-child(3):not(.mt) { display: none; } }
+html.app .hm-nt a.mt { background: none; padding: 0 4px; text-decoration: underline; text-underline-offset: 3px; }
+html.app .hm-demo :is(a, button):focus-visible { outline-color: #fff; }
+.hm-go { overflow: hidden; }
+.hm-go a { display: flex; align-items: center; gap: 14px; padding: 14px 16px; }
+.hm-go a + a { border-top: 1px solid var(--a-line); }
+.hm-go a > .ic { flex: none; color: var(--a-sec); }
+@media (max-width: 767px) {
+  .hm-loc.hm-demo { flex-wrap: nowrap; align-items: flex-start; gap: 14px; padding: 16px; }
+  .hm-loc.hm-demo .hm-w { flex-basis: 0; }
+  .hm-demo .hm-w b { padding-right: 22px; }
+  .hm-nt { margin-left: -66px; gap: 6px; }
+  html.app .hm-nt a { flex-direction: column; justify-content: center; gap: 1px; height: 48px; padding: 0 14px; line-height: 18px; }
+  html.app .hm-nt a.mt { padding: 0 4px; }
+}
+
 /* From your clubs */
 .hm-ph, .hm-rv { padding: 16px; overflow: hidden; }
 .hm-by { display: flex; align-items: center; gap: 10px; }

@@ -7,11 +7,11 @@ import { SESSION_KEY, SUPABASE_KEY, SUPABASE_URL, accessToken, store } from "/as
 import { clubMark, draw, html, icon, url } from "/assets/app-ui.js?v=6229a69078";
 import { circle, lead } from "/assets/app-cards.js?v=66424f04db";
 import { distance, dropSearch, inMiles, keepSearch, line, meters, roads, searched } from "/assets/app-data.js?v=e7a0bda6f4";
-import { eventWhen } from "/assets/app-home-words.js?v=115ffc6480";
-import { anchor, knownPlace } from "/assets/app-place.js?v=f230148140";
+import { eventWhen } from "/assets/app-home-words.js?v=8991a62a6c";
+import { anchor, knownPlace } from "/assets/app-place.js?v=37c46ea096";
 import { linkRpc } from "/assets/club-api.js?v=7bd1db9778";
 import { clubSearch } from "/assets/club-search.js?v=21b4a0c1f1";
-import { distanceKm, loadEvents, nextOn, pageOf } from "/assets/events.js?v=ff25c2786f";
+import { distanceKm, loadEvents, nextOn, pageOf } from "/assets/events.js?v=875a2cf41c";
 import { clubLine, findDrives, findEvents, findRoads, index, marked, mix, namesAKind, onRoadCount, parse, sift, words } from "/assets/app-search-words.js?v=9af6719355";
 
 export const address = (q, more = {}) => `/search/?${new URLSearchParams({ q, ...more })}`;

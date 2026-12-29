@@ -92,6 +92,7 @@ h1 { font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -.02e
 @media (max-width: 760px), (pointer: coarse) {
   .scan { display: none; }
   .go { display: block; margin-top: 18px; }
+  .bar .go { margin-top: 0; } /* the bar's Get button shares the name */
 }
 
 /* ── sections ── */
@@ -183,6 +184,9 @@ footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10
 footer .links { display: flex; flex-wrap: wrap; gap: 6px 18px; }
 footer a { text-decoration: none; color: var(--ink-2); }
 footer a:hover { color: var(--ink); }
+footer .soc { display: flex; gap: 4px; margin: -12px -12px; }
+footer .soc a { display: grid; place-items: center; width: 44px; height: 44px; }
+footer .soc svg { width: 20px; height: 20px; }
 
 @media (max-width: 760px) {
   .nav { padding: 10px 16px; }

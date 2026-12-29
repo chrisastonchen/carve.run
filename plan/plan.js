@@ -20,7 +20,7 @@ import {
   usesMiles, formatDistance, formatDuration, stayDuration, linkKind, readGPX, turnKind, clip,
 } from "./route-wire.js?v=11";
 import { fitRoad, isOnRoute, level, lineOf, roadPoints, routedVerdict, wholeRoad } from "./good-roads.js?v=11";
-import { addPins } from "/assets/events.js?v=ff25c2786f";
+import { addPins } from "/assets/events.js?v=875a2cf41c";
 import { closures, closureTitle, closureWords } from "./closures.js?v=6";
 import { initGroup } from "./group.js?v=17";
 import { initDraftsEntry } from "./drives-list.js?v=2";
@@ -5862,6 +5862,8 @@ function keepIntents(list) {
   try { localStorage.setItem(INTENTS_KEY, JSON.stringify({ id: session.user.id.toLowerCase(), intents: list })); } catch {}
 }
 function saveIntents() {
+  // The emails, as the apps have them: on by default in the US only (email-choice.js).
+  import("/assets/email-choice.js?v=230b4905d6").then(({ keepEmailChoice }) => keepEmailChoice((name, body) => rpc(name, body))).catch(() => {});
   const list = storedIntents();
   if (!list || !session) return;
   // Their own table (0053), not a profiles column: profiles are readable by every account.
@@ -5941,6 +5943,18 @@ function signInReturn({ keep = false } = {}) {
   } catch {
     return null;
   }
+}
+
+/// A new account back from Apple or Google that began on another page: the
+/// question and its name are on the sign-up page (Chris, 12/27; join.js).
+function finishOnJoin() {
+  try {
+    const to = sessionStorage.getItem("carve.signin.return");
+    sessionStorage.removeItem("carve.signin.return");
+    sessionStorage.setItem("carve.join.return", to || "/");
+    sessionStorage.setItem("carve.join.name", signInName);
+  } catch {}
+  location.replace("/join/");
 }
 
 /// A new route pressed for: what an earlier press left in the browser goes,
@@ -6034,6 +6048,8 @@ function renderWho() {
   checkTools();
   $("sign-in").hidden = signedIn;
   $("who").hidden = !signedIn;
+  document.querySelector("header.bar").classList.toggle("out", !signedIn);
+  $("site-links").hidden = signedIn;
   // Signed in, no bar and no menu (Chris 12/21): ‹ in the panel goes back.
   document.documentElement.classList.toggle("no-bar", signedIn && !GROUP);
   map?.resize();
@@ -6285,7 +6301,7 @@ function wire() {
   $("print").addEventListener("click", printDirections);
 
   $("sign-in").addEventListener("click", () => openAccount("choose", { saving: false, title: "Sign in" }));
-  $("join-create").addEventListener("click", () => openAccount("choose", { saving: false, title: "Create an account" }));
+  $("join-create").addEventListener("click", () => { if (!window.carveSignIn?.({ join: true, returnTo: "/plan/" })) openAccount("choose", { saving: false, title: "Create an account" }); });
   $("tab-plan").addEventListener("click", () => setStartMode("plan"));
   $("along-go").addEventListener("click", lookAlong);
   $("tab-import").addEventListener("click", () => setStartMode("import"));
@@ -6530,7 +6546,7 @@ async function start() {
     if (cameBack) {
       await claimInvites();
       if (await loadProfile().catch(() => null)) return location.replace(signInReturn() || "/");
-      return openAccount(nameStep(), { saving: false, title: "Sign in" });
+      return finishOnJoin();
     }
     // The bar's Sign in, here or (already on this page) the same address again.
     const signInHere = () => {
@@ -6595,9 +6611,13 @@ async function start() {
     return location.replace(mode.to);
   }
   // Signed in from another page (a route's plan): straight back to it, once
-  // there's a username; without one, the username step sends them on.
-  if (cameBack && signInReturn({ keep: true })) {
-    if (await loadProfile().catch(() => null)) return location.replace(signInReturn());
+  // there's a username; without one, the sign-up page sends them on.
+  let from = null;
+  try { from = cameBack && sessionStorage.getItem("carve.signin.return"); } catch {}
+  if (from) {
+    if (!(await loadProfile().catch(() => null))) return finishOnJoin();
+    const back = signInReturn();
+    if (back) return location.replace(back);
   }
   if (failed && signInReturn({ keep: true }) && signInReturn({ keep: true }) !== "/") return signInFailed();
   startSuggest();
@@ -6625,8 +6645,6 @@ async function start() {
   if (failed) {
     openAccount("choose", { saving: false, title: "Sign in" });
     accountError(SIGN_IN_FAILED);
-  } else if (cameBack && !profile && signInReturn({ keep: true })) {
-    openAccount(nameStep(), { saving: false, title: "Sign in" });
   }
   if (LOCAL) window.__planner = { get plan() { return plan; }, mapView: () => (mapReady ? { lon: map.getCenter().lng, lat: map.getCenter().lat, zoom: map.getZoom() } : null), jumpTo: (center, zoom) => map?.jumpTo({ center, zoom }), roadNear: (x, y) => { const b = map.getContainer().getBoundingClientRect(); return !!roadAt({ x: x - b.left, y: y - b.top }); }, roadOnScreen: () => { if (!mapReady || !map.getLayer("good-roads-hit")) return null; const box = map.getContainer().getBoundingClientRect(); const top = $("panel").getBoundingClientRect().top - box.top; for (const f of map.queryRenderedFeatures({ layers: ["good-roads-hit"] })) for (const c of f.geometry.type === "LineString" ? f.geometry.coordinates : f.geometry.coordinates.flat()) { const p = map.project(c); if (p.x > 40 && p.x < box.width - 40 && p.y > 80 && p.y < top - 40) return { x: p.x + box.left, y: p.y + box.top, t: f.properties.t }; } return null; }, layerIds: () => (mapReady ? map.getStyle().layers.map((l) => l.id) : []), attribution: () => document.querySelector(".maplibregl-ctrl-attrib")?.textContent || "", suggestedName, showSaved, enrich, render, importTrack, placeAt, printDirections };
   if (saved && plan.token) {
@@ -6670,6 +6688,10 @@ async function start() {
       store.set(PENDING_EDIT_KEY, editing);
       openAccount("choose", { saving: false, title: "Sign in to edit" });
     }
+  } else if (!DRIVE && !NEWDRIVE && new URLSearchParams(location.search).has("import")) {
+    // Home's Import a route (app-home.js). A route already begun here stays (render).
+    try { window.history.replaceState(null, "", "/plan/"); } catch {}
+    setStartMode("import");
   } else if (location.hash === "#sign-in") {
     try { window.history.replaceState(null, "", "/plan/"); } catch {}
     if (!session) openAccount("choose", { saving: false, title: "Sign in" });

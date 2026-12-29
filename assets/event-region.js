@@ -3,8 +3,8 @@
 //
 // The hub (/events/): the events near where we think the visitor is, as
 // cards, soonest first (the user, 2026-11-04: a real list, not only links).
-import { KINDS, cardHTML, finishPictures, loadEvents, nearby, nextOn } from "/assets/events.js?v=ff25c2786f";
-import { PLACE_KEY, guessPlace, km, store } from "/assets/where.js?v=5c9e34f7e8";
+import { KINDS, cardHTML, finishPictures, loadEvents, nearby, nextOn } from "/assets/events.js?v=875a2cf41c";
+import { PLACE_KEY, guessPlace, km, store } from "/assets/where.js?v=4f0d709413";
 
 const NEAR_DAYS = 30;
 const NEAR_COUNT = 24;

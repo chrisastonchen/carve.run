@@ -142,6 +142,9 @@
 .rv-links { display: flex; flex-wrap: wrap; gap: 4px 14px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13px; }
 .rv-links a { color: var(--ink-3); text-decoration: none; }
 .rv-links a:hover { color: var(--ink); }
+.rv-links .soc { display: flex; flex-basis: 100%; gap: 2px; margin: 0 -12px; }
+.rv-links .soc a { display: grid; place-items: center; width: 44px; height: 44px; }
+.rv-links .soc svg { width: 20px; height: 20px; }
 .rv .missing { padding: 40px 0; text-align: center; color: var(--ink-3); }
 
 /* "Your route may change" before Google Maps (a shared route's). */
