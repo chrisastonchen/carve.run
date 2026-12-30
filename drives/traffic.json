@@ -120,10 +120,6 @@
    "coverage": 0.63,
    "since": "2026-10-29"
   },
-  "lobethal-road-norton-summit": {
-   "coverage": 0.33,
-   "since": "2026-12-24"
-  },
   "looking-glass-road": {
    "coverage": 0.6,
    "since": "2026-11-06"
@@ -226,5 +222,5 @@
   }
  },
  "format": 1,
- "updated": "2026-12-29T14:08:16Z"
+ "updated": "2026-12-30T14:08:30Z"
 }
