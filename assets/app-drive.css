@@ -25,7 +25,7 @@ html.dp-page:not(.shell) .dp-map { top: 64px; }
 .dp-lock-s { max-width: 420px; font-size: 16px; line-height: 1.4; }
 .dp-lock .btn { margin-top: 10px; }
 html.app .dp-back.dp-back { display: none; color: #1C1C1E; }
-/* Beside the panel, level with its top: in the map's far corner they were
+/* Beside the panel and level with its top: in the map’s far corner they were
    easy to miss (Chris 12/31). */
 .dp-acts { position: fixed; z-index: 3; left: calc(var(--a-nav-w) + var(--edge) + 16px); top: 16px; display: flex; gap: 10px; }
 html.dp-page:not(.shell) .dp-acts { top: 80px; }
