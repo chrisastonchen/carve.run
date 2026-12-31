@@ -3,7 +3,7 @@
 // was. The head of web/r/index.html asks here which, before either shows.
 import { linkRpc } from "/assets/club-api.js?v=7bd1db9778";
 
-const STYLES = ["/assets/app-shell.css?v=5ba31954a6", "/assets/app.css?v=a251de37fe", "/assets/app-drive.css?v=e3cfb4fa1b"];
+const STYLES = ["/assets/app-shell.css?v=5ba31954a6", "/assets/app.css?v=a251de37fe", "/assets/app-drive.css?v=e52b1abd8f"];
 const file = (href) => String(href || "").split("?")[0];
 const parsed = () => (document.readyState === "loading" ? new Promise((done) => document.addEventListener("DOMContentLoaded", done, { once: true })) : null);
 
