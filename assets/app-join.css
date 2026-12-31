@@ -3,6 +3,10 @@
 .jn .srch { margin-top: 18px; }
 #jn-makes { margin-top: 16px; }
 #jn-list { margin-top: 28px; display: flex; flex-direction: column; gap: 28px; }
+/* The clubs in the page itself (clubs_list.mjs): out of sight while the live
+   list is on its way, so nothing jumps; seen if it's late or never comes. */
+#jn-first { margin-top: 28px; animation: jn-late 4s; }
+@keyframes jn-late { from, to { visibility: hidden; } }
 .jn-part { display: flex; flex-direction: column; gap: 12px; }
 .jn .h2 { font-size: 20px; }
 .jn .rw-n { overflow-wrap: anywhere; }

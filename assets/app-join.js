@@ -11,6 +11,7 @@ import { clubSearch } from "/assets/club-search.js?v=21b4a0c1f1";
 import { JOIN, at, chipFor, chipsWith, kept, parts, question, rowHref, rowLine, uncounted } from "/assets/app-join-words.js?v=d0802e99e0";
 
 const box = document.getElementById("jn-page"); // not "join": the bar's own button
+const first = document.getElementById("jn-first"); // the popular clubs in the page itself (clubs_list.mjs)
 const state = { query: "", chip: chipFor(""), place: null, near: false, results: [], counts: new Map(), tokens: new Map() };
 let asked = 0; // the newest question: an older one's answer is dropped
 let counted = null; // home_page's counts, asked for once
@@ -25,6 +26,10 @@ const startLine = () => html`<p class="jn-cant">${JOIN.cant} <a class="more" hre
 function paint({ failed = false } = {}) {
   const typed = state.query.trim();
   const shown = parts(state.results, state);
+  // The live list takes the place of the page's own; when it can't be had,
+  // that one is there under what's said.
+  if (!failed) first?.remove();
+  else if (first) first.style.animation = "none";
   draw(box.querySelector("#jn-list"), failed ? html`<p class="sec jn-said">${JOIN.failed} <button type="button" class="more" data-retry>${JOIN.again}</button></p>`
     : html`${shown.map((p) => html`<section class="jn-part"><h2 class="h2">${p.title}</h2>${list(p.rows.map((r) => clubRow(r, p.grouped)))}</section>`)}${shown.length ? "" : html`<p class="jn-said">${typed ? JOIN.none(typed) : JOIN.noneHere}</p>`}${typed || !shown.length ? startLine() : ""}`);
 }
@@ -33,6 +38,7 @@ async function find() {
   const mine = ++asked;
   address();
   const { query, chip } = state;
+  if (first) first.hidden = !!(query.trim() || chip.key); // it's the answer to neither
   const answer = await clubSearch(linkRpc, question(query, chip, state.place), () => mine === asked).catch((failure) => failure);
   if (mine === asked && uncounted(answer?.results || [])) await counts();
   if (mine !== asked) return;
@@ -75,6 +81,7 @@ async function start() {
   state.query = (asks.get("q") || "").slice(0, 120);
   state.chip = chipFor(want) || chipFor("");
   draw(box, html`<div class="pg-in jn"><h1 class="h1">${JOIN.title}</h1>${search("jn-q", state.query, JOIN.search)}<div id="jn-makes">${chips()}</div><div id="jn-list" aria-live="polite"></div></div>`);
+  if (first) box.firstElementChild.append(first);
   box.setAttribute("aria-busy", "true");
   const field = box.querySelector("#jn-q");
   let typing = 0;
