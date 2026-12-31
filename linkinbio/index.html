@@ -14,10 +14,10 @@ a{color:inherit;text-decoration:none}main{max-width:640px;margin:auto}
 
 .hero{display:block;width:100%;height:auto;aspect-ratio:2.33;object-fit:cover}
 .get{padding:14px 16px 18px;text-align:center}.get h1{margin:4px 0 18px;font-size:clamp(28px,8.4vw,48px);font-weight:500;letter-spacing:-.035em;line-height:1.05;white-space:nowrap}
-/* the home page's headline and its rolling last words (front.css .roll), in the same time */
+/* the home page's headline and its rolling last words (front.css .roll), 2 s a word (Chris, 12/31) */
 .roll{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;clip-path:inset(-.08em 0 -.2em)}.roll b{grid-area:1/1;font-weight:700}.roll b[data-w]{opacity:0}.roll b[data-w]::after{content:attr(data-w)}
-@media(prefers-reduced-motion:no-preference){.roll b:nth-child(1){animation:rl1 17s linear infinite}.roll b:nth-child(2){animation:rl2 17s linear infinite}.roll b:nth-child(3){animation:rl3 17s linear infinite}}
-@keyframes rl1 { 0%,40.00% { transform:none;opacity:1; animation-timing-function:cubic-bezier(.6,0,.2,1) } 42.12% { transform:translateY(-.55em);opacity:0 } 42.35%,95.29% { transform:translateY(.55em);opacity:0; animation-timing-function:cubic-bezier(.6,0,.2,1) } 97.94%,100% { transform:none;opacity:1 } }@keyframes rl2 { 0%,41.76% { transform:translateY(.55em);opacity:0; animation-timing-function:cubic-bezier(.6,0,.2,1) } 44.41%,67.06% { transform:none;opacity:1; animation-timing-function:cubic-bezier(.6,0,.2,1) } 69.18%,100% { transform:translateY(-.55em);opacity:0 } }@keyframes rl3 { 0%,68.82% { transform:translateY(.55em);opacity:0; animation-timing-function:cubic-bezier(.6,0,.2,1) } 71.47%,93.53% { transform:none;opacity:1; animation-timing-function:cubic-bezier(.6,0,.2,1) } 95.65%,100% { transform:translateY(-.55em);opacity:0 } }
+@media(prefers-reduced-motion:no-preference){.roll b{animation:roll 6s linear -.42s infinite}.roll b:nth-child(2){animation-delay:-4.42s}.roll b:nth-child(3){animation-delay:-2.42s}}
+@keyframes roll{0%,1.5%{transform:translateY(.55em);opacity:0;animation-timing-function:cubic-bezier(.6,0,.2,1)}7%,33.3%{transform:none;opacity:1;animation-timing-function:cubic-bezier(.6,0,.2,1)}37.5%,100%{transform:translateY(-.55em);opacity:0}}
 .get a{display:block;padding:17px 22px;border-radius:999px;background:#FFB13B;color:#15181C;font-size:20px;line-height:1.2;font-weight:700}.get a:focus-visible{outline-offset:3px}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}.grid a,.grid img{display:block}.grid img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
 a:focus-visible{outline:3px solid var(--green);outline-offset:-3px}
