@@ -13,7 +13,12 @@
 a{color:inherit;text-decoration:none}header,main{max-width:640px;margin:auto}header{display:flex;align-items:center;gap:10px;padding:10px 16px;font-weight:500}header img{width:36px;height:36px;border-radius:50%}
 
 .hero{display:block;width:100%;height:auto;aspect-ratio:2.33;object-fit:cover}
-.get{padding:14px 16px 18px;text-align:center}.get p{margin:0 0 12px;font-weight:500}.get a{display:block;padding:17px 22px;border-radius:999px;background:light-dark(#1D5B3A,#6FD39A);color:light-dark(#fff,#0E1210);font-size:20px;line-height:1.2;font-weight:700}.get a:focus-visible{outline-offset:3px}
+.get{padding:14px 16px 18px;text-align:center}.get h1{margin:4px 0 18px;font-size:clamp(28px,8.4vw,48px);font-weight:500;letter-spacing:-.035em;line-height:1.05;white-space:nowrap}
+/* the home page's headline and its rolling last words (front.css .roll), in the same time */
+.roll{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;clip-path:inset(-.08em 0 -.2em)}.roll b{grid-area:1/1;font-weight:700;color:var(--green)}.roll b[data-w]{opacity:0}.roll b[data-w]::after{content:attr(data-w)}
+@media(prefers-reduced-motion:no-preference){.roll b:nth-child(1){animation:rl1 17s linear infinite}.roll b:nth-child(2){animation:rl2 17s linear infinite}.roll b:nth-child(3){animation:rl3 17s linear infinite}}
+@keyframes rl1 { 0%,40.00% { transform:none;opacity:1; animation-timing-function:cubic-bezier(.6,0,.2,1) } 42.12% { transform:translateY(-.55em);opacity:0 } 42.35%,95.29% { transform:translateY(.55em);opacity:0; animation-timing-function:cubic-bezier(.6,0,.2,1) } 97.94%,100% { transform:none;opacity:1 } }@keyframes rl2 { 0%,41.76% { transform:translateY(.55em);opacity:0; animation-timing-function:cubic-bezier(.6,0,.2,1) } 44.41%,67.06% { transform:none;opacity:1; animation-timing-function:cubic-bezier(.6,0,.2,1) } 69.18%,100% { transform:translateY(-.55em);opacity:0 } }@keyframes rl3 { 0%,68.82% { transform:translateY(.55em);opacity:0; animation-timing-function:cubic-bezier(.6,0,.2,1) } 71.47%,93.53% { transform:none;opacity:1; animation-timing-function:cubic-bezier(.6,0,.2,1) } 95.65%,100% { transform:translateY(-.55em);opacity:0 } }
+.get a{display:block;padding:17px 22px;border-radius:999px;background:light-dark(#1D5B3A,#6FD39A);color:light-dark(#fff,#0E1210);font-size:20px;line-height:1.2;font-weight:700}.get a:focus-visible{outline-offset:3px}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}.grid a,.grid img{display:block}.grid img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
 a:focus-visible{outline:3px solid var(--green);outline-offset:-3px}
 .row{display:block;position:relative;padding:14px 40px 14px 16px;font-weight:600}.row+.row{border-top:1px solid var(--line)}.row span{display:block;font-weight:400;font-size:15px;color:var(--dim)}
@@ -28,7 +33,7 @@ dialog{outline:0;width:100%;max-width:640px;margin:auto auto 0;padding:10px 0 24
 @media(prefers-reduced-motion:reduce){#app-sheet{transition:none}}
 </style></head><body><header><img src="/assets/videos/profile.jpg?v=997586ae2a" width="36" height="36" alt=""><span>carve.run</span></header><main>
 <img class="hero" src="/assets/videos/header.jpg?v=a459d17498" width="1600" height="686" alt="Carve">
-<section class="get"><p>Maps for the drive, not the commute.</p><a href="/get/">Get the app</a></section>
+<section class="get"><h1>The navigation app for <span class="roll"><b>car clubs</b><b data-w="rallies" aria-hidden="true"></b><b data-w="group drives" aria-hidden="true"></b></span></h1><a href="/get/">Get the app</a></section>
 <!-- The link in our Instagram and TikTok bios. One cover per post, newest
      first, in the profile grid's order, and only once it's posted. Then add a cover at the
      top (720 x 960, in the videos assets folder), linked to its drive. A video with
