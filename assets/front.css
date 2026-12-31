@@ -584,13 +584,17 @@ img { height: auto; }
 }
 .cal iframe { color-scheme:light !important } /* its page says light even when drawn dark: a mismatch paints it white */
 
-/* the opening's background, here and on How it Works, on a computer: contour lines of the hills the drawn drive crosses
+/* the opening's background, here and on How it Works: contour lines of the hills the drawn drive crosses
    (AWS Terrain Tiles), faint at the sides and gone behind the words and the photo */
 :is(.top, .ftop) { isolation:isolate }
 .bar { position:relative; z-index:1 }
 @container (min-width:701px) {
   :is(.top, .ftop)::before { content:''; position:absolute; z-index:-1; left:0; right:0; top:calc(-1*clamp(64px,5.6cqw,84px)); bottom:36cqw; pointer-events:none; background:#1D5B3A; opacity:.2; -webkit-mask-image:radial-gradient(ellipse 46% 52% at 50% 50%,transparent 45%,#000 100%),linear-gradient(#000 62%,transparent),url("/assets/front/contours.svg?v=26fd283740"); mask-image:radial-gradient(ellipse 46% 52% at 50% 50%,transparent 45%,#000 100%),linear-gradient(#000 62%,transparent),url("/assets/front/contours.svg?v=26fd283740"); -webkit-mask-size:100% 100%,100% 100%,cover; mask-size:100% 100%,100% 100%,cover; -webkit-mask-position:center; mask-position:center; -webkit-mask-composite:source-in; mask-composite:intersect }
   .ftop::before { bottom:0 }
+}
+/* the home page's opening has them on a phone too (Chris, 12/31), softer behind the words */
+@container (max-width:700px) {
+  .top::before { content:''; position:absolute; z-index:-1; left:0; right:0; top:-64px; bottom:84cqw; pointer-events:none; background:#1D5B3A; opacity:.2; -webkit-mask-image:radial-gradient(ellipse 62% 40% at 50% 50%,rgba(0,0,0,.4) 40%,#000 100%),linear-gradient(#000 72%,transparent),url("/assets/front/contours.svg?v=26fd283740"); mask-image:radial-gradient(ellipse 62% 40% at 50% 50%,rgba(0,0,0,.4) 40%,#000 100%),linear-gradient(#000 72%,transparent),url("/assets/front/contours.svg?v=26fd283740"); -webkit-mask-size:100% 100%,100% 100%,cover; mask-size:100% 100%,100% 100%,cover; -webkit-mask-position:center; mask-position:center; -webkit-mask-composite:source-in; mask-composite:intersect }
 }
 
 /* the headline's last words roll on a line of their own, so nothing else moves: car clubs,
@@ -927,6 +931,7 @@ img { height: auto; }
 .mk .bar, .mk :is(.top, .ftop) { color: #fff; }
 .mk :is(.top, .ftop) { background: #123524; }
 .mk :is(.top, .ftop)::before { background: #fff; opacity: .1; }
+@container (max-width:700px) { .mk .top::before { opacity: .15; } }
 .mk .roll b { color: #fff; }
 .mk .alps::before { background: linear-gradient(180deg,#123524 0%,rgba(18,53,36,.93) 14%,rgba(18,53,36,.74) 32%,rgba(18,53,36,.45) 54%,rgba(18,53,36,.17) 77%,rgba(18,53,36,0) 100%); }
 .mk .mid>.tried { background: #0D281B; }
