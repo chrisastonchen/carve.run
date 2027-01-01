@@ -41,7 +41,7 @@
    "since": "2026-10-31"
   },
   "decker-canyon-road": {
-   "coverage": 0.39,
+   "coverage": 0.06,
    "since": "2026-12-02"
   },
   "ebbetts-pass": {
@@ -87,10 +87,6 @@
   "highway-120-east": {
    "coverage": 0.17,
    "since": "2026-11-14"
-  },
-  "highway-260-ohio": {
-   "coverage": 0.39,
-   "since": "2026-12-05"
   },
   "highway-3": {
    "coverage": 0.39,
@@ -145,7 +141,7 @@
    "since": "2026-12-05"
   },
   "north-cape-coastal-drive": {
-   "coverage": 0.71,
+   "coverage": 0.61,
    "since": "2026-11-06"
   },
   "north-cascades-highway": {
@@ -210,5 +206,5 @@
   }
  },
  "format": 1,
- "updated": "2026-12-31T14:08:57Z"
+ "updated": "2027-01-01T14:08:38Z"
 }
