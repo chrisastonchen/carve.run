@@ -21,7 +21,7 @@
 <link rel="stylesheet" href="/plan/vendor/maplibre-gl.css?v=471" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="/plan/plan.css?v=101">
 <link rel="stylesheet" href="/assets/route-view.css?v=4cc64e22c9">
-<link rel="stylesheet" href="/assets/explore.css?v=a34a32d6e4">
+<link rel="stylesheet" href="/assets/explore.css?v=ffb5a4d001">
 <link rel="stylesheet" href="/assets/events.css?v=fa1fbe7f62">
 <script>try{if(JSON.parse(localStorage.getItem("carve.plan.session")).refresh_token){document.documentElement.classList.add("shell");document.write('<link rel="stylesheet" href="/assets/app-shell.css?v=5ba31954a6">')}}catch(e){}</script>
 </head>
@@ -80,6 +80,7 @@
   <div class="ex-top">
     <h1>Explore Drives and Events</h1>
     <label class="ex-search"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="visually-hidden">Search drives</span><input id="ex-q" type="search" placeholder="Search a road, town or state" autocomplete="off"></label>
+    <div class="ex-check" id="bot-check" hidden><p>One quick check before searching:</p><div id="bot-check-widget"></div></div>
   </div>
   <div class="scroll ex-scroll" id="ex-scroll">
     <section class="ex-events" id="ex-events" aria-labelledby="ex-ev-title" hidden><h2 id="ex-ev-title">Nearby Events</h2><ol class="ev-rail" id="ex-ev"></ol><a class="ex-ev-all" href="/events/">All car events by area</a></section>
@@ -123,11 +124,13 @@
   </div>
 </main>
 <div class="ex-map" id="ex-map" role="region" aria-label="Map of the drives">
-  <button type="button" class="ex-locate" id="ex-locate"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11l18-8-8 18-2-8z" fill="currentColor"/></svg>Use my location</button>
+  <button type="button" class="ex-pill" id="ex-pill"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="visually-hidden">Search: </span><span id="ex-pill-words"></span></button>
+  <button type="button" class="ex-locate" id="ex-locate"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11l18-8-8 18-2-8z" fill="currentColor"/></svg><span>Use my location</span></button>
+  <div class="ex-none" id="ex-none" role="status" hidden></div>
 </div>
 <button type="button" class="ex-toggle" id="ex-toggle" aria-controls="ex-map" aria-expanded="false">Map</button>
 </div>
-<script type="module" src="/assets/explore.js?v=2d0e6f97a2"></script>
+<script type="module" src="/assets/explore.js?v=ccea8400f0"></script>
 <script src="/plan/vendor/maplibre-gl.js?v=471" defer></script>
 <script>
   (function () {

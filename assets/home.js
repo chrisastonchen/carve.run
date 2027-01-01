@@ -16,7 +16,7 @@ if (/android/i.test(navigator.userAgent || "")) {
 import { level, lineOf } from "/plan/good-roads.js";
 import { usesMiles } from "/plan/route-wire.js";
 import { PLACE_KEY, guessPlace, km, store } from "/assets/where.js?v=4f0d709413";
-import { attachPlaceSearch, placeOf } from "/assets/home-search.js?v=1c76766389";
+import { attachPlaceSearch, placeOf } from "/assets/home-search.js?v=6a61f901be";
 import { heartButton, wireHearts } from "/assets/hearts.js?v=459befcfe4";
 import { SESSION_KEY, SUPABASE_KEY, SUPABASE_URL, accessToken } from "/assets/carve-session.js?v=9a2cb34985";
 import { addPins, cardHTML as eventCard, finishPictures, loadEvents, nearby } from "/assets/events.js?v=875a2cf41c";

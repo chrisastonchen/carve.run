@@ -340,6 +340,6 @@ function start() {
   box.append(foot);
   document.addEventListener("carve:route-out", () => loadHome().then(paint));
   load();
-  import("/assets/app-search.js?v=b508a40d8a").then((m) => m.wireSearch(box.querySelector("[data-search]"))).catch(() => {});
+  import("/assets/app-search.js?v=6645730c32").then((m) => m.wireSearch(box.querySelector("[data-search]"))).catch(() => {});
 }
 start();

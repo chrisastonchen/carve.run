@@ -109,9 +109,11 @@ async function planner(action, body) {
 
 /// A picked place is kept on the input (data-label/lat/lon), so the form can
 /// hand the place itself to the planner; typing again forgets it.
-export function attachPlaceSearch(input, near = () => null) {
-  const field = input.closest(".field");
-  let timer = 0, results = [], active = 0, list = null, query = "";
+/// Explore's box (explore.js) shows only some: `keep(place)` says which, none
+/// shows no list, `first(places, typed)` is the one Enter takes (-1: none),
+/// and `onPick(place)` has the one picked, looked up, or null if it couldn't be.
+export function attachPlaceSearch(input, near = () => null, { field = input.closest(".field"), keep = null, first = () => 0, onPick = null } = {}) {
+  let timer = 0, results = [], active = 0, list = null, query = "", entered = "";
   let sessionId = crypto.randomUUID();
 
   const close = () => { list?.remove(); list = null; input.setAttribute("aria-expanded", "false"); };
@@ -121,14 +123,17 @@ export function attachPlaceSearch(input, near = () => null) {
     try {
       const data = Number.isFinite(place.lat) ? { place } : await planner("place", { id: place.id, session: sessionId });
       sessionId = crypto.randomUUID();
+      if (onPick) return onPick({ ...place, ...data.place, name: place.name });
       Object.assign(input.dataset, { label: place.name, lat: String(data.place.lat), lon: String(data.place.lon) });
     } catch {
+      if (onPick) return onPick(null);
       // The planner searches the typed words again on arrival.
     }
   };
   const mark = () => list?.querySelectorAll("li[role=option]").forEach((li, i) => li.setAttribute("aria-selected", String(i === active)));
   const show = () => {
     close();
+    if (!results.length && keep) return;
     list = document.createElement("ul");
     list.className = "suggest";
     list.setAttribute("role", "listbox");
@@ -172,6 +177,7 @@ export function attachPlaceSearch(input, near = () => null) {
   input.addEventListener("input", () => {
     delete input.dataset.lat; delete input.dataset.lon; delete input.dataset.label;
     clearTimeout(timer);
+    entered = "";
     const typed = input.value.trim();
     if (typed.length < SEARCH_MIN_CHARS) { busy(false); return close(); }
     busy(true);
@@ -181,9 +187,11 @@ export function attachPlaceSearch(input, near = () => null) {
         const data = await planner("search", { query: typed, session: sessionId, ...(at ? { near: at } : {}) });
         if (input.value.trim() !== typed) return;
         busy(false);
-        results = (data.places || []).slice(0, 6);
-        active = 0;
+        results = (data.places || []).filter((p) => !keep || keep(p)).slice(0, 6);
+        active = first(results, typed);
         query = typed;
+        // Enter was pressed before they came.
+        if (entered === typed && results[active]) return choose(results[active]);
         show();
       } catch {
         if (input.value.trim() === typed) busy(false);
@@ -192,12 +200,14 @@ export function attachPlaceSearch(input, near = () => null) {
     }, SEARCH_DELAY_MS);
   });
   input.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" && keep && query !== input.value.trim()) entered = input.value.trim();
     if (!list || !results.length) return;
     if (event.key === "ArrowDown" || event.key === "ArrowUp") {
       event.preventDefault();
-      active = (active + (event.key === "ArrowDown" ? 1 : -1) + results.length) % results.length;
+      active = event.key === "ArrowUp" && active < 0 ? results.length - 1 : (active + (event.key === "ArrowDown" ? 1 : -1) + results.length) % results.length;
       mark();
     } else if (event.key === "Enter") {
+      if (!results[active]) return close();
       event.preventDefault();
       choose(results[active]);
     } else if (event.key === "Escape") {

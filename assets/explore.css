@@ -58,7 +58,7 @@
 .ex-row .lv { font-weight: 700; }
 .ex-row .a { font-size: 14px; color: var(--ink-3); }
 .ex-more { font-size: 15px; padding: 4px 0 6px; }
-.ex-empty { padding: 18px 4px; color: var(--ink-3); }
+.ex-empty { padding: 18px 10px; color: var(--ink-3); }
 
 /* For search engines and anyone without scripts: the famous drives and the states. */
 .ex-static { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 22px; }
@@ -83,7 +83,13 @@
   font-weight: 700; font-size: 15px; color: var(--ink);
 }
 .ex-locate svg { width: 16px; height: 16px; color: var(--route); }
-.ex-toggle { display: none; }
+.ex-toggle, .ex-pill, .ex-none { display: none; }
+/* The places a search finds, under its field (home-search.js). */
+.ex-search { position: relative; }
+.ex-search .suggest { left: 0; right: 0; top: calc(100% + 6px); }
+.ex-check { font-size: 14px; color: var(--ink-3); }
+.ex-check[hidden] { display: none; }
+.ex-check p { margin: 0 0 6px; }
 
 /* The card on a road, while a drive is pointed at. */
 .ex-pop .maplibregl-popup-content { padding: 8px; border-radius: 16px; box-shadow: var(--shadow); font-family: "Figtree", system-ui, sans-serif; }
@@ -106,6 +112,20 @@
   .ex-map { position: fixed; inset: var(--bar) 0 0 0; z-index: 8; display: none; }
   .ex.map-open .ex-map { display: block; }
   .ex-locate { top: 12px; right: 12px; }
+  /* An area searched for: its name over the map, as the app's (Chris, 2027-01-01). */
+  .ex.searched .ex-locate { width: 46px; height: 46px; padding: 0; justify-content: center; }
+  .ex.searched .ex-locate span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .ex.searched .ex-pill {
+    display: flex; align-items: center; gap: 10px; position: absolute; z-index: 3; top: 12px; left: 12px; right: 70px; height: 46px; padding: 0 16px;
+    border: 0; border-radius: 999px; background: #161B18; box-shadow: var(--shadow); color: var(--ink); font: 400 17px "Figtree", system-ui, sans-serif; text-align: left;
+  }
+  .ex-pill svg { width: 20px; height: 20px; flex: none; color: var(--ink-3); }
+  #ex-pill-words { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ex-none:not([hidden]) {
+    display: flex; flex-direction: column; gap: 2px; position: absolute; z-index: 3; left: 12px; right: 68px; bottom: 84px; padding: 14px 16px;
+    border-radius: 18px; background: #161B18; box-shadow: var(--shadow); color: var(--ink-3); font: 400 15px/1.35 "Figtree", system-ui, sans-serif;
+  }
+  .ex-none b { color: var(--ink); font-size: 17px; }
   .ex-toggle {
     display: inline-flex; position: fixed; z-index: 9; left: 50%; bottom: 22px; transform: translateX(-50%);
     align-items: center; height: 46px; padding: 0 22px; border: 0; border-radius: 999px;
@@ -181,6 +201,7 @@
   @media (max-width: 699px), (max-height: 560px) {
   body { background: #fff; }
   .ex-toggle { border: 0; background: var(--ink); color: #fff; }
+  .ex.searched .ex-pill, .ex-none:not([hidden]) { background: #fff; }
   }
 }
 /* end light theme */

@@ -11,6 +11,7 @@ import { eventWhen } from "/assets/app-home-words.js?v=8991a62a6c";
 import { anchor, knownPlace } from "/assets/app-place.js?v=37c46ea096";
 import { linkRpc } from "/assets/club-api.js?v=7bd1db9778";
 import { clubSearch } from "/assets/club-search.js?v=21b4a0c1f1";
+import { areaHref, isArea } from "/assets/areas.js?v=8c940bdc94";
 import { distanceKm, loadEvents, nextOn, pageOf } from "/assets/events.js?v=875a2cf41c";
 import { clubLine, findDrives, findEvents, findRoads, index, marked, mix, namesAKind, onRoadCount, parse, sift, words } from "/assets/app-search-words.js?v=9af6719355";
 
@@ -92,13 +93,16 @@ export const ITEM = {
   route: ({ drive: d }) => ({ kind: "Route", key: `route:${d.token}`, href: `/drives/${encodeURIComponent(d.slug)}/`, lead: url(d.photo) ? picture(d.photo) : lead("plan"), name: d.name, short: line(saved.has(d.token) && "Saved", distance(meters(d.miles)), !saved.has(d.token) && d.place.split(",")[0]) }),
   road: (r, text) => ({ kind: "Road", key: `road:${r.id}`, href: address(text, { show: "routes", road: r.id }), lead: badge(r.number), name: r.name, sub: line(r.region, onRoadCount(r.drives.length)), short: r.region || onRoadCount(r.drives.length) }),
   event: (e) => { const when = eventWhen(e, nextOn(e)?.start); return { kind: "Event", key: `event:${e.token}`, href: pageOf(e), lead: lead("cal"), name: e.name, sub: line(when, e.venue || e.locality), short: when.split(" · ")[0] }; },
-  place: (p) => ({ kind: "Place", key: `place:${p.id || `${p.lat},${p.lon}`}`, href: "/plan/", lead: lead("pin"), name: p.name, sub: p.line, short: p.line, place: p }),
+  place: (p) => ({ kind: "Place", key: `place:${p.id || `${p.lat},${p.lon}`}`, href: areaHref(p) || "/plan/", lead: lead("pin"), name: p.name, sub: p.line, short: p.line, place: p }),
 };
-/// A place opens in the planner as where to go, as an event's "Plan" does.
+/// A state or a town opens Explore's map on it (areas.js); any other place
+/// the planner, as where to go, as an event's "Plan" does.
 /// One not looked up yet is; failing that, the planner searches for its name.
 async function openPlace(p, session) {
   let to = Number.isFinite(p.lat) ? p : null;
   if (!to) to = { ...(await soon(planner("place", { id: p.id, session }).catch(() => null), 5000, null))?.place, name: p.name };
+  const around = isArea(p) && areaHref({ ...p, ...to });
+  if (around) { location.href = around; return; }
   if (!Number.isFinite(to.lat)) to = line(p.name, p.address).replace(" · ", ", ");
   else to = { name: to.name, lat: to.lat, lon: to.lon };
   try { sessionStorage.setItem("carve.plan.handoff", JSON.stringify({ kind: "stops", to, at: Date.now() })); } catch { /* it opens empty */ }
