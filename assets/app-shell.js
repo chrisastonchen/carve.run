@@ -115,6 +115,9 @@ function watchSaves() {
   });
 }
 
+/// Signed out, a page drawn by script ends with the site's other pages, as the pages that carry them.
+export const siteLinks = () => html`<nav class="site-links" aria-label="Site"><a href="/plan/">Plan</a><a href="/drives/">Explore</a><a href="/events/">Events</a><a href="/car-clubs/">For Clubs</a><a href="/pricing/">Pricing</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav>`;
+
 let root = null;
 function build() {
   root = document.createElement("div");
@@ -128,11 +131,20 @@ function build() {
   document.body.prepend(root.querySelector(".sh-bar"));
   document.querySelector(".sh-bar").classList.add("sh");
   document.body.prepend(root);
+  strip();
   // An Android phone's own store (as site-bar.js, for what's on the page before it).
   if (/android/i.test(navigator.userAgent || "")) root.querySelector("#sh-open").href = "https://play.google.com/store/apps/details?id=run.carve.app";
   wire();
 }
 
+/// A phone's strip above the page is its bar's green; a page with no bar (a wide window, a drive's page) keeps its own.
+function strip() {
+  const bar = document.querySelector(".sh-bar")?.getClientRects().length;
+  for (const m of document.querySelectorAll('meta[name="theme-color"]')) {
+    m.dataset.own ??= m.content;
+    m.content = !bar ? m.dataset.own : /dark/.test(m.media) ? "#0C2419" : "#123524";
+  }
+}
 const all = (sel) => [...document.querySelectorAll(`.sh ${sel}, .sh${sel}`)];
 function paint() {
   for (const box of all("[data-rows]")) draw(box, rows(box.dataset.rows));
@@ -206,7 +218,7 @@ function wire() {
     if (openFly) hideFly(true);
     else if (!drawer().hidden) setDrawer(false);
   });
-  matchMedia("(min-width: 768px)").addEventListener("change", (m) => { if (m.matches) setDrawer(false); });
+  matchMedia("(min-width: 768px)").addEventListener("change", (m) => { if (m.matches) setDrawer(false); strip(); });
 }
 
 // ── Whose menu: clubs, name and picture, the bell ──

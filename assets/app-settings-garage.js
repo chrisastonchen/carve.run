@@ -3,7 +3,7 @@
 // adds or changes a car. A photo goes up before its row, as in the app.
 import { SUPABASE_KEY, SUPABASE_URL, accessToken } from "/assets/carve-session.js?v=9a2cb34985";
 import { draw, html, icon, url } from "/assets/app-ui.js?v=6229a69078";
-import { lead } from "/assets/app-cards.js?v=66424f04db";
+import { lead } from "/assets/app-cards.js?v=590e2fa29d";
 import { ask, openWindow } from "/assets/app-window.js?v=dc81af1be9";
 import { select, sessionUserId } from "/assets/club-api.js?v=7bd1db9778";
 import { jpegOf } from "/assets/photo-upload.js?v=9e5622b6f2";

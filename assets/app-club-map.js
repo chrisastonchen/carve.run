@@ -5,7 +5,7 @@
 import { clubMark, draw, html, icon, onColor, url } from "/assets/app-ui.js?v=6229a69078";
 import { decode } from "/assets/app-data.js?v=e7a0bda6f4";
 import { miniMap } from "/assets/app-mini.js?v=27ebe396dd";
-import { routePoints } from "/assets/app-cards.js?v=66424f04db";
+import { routePoints } from "/assets/app-cards.js?v=590e2fa29d";
 import { CLUB, badgeColor, boundsOf, clusters, mapRows, phoneFrame } from "./app-club-words.js";
 
 const LIGHT = "https://tiles.openfreemap.org/styles/liberty", DARK = "/assets/map-dark.json?v=a36458fffd";

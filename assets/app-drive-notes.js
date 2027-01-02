@@ -135,7 +135,7 @@ export async function wireNotes() {
     }
     if (lock) {
       hide();
-      return void import("/assets/club-lock.js?v=1f08f15bd4").then((m) => m.openLock("notes", lock.org)).catch(() => toast("That didn’t open. Check your connection and try again."));
+      return void import("/assets/club-lock.js?v=64cd5c519b").then((m) => m.openLock("notes", lock.org)).catch(() => toast("That didn’t open. Check your connection and try again."));
     }
     const { at, dot, pill } = shown;
     pill.remove();

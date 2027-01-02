@@ -15,11 +15,11 @@ function rest() {
   const text = kept.toString().replace(/=(?=&|$)/g, "");
   return (text ? `?${text}` : "") + location.hash;
 }
-function say(title, text, again) {
+function say(title, text, again, links = "") {
   document.getElementById("drive")?.remove();
   const main = Object.assign(document.createElement("main"), { id: "drive", className: "dp-none" });
   document.body.append(main);
-  draw(main, html`<h1 class="h1">${title}</h1><p>${text}</p>${again ? html`<button type="button" class="btn acc" data-again>Try again</button>` : html`<a class="btn acc" href="/">Go to Home</a>`}`);
+  draw(main, html`<h1 class="h1">${title}</h1><p>${text}</p>${again ? html`<button type="button" class="btn acc" data-again>Try again</button>` : html`<a class="btn acc" href="/">Go to Home</a>`}${links}`);
   main.querySelector("[data-again]")?.addEventListener("click", () => location.reload());
 }
 
@@ -29,12 +29,14 @@ async function open() {
   const link = await linkRpc("drive_link_route", { p_token: token, p_day: n || null });
   // A later day asked for with no route of its own answers the first that has one.
   if (link?.share_token && (!n || Number(link.day) === n)) return location.replace(`/${encodeURIComponent(link.share_token)}${rest()}`);
-  const { openDrive } = await import("/assets/app-drive.js?v=2464cdd0c6");
+  const { openDrive } = await import("/assets/app-drive.js?v=195144f325");
   await openDrive({ driveToken: token, n });
 }
 open().catch(async (e) => {
   const gone = e?.message === "no drive";
-  const { mountShell } = await import("/assets/app-shell.js?v=718ddeb0bd");
-  if (document.documentElement.classList.contains("shell")) mountShell({ key: "clubs", rail: true });
-  gone ? say("This drive isn’t here", "Its link may have changed, or the drive was deleted.") : say("The drive couldn’t be loaded", "Check your connection and try again.", true);
+  const { mountShell, siteLinks } = await import("/assets/app-shell.js?v=634bf6d3af");
+  const inside = document.documentElement.classList.contains("shell");
+  if (inside) mountShell({ key: "clubs", rail: true });
+  const links = inside ? "" : siteLinks();
+  gone ? say("This drive isn’t here", "Its link may have changed, or the drive was deleted.", false, links) : say("The drive couldn’t be loaded", "Check your connection and try again.", true, links);
 });

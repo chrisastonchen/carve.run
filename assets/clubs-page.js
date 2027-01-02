@@ -9,9 +9,9 @@
 // the organizer: the phone's share sheet, else a dialog with the message,
 // Copy message and Email; Carve sends nothing; each use counted per club.
 
-import "/assets/site-bar.js?v=c14147a8ac";
+import "/assets/site-bar.js?v=c4c0e1518a";
 import { $, linkRpc } from "/assets/club-api.js?v=7bd1db9778";
-import { initials } from "/assets/clubs-find.js?v=5541263059";
+import { initials } from "/assets/clubs-find.js?v=2b6617487f";
 
 export const PAGE_WORDS = {
   notYet: (club) => `${club} isn't on Carve yet.`,

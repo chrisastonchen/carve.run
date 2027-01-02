@@ -3,7 +3,7 @@
 // was. The head of web/r/index.html asks here which, before either shows.
 import { linkRpc } from "/assets/club-api.js?v=7bd1db9778";
 
-const STYLES = ["/assets/app-shell.css?v=5ba31954a6", "/assets/app.css?v=a251de37fe", "/assets/app-drive.css?v=c8f2d70acb"];
+const STYLES = ["/assets/app-shell.css?v=3d90687303", "/assets/app.css?v=a251de37fe", "/assets/app-drive.css?v=c8f2d70acb"];
 const file = (href) => String(href || "").split("?")[0];
 const parsed = () => (document.readyState === "loading" ? new Promise((done) => document.addEventListener("DOMContentLoaded", done, { once: true })) : null);
 
@@ -16,7 +16,7 @@ export async function clubDay(token) {
   await parsed();
   document.documentElement.classList.add("app");
   await dress();
-  const { openDrive } = await import("/assets/app-drive.js?v=2464cdd0c6");
+  const { openDrive } = await import("/assets/app-drive.js?v=195144f325");
   await openDrive({ token, day });
   return true;
 }
@@ -29,8 +29,8 @@ async function dress() {
     const link = Object.assign(document.createElement("link"), { rel: "stylesheet", href, onload: done, onerror: done });
     document.head.append(link);
   }));
-  if (!had.some((l) => file(l.getAttribute("href")) === "/assets/site-bar.css?v=f4eff8f3cd")) loads.push(new Promise((done) => document.head.append(Object.assign(document.createElement("link"), { rel: "stylesheet", href: "/assets/site-bar.css?v=f4eff8f3cd", onload: done, onerror: done }))));
+  if (!had.some((l) => file(l.getAttribute("href")) === "/assets/site-bar.css?v=7bb65c5ff7")) loads.push(new Promise((done) => document.head.append(Object.assign(document.createElement("link"), { rel: "stylesheet", href: "/assets/site-bar.css?v=7bb65c5ff7", onload: done, onerror: done }))));
   await Promise.race([Promise.all(loads), new Promise((done) => setTimeout(done, 6000))]);
-  const keep = [...STYLES, "/assets/site-bar.css?v=f4eff8f3cd", "/plan/vendor/maplibre-gl.css"].map(file);
+  const keep = [...STYLES, "/assets/site-bar.css?v=7bb65c5ff7", "/plan/vendor/maplibre-gl.css"].map(file);
   for (const link of had) if (!keep.includes(file(link.getAttribute("href")))) link.remove();
 }

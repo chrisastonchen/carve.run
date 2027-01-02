@@ -89,6 +89,8 @@ html.app .nd-vis { font: inherit; width: 100%; display: flex; align-items: cente
 
 /* ── Nothing to fill in: signed out, or not theirs ── */
 .nd-none-page { position: static; min-height: calc(100vh - var(--bar, 0px)); box-sizing: border-box; padding: 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; text-align: center; }
+/* Signed out, room under it for the site's other pages (.site-links: two lines on a phone). */
+html:not(.shell) .nd-none-page { min-height: calc(100vh - var(--bar, 64px) - 116px); }
 /* app.css has the bar's white pill take the bar's own white. */
 html.app .bar a.pill { color: #1D5B3A; }
 @media (prefers-color-scheme: dark) { html.app .bar a.pill { color: #0E1210; } }

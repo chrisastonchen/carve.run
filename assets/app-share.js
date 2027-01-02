@@ -58,6 +58,6 @@ export async function shareCard({ club, driveToken, ...share }) {
   const rd = club && share.token ? await linkRpc("route_drive", { p_share_token: share.token }).catch(() => null) : null;
   if (!rd?.days?.length) return openShare(share);
   // A kept route's club comes without its page: its members' menu has that.
-  if (!club.share_token) club = (await (await import("/assets/app-shell.js?v=718ddeb0bd")).clubsMine())?.find((c) => c.id === club.id) || club;
+  if (!club.share_token) club = (await (await import("/assets/app-shell.js?v=634bf6d3af")).clubsMine())?.find((c) => c.id === club.id) || club;
   return openShare(shareOf({ name: rd.drive_name || share.name, dates: rd.days.map((d) => d.date), photo: share.photo, token: share.token, driveToken: driveToken || share.token, days: daysOf(rd, null, { token: share.token }), open: true, access: rd.access, role: rd.role, club }));
 }

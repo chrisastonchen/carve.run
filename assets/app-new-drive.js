@@ -14,7 +14,7 @@ import { myOrgs, rpc, sessionUserId, signedIn } from "/assets/club-api.js?v=7bd1
 import { clubMark, draw, html, icon, onColor, url } from "/assets/app-ui.js?v=6229a69078";
 import { isoToday } from "/assets/app-data.js?v=e7a0bda6f4";
 import { ask, toggleMenu, toast } from "/assets/app-window.js?v=dc81af1be9";
-import { clubsMine, mountShell, shellClub } from "/assets/app-shell.js?v=718ddeb0bd";
+import { clubsMine, mountShell, shellClub } from "/assets/app-shell.js?v=634bf6d3af";
 import { SESSION_KEY, SUPABASE_KEY, SUPABASE_URL, accessToken, store } from "/assets/carve-session.js?v=9a2cb34985";
 import { signAlbum, uploadPhoto } from "/assets/photo-upload.js?v=9e5622b6f2";
 import { dayLinkOf } from "/assets/day-one-link.js?v=a104e5f826";
@@ -22,8 +22,8 @@ import { REG_WORDS, regProblem } from "/assets/registration-link.js?v=9e3fc1b900
 import { lockOf } from "/assets/club-lock-words.js?v=1550b22aff";
 import { FREE_DRIVE_WORDS, lookColors } from "/assets/club-words.js?v=e72691bedb";
 import { routeMap } from "/assets/app-new-drive-map.js?v=2f945b6267";
-import { copyNotes, copyOk, dropRoute, makeReady, nameRoutes, readRoutes, retimeRoutes, routesOnDrives, idOf } from "/assets/app-new-drive-routes.js?v=528b9a278c";
-import { askKeep, chooseRoute, chooseVisibility, refuse, sayWrong } from "/assets/app-new-drive-windows.js?v=6e1ff75e94";
+import { copyNotes, copyOk, dropRoute, makeReady, nameRoutes, readRoutes, retimeRoutes, routesOnDrives, idOf } from "/assets/app-new-drive-routes.js?v=748953ae65";
+import { askKeep, chooseRoute, chooseVisibility, refuse, sayWrong } from "/assets/app-new-drive-windows.js?v=9dd35be29c";
 import {
   WORDS, addDay, addRouteLine, blankDrive, copyOfSaved, dayChanges, driveBody, driveOfPlan, driveOfSaved, endsText, goesAtOnce, lineOf, newDriveHref, patchOf, planOf,
   problemOf, ready, refusedRoute, removeDay, roadsOf, routeNameFor, sameDrive, setDate, setLeave, setMeet, statsOf, tintOf, townOf, visibilityLine, whenWords,
@@ -571,7 +571,7 @@ async function dateLocked() {
   try {
     org = (await myOrgs().catch(() => [])).find((o) => o.id === org.id) || org;
     if (!lockOf([org], org.id)) return false;
-    await (await import("/assets/club-lock.js?v=1f08f15bd4")).openLock("reuse", org, { drive: was.name, tab: true });
+    await (await import("/assets/club-lock.js?v=64cd5c519b")).openLock("reuse", org, { drive: was.name, tab: true });
   } catch { say(WORDS.saveFailed); } finally { setBusy(""); }
   return true;
 }

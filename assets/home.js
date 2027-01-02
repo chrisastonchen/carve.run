@@ -4,7 +4,7 @@
 // never plans anything itself: what's typed, dropped or pasted goes to
 // /plan, which picks it up (sessionStorage "carve.plan.handoff", never the
 // address bar).
-import "/assets/site-bar.js?v=c14147a8ac";
+import "/assets/site-bar.js?v=c4c0e1518a";
 
 // The hero's car screen: CarPlay on an iPhone, Android Auto on Android (the
 // user, 2026-11-02). Here, not in site-bar.js: that file's import isn't
@@ -16,7 +16,7 @@ if (/android/i.test(navigator.userAgent || "")) {
 import { level, lineOf } from "/plan/good-roads.js";
 import { usesMiles } from "/plan/route-wire.js";
 import { PLACE_KEY, guessPlace, km, store } from "/assets/where.js?v=4f0d709413";
-import { attachPlaceSearch, placeOf } from "/assets/home-search.js?v=6a61f901be";
+import { attachPlaceSearch, placeOf } from "/assets/home-search.js?v=4749af6b41";
 import { heartButton, wireHearts } from "/assets/hearts.js?v=459befcfe4";
 import { SESSION_KEY, SUPABASE_KEY, SUPABASE_URL, accessToken } from "/assets/carve-session.js?v=9a2cb34985";
 import { addPins, cardHTML as eventCard, finishPictures, loadEvents, nearby } from "/assets/events.js?v=875a2cf41c";

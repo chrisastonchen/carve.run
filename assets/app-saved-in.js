@@ -3,9 +3,9 @@
 // Saved, Me, Activity and New Drive's routes share: which kept club routes are closed.
 import { SESSION_KEY, store } from "/assets/carve-session.js?v=9a2cb34985";
 import { draw, html } from "/assets/app-ui.js?v=6229a69078";
-import { driveCard } from "/assets/app-cards.js?v=66424f04db";
+import { driveCard } from "/assets/app-cards.js?v=590e2fa29d";
 import { daySpan, dayWords, isoToday, line, roads } from "/assets/app-data.js?v=e7a0bda6f4";
-import { mountShell } from "/assets/app-shell.js?v=718ddeb0bd";
+import { mountShell } from "/assets/app-shell.js?v=634bf6d3af";
 import { rpc } from "/assets/club-api.js?v=7bd1db9778";
 
 /// The sign-in's own words, over `box`'s list or in the page's place.
@@ -16,7 +16,7 @@ export function signIn(box, { title, line }) {
 /// → true with the menu on the page; false signed out, with `say` shown under the title.
 export function enter(box, key, name, say) {
   if (store.get(SESSION_KEY)?.refresh_token) { mountShell({ key }); return true; }
-  import("/assets/site-bar.js?v=c14147a8ac");
+  import("/assets/site-bar.js?v=c4c0e1518a");
   draw(box, html`<div class="pg-in lst"><h1 class="h1">${name}</h1><div data-in></div></div>`);
   signIn(box.querySelector("[data-in]"), say);
   // Signed in from another tab: the page itself.

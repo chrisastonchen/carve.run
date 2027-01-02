@@ -4,13 +4,13 @@
 import { SESSION_KEY, store } from "/assets/carve-session.js?v=9a2cb34985";
 import { draw, html, icon, url } from "/assets/app-ui.js?v=6229a69078";
 import { climb, distance, duration, line, othersShown } from "/assets/app-data.js?v=e7a0bda6f4";
-import { mountShell, shellClub } from "/assets/app-shell.js?v=718ddeb0bd";
+import { mountShell, shellClub } from "/assets/app-shell.js?v=634bf6d3af";
 import { coverOf } from "/assets/cover-album.js?v=fe479cb015";
 import { signAlbum } from "/assets/photo-upload.js?v=9e5622b6f2";
 import { linkRpc } from "/assets/club-api.js?v=7bd1db9778";
 import { isOrganizer } from "/assets/app-drive-words.js?v=c99447175f";
-import { NOT_YET, reviewCount } from "/assets/app-review-words.js?v=c1fadc3bb7";
-import { reviewBars, reviewItem } from "/assets/app-review-list.js?v=3bdec9c90a";
+import { NOT_YET, reviewCount } from "/assets/app-review-words.js?v=7bf125b06b";
+import { reviewBars, reviewItem } from "/assets/app-review-list.js?v=1da16780dc";
 
 const token = /^[0-9A-Za-z]{10}$/.exec(new URLSearchParams(location.search).get("r") || "")?.[0];
 const box = document.getElementById("reviews");

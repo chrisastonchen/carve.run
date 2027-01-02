@@ -4,7 +4,7 @@
 // (club-pay.js); another organizer is told to ask the owner.
 import { clubMark, html, icon, url } from "/assets/app-ui.js?v=6229a69078";
 import { openWindow } from "/assets/app-window.js?v=dc81af1be9";
-import { circle } from "/assets/app-cards.js?v=66424f04db";
+import { circle } from "/assets/app-cards.js?v=590e2fa29d";
 import { BY_TIER } from "/assets/plans.js?v=b09e29c7f1";
 import { DEFAULT_COVER, lookSrc } from "/assets/club-words.js?v=e72691bedb";
 import { checkoutOff, payClub } from "/assets/club-pay.js?v=eabdbf5be5";

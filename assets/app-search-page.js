@@ -4,9 +4,9 @@
 // app-search.js's; the words, the kind and a road picked are in the address.
 import { SESSION_KEY, store } from "/assets/carve-session.js?v=9a2cb34985";
 import { draw, html, icon, url } from "/assets/app-ui.js?v=6229a69078";
-import { list, pills, roadCard, search, wireCards } from "/assets/app-cards.js?v=66424f04db";
-import { mountShell } from "/assets/app-shell.js?v=718ddeb0bd";
-import { ITEM, address, findClubs, findHere, findPlaces, load, soon, wireOpens, wireSearch } from "/assets/app-search.js?v=6645730c32";
+import { list, pills, roadCard, search, wireCards } from "/assets/app-cards.js?v=590e2fa29d";
+import { mountShell } from "/assets/app-shell.js?v=634bf6d3af";
+import { ITEM, address, findClubs, findHere, findPlaces, load, soon, wireOpens, wireSearch } from "/assets/app-search.js?v=16abdfae84";
 import { correction } from "/assets/app-search-words.js?v=9af6719355";
 
 const KINDS = [["places", "Places"], ["clubs", "Clubs"], ["routes", "Routes"], ["events", "Events"], ["roads", "Roads"]];
@@ -117,7 +117,7 @@ box.addEventListener("click", (e) => {
   if (of("retry")) run();
 });
 if (store.get(SESSION_KEY)?.refresh_token) mountShell({ key: "home" });
-else import("/assets/site-bar.js?v=c14147a8ac");
+else import("/assets/site-bar.js?v=c4c0e1518a");
 state = read();
 run();
 if (!state.q) input.focus();

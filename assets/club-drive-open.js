@@ -9,7 +9,7 @@
 // The rest of the address goes along (?groups, #album).
 import { linkRpc, rpc, signedIn } from "/assets/club-api.js?v=7bd1db9778";
 import { draw, html } from "/assets/app-ui.js?v=6229a69078";
-import { mountShell } from "/assets/app-shell.js?v=718ddeb0bd";
+import { mountShell, siteLinks } from "/assets/app-shell.js?v=634bf6d3af";
 import { newDriveHref } from "/assets/new-drive-words.js?v=437b907757";
 
 const q = new URLSearchParams(location.search);
@@ -38,7 +38,7 @@ function page() {
 const slow = setTimeout(() => draw(page(), html`<p role="status">Loading…</p>`), 900);
 function say(title, text, act) {
   const main = page();
-  draw(main, html`<h1 class="h1">${title}</h1><p>${text}</p>${act ? html`<button type="button" class="btn acc" data-act>${act.label}</button>` : html`<a class="btn acc" href="/">Go to Home</a>`}`);
+  draw(main, html`<h1 class="h1">${title}</h1><p>${text}</p>${act ? html`<button type="button" class="btn acc" data-act>${act.label}</button>` : html`<a class="btn acc" href="/">Go to Home</a>`}${document.documentElement.classList.contains("shell") ? "" : siteLinks()}`);
   main.querySelector("[data-act]")?.addEventListener("click", act?.run);
 }
 /// Signed out (or the sign-in has run out): asked to, and back here after.

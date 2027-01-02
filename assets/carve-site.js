@@ -314,7 +314,7 @@ if (document.querySelector("header.bar.out") && !document.documentElement.classL
     ".cs-signin .apple{background:#000;color:#fff}" +
     ".cs-signin .google{background:#fff;color:#15181C;box-shadow:inset 0 0 0 1.5px #D9D6CC}" +
     ".cs-signin .email{background:#F1EEE5;color:#15181C}" +
-    ".cs-signin .go{background:#1D5B3A;color:#fff}" +
+    ".cs-signin .go{background:#FFB13B;color:#15181C}.cs-signin .go:hover:not(:disabled){background:#F7A022}" + // as /join/ (Chris, 1/1)
     ".cs-signin label{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#5D636C}" +
     ".cs-signin input{height:52px;padding:0 16px;border:1.5px solid #D9D6CC;border-radius:14px;box-sizing:border-box;background:#fff;color:inherit;font:inherit;font-size:17px}" +
     ".cs-signin .links{display:flex;justify-content:space-between}" +
@@ -595,7 +595,7 @@ if (document.querySelector("header.bar.out") && !document.documentElement.classL
   // someone with no club, their club for an organizer). One club's own page
   // (/club/<link>, /club/view/, ?org=) comes back to that club.
   function signInBack() {
-    var one = /^\/club\/(view\/|[A-Za-z0-9]{12}\/?$)/.test(location.pathname) || (location.pathname === "/club/" && /[?&]org=/.test(location.search));
+    var one = /^\/club\/((view|new|drive)\/|[A-Za-z0-9]{12}\/?$)/.test(location.pathname) || (location.pathname === "/club/" && /[?&]org=/.test(location.search));
     return !one && /^\/(car-clubs|club)\//.test(location.pathname) ? "/club/" : location.pathname + location.search + location.hash;
   }
   window.carveSignInBack = signInBack;
@@ -748,13 +748,13 @@ if (document.querySelector("header.bar.out") && !document.documentElement.classL
   function siteShell() {
     if (document.documentElement.classList.contains("app") || SHELL_OFF.test(location.pathname) || !document.querySelector("header.bar")) return false;
     if (!signedIn()) return false;
-    if (!document.querySelector('link[href^="/assets/app-shell.css?v=5ba31954a6"]')) {
+    if (!document.querySelector('link[href^="/assets/app-shell.css?v=3d90687303"]')) {
       var css = document.createElement("link");
       css.rel = "stylesheet";
-      css.href = "/assets/app-shell.css?v=5ba31954a6";
+      css.href = "/assets/app-shell.css?v=3d90687303";
       document.head.append(css);
     }
-    safe(function () { import("/assets/app-shell.js?v=718ddeb0bd").then(function (m) { m.mountShell(); }).catch(function () { document.documentElement.classList.remove("shell"); }); });
+    safe(function () { import("/assets/app-shell.js?v=634bf6d3af").then(function (m) { m.mountShell(); }).catch(function () { document.documentElement.classList.remove("shell"); }); });
     return true;
   }
   // What this browser kept for the account that was signed in: gone with it.

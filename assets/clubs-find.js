@@ -8,7 +8,7 @@
 // club_search and club_makes (0204), signed out too; hidden test clubs never
 // come back from the server.
 
-import "/assets/site-bar.js?v=c14147a8ac";
+import "/assets/site-bar.js?v=c4c0e1518a";
 import { usesMiles } from "/plan/route-wire.js";
 import { $, el, linkRpc } from "/assets/club-api.js?v=7bd1db9778";
 import { clubSearch } from "/assets/club-search.js?v=21b4a0c1f1";

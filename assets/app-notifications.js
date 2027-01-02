@@ -4,11 +4,11 @@
 // and tells the menu. A request to join and an invitation are answered here.
 import { SUPABASE_KEY, SUPABASE_URL, accessToken } from "/assets/carve-session.js?v=9a2cb34985";
 import { clubMark, draw, html, url } from "/assets/app-ui.js?v=6229a69078";
-import { list } from "/assets/app-cards.js?v=66424f04db";
-import { setUnread } from "/assets/app-shell.js?v=718ddeb0bd";
+import { list } from "/assets/app-cards.js?v=590e2fa29d";
+import { setUnread } from "/assets/app-shell.js?v=634bf6d3af";
 import { rpc } from "/assets/club-api.js?v=7bd1db9778";
 import { dayLinkOf } from "/assets/day-one-link.js?v=a104e5f826";
-import { enter, none, signIn } from "/assets/app-saved-in.js?v=de375ef1d3";
+import { enter, none, signIn } from "/assets/app-saved-in.js?v=8e88cda14b";
 import { signAlbum } from "/assets/photo-upload.js?v=9e5622b6f2";
 import { NOTES, answered, joined, refusal, words } from "/assets/app-notifications-words.js?v=37c9f56b23";
 

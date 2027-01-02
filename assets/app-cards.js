@@ -98,7 +98,7 @@ async function onClick(e) {
   const share = e.target.closest?.("[data-share]");
   const save = e.target.closest?.("[data-save]");
   const card = e.target.closest?.("[data-card]");
-  if (share && card) { const { shareCard } = await import("/assets/app-share.js?v=b3aef486d8"); return shareCard(kept.get(card.dataset.card).share); }
+  if (share && card) { const { shareCard } = await import("/assets/app-share.js?v=d029568efa"); return shareCard(kept.get(card.dataset.card).share); }
   if (!save) return;
   const { heart, signedIn, unheart } = await import("/assets/hearts.js?v=459befcfe4");
   if (!signedIn()) { if (!window.carveSignIn?.({ join: true, returnTo: location.pathname + location.search })) location.href = "/plan/#sign-in"; return; }

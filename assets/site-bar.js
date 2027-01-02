@@ -83,6 +83,8 @@ function drawWho(s) {
   whoDrawn = true;
   for (const id of ["sign-in", "join"]) if ($(id)) $(id).hidden = true;
   who.hidden = false;
+  // The bar with no tabs has no phone menu either: a phone keeps the account, and its Sign out.
+  if (who.closest(".bar.out")) who.classList.remove("wide-only");
   $("who-name").textContent = s.user.email ? s.user.email.split("@")[0] : "Account";
   $("who-btn")?.addEventListener("click", () => {
     const menu = $("who-menu");

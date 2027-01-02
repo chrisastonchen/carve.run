@@ -12,14 +12,14 @@
      out of the address at once, then traded for this browser's session
      (handoff.js) before the page asks who's signed in. -->
 <script>(function(){if(!/(^#|&)h=/.test(location.hash))return;var m=/(?:^#|&)h=([A-Za-z0-9_-]{43})(?:&|$)/.exec(location.hash);try{var rest=location.hash.replace(/(^#|&)h=[^&]*/,"").replace(/^&/,"").replace(/^#?/,"");history.replaceState(null,"",location.pathname+location.search+(rest?"#"+rest:""))}catch(e){location.hash=""}window.carveFromApp=true;if(!m)return;window.__carveHandoff=m[1];window.carveHandoffDone=import("/assets/handoff.js?v=4dc8a8998d").then(function(x){return x.takeHandoff()}).catch(function(){return false});})();</script>
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0E1210"><meta name="theme-color" content="#1D5B3A">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0E1210"><meta name="theme-color" content="#123524">
 <link rel="icon" href="/assets/favicon-64.png?v=aabafaa3c5" type="image/png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=7ff55aa7d9">
 <link rel="preload" href="/assets/fonts/figtree.woff2?v=eddba2ef40" as="font" type="font/woff2" crossorigin>
 <!-- Signed in, room for the narrow menu from the first draw. -->
 <script>try{var k=JSON.parse(localStorage.getItem("carve.plan.session")||"null");if(k&&k.refresh_token)document.documentElement.classList.add("shell","rail")}catch(e){}</script>
-<link rel="stylesheet" href="/assets/site-bar.css?v=f4eff8f3cd">
-<link rel="stylesheet" href="/assets/app-shell.css?v=5ba31954a6">
+<link rel="stylesheet" href="/assets/site-bar.css?v=7bb65c5ff7">
+<link rel="stylesheet" href="/assets/app-shell.css?v=3d90687303">
 <link rel="stylesheet" href="/assets/app.css?v=a251de37fe">
 <link rel="stylesheet" href="/assets/app-drive.css?v=c8f2d70acb">
 <meta name="apple-itunes-app" content="app-id=6808087716">
@@ -36,18 +36,11 @@
   <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></symbol>
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
 </svg>
-<header class="bar">
+<header class="bar out">
   <a class="brand" href="/" aria-label="Carve home"><svg class="wordmark" aria-hidden="true"><use href="#i-wordmark"/></svg></a>
-  <nav class="links" aria-label="Site">
-    <a href="/plan/" class="wide-only">Plan</a>
-    <a href="/car-clubs/" class="wide-only">For Clubs</a>
-    <a href="/drives/">Explore</a>
-    <a href="/events/" class="wide-only">Events</a>
-    <a href="/pricing/">Pricing</a>
-    <a href="/support/">Support</a>
-  </nav>
   <span class="grow"></span>
-  <a class="pill white wide-only" id="sign-in" href="/plan/#sign-in" hidden>Sign in</a>
+  <a id="sign-in" href="/plan/#sign-in" hidden>Sign in</a>
+  <a class="out-only wide-only" href="/car-clubs/">How it Works</a>
   <div class="who wide-only" id="who" hidden>
     <button type="button" class="who-btn" id="who-btn" aria-haspopup="menu" aria-expanded="false">
       <span class="avatar" id="avatar"><svg aria-hidden="true"><use href="#i-car"/></svg></span>
@@ -58,19 +51,9 @@
       <button type="button" role="menuitem" id="sign-out">Sign out</button>
     </div>
   </div>
-  <button type="button" class="menu-btn narrow-only" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="sheet"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
 </header>
-<nav class="sheet" id="sheet" aria-label="Site" hidden>
-  <a href="/plan/">Plan</a>
-  <a href="/car-clubs/">For Clubs</a>
-  <a href="/drives/">Explore</a>
-  <a href="/events/">Events</a>
-  <a href="/pricing/">Pricing</a>
-  <a href="/support/">Support</a>
-  <a href="/plan/#sign-in" id="sheet-sign-in">Sign in</a>
-</nav>
-<script src="/assets/carve-site.js?v=70feb5812a" defer></script>
-<script type="module" src="/assets/site-bar.js?v=c14147a8ac"></script>
-<script type="module" src="/assets/club-drive-open.js?v=5f624f66ac"></script>
+<script src="/assets/carve-site.js?v=ebf688473a" defer></script>
+<script type="module" src="/assets/site-bar.js?v=c4c0e1518a"></script>
+<script type="module" src="/assets/club-drive-open.js?v=3bd0c492a5"></script>
 </body>
 </html>

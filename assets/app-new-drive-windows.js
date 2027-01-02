@@ -4,7 +4,7 @@
 import { draw, html, icon } from "/assets/app-ui.js?v=6229a69078";
 import { miniMap } from "/assets/app-mini.js?v=27ebe396dd";
 import { openWindow } from "/assets/app-window.js?v=dc81af1be9";
-import { copyOk, idOf, lineFor, readRoutes, routesOnDrives, savedRows } from "/assets/app-new-drive-routes.js?v=528b9a278c";
+import { copyOk, idOf, lineFor, readRoutes, routesOnDrives, savedRows } from "/assets/app-new-drive-routes.js?v=748953ae65";
 import { AUDIENCES, HOURS, WORDS, appSays, copyReason, copyWords, lockOption, routeFacts, savedRoutes, unlockOption, visibilityHelp } from "/assets/new-drive-words.js?v=437b907757";
 
 /// Over the map and the panel, beside the menu: a click on the menu shuts it too.

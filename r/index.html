@@ -26,7 +26,7 @@
 <meta name="twitter:title" content="A Carve route">
 <meta name="twitter:description" content="A driving route on Carve. Drive it turn by turn on the exact roads.">
 <meta name="twitter:image" content="https://carve.run/assets/og-route.jpg?v=7d4e67c337">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0E1210"><meta name="theme-color" content="#1D5B3A">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0E1210"><meta name="theme-color" content="#123524">
 <link rel="icon" href="/assets/favicon-64.png?v=aabafaa3c5" type="image/png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=7ff55aa7d9">
 <link rel="preload" href="/assets/fonts/figtree.woff2?v=eddba2ef40" as="font" type="font/woff2" crossorigin>
@@ -59,15 +59,15 @@
 /* end light theme */
 </style>
 <style>
-  html.day-wait body > :not(dialog) { visibility: hidden; }
+  html.day-wait body > :not(dialog), html.day-wait body::before { visibility: hidden; }
   html.day-wait, html.day-wait body { background: #F7F6F2; }
   html.day-wait body::after { content: "Loading…"; position: fixed; left: 0; right: 0; top: 45%; text-align: center; font: 500 16px/1.4 "Figtree", system-ui, sans-serif; color: #5F5F64; opacity: 0; animation: day-wait 0s .9s forwards; }
   @keyframes day-wait { to { opacity: 1; } }
   @media (prefers-color-scheme: dark) { html.day-wait, html.day-wait body { background: #0E1210; } html.day-wait body::after { color: #A3ACA6; } }
   @media (min-width: 768px) { html.day-wait:not(.shell) body > header.bar { visibility: visible; } }
 </style>
-<script>(function(){var p=location.pathname.split("/").filter(Boolean),q=new URLSearchParams(location.search),t=[p[0]==="r"?p[1]:p.length===1?p[0]:null,q.get("t"),q.get("k")].filter(function(x){return/^[A-Za-z0-9]{10}$/.test(x||"")})[0];if(!t||q.get("d"))return;var r=document.documentElement;r.classList.add("day-wait");window.carveClubDay=import("/assets/app-drive-gate.js?v=fac81d6088").then(function(m){return m.clubDay(t)}).catch(function(){return false}).then(function(on){r.classList.remove("day-wait");return on})})()</script>
-<script>try{if(JSON.parse(localStorage.getItem("carve.plan.session")).refresh_token){document.documentElement.classList.add("shell");document.write('<link rel="stylesheet" href="/assets/app-shell.css?v=5ba31954a6">')}}catch(e){}</script>
+<script>(function(){var p=location.pathname.split("/").filter(Boolean),q=new URLSearchParams(location.search),t=[p[0]==="r"?p[1]:p.length===1?p[0]:null,q.get("t"),q.get("k")].filter(function(x){return/^[A-Za-z0-9]{10}$/.test(x||"")})[0];if(!t||q.get("d"))return;var r=document.documentElement;r.classList.add("day-wait");window.carveClubDay=import("/assets/app-drive-gate.js?v=41243727f2").then(function(m){return m.clubDay(t)}).catch(function(){return false}).then(function(on){r.classList.remove("day-wait");return on})})()</script>
+<script>try{if(JSON.parse(localStorage.getItem("carve.plan.session")).refresh_token){document.documentElement.classList.add("shell");document.write('<link rel="stylesheet" href="/assets/app-shell.css?v=3d90687303">')}}catch(e){}</script>
 </head>
 <body>
 <svg style="display:none" aria-hidden="true">
@@ -102,18 +102,11 @@
   <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
   <symbol id="i-car" viewBox="0 0 24 24"><path d="M4 15l1.6-4.2A2 2 0 0 1 7.5 9.5h9a2 2 0 0 1 1.9 1.3L20 15v3h-2.2M6.2 18H4v-3h16M8.5 18h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="7.3" cy="18" r="1.6" fill="currentColor"/><circle cx="16.7" cy="18" r="1.6" fill="currentColor"/></symbol>
 </svg>
-<header class="bar">
+<header class="bar out">
   <a class="brand" href="/" aria-label="Carve home"><svg class="wordmark" aria-hidden="true"><use href="#i-wordmark"/></svg></a>
-  <nav class="links" aria-label="Site">
-    <a href="/plan/" class="wide-only">Plan</a>
-    <a href="/car-clubs/" class="wide-only">For Clubs</a>
-    <a href="/drives/">Explore</a>
-    <a href="/events/" class="wide-only">Events</a>
-    <a href="/pricing/">Pricing</a>
-    <a href="/support/">Support</a>
-  </nav>
   <span class="grow"></span>
-  <a class="pill white wide-only" id="sign-in" href="/plan/#sign-in" hidden>Sign in</a>
+  <a id="sign-in" href="/plan/#sign-in" hidden>Sign in</a>
+  <a class="out-only wide-only" href="/car-clubs/">How it Works</a>
   <div class="who wide-only" id="who" hidden>
     <button type="button" class="who-btn" id="who-btn" aria-haspopup="menu" aria-expanded="false">
       <span class="avatar" id="avatar"><svg aria-hidden="true"><use href="#i-car"/></svg></span>
@@ -124,17 +117,7 @@
       <button type="button" role="menuitem" id="sign-out">Sign out</button>
     </div>
   </div>
-  <button type="button" class="menu-btn narrow-only" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="sheet"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
 </header>
-<nav class="sheet" id="sheet" aria-label="Site" hidden>
-  <a href="/plan/">Plan</a>
-  <a href="/car-clubs/">For Clubs</a>
-  <a href="/drives/">Explore</a>
-  <a href="/events/">Events</a>
-  <a href="/pricing/">Pricing</a>
-  <a href="/support/">Support</a>
-  <a href="/plan/#sign-in" id="sheet-sign-in">Sign in</a>
-</nav>
 <div class="rv">
 <main class="panel" aria-label="The route">
 <div class="scroll">
@@ -1112,7 +1095,7 @@ const RouteProfile = (() => {
     } else missing();
   })();
 </script>
-<script type="module" src="/assets/route-view.js?v=e79034308b"></script>
+<script type="module" src="/assets/route-view.js?v=c28183dbde"></script>
 <script type="module" src="/assets/share-plan.js?v=493ac6c3a4"></script>
 <script src="/plan/vendor/qrcode.js?v=144" defer></script>
 <script src="/plan/vendor/maplibre-gl.js?v=471" defer></script>
@@ -1154,6 +1137,6 @@ const RouteProfile = (() => {
     return true;
   }
 </script>
-<script src="/assets/carve-site.js?v=70feb5812a" defer></script>
+<script src="/assets/carve-site.js?v=ebf688473a" defer></script>
 </body>
 </html>

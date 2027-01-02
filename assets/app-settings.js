@@ -4,9 +4,9 @@
 // /profile/notifications/ lead here with theirs).
 import { draw, html } from "/assets/app-ui.js?v=6229a69078";
 import { myOrgs } from "/assets/club-api.js?v=7bd1db9778";
-import { enter, none, signIn } from "/assets/app-saved-in.js?v=de375ef1d3";
-import { accountTab } from "/assets/app-settings-account.js?v=a046d1a546";
-import { clubTab } from "/assets/app-settings-club.js?v=ee2e5a4f87";
+import { enter, none, signIn } from "/assets/app-saved-in.js?v=8e88cda14b";
+import { accountTab } from "/assets/app-settings-account.js?v=71dc59fce6";
+import { clubTab } from "/assets/app-settings-club.js?v=92f224045b";
 import { settingsRoute, SETTINGS } from "/assets/app-settings-words.js?v=da60ada205";
 
 const box = document.getElementById("settings");

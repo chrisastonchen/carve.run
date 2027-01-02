@@ -42,3 +42,13 @@
   .cg-words h1 { font-size: 23px; }
   .cg-btns { flex-direction: column; }
 }
+
+/* Signed out, the site's other pages (as app-shell.css, which only the signed-in page loads). */
+html:not(.shell) body { min-height: 100vh; }
+.site-links { position: sticky; top: 100vh; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 22px; padding: 24px 16px 16px; }
+.site-links a { padding: 8px 0; color: var(--ink-3); font-size: 14px; font-weight: 500; line-height: 1.4; text-decoration: none; }
+.site-links a:hover { color: var(--ink); text-decoration: underline; }
+html.shell .site-links { display: none; }
+@media print { .site-links { display: none; } }
+/* As site-bar.css, which this page doesn't load. */
+@media (max-width: 699px) { .bar.out #who-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }

@@ -10,13 +10,13 @@
 // A state or a town searched for (areas.js, in the address) starts it there
 // instead (Chris, 2027-01-01): all of it on the map, and only its routes and
 // events in the list, until the map is moved; from then on, what's in view.
-import "/assets/site-bar.js?v=c14147a8ac";
+import "/assets/site-bar.js?v=c4c0e1518a";
 import { level, lineOf } from "/plan/good-roads.js";
 import { usesMiles } from "/plan/route-wire.js";
 import { PLACE_KEY, guessPlace, km, store } from "/assets/where.js?v=4f0d709413";
 import { heartButton, wireHearts } from "/assets/hearts.js?v=459befcfe4";
 import { LIGHT_DEVICE, MAP_STYLE, NO_PHOTO, PHONE, addRoadLayers, railArrows as wireRail } from "/assets/explore-map.js?v=8e77971e79";
-import { attachPlaceSearch } from "/assets/home-search.js?v=6a61f901be";
+import { attachPlaceSearch } from "/assets/home-search.js?v=4749af6b41";
 import { areaFrom, areaHref, frameOf, fullName, hasEvent, hasRoute, heading, isArea, isTown, lineKm, same, where } from "/assets/areas.js?v=8c940bdc94";
 import { MAP_DAYS, addPins, cardHTML as eventCard, finishPictures, loadEvents, nearby, nextOn, within } from "/assets/events.js?v=875a2cf41c";
 

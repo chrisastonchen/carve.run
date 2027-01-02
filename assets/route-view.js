@@ -12,7 +12,7 @@ import { markerLabels, turnKind, formatDistance, formatDuration, usesMiles } fro
 import { printRows } from "/assets/print-rows.js?v=7d27d9a249";
 import { nameSuffixes } from "/assets/route-names.js?v=8e0cea2231";
 import { climbText, driveTime } from "/assets/time-words.js?v=051422b3e1";
-import { session, signedIn } from "/assets/site-bar.js?v=c14147a8ac";
+import { session, signedIn } from "/assets/site-bar.js?v=c4c0e1518a";
 import { drawRoadNames, stretches } from "/assets/road-names.js?v=40bfb5a67b";
 import { initLayers } from "/plan/layers.js?v=2";
 import { APPS_2_0 } from "/plan/club-flags.js?v=8";

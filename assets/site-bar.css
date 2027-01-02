@@ -81,6 +81,8 @@
 .bar .who, .bar .who-btn { min-width: 0; }
 .bar #who-name { min-width: 0; max-width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 @media (min-width: 700px) and (max-width: 1199px) { .bar #who-name { max-width: 72px; } }
+/* A phone, signed in while the page was open (site-bar.js): the picture alone, its name read aloud. */
+@media (max-width: 699px) { .bar.out #who-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
 
 /* Signed out, the home page's bar (front.css .bar; Chris, 12/26, 12/28): deep green, no tabs, a way
    to a demo; a phone's has Sign in and Get. The site's other pages are in the footer.

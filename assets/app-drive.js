@@ -6,10 +6,10 @@
 // app-drive-notes.js, organizers' notes on the map, plugs into `here` and
 // whenMap (app-drive-map.js): imported once the page is up, for organizers.
 import { clubMark, draw, html, icon, onColor, url } from "/assets/app-ui.js?v=6229a69078";
-import { circle } from "/assets/app-cards.js?v=66424f04db";
+import { circle } from "/assets/app-cards.js?v=590e2fa29d";
 import { climb, climbOf, countdown, dayWords, duration, isoToday, line, othersShown, sawPage } from "/assets/app-data.js?v=e7a0bda6f4";
 import { ask, toast } from "/assets/app-window.js?v=dc81af1be9";
-import { mountShell } from "/assets/app-shell.js?v=718ddeb0bd";
+import { mountShell, siteLinks } from "/assets/app-shell.js?v=634bf6d3af";
 import { linkRpc, rpc, sessionUserId } from "/assets/club-api.js?v=7bd1db9778";
 import { SUPABASE_KEY, SUPABASE_URL, accessToken } from "/assets/carve-session.js?v=9a2cb34985";
 import { coverOf } from "/assets/cover-album.js?v=fe479cb015";
@@ -99,6 +99,8 @@ async function show() {
   root.classList.add("app", "dp-page");
   document.title = `${S.name} | Carve`;
   if (S.signedIn) mountShell({ key: "clubs", rail: true, club: S.club });
+  // A phone has no bar here, signed in or out, so its strip isn't the bar's green in dark mode (carve-site.js).
+  if (matchMedia("(max-width: 767px)").matches) { for (const m of document.querySelectorAll('meta[name="theme-color"][media*="dark"]')) m.dataset.own = m.content = "#0E1210"; }
   document.getElementById("drive")?.remove();
   here.map?.remove();
   here.map = null;
@@ -114,7 +116,7 @@ async function show() {
   (document.querySelector("body > .sheet") || document.querySelector("body > header.bar") || document.body.lastElementChild).after(main);
   wire();
   Object.assign(here, { items: [], notes: [], token: S.token, driveId: S.id, organizer: S.organizer, clubLock, color, line: null, editor: null, typing: null, redraw, drop: dropNote });
-  if (!S.locked) { const line_ = lineOf(S.payload); here.line = line_; along(); drawMap($(".dp-mapbox"), line_).then((drawn) => { if (!drawn && !here.map?.drawn) noMap(); }); fillRoad(); if (S.organizer) import("/assets/app-drive-notes.js?v=76501c7181").then((m) => whenMap(m.wireNotes)).catch(() => {}); }
+  if (!S.locked) { const line_ = lineOf(S.payload); here.line = line_; along(); drawMap($(".dp-mapbox"), line_).then((drawn) => { if (!drawn && !here.map?.drawn) noMap(); }); fillRoad(); if (S.organizer) import("/assets/app-drive-notes.js?v=da11854cd2").then((m) => whenMap(m.wireNotes)).catch(() => {}); }
   code();
   await album();
   later();
@@ -139,7 +141,7 @@ ${held && !locked ? html`<span class="dp-held">${icon("lock", 16)}<span${held.un
 <div class="dp-acts">${locked ? "" : html`<button type="button" class="circ" data-heart aria-pressed="false" aria-label="Save">${icon("heart", 22)}</button>`}<button type="button" class="circ" data-share aria-label="Share">${icon("share", 22)}</button>${organizer ? html`<button type="button" class="circ" data-more aria-label="More" aria-haspopup="menu" aria-expanded="false">${icon("dots", 22)}</button>` : ""}</div>
 <div class="dp-panel"><div class="dp-body">${head()}${locked ? "" : stats()}${register()}
 <section class="dp-al" id="album"><div data-album></div><div class="dp-own"></div><button type="button" hidden data-add></button><input type="file" accept="image/*" multiple hidden data-file></section>
-<div class="dp-slot" data-about></div>${S.after ? html`<div class="dp-slot" id="reviews"></div>` : ""}${locked || !S.payload ? "" : html`${scan()}<div class="dp-slot dp-road" data-road></div><div class="dp-slot" data-along></div>`}${S.after ? "" : html`<div class="dp-slot" id="reviews"></div>`}</div>${foot()}</div>`;
+<div class="dp-slot" data-about></div>${S.after ? html`<div class="dp-slot" id="reviews"></div>` : ""}${locked || !S.payload ? "" : html`${scan()}<div class="dp-slot dp-road" data-road></div><div class="dp-slot" data-along></div>`}${S.after ? "" : html`<div class="dp-slot" id="reviews"></div>`}${S.signedIn ? "" : siteLinks()}</div>${foot()}</div>`;
 }
 
 function lockView() {
@@ -402,16 +404,16 @@ async function reviews() {
 let sheet = null;
 const reviewParts = () => {
   sheet ||= new Promise((done) => { if (document.querySelector('link[href*="app-reviews.css"]')) return done(); document.head.append(Object.assign(document.createElement("link"), { rel: "stylesheet", href: "/assets/app-reviews.css?v=6549c4be51", onload: done, onerror: done })); });
-  return Promise.all([import("/assets/app-review-list.js?v=3bdec9c90a"), sheet]).then(([m]) => m);
+  return Promise.all([import("/assets/app-review-list.js?v=1da16780dc"), sheet]).then(([m]) => m);
 };
 async function mine() {
   if (!S.signedIn || S.locked || !S.row?.id) return;
-  const { myReview } = await import("/assets/app-review.js?v=9a7867b0a4");
+  const { myReview } = await import("/assets/app-review.js?v=fff1d611f2");
   S.mine = await myReview({ id: S.row.id, token: S.token }).catch(() => null);
   own();
 }
 async function review(rating) {
-  const { openReview } = await import("/assets/app-review.js?v=9a7867b0a4");
+  const { openReview } = await import("/assets/app-review.js?v=fff1d611f2");
   const page_ = S;
   openReview({
     drive: S.mine?.drive || undefined, existing: S.mine ? S.mine.existing : undefined, rating,
@@ -566,7 +568,7 @@ async function openedGroups() {
     const board = await rpc("run_group_board", { p_drive_id: S.id }).catch(() => null);
     if (board && !Number(board.group_count)) {
       clean("groups");
-      return (await import("/assets/club-lock.js?v=1f08f15bd4")).openLock("groups", lock.org);
+      return (await import("/assets/club-lock.js?v=64cd5c519b")).openLock("groups", lock.org);
     }
   }
   const { openGroups } = await import("/assets/groups-modal.js?v=289ba2510b");
@@ -592,7 +594,7 @@ function wire() {
     let b;
     if (on(".dp-back")) { if (document.referrer.startsWith(`${location.origin}/`) && history.length > 1) { e.preventDefault(); history.back(); } }
     else if ((b = on("[data-more]"))) menu(b);
-    else if (on("[data-share]")) import("/assets/app-share.js?v=b3aef486d8").then((m) => m.openShare(shareOf({ name: S.name, dates: S.days.map((d) => d.date), photo: S.cover?.url || mapPicture(), token: S.token, driveToken: S.view?.token || S.link, days: S.days, open: !!S.payload || S.access.state === "failed", access: S.rd?.access, role: S.role, club: S.club })));
+    else if (on("[data-share]")) import("/assets/app-share.js?v=d029568efa").then((m) => m.openShare(shareOf({ name: S.name, dates: S.days.map((d) => d.date), photo: S.cover?.url || mapPicture(), token: S.token, driveToken: S.view?.token || S.link, days: S.days, open: !!S.payload || S.access.state === "failed", access: S.rd?.access, role: S.role, club: S.club })));
     else if (on("[data-join]")) join();
     else if (on("[data-cancel]")) cancel();
     else if (on("[data-groups]")) groups();

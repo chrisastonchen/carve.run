@@ -35,7 +35,7 @@
     if (!kept || !kept.refresh_token) return;
     document.documentElement.className = "app shell";
     document.title = "Carve";
-    document.write('<link rel="stylesheet" href="/assets/events.css?v=fa1fbe7f62"><link rel="stylesheet" href="/assets/app-shell.css?v=5ba31954a6"><link rel="stylesheet" href="/assets/app.css?v=a251de37fe"><link rel="stylesheet" href="/assets/app-home.css?v=0096859ced">');
+    document.write('<link rel="stylesheet" href="/assets/events.css?v=fa1fbe7f62"><link rel="stylesheet" href="/assets/app-shell.css?v=3d90687303"><link rel="stylesheet" href="/assets/app.css?v=a251de37fe"><link rel="stylesheet" href="/assets/app-home.css?v=0096859ced">');
   } catch (e) {}
 })();</script>
 <link rel="stylesheet" href="/assets/front.css?v=02c73e511c" data-out>
@@ -227,10 +227,10 @@
   // Old links to the home page's pricing go to its own page now.
   if (location.hash === "#pricing") location.replace("/pricing/");
 </script>
-<script src="/assets/carve-site.js?v=70feb5812a" defer></script>
+<script src="/assets/carve-site.js?v=ebf688473a" defer></script>
 <script type="module">
   // Signed in, Home; else this page's own.
-  if (document.documentElement.classList.contains("app")) import("/assets/app-home.js?v=b459361d48");
+  if (document.documentElement.classList.contains("app")) import("/assets/app-home.js?v=68cb4cde34");
   // The recording's still, for the marketing page alone: hidden, it'd load all the same.
   else {
     // Signed in from another tab: Home.

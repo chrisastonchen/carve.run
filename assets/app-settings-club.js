@@ -2,16 +2,16 @@
 // name and contact, look, joining, search, organizers, members, plan and
 // Delete. Name and contact wait for Save; the rest saves as it's changed.
 import { avatar, clubMark, draw, html, icon, onColor } from "/assets/app-ui.js?v=6229a69078";
-import { field, lead, toggle } from "/assets/app-cards.js?v=66424f04db";
+import { field, lead, toggle } from "/assets/app-cards.js?v=590e2fa29d";
 import { ask, openWindow, toast, toggleMenu } from "/assets/app-window.js?v=dc81af1be9";
 import { billing, inviteSend, rpc, WORDS } from "/assets/club-api.js?v=7bd1db9778";
 import { inviteWords, organizerLabel } from "/assets/club-organizers.js?v=45aa42c2e3";
 import { emailsIn, inviteSummary } from "/assets/club-members.js?v=8ff30c3080";
 import { clubDeleteWords, lookColors } from "/assets/club-words.js?v=e72691bedb";
 import { forgetWho } from "/assets/who.js?v=776469678f";
-import { part, switchRow } from "/assets/app-settings-account.js?v=a046d1a546";
+import { part, switchRow } from "/assets/app-settings-account.js?v=71dc59fce6";
 import { emailProblem } from "/assets/app-start-words.js?v=2b7b7e4c49";
-import { clubPrice, openReady } from "/assets/app-start-ready.js?v=3b89bb437d";
+import { clubPrice, openReady } from "/assets/app-start-ready.js?v=ce48956b20";
 import { CLUB_SET, curly, deleteStop, isOwner, neverPaid, onPlan, organizersFull, organizersHead, organizerState, planRow, SETTINGS } from "/assets/app-settings-words.js?v=da60ada205";
 
 const SHOWN = 3; // members before "Show all"

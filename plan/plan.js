@@ -1980,7 +1980,7 @@ async function lockedOut(tool) {
   const lock = toolsLock();
   if (!lock) return false;
   try {
-    await (await import("/assets/club-lock.js?v=1f08f15bd4")).openLock(tool, lock.org);
+    await (await import("/assets/club-lock.js?v=64cd5c519b")).openLock(tool, lock.org);
   } catch {
     toast("That didn't open. Check your connection and try again.", true);
   }
@@ -3490,6 +3490,7 @@ function render({ keepTyping = false } = {}) {
   // A drive's day: Done, back to the drive page, with or without a route. A
   // saved route's stays on without its line: Save asks for it (lineReady).
   $("save").disabled = lineWaiting || (DRIVE ? !driveDay || (DRIVE.fresh && !plan.path) : (!plan.path && !plan.id) || libraryRefused || newDriveSaving);
+  document.documentElement.classList.toggle("has-route", !!(plan.path || plan.id));
   if (DRIVE) $("db-done").disabled = $("save").disabled;
   // One label for a club day and your own route (Chris, 11/15: was Done on a day).
   // A club drive's day: Save route, one click back to the drive page at
@@ -5343,7 +5344,7 @@ async function loadYourRoutes() {
     rest(`/rest/v1/routes?select=id,name,distance_meters,duration_seconds,updated_at,origin_route_id,copied_from,follows:payload->>followsShareToken&owner_id=eq.${encodeURIComponent(me)}&deleted_at=is.null&order=updated_at.desc&limit=500`),
     rpc("orgs_mine").then((x) => (x || []).filter((o) => o.role !== "member")).catch(() => []),
     rpc("routes_drives").catch(() => null),
-    import("/assets/app-saved-in.js?v=de375ef1d3"),
+    import("/assets/app-saved-in.js?v=8e88cda14b"),
   ]);
   // Not another club's that's closed to them, or may be (Carve didn't say).
   const closed = await closedOf(all, on), routes = (all || []).filter((r) => !closed.has(r.id));

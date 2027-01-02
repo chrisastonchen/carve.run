@@ -4,9 +4,9 @@
 // (?org=, app-club.js) with "Your club is ready" over it once made, an
 // organizer's or member's invite (?invite=), and Stripe's return (?paid=1).
 import { clubMark, draw, html, icon, onColor, url } from "/assets/app-ui.js?v=6229a69078";
-import { clubHref, mountShell } from "/assets/app-shell.js?v=718ddeb0bd";
+import { clubHref, mountShell } from "/assets/app-shell.js?v=634bf6d3af";
 import { toast } from "/assets/app-window.js?v=dc81af1be9";
-import { field } from "/assets/app-cards.js?v=66424f04db";
+import { field } from "/assets/app-cards.js?v=590e2fa29d";
 import { billing, ensureProfile, inviteSend, myOrgs, rpc, select, sessionEmail, sessionUserId, signedIn } from "/assets/club-api.js?v=7bd1db9778";
 import { BY_TIER } from "/assets/plans.js?v=b09e29c7f1";
 import { loadDirectory } from "/assets/club-names.js?v=72347666d4";
@@ -19,7 +19,7 @@ import { forgetWho } from "/assets/who.js?v=776469678f";
 import { count, from as eventsFrom } from "/assets/site-events.js?v=a350325606";
 import { SESSION_KEY } from "/assets/carve-session.js?v=9a2cb34985";
 import { takeHandoff } from "/assets/handoff.js?v=4dc8a8998d";
-import { clubPrice, isOwner, openReady, startCheckout } from "/assets/app-start-ready.js?v=3b89bb437d";
+import { clubPrice, isOwner, openReady, startCheckout } from "/assets/app-start-ready.js?v=ce48956b20";
 import { checkInk, clubRoute, COLORS, createArgs, emailProblem, isSlug, longEnough, lookPatch, matchLine, matchName, readyKind, sameColor, START } from "/assets/app-start-words.js?v=2b7b7e4c49";
 import { forgetInvite, inviteText, INVITE_WORDS, switchAccount, takeInvite } from "/assets/app-start-invite.js?v=ef4e002f24";
 
@@ -215,7 +215,7 @@ async function startPage({ claim, login }) {
 async function clubPage(id, then) {
   mountShell({ key: "clubs", club: id });
   if (then) address(orgPage(id) + location.hash);
-  const page = import("/assets/app-club.js?v=27ed8b5b85").then((m) => { box.remove(); return m.mountClub({ org: id }); });
+  const page = import("/assets/app-club.js?v=945d71dc79").then((m) => { box.remove(); return m.mountClub({ org: id }); });
   page.catch(() => { document.body.append(box); note("Couldn’t open this club. Check your connection and try again.", { again: () => location.reload() }); });
   if (!then) return;
   const org = (await myOrgs().catch(() => [])).find((o) => o.id === id);

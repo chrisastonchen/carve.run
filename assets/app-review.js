@@ -5,11 +5,11 @@
 // left, so Skip, Back and Close keep what was given.
 import { SUPABASE_KEY, SUPABASE_URL, accessToken } from "/assets/carve-session.js?v=9a2cb34985";
 import { draw, html, icon, url } from "/assets/app-ui.js?v=6229a69078";
-import { list, REASONS } from "/assets/app-cards.js?v=66424f04db";
+import { list, REASONS } from "/assets/app-cards.js?v=590e2fa29d";
 import { line } from "/assets/app-data.js?v=e7a0bda6f4";
 import { openWindow, toast } from "/assets/app-window.js?v=dc81af1be9";
 import { linkRpc, select, sessionUserId } from "/assets/club-api.js?v=7bd1db9778";
-import { dayAndPart, driven, driveOf, driveToReview, FOR_ROAD, groups, listOf, onADay, organizersLine, PAST, RATINGS, reviewRow, roadLabel, roadsDriven, shownLine, summary, TITLE, toggled, VERB } from "/assets/app-review-words.js?v=c1fadc3bb7";
+import { dayAndPart, driven, driveOf, driveToReview, FOR_ROAD, groups, listOf, onADay, organizersLine, PAST, RATINGS, reviewRow, roadLabel, roadsDriven, shownLine, summary, TITLE, toggled, VERB } from "/assets/app-review-words.js?v=7bf125b06b";
 
 const COLUMNS = "route_id,rating,road_reasons,day_reasons,note,roads,driven_at,shown_notice,updated_at";
 const FAILED = "Couldn’t save your review. Check your connection and try again.";

@@ -22,7 +22,8 @@ html.app.shell body > :is(header.bar, .sheet, main.o-page, footer) { display: no
 .st-s span { font-size: 14px; line-height: 1.4; }
 .st-mail { margin-top: 16px; }
 .st-err { margin: 12px 0 0; font-size: 15px; line-height: 1.4; color: var(--a-red); }
-html.app .st-go { width: 100%; height: 52px; margin-top: 26px; border-radius: 26px; }
+html.app .st-go { width: 100%; height: 52px; margin-top: 26px; border-radius: 26px; background: #FFB13B; border-color: #FFB13B; color: #15181C; } /* the home page's main button (Chris 1/1) */
+@media (hover: hover) { html.app .st-go:not([data-make]):hover { background: #F7A022; border-color: #F7A022; } }
 
 html.app .st-cov { position: relative; }
 html.app .st-cover { position: relative; font: inherit; width: 100%; min-height: 150px; padding: 0; border: 1.5px dashed #B9B8B2; border-radius: 16px; background: transparent; color: var(--club-ink, var(--club)); font-size: 16px; font-weight: 700; overflow: hidden; display: flex; align-items: center; justify-content: center; cursor: pointer; }
