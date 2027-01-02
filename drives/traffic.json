@@ -4,6 +4,10 @@
    "coverage": 0.03,
    "since": "2026-12-05"
   },
+  "arthur-highway-sorell-port-arthur": {
+   "coverage": 0.72,
+   "since": "2027-01-01"
+  },
   "battle-highway": {
    "coverage": 0.11,
    "since": "2026-12-01"
@@ -20,6 +24,14 @@
    "coverage": 0.01,
    "since": "2026-12-16"
   },
+  "calaveras-road": {
+   "coverage": 0.38,
+   "since": "2027-01-01"
+  },
+  "cane-river-la-494": {
+   "coverage": 0.22,
+   "since": "2027-01-01"
+  },
   "carson-pass": {
    "coverage": 0.59,
    "since": "2026-12-28"
@@ -29,7 +41,7 @@
    "since": "2026-11-30"
   },
   "cayuse-pass-highway-123": {
-   "coverage": 0.16,
+   "coverage": 0.03,
    "since": "2026-11-19"
   },
   "chinook-pass": {
@@ -80,6 +92,10 @@
    "coverage": 0.27,
    "since": "2026-11-01"
   },
+  "highway-1-jenner-gualala": {
+   "coverage": 0.48,
+   "since": "2027-01-01"
+  },
   "highway-1-malibu-point-mugu": {
    "coverage": 0.54,
    "since": "2026-12-25"
@@ -89,7 +105,7 @@
    "since": "2026-11-14"
   },
   "highway-3": {
-   "coverage": 0.39,
+   "coverage": 0.48,
    "since": "2026-12-28"
   },
   "highwood-pass": {
@@ -108,13 +124,21 @@
    "coverage": 0.19,
    "since": "2026-11-14"
   },
-  "larch-mountain-road": {
-   "coverage": 0.67,
-   "since": "2026-12-28"
+  "klondike-highway-white-pass": {
+   "coverage": 0.48,
+   "since": "2027-01-01"
+  },
+  "lake-hughes-road": {
+   "coverage": 0.01,
+   "since": "2027-01-01"
   },
   "looking-glass-road": {
    "coverage": 0.6,
    "since": "2026-11-06"
+  },
+  "malibu-canyon-road": {
+   "coverage": 0.04,
+   "since": "2027-01-01"
   },
   "mckenzie-pass": {
    "coverage": 0.01,
@@ -141,7 +165,7 @@
    "since": "2026-12-05"
   },
   "north-cape-coastal-drive": {
-   "coverage": 0.61,
+   "coverage": 0.29,
    "since": "2026-11-06"
   },
   "north-cascades-highway": {
@@ -164,10 +188,6 @@
    "coverage": 0.66,
    "since": "2026-11-30"
   },
-  "qu-appelle-highway-56": {
-   "coverage": 0.61,
-   "since": "2026-12-28"
-  },
   "rockefeller-parkway-west-thumb": {
    "coverage": 0.01,
    "since": "2026-11-02"
@@ -184,9 +204,9 @@
    "coverage": 0.69,
    "since": "2026-11-13"
   },
-  "stevens-canyon-road": {
-   "coverage": 0.2,
-   "since": "2026-12-28"
+  "sunrise-big-lake": {
+   "coverage": 0.02,
+   "since": "2027-01-01"
   },
   "sunrise-road-mount-rainier": {
    "coverage": 0.0,
@@ -203,8 +223,12 @@
   "trail-ridge-road": {
    "coverage": 0.01,
    "since": "2026-10-24"
+  },
+  "wolf-creek-pass-highway-35": {
+   "coverage": 0.01,
+   "since": "2027-01-01"
   }
  },
  "format": 1,
- "updated": "2027-01-01T14:08:38Z"
+ "updated": "2027-01-02T14:09:14Z"
 }
